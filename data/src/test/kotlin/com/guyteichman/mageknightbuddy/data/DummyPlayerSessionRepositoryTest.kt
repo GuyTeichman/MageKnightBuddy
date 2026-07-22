@@ -57,4 +57,18 @@ class DummyPlayerSessionRepositoryTest {
 
         assertEquals(second, repository.restore())
     }
+
+    @Test
+    fun `updatedAt returns null when nothing has been saved yet`() = runTest {
+        assertNull(repository.updatedAt())
+    }
+
+    @Test
+    fun `updatedAt returns the timestamp save was called with, without needing the full session`() = runTest {
+        val session = DummyPlayerSession.start(Knight.GOLDYX)
+
+        repository.save(session, updatedAt = 42L)
+
+        assertEquals(42L, repository.updatedAt())
+    }
 }

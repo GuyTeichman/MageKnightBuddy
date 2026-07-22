@@ -55,7 +55,23 @@ class DummyPlayerSessionDaoTest {
         assertEquals(2, dao.get()?.round)
     }
 
-    private fun testEntity(round: Int) = DummyPlayerSessionEntity(
+    @Test
+    fun `getUpdatedAt returns null when nothing has been saved yet`() = runTest {
+        val dao = database.dummyPlayerSessionDao()
+
+        assertNull(dao.getUpdatedAt())
+    }
+
+    @Test
+    fun `getUpdatedAt returns the saved row's updatedAt without needing the full session`() = runTest {
+        val dao = database.dummyPlayerSessionDao()
+
+        dao.upsert(testEntity(round = 1, updatedAt = 12345L))
+
+        assertEquals(12345L, dao.getUpdatedAt())
+    }
+
+    private fun testEntity(round: Int, updatedAt: Long = 0L) = DummyPlayerSessionEntity(
         knight = "GOLDYX",
         wasRandom = false,
         deckOrderJson = "[]",
@@ -67,5 +83,6 @@ class DummyPlayerSessionDaoTest {
         round = round,
         roundEnded = false,
         logJson = "[]",
+        updatedAt = updatedAt,
     )
 }
