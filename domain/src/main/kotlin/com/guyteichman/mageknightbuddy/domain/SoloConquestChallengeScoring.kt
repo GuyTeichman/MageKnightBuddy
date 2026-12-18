@@ -104,23 +104,21 @@ object SoloConquestChallengeScoring {
 
     /**
      * Itemized score breakdown, per docs/rules/solo-conquest-challenge.md's "Scoring" section:
-     * Fame, then either the six Standard Achievements (with this Knight's formula overrides
-     * applied) or, for Krang, a single "Puppet Master" line that replaces all six, then
-     * Greatest Quester and the shared Solo Conquest scenario bonuses.
+     * Fame, then the six Standard Achievements (with this Knight's formula overrides applied),
+     * then any Knight-specific bonus line (Braevalar's Final Space Move Cost, Krang's Puppet
+     * Master), then Greatest Quester and the shared Solo Conquest scenario bonuses. Every Knight
+     * keeps all six Standard Achievements - the rulebook says to "score as normal except where
+     * indicated", and Krang's and Braevalar's extra bullets are additions, not replacements.
      */
     fun breakdown(input: SoloConquestChallengeScoringInput): List<ScoreLineItem> {
         val allCitiesBonus =
             if (input.citiesConquered == TOTAL_CITIES_IN_SOLO_CONQUEST_CHALLENGE) 15 else 0
         val endOfRoundBonus = if (!input.endOfRoundAnnounced) 5 else 0
 
-        // listOf + `+` to concatenate: build the six-category block for every Knight except
-        // Krang (whose Puppet Master formula "replaces the standard categories entirely" per
-        // the rulebook table), so the two shapes stay easy to tell apart at a glance.
-        val achievementsLines = if (input.knight == Knight.KRANG) {
-            listOf(ScoreLineItem("Puppet Master", puppetMasterFame(input)))
-        } else {
-            achievementCategoryLines(input) + braevalarMoveCostLine(input)
-        }
+        // `+` concatenates lists: the six categories, then whichever Knight-specific bonus line
+        // applies (each helper returns an empty list for every other Knight).
+        val achievementsLines =
+            achievementCategoryLines(input) + braevalarMoveCostLine(input) + krangPuppetMasterLine(input)
 
         return listOf(ScoreLineItem("Fame", input.fame)) +
             achievementsLines +
@@ -229,11 +227,17 @@ object SoloConquestChallengeScoring {
         }
 
     /**
-     * Krang's replacement for all six Standard Achievements: the highest Fame value among his
-     * held Puppet Master Enemy tokens, plus 2 Fame per distinct Fame value among them.
+     * Krang's extra bonus line, scored on top of the six Standard Achievements: the highest Fame
+     * value among his held Puppet Master Enemy tokens, plus 2 Fame per distinct Fame value among
+     * them (the highest one included). Empty for every other Knight, like [braevalarMoveCostLine].
      */
-    private fun puppetMasterFame(input: SoloConquestChallengeScoringInput): Int =
-        input.puppetMasterHighestFameValue + 2 * input.puppetMasterDistinctFameValues
+    private fun krangPuppetMasterLine(input: SoloConquestChallengeScoringInput): List<ScoreLineItem> =
+        if (input.knight == Knight.KRANG) {
+            val fame = input.puppetMasterHighestFameValue + 2 * input.puppetMasterDistinctFameValues
+            listOf(ScoreLineItem("Puppet Master", fame))
+        } else {
+            emptyList()
+        }
 
     /**
      * Each Knight's additional victory objective (docs/rules/solo-conquest-challenge.md,
