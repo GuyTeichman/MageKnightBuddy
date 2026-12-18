@@ -439,10 +439,12 @@ internal fun VolkareEvent.describe(scenario: Scenario, turnInRound: Int?): Volka
         icon = "⚡",
         title = "Frenzy",
         meta = roundTurnMeta(round, turnInRound),
+        // Frenzy plays as a blue Spell for direction (two moves/attacks) but never rerolls a die
+        // (docs/rules/volkares-return.md's "Frenzy"); the blue dot stands in for the color word.
         description = listOf(
-            VolkareDescriptionSpan.Words(
-                "Volkare's deck is empty. He moves/attacks twice as if a blue Spell were revealed, with no Source die reroll.",
-            ),
+            VolkareDescriptionSpan.Words("Deck empty: move 2 as "),
+            VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
+            VolkareDescriptionSpan.Words(" Spell; no reroll."),
         ),
     )
     is VolkareEvent.RoundEnded -> VolkareLogEntryText(
@@ -522,7 +524,7 @@ private fun movementClause(color: CardColor, isSpell: Boolean, scenario: Scenari
     // into this one flag (see CONTEXT.md's "City Revealed" entry) - once set, every color (red
     // included) advances him toward the city instead of red triggering an attack.
     if (scenario == Scenario.VolkaresReturn && cityRevealed) {
-        return advanceTowardCityClause(isSpell)
+        return advanceTowardCityClause(color, isSpell)
     }
     if (color == CardColor.RED) {
         val text = if (isSpell) {
@@ -538,25 +540,30 @@ private fun movementClause(color: CardColor, isSpell: Boolean, scenario: Scenari
         // listOf(...) + list concatenates the two span lists into one.
         return listOf(VolkareDescriptionSpan.Words(text)) + sourceDieReroll(color) + VolkareDescriptionSpan.Words(".")
     }
-    return if (scenario == Scenario.VolkaresReturn) exploringClause(isSpell) else questClause(color, isSpell)
+    return if (scenario == Scenario.VolkaresReturn) exploringClause(color, isSpell) else questClause(color, isSpell)
 }
 
-private fun advanceTowardCityClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
-    val move = if (isSpell) {
-        "Volkare advances twice toward the city (one Source die reroll)."
-    } else {
-        "Volkare advances one space toward the city and rerolls a matching Source die."
-    }
-    return listOf(VolkareDescriptionSpan.Words("$move If this brings him into the city, resolve the Battle for the City."))
+/**
+ * Volkare's Return narration once City Revealed: the [sourceDieReroll] for the card's [color] (red
+ * included - it now moves him too), then one move (two for a Spell) toward the city. If he's already
+ * next to the city, the move becomes the Battle for the City (docs/rules/volkares-return.md's "Race
+ * for the City" / "Battle for the City"); the app shows that nowhere else, so the line keeps a
+ * short reminder.
+ */
+private fun advanceTowardCityClause(color: CardColor, isSpell: Boolean): List<VolkareDescriptionSpan> {
+    val moves = if (isSpell) 2 else 1
+    return sourceDieReroll(color) +
+        VolkareDescriptionSpan.Words("; move $moves toward the city. Next to it: Battle for the City.")
 }
 
-private fun exploringClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
-    val text = if (isSpell) {
-        "Volkare moves twice in this direction (one Source die reroll)."
-    } else {
-        "Volkare moves one space in this direction and rerolls a matching Source die (gold, if none)."
-    }
-    return listOf(VolkareDescriptionSpan.Words(text))
+/**
+ * Volkare's Return Exploring-phase narration for a green/blue/white card: the [sourceDieReroll],
+ * then one move (two for a Spell) in this color's direction (docs/rules/volkares-return.md's
+ * "Movement - Exploring phase"). Same shape as [questClause].
+ */
+private fun exploringClause(color: CardColor, isSpell: Boolean): List<VolkareDescriptionSpan> {
+    val moves = if (isSpell) 2 else 1
+    return sourceDieReroll(color) + VolkareDescriptionSpan.Words("; move $moves this way.")
 }
 
 /**
