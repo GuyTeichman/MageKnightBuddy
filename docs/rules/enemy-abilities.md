@@ -327,10 +327,11 @@ books give no explicit example).
 Tezla p.20; QRS p.2; Rule Book p.24.
 
 For the rest of the combat, the enemy's Armor increases by **1 for each Unit** its attacks Wound and
-**1 for each Wound card** its attacks cause to be added to a player's **hand**. Reading the wording
-literally: a Unit counts once even if Poison gives it two Wounds; Poison's extra Wounds into the
-**discard pile** do not count, since they are not added to the hand. A destroyed (Paralyzed) Unit was
-never Wounded, so it should not count either — **the books do not rule on this; this is a reading of
+**1 for each Wound card** its attacks cause to be added to a player's **hand**. **By owner ruling:**
+Poison's extra Wounds that go straight into the **discard pile** do not count, since they are never
+added to the hand; a Wound that *was* added to the hand counts even if it is later discarded from the
+hand. Reading the wording literally, a Unit counts once even if Poison gives it two Wounds. A destroyed
+(Paralyzed) Unit was never Wounded, so it should not count either — **the books do not rule on this; this is a reading of
 the text, not a stated rule.** Tezla p.28 FAQ: the *Vampiric Chalice* card does not stop you being
 knocked out (a card ruling, not part of this ability).
 
@@ -353,13 +354,13 @@ Some enemies print several attack values; each is a **separate attack**.
   physical attack (Lost Legion p.6; city bonuses: Rule Book p.10, City Assaults 1).
 - Summoning Dragon's double summon is handled the same way (see Summon).
 
-**Whole-token vs per-attack abilities.** No book states in general whether an offensive ability icon
-printed beside one attack applies to every attack of a multi-attack enemy. What the books do say:
+**Whole-token vs per-attack abilities.** An offensive ability printed on a multi-attack enemy applies
+to **every** attack of that enemy — **confirmed by the owner** (issue #381); no book states this in
+general. What the books do say:
 city-granted abilities are per attack (above); Cumbersome reduces "one attack"; a possessed enemy's
 added Psychic Attack never benefits from the enemy's offensive abilities (AD pp.7-8, via
 `apocalypse-dragon.md`). The project's whole-token model (`docs/context-enemy-picker.md`, "Offensive /
-Defensive Ability") is a modelling decision, not something Lost Legion p.6 says —
-**Unverified - check the physical component** (and any later official FAQ).
+Defensive Ability") follows the owner's confirmation, not anything Lost Legion p.6 says.
 
 ---
 
@@ -407,8 +408,9 @@ If the number of Wound cards **added to your hand during one combat** equals or 
 **unmodified Hand limit** (right number on the Level token), you are knocked out: immediately discard
 all non-Wound cards from hand. Wounds from other sources during the combat (e.g. your own cards) count
 too. While knocked out your Units may keep fighting, you may use Skills, and further damage to the
-Hero still gives Wounds. Poison's extra Wounds go to the discard pile, not the hand, so by the wording
-they do not count toward knock-out.
+Hero still gives Wounds. **By owner ruling:** Poison's extra Wounds go straight to the discard pile,
+not the hand, so they do not count toward knock-out; Wounds that were added to the hand still count
+even if they are later discarded from it.
 
 ---
 
