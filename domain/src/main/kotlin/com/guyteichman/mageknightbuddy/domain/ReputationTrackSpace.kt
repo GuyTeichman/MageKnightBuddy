@@ -11,9 +11,9 @@ package com.guyteichman.mageknightbuddy.domain
  * Space"): the [modifier] printed on the space, and the token's *position* - how many spaces it
  * sits from the start, which is what a rule means by "Reputation +2" (base rulebook p.19: "+2
  * Reputation, i.e. a bonus of +1"). Each entry covers the positions listed beside it below.
- * Because modifiers never decrease along the track, a position threshold can still be checked
- * from the modifier alone when the threshold lands on the first space of a run - e.g. "position
- * +2 or higher" is exactly "modifier +1 or higher" (see `ForTheCouncilScoring.outcome`).
+ * For the Council's win thresholds are read as the printed [modifier], by owner ruling on that
+ * scenario's ambiguous wording (see `ForTheCouncilScoring.outcome`), so its scoring only ever
+ * needs the printed value, not the position.
  *
  * `null` [modifier] marks the single X space at the negative end (position -7): a token there
  * cannot interact at all, and For the Council scores it as -10 instead. The positive end has no

@@ -1,11 +1,10 @@
 package com.guyteichman.mageknightbuddy.domain
 
-// Solo win condition: "Reputation +2 or higher" (docs/rules/for-the-council.md, Scoring > Solo).
-// That +2 is a position - two spaces past the starting 0 - not a printed modifier (base rulebook
-// p.19 equates "+2 Reputation" with "a bonus of +1"). Positions +2 and +3 print +1 and every
-// space beyond prints more, while position +1 and below print 0 or less, so "position >= +2" is
-// exactly "modifier >= +1" - which is what ReputationTrackSpace can check (see its KDoc).
-private const val SOLO_WINNING_MIN_MODIFIER = 1
+// Solo win condition: "Reputation +2 or higher" (docs/rules/for-the-council.md, Scoring > Solo),
+// read as the printed Reputation modifier - an owner ruling on an ambiguous rulebook phrase (a bare
+// "Reputation +2" elsewhere means a track position; reading it that way here would make the
+// scenario too easy). So this threshold, like the scoring bonus below, is a modifier comparison.
+private const val SOLO_WINNING_REPUTATION = 2
 
 // A Shield token on the Reputation track's X space scores -10 quest points instead of a
 // Reputation modifier - that space has no modifier at all (ReputationTrackSpace.modifier is
@@ -51,11 +50,11 @@ object ForTheCouncilScoring {
     }
 
     /**
-     * Win/Loss check (docs/rules/for-the-council.md, "Outcome" section): Won iff your Reputation
-     * is +2 or higher - at least two spaces past the starting space, i.e. on a space printing +1
-     * or more; Lost otherwise (including on the X space, which has no modifier at all). A score
-     * is always produced either way.
+     * Win/Loss check (docs/rules/for-the-council.md, "Outcome" section): Won iff the Reputation
+     * modifier printed on your space is +2 or higher (owner ruling - see SOLO_WINNING_REPUTATION);
+     * Lost otherwise (including on the X space, which has no modifier at all). A score is always
+     * produced either way.
      */
     fun outcome(input: ForTheCouncilScoringInput): Outcome =
-        if ((input.reputationTrackSpace.modifier ?: Int.MIN_VALUE) >= SOLO_WINNING_MIN_MODIFIER) Outcome.WON else Outcome.LOST
+        if ((input.reputationTrackSpace.modifier ?: Int.MIN_VALUE) >= SOLO_WINNING_REPUTATION) Outcome.WON else Outcome.LOST
 }
