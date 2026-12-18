@@ -508,10 +508,10 @@ private fun describeMove(round: Int, color: CardColor, isSpell: Boolean, scenari
     val icon = if (isSpell) "✦" else "▶"
     val description = buildList {
         add(VolkareDescriptionSpan.Words("Revealed "))
-        // The dot alone names the color - no color word after it (owner feedback: icon, not word).
-        // Screen readers still hear the color: VolkareLogRow passes its label as the dot's alternate text.
+        // Marker plus color word (owner decision): a lone White marker read as an empty checkbox,
+        // and the Wound lines already pair their die marker with the word the same way.
         add(VolkareDescriptionSpan.ColorDot(color))
-        add(VolkareDescriptionSpan.Words(" - "))
+        add(VolkareDescriptionSpan.Words(" ${color.label} - "))
         addAll(movementClause(color, isSpell, scenario, cityRevealed))
     }
     return VolkareLogEntryText(icon = icon, title = title, meta = roundTurnMeta(round, turnInRound), description = description)
