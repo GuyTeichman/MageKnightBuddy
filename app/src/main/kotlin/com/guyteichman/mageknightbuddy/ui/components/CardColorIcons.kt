@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -11,8 +12,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.guyteichman.mageknightbuddy.domain.CardColor
 
 /** "Red"/"Green"/"Blue"/"White" - [CardColor]'s enum name, capitalized for display. */
@@ -32,25 +36,48 @@ internal val CardColor.swatch: Color
         CardColor.WHITE -> Color(0xFFFBFAFF)
     }
 
-/** A small colored square used as a compact per-color legend marker. [size] is the square's edge. */
+/**
+ * A small upright rounded rectangle standing in for one card of [color] - portrait like a real
+ * card, so it reads differently from [ManaDieMarker]'s square (a die face) and [CrystalIcon]'s
+ * diamond (a crystal). [size] is the nominal size it's drawn relative to: the marker is 0.72x that
+ * wide and 1.15x that tall. White gets an outline so it doesn't vanish into a light background.
+ */
 @Composable
-internal fun CardColorDot(color: CardColor, size: Dp = 10.dp) {
+internal fun CardColorMarker(color: CardColor, size: Dp = 10.dp) {
+    val shape = RoundedCornerShape(2.dp)
     Box(
         modifier = Modifier
-            .size(size)
-            .clip(RoundedCornerShape(3.dp))
+            // wrapContentSize() lets the marker keep its own width/height (centred) even when its
+            // container forces a larger fixed size on it - an InlineTextContent placeholder, for
+            // example, measures its child with exactly the placeholder's size, which would
+            // otherwise stretch the rectangle into whatever shape the placeholder is.
+            .wrapContentSize()
+            .size(width = size * 0.72f, height = size * 1.15f)
+            .clip(shape)
             .background(color.swatch)
-            .then(if (color == CardColor.WHITE) Modifier.border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(3.dp)) else Modifier),
+            .then(if (color == CardColor.WHITE) Modifier.border(1.dp, MaterialTheme.colorScheme.outline, shape) else Modifier),
     )
 }
 
 /**
+ * The inline-text placeholder for a [CardColorMarker] drawn at `size = 12.dp` inside a sentence
+ * (Dummy/Proxy Player and Volkare logs): narrower than tall to match the marker, and tall enough
+ * (14sp) that the 13.8dp-tall rectangle isn't clipped. Centred on the text line like the other
+ * inline glyphs.
+ */
+internal val CardMarkerInlinePlaceholder = Placeholder(
+    width = 10.sp,
+    height = 14.sp,
+    placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter,
+)
+
+/**
  * A small diamond standing in for one crystal in the Inventory, sized to fill exactly a [size] x
- * [size] box - same as [CardColorDot] - so the two read as the same size given the same [size].
+ * [size] box.
  * Drawn as an explicit [DiamondShape] rather than a rotated square: a rotated square's rendered
  * pixels extend past its own layout bounds (rotate() doesn't change reported layout size), which
  * left it up to whatever container this sits in (e.g. FilterChip's icon slot) whether that
- * overflow is visible or clipped - too fragile to guarantee matching [CardColorDot] reliably.
+ * overflow is visible or clipped - too fragile to guarantee a consistent size reliably.
  */
 @Composable
 internal fun CrystalIcon(color: CardColor, size: Dp = 17.dp) {

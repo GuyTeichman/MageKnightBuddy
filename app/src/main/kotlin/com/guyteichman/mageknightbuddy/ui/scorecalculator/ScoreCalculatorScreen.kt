@@ -54,7 +54,7 @@ import com.guyteichman.mageknightbuddy.domain.Outcome
 import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.Scenario
-import com.guyteichman.mageknightbuddy.ui.components.CardColorDot
+import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
 import com.guyteichman.mageknightbuddy.ui.components.CrystalIcon
 import com.guyteichman.mageknightbuddy.ui.components.KnightShieldIcon
 import com.guyteichman.mageknightbuddy.ui.components.LabelPillPicker
@@ -739,25 +739,25 @@ private fun WizardContent(
                         label = "${CardColor.RED.label} Advanced Action",
                         checked = viewModel.braevalarRedAdvancedAction,
                         onCheckedChange = { viewModel.braevalarRedAdvancedAction = it },
-                        leadingIcon = { CardColorDot(CardColor.RED) },
+                        leadingIcon = { CardColorMarker(CardColor.RED) },
                     )
                     LabeledCheckbox(
                         label = "${CardColor.GREEN.label} Advanced Action",
                         checked = viewModel.braevalarGreenAdvancedAction,
                         onCheckedChange = { viewModel.braevalarGreenAdvancedAction = it },
-                        leadingIcon = { CardColorDot(CardColor.GREEN) },
+                        leadingIcon = { CardColorMarker(CardColor.GREEN) },
                     )
                     LabeledCheckbox(
                         label = "${CardColor.BLUE.label} Advanced Action",
                         checked = viewModel.braevalarBlueAdvancedAction,
                         onCheckedChange = { viewModel.braevalarBlueAdvancedAction = it },
-                        leadingIcon = { CardColorDot(CardColor.BLUE) },
+                        leadingIcon = { CardColorMarker(CardColor.BLUE) },
                     )
                     LabeledCheckbox(
                         label = "${CardColor.WHITE.label} Advanced Action",
                         checked = viewModel.braevalarWhiteAdvancedAction,
                         onCheckedChange = { viewModel.braevalarWhiteAdvancedAction = it },
-                        leadingIcon = { CardColorDot(CardColor.WHITE) },
+                        leadingIcon = { CardColorMarker(CardColor.WHITE) },
                     )
                     NumberPillPicker(
                         label = "Final space's normal Move cost at Night",
