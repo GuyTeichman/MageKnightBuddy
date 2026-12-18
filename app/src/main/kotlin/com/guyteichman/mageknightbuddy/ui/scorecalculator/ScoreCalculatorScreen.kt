@@ -478,7 +478,8 @@ private fun WizardContent(
                     )
                     LabeledDropdown(
                         label = "Knight",
-                        options = Knight.entries.sortedBy { it.displayName },
+                        // Shared alphabetical order; its first entry is the default (issue #122).
+                        options = Knight.pickerOrder,
                         selected = viewModel.knight,
                         displayName = { it.displayName },
                         onSelected = { viewModel.knight = it },

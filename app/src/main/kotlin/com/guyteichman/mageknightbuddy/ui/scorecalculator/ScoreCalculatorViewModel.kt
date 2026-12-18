@@ -124,7 +124,8 @@ class ScoreCalculatorViewModel(
     // every time it's read, instead of storing the Scenario itself.
     val scenario: Scenario get() = Scenario.fromId(scenarioId)
 
-    var knight: Knight by resettable("knight", Knight.entries.first())
+    // Knight.default is the top row of the alphabetical Knight picker (issue #122).
+    var knight: Knight by resettable("knight", Knight.default)
     var playerName: String by resettable("playerName", "")
 
     var fame: String by resettable("fame", "0")
@@ -218,11 +219,10 @@ class ScoreCalculatorViewModel(
     var cardsRemainingInVolkaresDeck: String by resettable("cardsRemainingInVolkaresDeck", "0")
     var cityConquered: Boolean by resettable("cityConquered", false)
 
-    // Which ReputationTrackSpace the player's Shield token sits on, stored by enum name rather
-    // than an invented numeric index - the physical track only ever shows one number per space
-    // (see ReputationTrackSpace), so the player just picks that one space
-    // (ScoreCalculatorScreen's ReputationTrackPicker) and everything else For the Council's
-    // scoring needs is derived from it.
+    // Which ReputationTrackSpace (printed value) the player's Shield token sits on, stored by enum
+    // name - the player picks the number printed under their token (ScoreCalculatorScreen's
+    // ReputationTrackPicker) and everything For the Council's scoring and Outcome need is derived
+    // from it (see ReputationTrackSpace).
     var reputationTrackSpaceName: String by resettable("reputationTrackSpaceName", ReputationTrackSpace.CENTER.name)
 
     // Only runs when this instance started with a genuinely empty SavedStateHandle (see
