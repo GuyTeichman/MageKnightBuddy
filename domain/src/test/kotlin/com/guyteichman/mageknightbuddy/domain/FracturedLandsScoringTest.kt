@@ -27,7 +27,7 @@ class FracturedLandsScoringTest {
     }
 
     @Test
-    fun `breakdown lists all 8 scoring rules and sums to the same total as score`() {
+    fun `breakdown lists all 9 scoring rules and sums to the same total as score`() {
         val input = FracturedLandsScoringInput(
             fame = 20,
             standardAchievements = StandardAchievements(
@@ -45,7 +45,9 @@ class FracturedLandsScoringTest {
 
         val breakdown = FracturedLandsScoring.breakdown(input)
 
-        assertEquals(8, breakdown.size)
+        assertEquals(9, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(31, breakdown.sumOf { it.value })
         assertEquals(20, breakdown.single { it.label == "Fame" }.value)
         assertEquals(5, breakdown.single { it.label == "Greatest Knowledge" }.value)

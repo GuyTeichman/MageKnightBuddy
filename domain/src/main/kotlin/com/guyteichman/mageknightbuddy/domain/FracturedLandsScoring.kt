@@ -12,6 +12,10 @@ data class FracturedLandsScoringInput(
     val fame: Int,
     val standardAchievements: StandardAchievements,
     val questPoints: Int,
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    val unusedFactionTokens: Int = 0,
 ) : ScoringInput
 
 /**
@@ -34,7 +38,7 @@ object FracturedLandsScoring {
      */
     fun breakdown(input: FracturedLandsScoringInput): List<ScoreLineItem> =
         // `+` appends this scenario's one extra line onto the shared Fame/Achievements block.
-        standardScoreLines(input.fame, input.standardAchievements) +
+        standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
             listOf(ScoreLineItem("Greatest Quester", input.questPoints))
 
     /**
