@@ -46,10 +46,11 @@ import com.guyteichman.mageknightbuddy.domain.Scenario
 import com.guyteichman.mageknightbuddy.domain.VolkareCard
 import com.guyteichman.mageknightbuddy.domain.VolkareEvent
 import com.guyteichman.mageknightbuddy.domain.VolkareSession
-import com.guyteichman.mageknightbuddy.ui.components.CardColorDot
+import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
+import com.guyteichman.mageknightbuddy.ui.components.CardMarkerInlinePlaceholder
 import com.guyteichman.mageknightbuddy.ui.components.LabelPillPicker
 import com.guyteichman.mageknightbuddy.ui.components.LabeledSwitch
-import com.guyteichman.mageknightbuddy.ui.components.ManaColorDot
+import com.guyteichman.mageknightbuddy.ui.components.ManaDieMarker
 import com.guyteichman.mageknightbuddy.ui.components.NumberField
 import com.guyteichman.mageknightbuddy.ui.components.difficultyPillColor
 import com.guyteichman.mageknightbuddy.ui.components.label
@@ -402,9 +403,9 @@ private fun volkareManaDotInlineContentId(color: ManaColor) = "volkare_mana_dot_
 
 private val volkareColorDotInlineContent: Map<String, InlineTextContent> = CardColor.entries.associate { color ->
     volkareColorDotInlineContentId(color) to InlineTextContent(
-        placeholder = Placeholder(width = 12.sp, height = 12.sp, placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter),
+        placeholder = CardMarkerInlinePlaceholder,
     ) {
-        CardColorDot(color = color)
+        CardColorMarker(color = color, size = 12.dp)
     }
 }
 
@@ -412,7 +413,7 @@ private val volkareManaDotInlineContent: Map<String, InlineTextContent> = ManaCo
     volkareManaDotInlineContentId(color) to InlineTextContent(
         placeholder = Placeholder(width = 12.sp, height = 12.sp, placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter),
     ) {
-        ManaColorDot(color = color)
+        ManaDieMarker(color = color)
     }
 }
 

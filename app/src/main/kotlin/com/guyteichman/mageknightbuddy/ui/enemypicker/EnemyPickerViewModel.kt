@@ -73,7 +73,11 @@ class EnemyPickerViewModel(
     suspend fun draw(draws: Map<TokenPileId, Int>, possessed: Boolean = false) =
         mutate { it.draw(draws, possessed = possessed) }
 
-    /** Sets the defeated flag / [note] on the Draw Log entry at [index] and autosaves. */
+    /**
+     * Sets the defeated flag / [note] on the Draw Log entry at [index] and autosaves. If that entry
+     * is a ruin's enemy, this may also resolve or un-resolve its parent ruin (issue #342) - see
+     * [EnemyPickerSession.setDefeated].
+     */
     suspend fun setDefeated(index: Int, defeated: Boolean, note: String = "") =
         mutate { it.setDefeated(index, defeated, note) }
 

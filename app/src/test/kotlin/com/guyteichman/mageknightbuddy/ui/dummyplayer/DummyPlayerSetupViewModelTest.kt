@@ -2,6 +2,7 @@ package com.guyteichman.mageknightbuddy.ui.dummyplayer
 
 import androidx.lifecycle.SavedStateHandle
 import com.guyteichman.mageknightbuddy.data.DummyPlayerSessionRepository
+import com.guyteichman.mageknightbuddy.domain.Knight
 import com.guyteichman.mageknightbuddy.domain.Scenario
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -46,6 +47,13 @@ class DummyPlayerSetupViewModelTest {
 
         assertTrue(viewModel.isSolo)
         assertEquals(Scenario.SoloConquest, viewModel.scenario)
+    }
+
+    @Test
+    fun `defaults to the first Knight alphabetically, Arythea, matching the picker's top row (issue 122)`() {
+        val viewModel = DummyPlayerSetupViewModel(SavedStateHandle(), DummyPlayerSessionRepository(FakeDummyPlayerSessionDao()))
+
+        assertEquals(Knight.ARYTHEA, viewModel.knight)
     }
 
     @Test

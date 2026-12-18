@@ -35,13 +35,14 @@ internal val ManaColor.swatch: Color
     }
 
 /**
- * A small colored square standing in for one face of Volkare's mana die - same size/shape as
- * [CardColorDot], so a mana roll reads consistently alongside card-color dots in the same log
- * entry. White and Black both get an outline border (not just White, unlike [CardColorDot]): Black
- * is otherwise indistinguishable from a dark theme's own background.
+ * A small colored square standing in for one face of a mana die (e.g. Volkare's reroll) - square
+ * on purpose, so a die reads differently from [CardColorMarker]'s upright card rectangle in the
+ * same log entry. [size] is the square's edge. White and Black both get an outline border (not
+ * just White, unlike [CardColorMarker]): Black is otherwise indistinguishable from a dark theme's
+ * own background.
  */
 @Composable
-internal fun ManaColorDot(color: ManaColor, size: Dp = 10.dp) {
+internal fun ManaDieMarker(color: ManaColor, size: Dp = 10.dp) {
     Box(
         modifier = Modifier
             .size(size)
