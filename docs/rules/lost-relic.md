@@ -37,6 +37,7 @@ Required for this scenario. Before setup (laying out the map, dealing the offers
 - Cards not selected are shuffled back into their decks; purchased Units are arranged as normal; purchased cards are shuffled into the player's starting Deed deck, then drawn up to the hand limit. Setup then proceeds as normal.
 - Example: starting at level 3, a player has 18 Influence and draws 5 Advanced Actions, 4 Units, 3 Spells, 2 Artifacts. They take one Advanced Action for free, then spend the remaining Influence on Peasants (4), a Spell (9), and a crystal (3) — 16 of 18 spent, leaving 2 Influence → 1 Fame.
 - Adjusting difficulty: the Influence-per-level rate, and the starting level itself, can both be tuned up or down.
+- FAQ (Expansion Rule Books p.28, Shades of Tezla FAQ): starting the game with a *Magic Familiars* Unit costs its Influence cost of 6 **plus a crystal**, which you can buy for 3 Influence like any other crystal under this variant.
 
 ## Competitive
 
