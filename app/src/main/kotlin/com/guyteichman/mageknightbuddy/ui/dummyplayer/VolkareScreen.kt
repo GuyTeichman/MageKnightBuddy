@@ -532,7 +532,9 @@ private fun movementClause(color: CardColor, isSpell: Boolean, scenario: Scenari
         } else {
             "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight."
         }
-        return listOf(VolkareDescriptionSpan.Words(text))
+        // Not moving doesn't skip the reroll: both scenarios reroll a Source die on *every*
+        // non-Wound card, red included (Expansion Rule Books p.13 / p.16; issue #380).
+        return listOf(VolkareDescriptionSpan.Words("$text He still ${sourceDieReroll(isSpell)}."))
     }
     return if (scenario == Scenario.VolkaresReturn) exploringClause(isSpell) else questClause(isSpell)
 }
@@ -556,19 +558,34 @@ private fun exploringClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
 }
 
 /**
+ * The Source-die reroll every non-Wound card triggers, phrased to follow "Volkare"/"He still": one
+ * die of the card's color, or the gold die by day if no die of that color is in the Source - and a
+ * Spell rerolls only one die even though it acts twice (Expansion Rule Books p.13 / p.16,
+ * docs/rules/volkares-return.md/volkares-quest.md's "Volkare's turn").
+ */
+private fun sourceDieReroll(isSpell: Boolean): String =
+    "rerolls ${if (isSpell) "one" else "a"} matching Source die (by day, the gold one if none matches)"
+
+/**
  * Volkare's Quest narration for a green/blue/white card. He follows the direction printed on the
  * scenario card - not "toward the portal" - and only steps closer to the portal when that direction
  * would lead off the map, or onto it when he's already next to it (docs/rules/volkares-quest.md's
  * "Volkare's turn", Expansion Rule Books p.16). A Spell is two such moves, each judged separately.
+ *
+ * The app never knows where Volkare stands (ADR-0004), so the closing sentence reminds the player of
+ * the one board state that ends the game on this card: a green/blue/white move made *from* the
+ * portal space is the "enters the portal and then performs another move" loss (p.16-17). A Spell
+ * also wins from next to the portal - its first move lands on it, its second is the winning move.
  */
 private fun questClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
     val text = if (isSpell) {
-        "Volkare moves twice in this direction (one Source die reroll), each move resolved on its own: a move " +
-            "that would lead off the map goes one space closer to the portal instead, and if he's next to the " +
-            "portal he moves onto it."
+        "Volkare ${sourceDieReroll(isSpell)} and moves twice in this direction, each move resolved on its own: " +
+            "a move that would lead off the map goes one space closer to the portal instead, and if he's next to " +
+            "the portal he moves onto it. If he's already on the portal, or next to it, he wins and you lose this scenario."
     } else {
-        "Volkare moves one space in this direction (one space closer to the portal instead, if that would " +
-            "lead off the map) - if he's next to the portal, he moves onto it instead."
+        "Volkare ${sourceDieReroll(isSpell)} and moves one space in this direction (one space closer to the " +
+            "portal instead, if that would lead off the map) - if he's next to the portal, he moves onto it instead. " +
+            "If he's already on the portal, he wins and you lose this scenario."
     }
     return listOf(VolkareDescriptionSpan.Words(text))
 }
