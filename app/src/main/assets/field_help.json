@@ -1,10 +1,10 @@
 {
   "Fame": {
-    "text": "Your Fame total at the end of the game — the base of your score, before any Achievements or scenario bonuses. Don't add unused faction tokens here; they have their own field below.",
+    "text": "Your Fame total at game end, before Achievements and bonuses. Unused faction tokens go in their own field.",
     "source": "Solo Conquest scoring, rulebook p.19"
   },
   "Unused Faction Tokens": {
-    "text": "1 Fame per faction token you still hold, unused, at the end of the game (Shades of Tezla Elementalist / Dark Crusader tokens, Apocalypse Dragon Apocalypse Cult / Council of the Void tokens). Leave at 0 if you played without faction tokens (the \"Just Fame\" option): that Fame was already gained when each enemy was defeated. A token you discarded for 1 Fame during an interaction is already in your Fame and doesn't count here.",
+    "text": "1 Fame per faction token you still hold at game end.",
     "source": "Faction Tokens, Shades of Tezla rules p.21; Apocalypse Dragon rulebook p.6"
   },
   "Greatest Knowledge": {
@@ -16,7 +16,7 @@
     "source": "Standard Achievements Scoring, rulebook p.15"
   },
   "Greatest Adventurer": {
-    "text": "2 Fame per Shield token you placed on an adventure site (dungeons, tombs, monster dens, ziggurats/pyramids, mazes/labyrinths, etc.). A Maze or Labyrinth counts like any other adventure site: 2 Fame for your Shield on it.",
+    "text": "2 Fame per Shield token you placed on an adventure site, including mazes and labyrinths.",
     "source": "Standard Achievements Scoring, rulebook p.15; Maze/Labyrinth, Lost Legion rulebook p.5"
   },
   "Greatest Loot": {
