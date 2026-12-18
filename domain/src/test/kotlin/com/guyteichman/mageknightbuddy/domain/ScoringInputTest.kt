@@ -41,6 +41,24 @@ class ScoringInputTest {
     }
 
     @Test
+    fun `dispatches a SoloBlitzScoringInput to SoloBlitzScoring`() {
+        val input = SoloBlitzScoringInput(
+            fame = 10,
+            standardAchievements = emptyAchievements,
+            citiesConquered = 1,
+            roundsFinishedEarly = 0,
+            cardsRemainingInDummyDeck = 0,
+            endOfRoundAnnounced = true,
+            questPoints = 0,
+        )
+
+        val scoringInput: ScoringInput = input
+        assertEquals(SoloBlitzScoring.score(input), scoringInput.score())
+        assertEquals(SoloBlitzScoring.outcome(input), scoringInput.outcome())
+        assertEquals(SoloBlitzScoring.breakdown(input), scoringInput.breakdown())
+    }
+
+    @Test
     fun `dispatches a FirstReconnaissanceScoringInput to FirstReconnaissanceScoring`() {
         val input = FirstReconnaissanceScoringInput(
             fame = 10,

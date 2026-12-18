@@ -14,13 +14,14 @@ sealed interface ScoringInput
  * Total score for whichever scenario this input belongs to. Every scenario's own `*Scoring`
  * object defines its `score(input)` as `breakdown(input).sumOf { it.value }` (summing that
  * scenario's line items), so rather than re-dispatching per scenario here, this just sums the
- * dispatcher-level [breakdown] directly - same result, one line instead of fifteen branches.
+ * dispatcher-level [breakdown] directly - same result, one line instead of one branch per scenario.
  */
 fun ScoringInput.score(): Int = breakdown().sumOf { it.value }
 
 /** Win/Loss check for whichever scenario this input belongs to; see [score] for the dispatch pattern. */
 fun ScoringInput.outcome(): Outcome = when (this) {
     is SoloConquestScoringInput -> SoloConquestScoring.outcome(this)
+    is SoloBlitzScoringInput -> SoloBlitzScoring.outcome(this)
     is FirstReconnaissanceScoringInput -> FirstReconnaissanceScoring.outcome(this)
     is ForTheCouncilScoringInput -> ForTheCouncilScoring.outcome(this)
     is HiddenValleyScoringInput -> HiddenValleyScoring.outcome(this)
@@ -40,6 +41,7 @@ fun ScoringInput.outcome(): Outcome = when (this) {
 /** Itemized score breakdown for whichever scenario this input belongs to; see [score] for the dispatch pattern. */
 fun ScoringInput.breakdown(): List<ScoreLineItem> = when (this) {
     is SoloConquestScoringInput -> SoloConquestScoring.breakdown(this)
+    is SoloBlitzScoringInput -> SoloBlitzScoring.breakdown(this)
     is FirstReconnaissanceScoringInput -> FirstReconnaissanceScoring.breakdown(this)
     is ForTheCouncilScoringInput -> ForTheCouncilScoring.breakdown(this)
     is HiddenValleyScoringInput -> HiddenValleyScoring.breakdown(this)

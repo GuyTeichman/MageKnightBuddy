@@ -4,9 +4,12 @@ Background art for each scenario (`domain/.../Scenario.kt`), shown by `ScenarioA
 (`app/.../ui/scenarioart/ScenarioArt.kt`) behind the Score Calculator's scenario picker and the
 Scoreboard cards (issue #171).
 
-Filled by issue #288: all 15 scenarios are illustrated. Each file is `<scenarioId>.jpg`, matched 1:1
-to a row in `ScenarioArtCatalogue.entries`. `ScenarioArt` still degrades to a bronze placeholder for
-any *future* scenario added without art, so a new scenario renders before its image lands.
+Filled by issue #288: the 15 scenarios that existed then are all illustrated. Each file is
+`<scenarioId>.jpg`, matched 1:1 to a row in `ScenarioArtCatalogue.entries`. `ScenarioArt` still
+degrades to a bronze placeholder for any scenario added without art, so a new scenario renders before
+its image lands. **Solo Blitz** (`solo_blitz`, issue #382) is currently the one such scenario: it has
+no catalogue row yet and shows the placeholder (it can't simply reuse Conquest's file -
+`ScenarioArtCatalogueTest` forbids one image backing two scenarios).
 
 ## Adding / replacing an image
 

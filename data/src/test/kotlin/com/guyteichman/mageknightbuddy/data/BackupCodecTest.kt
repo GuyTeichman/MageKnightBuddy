@@ -6,6 +6,7 @@ import com.guyteichman.mageknightbuddy.domain.Outcome
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.Scenario
 import com.guyteichman.mageknightbuddy.domain.ScoringSession
+import com.guyteichman.mageknightbuddy.domain.SoloBlitzScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.StandardAchievements
 import com.guyteichman.mageknightbuddy.domain.UnitTally
@@ -104,6 +105,72 @@ class BackupCodecTest {
             """"questPoints":9},"score":216,"outcome":"WON",""" +
             """"playedAtEpochMillis":${soloConquestSession.playedAt.toEpochMilli()}}]}"""
         assertEquals(expected, json)
+    }
+
+    // A Solo Blitz session (issue #382), whose input has the same fields as Solo Conquest's but its
+    // own "solo_blitz" type tag. Score hand-derived from docs/rules/solo-blitz.md: 30 Fame + Greatest
+    // Knowledge 2*1 + 0 = 2 + 0 quest points + 10 (city) + 15 (all cities) + 2*30 (finished in
+    // Round 2 of 4) + 4 Dummy cards + 0 (End of Round announced) = 121.
+    private val soloBlitzSession = ScoringSession(
+        scenario = Scenario.SoloBlitz,
+        knight = Knight.TOVAK,
+        playerName = null,
+        input = SoloBlitzScoringInput(
+            fame = 30,
+            standardAchievements = StandardAchievements(
+                spellsInDeck = 1,
+                advancedActionsInDeck = 0,
+                units = emptyList(),
+                shieldsOnAdventureSites = 0,
+                artifacts = 0,
+                crystalsInInventory = 0,
+                shieldsOnConquerSites = 0,
+                woundsInDeck = 0,
+            ),
+            citiesConquered = 1,
+            roundsFinishedEarly = 2,
+            cardsRemainingInDummyDeck = 4,
+            endOfRoundAnnounced = true,
+            questPoints = 0,
+        ),
+        score = 121,
+        outcome = Outcome.WON,
+        playedAt = Instant.parse("2026-12-18T10:00:00Z"),
+    )
+
+    @Test
+    fun `a backup containing a Solo Blitz session has the documented wire format and round-trips`() {
+        val exportedAt = Instant.parse("2026-12-18T12:00:00Z")
+
+        // The hand-derived score above must agree with the real scoring engine, or this fixture
+        // would be pinning a wrong number.
+        assertEquals(soloBlitzSession.score, ScoringSession.create(
+            scenario = soloBlitzSession.scenario,
+            knight = soloBlitzSession.knight,
+            playerName = soloBlitzSession.playerName,
+            input = soloBlitzSession.input,
+            playedAt = soloBlitzSession.playedAt,
+        ).score)
+
+        val json = BackupCodec.encode(listOf(soloBlitzSession), favoriteSiteIds = emptyList(), exportedAt)
+
+        val expected = """{"formatVersion":2,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
+            """"records":[{"scenario":"solo_blitz","knight":"TOVAK","playerName":null,""" +
+            """"input":{"type":"solo_blitz","fame":30,"standardAchievements":{""" +
+            """"spellsInDeck":1,"advancedActionsInDeck":0,"units":[],""" +
+            """"shieldsOnAdventureSites":0,"artifacts":0,"crystalsInInventory":0,""" +
+            """"shieldsOnConquerSites":0,"woundsInDeck":0},"citiesConquered":1,""" +
+            """"roundsFinishedEarly":2,"cardsRemainingInDummyDeck":4,"endOfRoundAnnounced":true,""" +
+            """"questPoints":0},"score":121,"outcome":"WON",""" +
+            """"playedAtEpochMillis":${soloBlitzSession.playedAt.toEpochMilli()}}]}"""
+        assertEquals(expected, json)
+
+        // Mixed with pre-existing scenarios, so an older-shaped record next to it is unaffected.
+        val sessions = listOf(soloConquestSession, soloBlitzSession, forTheCouncilSession)
+        val decoded = BackupCodec.decode(BackupCodec.encode(sessions, favoriteSiteIds = emptyList(), exportedAt))
+        assertIs<BackupDecodeResult.Success>(decoded)
+        assertEquals(sessions, decoded.sessions)
+        assertIs<SoloBlitzScoringInput>(decoded.sessions[1].input)
     }
 
     @Test
