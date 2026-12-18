@@ -54,7 +54,7 @@ import com.guyteichman.mageknightbuddy.domain.Outcome
 import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.Scenario
-import com.guyteichman.mageknightbuddy.ui.components.CardColorDot
+import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
 import com.guyteichman.mageknightbuddy.ui.components.CrystalIcon
 import com.guyteichman.mageknightbuddy.ui.components.KnightShieldIcon
 import com.guyteichman.mageknightbuddy.ui.components.LabelPillPicker
@@ -83,7 +83,9 @@ import kotlinx.coroutines.launch
  */
 private enum class WizardPage(val title: String, val helpKeys: List<String> = emptyList()) {
     SETUP("Setup"),
-    FAME("Fame", listOf("Fame")),
+    // Unused faction tokens (issue #377) share the Fame page rather than getting their own page:
+    // they are Fame too, and every scenario that visits FAME can hand them out.
+    FAME("Fame", listOf("Fame", "Unused Faction Tokens")),
     GREATEST_KNOWLEDGE("Greatest Knowledge", listOf("Greatest Knowledge")),
     GREATEST_LEADER("Greatest Leader", listOf("Greatest Leader")),
     GREATEST_ADVENTURER("Greatest Adventurer", listOf("Greatest Adventurer")),
@@ -476,7 +478,8 @@ private fun WizardContent(
                     )
                     LabeledDropdown(
                         label = "Knight",
-                        options = Knight.entries.sortedBy { it.displayName },
+                        // Shared alphabetical order; its first entry is the default (issue #122).
+                        options = Knight.pickerOrder,
                         selected = viewModel.knight,
                         displayName = { it.displayName },
                         onSelected = { viewModel.knight = it },
@@ -494,7 +497,21 @@ private fun WizardContent(
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                WizardPage.FAME -> NumberField(label = "Fame", value = viewModel.fame, onValueChange = { viewModel.fame = it })
+                WizardPage.FAME -> {
+                    NumberField(
+                        label = "Fame",
+                        value = viewModel.fame,
+                        onValueChange = { viewModel.fame = it },
+                        imeAction = ImeAction.Next,
+                    )
+                    // Scored as its own breakdown line (1 Fame each), so it's kept out of the
+                    // Fame total above - the Fame help entry says so too.
+                    NumberField(
+                        label = "Unused faction tokens",
+                        value = viewModel.unusedFactionTokens,
+                        onValueChange = { viewModel.unusedFactionTokens = it },
+                    )
+                }
                 WizardPage.GREATEST_KNOWLEDGE -> {
                     // Two fields on this page: the first offers "Next" (jump to the second), the
                     // second keeps NumberField's default "Done" (dismiss the keyboard). Same
@@ -738,25 +755,25 @@ private fun WizardContent(
                         label = "${CardColor.RED.label} Advanced Action",
                         checked = viewModel.braevalarRedAdvancedAction,
                         onCheckedChange = { viewModel.braevalarRedAdvancedAction = it },
-                        leadingIcon = { CardColorDot(CardColor.RED) },
+                        leadingIcon = { CardColorMarker(CardColor.RED) },
                     )
                     LabeledCheckbox(
                         label = "${CardColor.GREEN.label} Advanced Action",
                         checked = viewModel.braevalarGreenAdvancedAction,
                         onCheckedChange = { viewModel.braevalarGreenAdvancedAction = it },
-                        leadingIcon = { CardColorDot(CardColor.GREEN) },
+                        leadingIcon = { CardColorMarker(CardColor.GREEN) },
                     )
                     LabeledCheckbox(
                         label = "${CardColor.BLUE.label} Advanced Action",
                         checked = viewModel.braevalarBlueAdvancedAction,
                         onCheckedChange = { viewModel.braevalarBlueAdvancedAction = it },
-                        leadingIcon = { CardColorDot(CardColor.BLUE) },
+                        leadingIcon = { CardColorMarker(CardColor.BLUE) },
                     )
                     LabeledCheckbox(
                         label = "${CardColor.WHITE.label} Advanced Action",
                         checked = viewModel.braevalarWhiteAdvancedAction,
                         onCheckedChange = { viewModel.braevalarWhiteAdvancedAction = it },
-                        leadingIcon = { CardColorDot(CardColor.WHITE) },
+                        leadingIcon = { CardColorMarker(CardColor.WHITE) },
                     )
                     NumberPillPicker(
                         label = "Final space's normal Move cost at Night",

@@ -24,7 +24,7 @@ class SoloConquestChallengeScoringTest {
     }
 
     @Test
-    fun `breakdown lists all 13 scoring rules for a Knight with no line-count override, summing to the same total as score`() {
+    fun `breakdown lists all 14 scoring rules for a Knight with no line-count override, summing to the same total as score`() {
         val input = minimalInput(
             knight = Knight.TOVAK,
             fame = 50,
@@ -37,7 +37,9 @@ class SoloConquestChallengeScoringTest {
 
         val breakdown = SoloConquestChallengeScoring.breakdown(input)
 
-        assertEquals(13, breakdown.size)
+        assertEquals(14, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(136, breakdown.sumOf { it.value })
         assertEquals(12, breakdown.single { it.label == "Greatest Conqueror" }.value)
     }
@@ -125,27 +127,49 @@ class SoloConquestChallengeScoringTest {
 
         // Greatest Knowledge: 2*1 spell + 2*2 advanced actions = 6 (standard would be 2+2=4).
         val breakdown = SoloConquestChallengeScoring.breakdown(input)
-        assertEquals(14, breakdown.size)
+        assertEquals(15, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(6, breakdown.single { it.label == "Greatest Knowledge" }.value)
         assertEquals(5, breakdown.single { it.label == "Final Space Move Cost" }.value)
     }
 
     @Test
-    fun `Krang's Puppet Master line replaces all six Standard Achievements entirely`() {
+    fun `Krang keeps all six Standard Achievements and adds a Puppet Master bonus line on top`() {
         val input = minimalInput(
             knight = Knight.KRANG,
-            standardAchievements = achievements(spellsInDeck = 5, artifacts = 5), // should be ignored for Krang
+            standardAchievements = achievements(spellsInDeck = 5, artifacts = 5, woundsInDeck = 1),
             puppetMasterHighestFameValue = 7,
             puppetMasterDistinctFameValues = 4,
         )
 
+        // Apocalypse Dragon p.42: "score as normal except where indicated" - Krang's two bullets
+        // override no category, so the standard formulas apply unchanged:
+        // Greatest Knowledge 2*5 spells = 10, Greatest Loot 2*5 artifacts = 10,
+        // Greatest Beating -2*1 wound = -2.
+        // Puppet Master: highest Fame value (7) + 2 Fame per distinct value (2*4 = 8) = 15.
+        // 15 lines: the 14 standard Solo Conquest Challenge lines (Unused Faction Tokens included) plus Puppet Master.
         val breakdown = SoloConquestChallengeScoring.breakdown(input)
-        // 8 lines: Fame, Puppet Master, Greatest Quester, Cities Conquered, All Cities
-        // Conquered, Rounds Finished Early, Dummy Player's Deck, End of Round.
-        assertEquals(8, breakdown.size)
-        assertEquals(null, breakdown.find { it.label == "Greatest Knowledge" })
-        // Puppet Master: highest Fame value (7) + 2 Fame per distinct value (4) = 15.
+        assertEquals(15, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
+        assertEquals(10, breakdown.single { it.label == "Greatest Knowledge" }.value)
+        assertEquals(10, breakdown.single { it.label == "Greatest Loot" }.value)
+        assertEquals(-2, breakdown.single { it.label == "Greatest Beating" }.value)
         assertEquals(15, breakdown.single { it.label == "Puppet Master" }.value)
+        // 0 fame + 10 + 10 - 2 + 15, no cities/rounds/dummy/end-of-round bonuses = 33.
+        assertEquals(33, SoloConquestChallengeScoring.score(input))
+    }
+
+    @Test
+    fun `the Puppet Master line appears only for Krang`() {
+        val input = minimalInput(
+            knight = Knight.TOVAK,
+            puppetMasterHighestFameValue = 7,
+            puppetMasterDistinctFameValues = 4,
+        )
+
+        assertEquals(null, SoloConquestChallengeScoring.breakdown(input).find { it.label == "Puppet Master" })
     }
 
     @Test

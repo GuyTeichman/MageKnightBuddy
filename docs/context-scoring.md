@@ -38,8 +38,31 @@ The umbrella for a Scoring Session's full set of scoring categories: Standard Ac
 _Avoid_: Standard Achievements Scoring (that term is reserved for the fixed six; use this term when variants may also be included)
 
 **Reputation Track Space**:
-One of the 13 spaces a Knight's Shield token can occupy on the Reputation track, modeled as `ReputationTrackSpace`. Each space bundles two numbers that are easy to conflate: its **position** (how many steps from center, e.g. "+2 Reputation" - what the rulebook's Outcome thresholds check) and its **modifier** (the different, usually smaller value actually printed there, e.g. position +2 prints a +1 modifier - what gets added to/subtracted from a score). The two end spaces are marked "X" instead of a modifier. Currently only consumed by **For the Council**'s scoring (`ForTheCouncilScoringInput.reputationTrackSpace`) - the player picks the space their token is on, and both numbers are derived from that one choice rather than entered separately. See `docs/rules/for-the-council.md`'s "Reputation vs. Reputation modifier" section for the full track table.
-_Avoid_: Fame (a separate track entirely, despite sharing a physical board with Reputation); "Reputation" alone (ambiguous between the space's position and its modifier - say which)
+One of the 15 spaces of the Reputation track (the smaller, curved track on the Fame and Reputation board - base rulebook p.2 illustration, Walkthrough pp.3 and 6). From the negative (red) end to the positive (pale gold) end the spaces print:
+
+| Position | −7 | −6 | −5 | −4 | −3 | −2 | −1 | **0** | +1 | +2 | +3 | +4 | +5 | +6 | +7 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Printed modifier | X | −5 | −3 | −2 | −1 | −1 | 0 | **0** | 0 | +1 | +1 | +2 | +2 | +3 | +5 |
+
+Every player starts with a Shield token on the central 0 (position 0, base rulebook p.3). There is a single **X** space, at the negative end only; the positive end tops out at +5. Each space has two numbers that are easy to conflate:
+- its **position** - how many spaces it sits from the start. Gaining or losing Reputation moves the token that many spaces ("Reputation −1" for an assault, "Reputation +2" for a Draconum - base rulebook p.8, Quick Reference Sheet), and a starting value such as "start with +2 Reputation (i.e. a bonus of +1)" (base rulebook p.19, Blitz Conquest; written "2(+1) Reputation" in the Apocalypse Dragon rulebook p.24) is a position too. Positions are never printed - you count spaces from the central 0.
+- its **Reputation modifier** - the number actually printed there. When you start an interaction you gain (or lose) Influence equal to it, once per turn, and later Reputation changes that turn don't alter it; on the X space you cannot interact at all (base rulebook p.8). Rules that use this number usually say "Reputation modifier" explicitly (e.g. For the Council's scoring).
+
+**Exception by owner ruling:** For the Council's win thresholds ("a Reputation of +2 or higher" solo, "+1 or higher" competitive/co-op) are read as the **printed modifier**, not the position - the rulebook wording is ambiguous, and the position reading would make the scenario too easy. See `docs/rules/for-the-council.md`.
+
+Modeled in `domain/` as `ReputationTrackSpace`, which deliberately has only the 10 distinct printed values (X, −5, −3, −2, −1, 0, +1, +2, +3, +5), not the 15 spaces: the only consumer, solo **For the Council** (`ForTheCouncilScoringInput.reputationTrackSpace`), needs only the printed modifier, for both its scoring and its Outcome. A future rule that needs a real position would need the full 15 spaces - e.g. competitive For the Council's Greatest Esteem, "highest Reputation", which by owner ruling compares printed modifiers and breaks ties by position (the same as comparing positions). See `docs/rules/for-the-council.md`'s "Reputation vs. Reputation modifier" section for how that scenario uses each number.
+_Avoid_: Fame (a separate track entirely, despite sharing a physical board with Reputation); "Reputation" alone where it could mean either number - say "position" or "modifier"
+
+**Unused Faction Tokens**:
+The number of faction tokens (Shades of Tezla Elementalist / Dark Crusader, Apocalypse Dragon
+Apocalypse Cult / Council of the Void) a player still holds, unused, at game end — worth 1 Fame each
+(Expansion Rule Books p.21; Apocalypse Dragon rulebook p.6; issue #377). An optional count on every
+scenario that has a Fame input (default 0), entered on the Fame page and scored as its own breakdown
+line, kept out of the Fame total so it can't be counted twice. Not read from the Enemy Picker's held
+tokens — the player counts and types it. Ground truth: `docs/rules/faction-reward-tokens.md`'s
+"End-of-game scoring".
+_Avoid_: adding these tokens into Fame as well; counting a token already discarded for 1 Fame during
+an interaction (that Fame is already in the total)
 
 **Quest Point**:
 A unit of progress gained by completing a step on a Quest Card (Apocalypse Dragon expansion). Feeds the optional Greatest Quester category of Achievements Scoring (1 Fame per Quest Point). Distinct from Fame itself.

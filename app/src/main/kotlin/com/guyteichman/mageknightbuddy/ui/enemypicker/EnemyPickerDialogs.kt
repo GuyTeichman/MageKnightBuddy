@@ -770,21 +770,9 @@ private fun EnemyTokenFaceWithSummon(
 /** The "?" info window: every whole-token ability and per-attack modifier, with its rules text. */
 @Composable
 internal fun TokenInfoDialog(token: EnemyToken, onDismiss: () -> Unit) {
-    // Gather each ability/resistance on this token, with its description. Resistances and defensive
-    // abilities describe how it's attacked; offensive abilities modify its own attacks - all are
-    // whole-token (they apply to every attack), so they're listed once each, not per attack.
-    val lines = buildList {
-        token.resistances.forEach { add(it.displayName() + " Resistance" to "Attacks of this element are inefficient (halved).") }
-        token.defensiveAbilities.forEach { add(it.describe()) }
-        // Defend is a valued defensive trait (a number, not an enum), so it's described inline here
-        // rather than via DefensiveAbility.describe() (Shades of Tezla, "New Enemy Token Abilities").
-        token.defend?.let { add("Defend $it" to "The first enemy you attack this combat has its Armor raised by $it until the end of the combat.") }
-        token.offensiveAbilities.forEach { add(it.describe()) }
-        // Summon isn't an ability - it's a whole different kind of attack - so describe it here.
-        token.attacks.filter { it.isSummon }.forEach {
-            add("Summon" to "At the start of the Block phase, draws a ${it.summons?.summonName() ?: "token"} token to fight in its place.")
-        }
-    }
+    // Every ability/resistance on this token with its description - built by abilityLines()
+    // (EnemyAbilityText.kt) so the wording can be unit-tested outside Compose.
+    val lines = token.abilityLines()
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },

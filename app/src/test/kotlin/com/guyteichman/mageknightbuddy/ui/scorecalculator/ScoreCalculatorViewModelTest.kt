@@ -420,13 +420,14 @@ class ScoreCalculatorViewModelTest {
     }
 
     @Test
-    fun `save builds a SoloConquestChallengeScoringInput for Krang, whose Puppet Master line replaces all 6 Achievements`() = runTest {
+    fun `save builds a SoloConquestChallengeScoringInput for Krang, adding the Puppet Master line on top of the Standard Achievements`() = runTest {
         val fakeDao = FakeScoringSessionDao()
         val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(fakeDao), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
 
         viewModel.scenarioId = Scenario.SoloConquestChallenge.id
         viewModel.knight = Knight.KRANG
         viewModel.fame = "30"
+        viewModel.spellsInDeck = "5"
         viewModel.puppetMasterHighestFameValue = "7"
         viewModel.puppetMasterDistinctFameValues = "4"
         viewModel.city1Conquered = true
@@ -436,8 +437,10 @@ class ScoreCalculatorViewModelTest {
 
         val saved = fakeDao.inserted.single().toDomain()
         assertEquals(Outcome.WON, saved.outcome)
-        // 30 fame + 15 Puppet Master (7 highest + 2*4 distinct) + (2*10 + 15 all-cities) cities = 80
-        assertEquals(80, saved.score)
+        // 30 fame + 10 Greatest Knowledge (standard 2 Fame/Spell, so 2*5 - Krang keeps the
+        // Standard Achievements) + 15 Puppet Master (7 highest + 2*4 distinct)
+        // + (2*10 + 15 all-cities) cities = 90
+        assertEquals(90, saved.score)
         val input = assertIs<SoloConquestChallengeScoringInput>(saved.input)
         assertEquals(7, input.puppetMasterHighestFameValue)
         assertEquals(4, input.puppetMasterDistinctFameValues)
@@ -550,7 +553,7 @@ class ScoreCalculatorViewModelTest {
         // dropped back onto the just-submitted Result page next time they open this tab (issue #87).
         assertEquals(0, viewModel.pageIndex)
         assertEquals(Scenario.SoloConquest, viewModel.scenario)
-        assertEquals(Knight.entries.first(), viewModel.knight)
+        assertEquals(Knight.ARYTHEA, viewModel.knight)
         assertEquals("", viewModel.playerName)
         assertEquals("0", viewModel.fame)
         assertEquals(false, viewModel.city1Conquered)
@@ -578,7 +581,7 @@ class ScoreCalculatorViewModelTest {
 
         assertEquals(0, viewModel.pageIndex)
         assertEquals(Scenario.SoloConquest, viewModel.scenario)
-        assertEquals(Knight.entries.first(), viewModel.knight)
+        assertEquals(Knight.ARYTHEA, viewModel.knight)
         assertEquals("", viewModel.playerName)
         assertEquals("0", viewModel.fame)
         assertEquals(false, viewModel.city1Conquered)
@@ -682,7 +685,7 @@ class ScoreCalculatorViewModelTest {
         val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(draftDao))
         advanceUntilIdle()
 
-        assertEquals(Knight.entries.first(), viewModel.knight)
+        assertEquals(Knight.ARYTHEA, viewModel.knight)
         assertEquals("77", viewModel.fame)
     }
 
@@ -695,6 +698,65 @@ class ScoreCalculatorViewModelTest {
         advanceUntilIdle()
 
         assertEquals("0", viewModel.fame)
-        assertEquals(Knight.entries.first(), viewModel.knight)
+        assertEquals(Knight.ARYTHEA, viewModel.knight)
+    }
+
+    // Issue #377: unused faction tokens (1 Fame each) are entered on the Fame page of every
+    // scenario that has Fame.
+
+    @Test
+    fun `save passes unused faction tokens into a Life and Death input and adds 1 Fame each`() = runTest {
+        val fakeDao = FakeScoringSessionDao()
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(fakeDao), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+
+        viewModel.scenarioId = Scenario.LifeAndDeath.id
+        viewModel.fame = "25"
+        viewModel.unusedFactionTokens = "3"
+
+        viewModel.save()
+
+        val saved = fakeDao.inserted.single().toDomain()
+        // Hand-derived: 25 Fame + 3 unused faction tokens x 1 Fame = 28 (no Avatars, End of Round
+        // announced by default, nothing else scored).
+        assertEquals(28, saved.score)
+        assertEquals(3, assertIs<LifeAndDeathScoringInput>(saved.input).unusedFactionTokens)
+    }
+
+    @Test
+    fun `save passes unused faction tokens into every Fame-bearing scenario's input`() = runTest {
+        Scenario.entries.filter { it != Scenario.ForTheCouncil }.forEach { scenario ->
+            val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+            viewModel.scenarioId = scenario.id
+            val withoutTokens = viewModel.score
+
+            viewModel.unusedFactionTokens = "4"
+
+            // Hand-derived: 4 tokens x 1 Fame each, whatever the scenario.
+            assertEquals(withoutTokens + 4, viewModel.score, scenario.id)
+        }
+    }
+
+    @Test
+    fun `unused faction tokens default to 0 and reset back to 0`() = runTest {
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+        assertEquals("0", viewModel.unusedFactionTokens)
+
+        viewModel.unusedFactionTokens = "6"
+        viewModel.reset()
+
+        assertEquals("0", viewModel.unusedFactionTokens)
+    }
+
+    @Test
+    fun `restoring a draft saved before unusedFactionTokens existed leaves it at 0`() = runTest {
+        val draftDao = FakeScoreCalculatorDraftDao()
+        // A draft autosaved by a build without the field: no "unusedFactionTokens" key at all.
+        draftDao.saved = mapOf("scenarioId" to Scenario.HiddenValley.id, "fame" to "31").toEntity()
+
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(draftDao))
+        advanceUntilIdle()
+
+        assertEquals("31", viewModel.fame)
+        assertEquals("0", viewModel.unusedFactionTokens)
     }
 }
