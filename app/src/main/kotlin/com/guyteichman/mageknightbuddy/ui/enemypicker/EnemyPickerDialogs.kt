@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.AlertDialog
@@ -124,6 +125,12 @@ internal fun ZoomNavRow(state: ZoomState, onNavigate: (Int) -> Unit) {
  * whole batch was drawn at once, a Summon/Re-summon button when the token has a Summon attack
  * (issue #191), and a Defeat button (D2/D11) that also closes the window (issue #227).
  *
+ * Below that, for an ordinary drawn enemy ([canDiscard], issue #379), a secondary "Discard
+ * undefeated" text button - for enemies at a dungeon, tomb or monastery that you fail to defeat
+ * (rulebook p.10, 3b) - which [onSetDiscarded]s the entry and closes the window; once discarded, the
+ * dialog says so and offers "Return to board" instead. The Defeat button stays enabled on a
+ * discarded entry, relabelling it as defeated.
+ *
  * [log] is the whole Draw Log so [state]'s indices can be resolved to entries; that lookup also
  * drives the Defeat button's own state (whether *this* entry is already defeated), since the same
  * dialog instance stays open across [onNavigate] calls as the user flips through a batch.
@@ -139,6 +146,8 @@ internal fun TokenZoomDialog(
     onNavigate: (Int) -> Unit,
     onShowInfo: (EnemyToken) -> Unit,
     onToggleDefeated: (Int, Boolean) -> Unit,
+    canDiscard: (Int) -> Boolean,
+    onSetDiscarded: (Int, Boolean) -> Unit,
     onSummon: (Int) -> Unit,
     onViewSummoned: (List<Int>) -> Unit,
     currentChildrenOf: (Int) -> List<Int>,
@@ -259,7 +268,8 @@ internal fun TokenZoomDialog(
                             modifier = Modifier.clickable { onViewSummoned(currentChildren) },
                         )
                     }
-                    Button(onClick = { onSummon(logIndex) }, enabled = !entry.defeated) {
+                    // No summoning once the token has left the board (defeated or discarded).
+                    Button(onClick = { onSummon(logIndex) }, enabled = !entry.offBoard) {
                         Text(if (currentChildren.isEmpty()) "Summon" else "Re-summon")
                     }
                 }
@@ -277,6 +287,21 @@ internal fun TokenZoomDialog(
                     onDefeat = { onToggleDefeated(logIndex, true) },
                     onDismiss = onDismiss,
                 )
+                // Issue #379: the secondary "left the board without being defeated" path, kept a
+                // plain text button under the footer so Defeat stays the obvious primary action.
+                if (canDiscard(logIndex)) {
+                    if (entry.discarded) {
+                        Text(
+                            "Discarded without being defeated",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        TextButton(onClick = { onSetDiscarded(logIndex, false) }) { Text("Return to board") }
+                    } else if (!entry.defeated) {
+                        // Discarding also closes the window, like Defeat (issue #227).
+                        TextButton(onClick = { onSetDiscarded(logIndex, true); onDismiss() }) { Text("Discard undefeated") }
+                    }
+                }
             }
         },
     )
@@ -693,7 +718,8 @@ private fun TokenGridCell(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(
-            modifier = Modifier.alpha(if (entry.defeated) 0.5f else 1f),
+            // Dimmed once off the board - defeated or discarded undefeated (issue #379).
+            modifier = Modifier.alpha(if (entry.offBoard) 0.5f else 1f),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (token != null) {
@@ -714,7 +740,17 @@ private fun TokenGridCell(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        if (showDefeatToggle) {
+        if (showDefeatToggle && entry.discarded) {
+            // A discarded-undefeated member (issue #379) shows the bin icon, not a checkmark; tapping
+            // it opens the detail (where it can be returned or marked defeated) rather than toggling.
+            IconButton(onClick = onOpen) {
+                Icon(
+                    imageVector = Icons.Filled.Delete,
+                    contentDescription = "Discarded, not defeated",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        } else if (showDefeatToggle) {
             IconButton(onClick = { onToggleDefeated(!entry.defeated) }) {
                 Icon(
                     imageVector = if (entry.defeated) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
@@ -1010,10 +1046,21 @@ internal fun RuinInfoDialog(ruin: RuinToken, onDismiss: () -> Unit) {
 
 /** The Defeat dialog: a Defeated toggle plus a free-text note (for enemies kept on the board),
  * saved together. This is the per-log-row entry point (note-editing needs the dialog); the zoom
- * and grid views instead use a one-tap Defeat button/checkbox with no note. */
+ * and grid views instead use a one-tap Defeat button/checkbox with no note.
+ *
+ * When [canDiscard] (an ordinary drawn enemy, issue #379) it also shows a "Discarded, not defeated"
+ * switch, for enemies at a dungeon, tomb or monastery that you fail to defeat (rulebook p.10, 3b).
+ * The two switches are mutually exclusive - turning one on turns the other off - and [onSave]
+ * receives both (defeated, discarded, note); the caller picks the session call. */
 @Composable
-internal fun DefeatDialog(entry: DrawLogEntry, onSave: (Boolean, String) -> Unit, onDismiss: () -> Unit) {
+internal fun DefeatDialog(
+    entry: DrawLogEntry,
+    canDiscard: Boolean,
+    onSave: (Boolean, Boolean, String) -> Unit,
+    onDismiss: () -> Unit,
+) {
     var defeated by remember { mutableStateOf(entry.defeated) }
+    var discarded by remember { mutableStateOf(entry.discarded) }
     var note by remember { mutableStateOf(entry.note) }
     val token = TokenCatalogue.byId(entry.tokenId)
     val reward = if (token == null) FactionRewardTokenCatalogue.byId(entry.tokenId) else null
@@ -1031,12 +1078,20 @@ internal fun DefeatDialog(entry: DrawLogEntry, onSave: (Boolean, String) -> Unit
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = { onSave(defeated, note) }) { Text("Save") } },
+        confirmButton = { TextButton(onClick = { onSave(defeated, discarded, note) }) { Text("Save") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
         title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                LabeledSwitch(label = doneLabel, checked = defeated, onCheckedChange = { defeated = it })
+                // Turning either switch on clears the other: an entry is defeated *or* discarded.
+                LabeledSwitch(label = doneLabel, checked = defeated, onCheckedChange = { defeated = it; if (it) discarded = false })
+                if (canDiscard) {
+                    LabeledSwitch(
+                        label = "Discarded, not defeated",
+                        checked = discarded,
+                        onCheckedChange = { discarded = it; if (it) defeated = false },
+                    )
+                }
                 // The note is for tracking an enemy still on the board ("keep, NE tile"), so it's
                 // only editable while the enemy is *not* marked defeated.
                 OutlinedTextField(

@@ -41,6 +41,16 @@ package com.guyteichman.mageknightbuddy.domain
  * *circular* enemy's colour pile - the possessed pile is drawn as a companion, not the entry's own
  * pile. `null` for every ordinary (non-possessed) draw. One composite is one entry: it is defeated
  * with a single [defeated] flag, never split into two rows.
+ *
+ * [discarded] is the *other* way a token leaves the board (issue #379): **discarded without being
+ * defeated**. Enemies drawn at a dungeon, tomb or monastery that the player fails to defeat are
+ * discarded, and the next visitor draws new ones (Ultimate Edition Rule Book p.10, Combat Outcomes
+ * 3b). The token ends up in the same discard pile a defeated one does, but the Draw Log records that
+ * it was *not* defeated. So an entry is in exactly one of three states - **on the board** (both flags
+ * false), **defeated**, or **discarded** - and the two flags are never both true (checked in `init`).
+ * It is a second flag rather than a reuse of [defeated] so that every existing reader of [defeated]
+ * keeps meaning "defeated"; code that only needs "has this token left the board" reads [offBoard].
+ * Set and cleared by [EnemyPickerSession.setDiscarded].
  */
 data class DrawLogEntry(
     val tokenId: String,
@@ -51,4 +61,18 @@ data class DrawLogEntry(
     val parentIndex: Int? = null,
     val ephemeral: Boolean = false,
     val possessedTokenId: String? = null,
-)
+    val discarded: Boolean = false,
+) {
+    init {
+        // `require` throws IllegalArgumentException when its condition is false: an entry is never
+        // both defeated and discarded-undefeated (see the class doc).
+        require(!(defeated && discarded)) { "a Draw Log entry can't be both defeated and discarded: $this" }
+    }
+
+    /**
+     * Whether this token has left the board - [defeated] or [discarded], either way now in (or
+     * reshuffled out of) its pile's discard. A computed property (a `get()` in the class body), so it
+     * isn't part of the data class's equals/copy and is never persisted.
+     */
+    val offBoard: Boolean get() = defeated || discarded
+}

@@ -25,8 +25,9 @@ internal fun groupDrawLog(log: List<DrawLogEntry>): List<DrawLogGroup> =
         .asReversed()
 
 /**
- * True once every member of [group] is defeated (D19) - a batch's collapsed row only moves to the
- * "Defeated" section once nothing in it still needs attention; it stays "on the board" while even
- * one member does.
+ * True once every member of the group has left the board (D19) - defeated, or discarded without being
+ * defeated (issue #379, [DrawLogEntry.offBoard]). A batch's collapsed row only moves to the lower
+ * "Defeated" section once nothing in it still needs attention; it stays "on the board" while even one
+ * member does.
  */
-internal fun DrawLogGroup.allDefeated(log: List<DrawLogEntry>): Boolean = logIndices.all { log[it].defeated }
+internal fun DrawLogGroup.allOffBoard(log: List<DrawLogEntry>): Boolean = logIndices.all { log[it].offBoard }
