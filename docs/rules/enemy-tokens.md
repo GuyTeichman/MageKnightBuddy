@@ -37,12 +37,12 @@ rulebook states once at setup and then assumes throughout:
     Its Defeat toggle (`EnemyPickerSession.setDefeated`) is what moves an on-board token into the
     discard, and the picker tracks no Fame (ADR-0006), so marking such a token **Defeated** puts it
     in exactly the right pile - only the Draw Log's "Defeated" label is wrong for this case.
-  - **Spawning grounds: the Quick Reference Sheet differs from the rulebook.** The Quick Reference
-    Sheet p.1 ("Spawning Grounds") says that after a failed fight the undefeated tokens stay face up
-    **and each defeated one is replaced by a new face-down brown token**, so the next visitor always
-    fights two. The Rule Book p.10 (3c) says only that the remaining monsters are returned; it does
-    not mention a replacement draw. `sites.md` follows the Quick Reference Sheet. This file records
-    the difference rather than choosing; either way the defeated token itself goes to the discard.
+  - **Spawning grounds: survivors stay, defeated ones are replaced.** After a failed fight at a
+    spawning grounds, the undefeated tokens are returned face up (Rule Book p.10, 3c) **and each
+    defeated one is replaced by a new face-down brown token** (Quick Reference Sheet p.1, "Spawning
+    Grounds"), so the next visitor always fights two. The rulebook just does not mention the
+    replacement draw; **by owner ruling** the two statements do not contradict and both apply.
+    `sites.md` gives the same rule. The defeated token itself goes to the discard.
 - **Replenish.** When a pile's face-down stack runs out, reshuffle **its discard** into a new
   face-down pile (Ultimate Edition Rule Book p.3, "Enemy and Ruin token piles"). On-board tokens are
   still in play and are **not** reshuffled - so a pile can be genuinely empty (nothing left to draw)
@@ -82,8 +82,9 @@ Each round enemy token prints three numbers plus icons:
 - **Attack** — left, in a stone-fist badge for a physical attack (a coloured element badge for a
   magical one). Offensive-ability icons print beside it (winged arrow = **Swift**; flaming skull =
   **Brutal**; green skull-droplet = **Poison**). Although these icons sit next to the attack, they
-  are **whole-token** abilities that apply to *every* attack the enemy makes (Expansion Rule Books
-  p.6 (The Lost Legion), "Enemies With Multiple Attacks") — not per-attack modifiers. A **Summon** token shows a brown-token icon here instead of
+  are **whole-token** abilities that apply to *every* attack the enemy makes (confirmed by the owner,
+  issue #381; Expansion Rule Books p.6 (The Lost Legion), "Enemies With Multiple Attacks", does not
+  state this in general) — not per-attack modifiers. A **Summon** token shows a brown-token icon here instead of
   an attack number — it draws a brown token to fight in its place, so it has no printed attack value.
 - **Fame** — bottom, in a red banner.
 
