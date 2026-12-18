@@ -540,10 +540,10 @@ private fun KnightOnlyPicker(
                     expanded = false
                 },
             )
-            // Sorted alphabetically by displayName for the picker only (matches the Score
-            // Calculator's Setup page Knight picker, issue #110) - Knight.entries itself stays
-            // in rulebook/release order, since other code has no reason to care about it.
-            Knight.entries.sortedBy { it.displayName }.forEach { option ->
+            // Knight.pickerOrder is the shared alphabetical order (issue #110) also used by the
+            // Score Calculator's Knight picker, whose first entry is the pre-selected default
+            // (issue #122) - Knight.entries itself stays in rulebook/release order.
+            Knight.pickerOrder.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option.displayName) },
                     leadingIcon = { KnightShieldIcon(knight = option) },
