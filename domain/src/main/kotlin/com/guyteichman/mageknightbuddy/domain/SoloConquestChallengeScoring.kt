@@ -68,6 +68,10 @@ data class SoloConquestChallengeScoringInput(
     // valid move cost, so it can't double as the "not this Knight" sentinel the other fields'
     // 0 defaults do.
     val finalSpaceMoveCostAtNight: Int = BRAEVALAR_FINAL_SPACE_MOVE_COST_RANGE.first,
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    val unusedFactionTokens: Int = 0,
 ) : ScoringInput {
     // init runs on every construction (including copy()), so an out-of-range tally can never
     // reach the scoring math below - it fails fast at the point the bad value was created.
@@ -120,7 +124,7 @@ object SoloConquestChallengeScoring {
         val achievementsLines =
             achievementCategoryLines(input) + braevalarMoveCostLine(input) + krangPuppetMasterLine(input)
 
-        return listOf(ScoreLineItem("Fame", input.fame)) +
+        return listOf(ScoreLineItem("Fame", input.fame), unusedFactionTokensLine(input.unusedFactionTokens)) +
             achievementsLines +
             listOf(
                 ScoreLineItem("Greatest Quester", input.questPoints),

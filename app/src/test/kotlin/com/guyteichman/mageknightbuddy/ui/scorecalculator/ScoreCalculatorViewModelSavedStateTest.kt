@@ -60,6 +60,7 @@ class ScoreCalculatorViewModelSavedStateTest {
         first.fame = "37"
         first.headsDefeated = 3
         first.city1Conquered = true
+        first.unusedFactionTokens = "5" // issue #377
 
         val restored = buildViewModel(SavedStateHandle.createHandle(parcelRoundTrip(handle), null))
 
@@ -68,5 +69,6 @@ class ScoreCalculatorViewModelSavedStateTest {
         assertEquals("37", restored.fame)
         assertEquals(3, restored.headsDefeated)
         assertEquals(true, restored.city1Conquered)
+        assertEquals("5", restored.unusedFactionTokens)
     }
 }

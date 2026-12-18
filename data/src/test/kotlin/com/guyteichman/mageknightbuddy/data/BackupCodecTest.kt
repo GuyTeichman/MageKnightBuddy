@@ -13,6 +13,7 @@ import java.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 class BackupCodecTest {
 
@@ -75,7 +76,7 @@ class BackupCodecTest {
         // format is what makes the round-trip test below meaningful rather than self-referential.
         // No favoriteSiteIds key: the codec's Json omits default-valued fields (encodeDefaults=false),
         // so an empty favorites list is absent rather than an empty array (see the favorites test below).
-        val expected = """{"formatVersion":2,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
+        val expected = """{"formatVersion":3,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
             """"records":[{"scenario":"for_the_council","knight":"NOROWAS","playerName":null,""" +
             """"input":{"type":"for_the_council","questPoints":12,""" +
             """"reputationTrackSpaceName":"NEGATIVE_X"},"score":2,"outcome":"LOST",""" +
@@ -92,7 +93,7 @@ class BackupCodecTest {
         // Independently hand-derived (per CLAUDE.md's round-trip warning) so the complex shape - Solo
         // Conquest's fame + nested StandardAchievements + per-level unit list - is pinned by an
         // explicit expected value, not left resting only on the encode-then-decode equality below.
-        val expected = """{"formatVersion":2,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
+        val expected = """{"formatVersion":3,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
             """"records":[{"scenario":"solo_conquest","knight":"ARYTHEA","playerName":"Guy",""" +
             """"input":{"type":"solo_conquest","fame":72,"standardAchievements":{""" +
             """"spellsInDeck":3,"advancedActionsInDeck":2,"units":[""" +
@@ -154,7 +155,7 @@ class BackupCodecTest {
         // the unknown fields first and returning Malformed - otherwise the version stamp would be
         // useless for exactly the situation it exists for. (The records:[] test above can't catch
         // this, since with no records there are no new fields for the strict parse to trip over.)
-        val futureWithNewFields = """{"formatVersion":3,"exportedAtEpochMillis":0,"newTopLevelField":true,"records":[""" +
+        val futureWithNewFields = """{"formatVersion":4,"exportedAtEpochMillis":0,"newTopLevelField":true,"records":[""" +
             """{"scenario":"for_the_council","knight":"NOROWAS","playerName":null,""" +
             """"input":{"type":"for_the_council","questPoints":1,"reputationTrackSpaceName":"NEGATIVE_X"},""" +
             """"score":0,"outcome":"LOST","playedAtEpochMillis":0,"newRecordField":42}]}"""
@@ -162,7 +163,7 @@ class BackupCodecTest {
         val result = BackupCodec.decode(futureWithNewFields)
 
         assertIs<BackupDecodeResult.UnsupportedVersion>(result)
-        assertEquals(3, result.version)
+        assertEquals(4, result.version)
     }
 
     @Test
@@ -205,7 +206,7 @@ class BackupCodecTest {
         // Independently hand-derived: same envelope as the version-2 test above, with favoriteSiteIds
         // appended as the last top-level field (its declaration order in BackupDocument), preserving
         // the given id order. Pins the format so the round-trip below isn't self-referential.
-        val expected = """{"formatVersion":2,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
+        val expected = """{"formatVersion":3,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
             """"records":[{"scenario":"for_the_council","knight":"NOROWAS","playerName":null,""" +
             """"input":{"type":"for_the_council","questPoints":12,""" +
             """"reputationTrackSpaceName":"NEGATIVE_X"},"score":2,"outcome":"LOST",""" +
@@ -244,5 +245,44 @@ class BackupCodecTest {
         assertIs<BackupDecodeResult.Success>(result)
         assertEquals(1, result.sessions.size)
         assertEquals(emptyList(), result.favoriteSiteIds)
+    }
+
+    @Test
+    fun `decode of a version-2 file whose inputs have no unusedFactionTokens key loads them as 0`() {
+        // A pre-#377 backup: format version 2, Solo Conquest input without the unusedFactionTokens
+        // key. 2 <= this build's version, so it strict-parses and the field falls back to 0.
+        val v2File = """{"formatVersion":2,"exportedAtEpochMillis":0,"records":[""" +
+            """{"scenario":"solo_conquest","knight":"ARYTHEA","playerName":"Guy",""" +
+            """"input":{"type":"solo_conquest","fame":72,"standardAchievements":{""" +
+            """"spellsInDeck":3,"advancedActionsInDeck":2,"units":[""" +
+            """{"level":1,"healthyCount":1,"woundedCount":2},""" +
+            """{"level":4,"healthyCount":2,"woundedCount":2}],""" +
+            """"shieldsOnAdventureSites":5,"artifacts":4,"crystalsInInventory":7,""" +
+            """"shieldsOnConquerSites":6,"woundsInDeck":3},"citiesConquered":2,""" +
+            """"roundsFinishedEarly":1,"cardsRemainingInDummyDeck":8,"endOfRoundAnnounced":false,""" +
+            """"questPoints":9},"score":216,"outcome":"WON","playedAtEpochMillis":${soloConquestSession.playedAt.toEpochMilli()}}]}"""
+
+        val result = BackupCodec.decode(v2File)
+
+        assertIs<BackupDecodeResult.Success>(result)
+        // soloConquestSession was built without naming unusedFactionTokens, i.e. with 0.
+        assertEquals(listOf(soloConquestSession), result.sessions)
+        assertEquals(0, assertIs<SoloConquestScoringInput>(result.sessions.single().input).unusedFactionTokens)
+    }
+
+    @Test
+    fun `encode writes a non-zero unusedFactionTokens count into the input object`() {
+        val withTokens = forTheCouncilSession.copy(
+            scenario = Scenario.SoloConquest,
+            input = (soloConquestSession.input as SoloConquestScoringInput).copy(unusedFactionTokens = 4),
+        )
+
+        val json = BackupCodec.encode(listOf(withTokens), favoriteSiteIds = emptyList(), Instant.parse("2026-08-01T00:00:00Z"))
+
+        // Hand-derived: the new key is declared last in the DTO, so it follows questPoints.
+        assertTrue(json.contains(""""questPoints":9,"unusedFactionTokens":4}"""), json)
+        val decoded = BackupCodec.decode(json)
+        assertIs<BackupDecodeResult.Success>(decoded)
+        assertEquals(listOf(withTokens), decoded.sessions)
     }
 }

@@ -24,7 +24,7 @@ class SoloConquestChallengeScoringTest {
     }
 
     @Test
-    fun `breakdown lists all 13 scoring rules for a Knight with no line-count override, summing to the same total as score`() {
+    fun `breakdown lists all 14 scoring rules for a Knight with no line-count override, summing to the same total as score`() {
         val input = minimalInput(
             knight = Knight.TOVAK,
             fame = 50,
@@ -37,7 +37,9 @@ class SoloConquestChallengeScoringTest {
 
         val breakdown = SoloConquestChallengeScoring.breakdown(input)
 
-        assertEquals(13, breakdown.size)
+        assertEquals(14, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(136, breakdown.sumOf { it.value })
         assertEquals(12, breakdown.single { it.label == "Greatest Conqueror" }.value)
     }
@@ -125,7 +127,9 @@ class SoloConquestChallengeScoringTest {
 
         // Greatest Knowledge: 2*1 spell + 2*2 advanced actions = 6 (standard would be 2+2=4).
         val breakdown = SoloConquestChallengeScoring.breakdown(input)
-        assertEquals(14, breakdown.size)
+        assertEquals(15, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(6, breakdown.single { it.label == "Greatest Knowledge" }.value)
         assertEquals(5, breakdown.single { it.label == "Final Space Move Cost" }.value)
     }
@@ -144,9 +148,11 @@ class SoloConquestChallengeScoringTest {
         // Greatest Knowledge 2*5 spells = 10, Greatest Loot 2*5 artifacts = 10,
         // Greatest Beating -2*1 wound = -2.
         // Puppet Master: highest Fame value (7) + 2 Fame per distinct value (2*4 = 8) = 15.
-        // 14 lines: the 13 standard Solo Conquest Challenge lines plus Puppet Master.
+        // 15 lines: the 14 standard Solo Conquest Challenge lines (Unused Faction Tokens included) plus Puppet Master.
         val breakdown = SoloConquestChallengeScoring.breakdown(input)
-        assertEquals(14, breakdown.size)
+        assertEquals(15, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(10, breakdown.single { it.label == "Greatest Knowledge" }.value)
         assertEquals(10, breakdown.single { it.label == "Greatest Loot" }.value)
         assertEquals(-2, breakdown.single { it.label == "Greatest Beating" }.value)

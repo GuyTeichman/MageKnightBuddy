@@ -1,7 +1,11 @@
 {
   "Fame": {
-    "text": "Your Fame total at the end of the game — the base of your score, before any Achievements or scenario bonuses.",
+    "text": "Your Fame total at game end, before Achievements and bonuses. Unused faction tokens go in their own field.",
     "source": "Solo Conquest scoring, rulebook p.19"
+  },
+  "Unused Faction Tokens": {
+    "text": "1 Fame per faction token you still hold at game end.",
+    "source": "Faction Tokens, Shades of Tezla rules p.21; Apocalypse Dragon rulebook p.6"
   },
   "Greatest Knowledge": {
     "text": "2 Fame per Spell in your deck, plus 1 Fame per Advanced Action in your deck.",
@@ -12,8 +16,8 @@
     "source": "Standard Achievements Scoring, rulebook p.15"
   },
   "Greatest Adventurer": {
-    "text": "2 Fame per Shield token you placed on an adventure site (dungeons, tombs, monster dens, ziggurats/pyramids, etc.).",
-    "source": "Standard Achievements Scoring, rulebook p.15"
+    "text": "2 Fame per Shield token you placed on an adventure site, including mazes and labyrinths.",
+    "source": "Standard Achievements Scoring, rulebook p.15; Maze/Labyrinth, Lost Legion rulebook p.5"
   },
   "Greatest Loot": {
     "text": "2 Fame per Artifact (in your deck or on a Unit), plus 1 Fame for every 2 crystals in your Inventory.",
