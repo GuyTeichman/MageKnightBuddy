@@ -550,7 +550,7 @@ class ScoreCalculatorViewModelTest {
         // dropped back onto the just-submitted Result page next time they open this tab (issue #87).
         assertEquals(0, viewModel.pageIndex)
         assertEquals(Scenario.SoloConquest, viewModel.scenario)
-        assertEquals(Knight.entries.first(), viewModel.knight)
+        assertEquals(Knight.ARYTHEA, viewModel.knight)
         assertEquals("", viewModel.playerName)
         assertEquals("0", viewModel.fame)
         assertEquals(false, viewModel.city1Conquered)
@@ -578,7 +578,7 @@ class ScoreCalculatorViewModelTest {
 
         assertEquals(0, viewModel.pageIndex)
         assertEquals(Scenario.SoloConquest, viewModel.scenario)
-        assertEquals(Knight.entries.first(), viewModel.knight)
+        assertEquals(Knight.ARYTHEA, viewModel.knight)
         assertEquals("", viewModel.playerName)
         assertEquals("0", viewModel.fame)
         assertEquals(false, viewModel.city1Conquered)
@@ -682,7 +682,7 @@ class ScoreCalculatorViewModelTest {
         val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(draftDao))
         advanceUntilIdle()
 
-        assertEquals(Knight.entries.first(), viewModel.knight)
+        assertEquals(Knight.ARYTHEA, viewModel.knight)
         assertEquals("77", viewModel.fame)
     }
 
@@ -695,6 +695,6 @@ class ScoreCalculatorViewModelTest {
         advanceUntilIdle()
 
         assertEquals("0", viewModel.fame)
-        assertEquals(Knight.entries.first(), viewModel.knight)
+        assertEquals(Knight.ARYTHEA, viewModel.knight)
     }
 }

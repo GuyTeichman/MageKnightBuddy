@@ -41,9 +41,10 @@ abstract class KnightModeSetupViewModel<T>(
     ) -> T,
 ) : ViewModel() {
 
-    // Defaults to the first Knight rather than leaving the picker blank, matching the Score
-    // wizard's "every field starts at a sensible value" convention (see architecture.md).
-    var knight: Knight by savedStateHandle.saveable("knight") { mutableStateOf(Knight.entries.first()) }
+    // Defaults to Knight.default (the top row of the alphabetical picker, issue #122) rather than
+    // leaving the picker blank, matching the Score wizard's "every field starts at a sensible
+    // value" convention (see architecture.md).
+    var knight: Knight by savedStateHandle.saveable("knight") { mutableStateOf(Knight.default) }
     var wasRandom: Boolean by savedStateHandle.saveable("wasRandom") { mutableStateOf(false) }
 
     // Defaults to solo (unchecked toggle) - most sessions played through this app so far are solo.
