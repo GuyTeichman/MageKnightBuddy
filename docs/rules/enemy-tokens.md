@@ -440,8 +440,10 @@ the Ultimate Edition Walkthrough), a Ruin token is one of two kinds:
   undefeated enemy of a ruin's current enemy batch also resolves the ruin (flag + RUIN discard,
   identical to the manual Resolve). Un-defeating one of those enemies (a mis-tap correction)
   un-resolves the ruin - whether it had been resolved automatically *or* by the manual Resolve
-  button, since an enemy standing means the ruin isn't cleared - unless the ruin token itself was
-  since reshuffled and re-drawn (`canUndefeat`), in which case the ruin stays resolved. The manual
+  button, since an enemy standing means the ruin isn't cleared - unless the ruin token is no longer
+  in the RUIN pile's draw or discard (`canUndefeat`), in which case the ruin stays resolved. Known
+  gap (issue #345): `canUndefeat` matches on token id only, so if the same ruin token was re-drawn
+  *and resolved again*, its copy is back in the discard and the old ruin is un-resolved too. The manual
   Resolve stays available for the altar (no enemies) and as an override.
 
   The full base + Lost Legion ruin data below was **re-transcribed against ground truth** during #201
