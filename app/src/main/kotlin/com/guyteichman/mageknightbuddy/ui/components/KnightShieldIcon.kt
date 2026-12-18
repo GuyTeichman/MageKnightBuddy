@@ -25,7 +25,7 @@ import com.guyteichman.mageknightbuddy.domain.Knight
  *
  * Shared by the Dummy Player tab's Knight picker (issue #69) and the Score Calculator's Setup
  * page Knight picker (issue #111) - moved here once the second consumer needed it, following the
- * same extract-on-second-use pattern as [CardColorDot]/[CrystalIcon].
+ * same extract-on-second-use pattern as [CardColorMarker]/[CrystalIcon].
  */
 @Composable
 internal fun KnightShieldIcon(knight: Knight, size: Dp = 24.dp, tint: Color = LocalContentColor.current) {
