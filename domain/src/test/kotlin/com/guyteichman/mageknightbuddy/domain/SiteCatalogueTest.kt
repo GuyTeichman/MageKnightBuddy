@@ -198,6 +198,20 @@ class SiteCatalogueTest {
     }
 
     @Test
+    fun `Maze and Labyrinth pair each path cost with its reward and score 2 Fame`() {
+        // Path cost -> reward, per the Maze card's 2/4/6 reward row (Expansion Rulebook p.5).
+        listOf("maze", "labyrinth").forEach { id ->
+            val reward = bodyOf(id, "Reward")
+            assertTrue(reward.contains("2 Move: two crystals of your choice"), "$id: 2 Move pays two crystals")
+            assertTrue(reward.contains("4 Move: a Spell"), "$id: 4 Move pays a Spell")
+            assertTrue(reward.contains("6 Move: an Artifact"), "$id: 6 Move pays an Artifact")
+            assertTrue(bodyOf(id, "Final Scoring").contains("2 Fame"), "$id is worth 2 Fame at final scoring")
+        }
+        // The Labyrinth's shield goes on the path's numbered spot, the same as the Maze's (QRS p.2).
+        assertTrue(bodyOf("labyrinth", "Reward").contains("corresponding spot on the map"))
+    }
+
+    @Test
     fun `Walls is a Lost Legion terrain feature, not a site you occupy`() {
         val walls = assertNotNull(SiteCatalogue.byId("walls"))
         assertEquals(SiteExpansion.LOST_LEGION, walls.expansion)
@@ -228,6 +242,16 @@ class SiteCatalogueTest {
     }
 
     @Test
+    fun `Necropolis and Graveyard grant a black mana token, not a crystal`() {
+        // QRS p.2 prints "black mana token" for both tiles; black mana can never be a crystal.
+        listOf("necropolis_tile", "graveyard_tile").forEach { id ->
+            val body = bodyOf(id, "Imbued With Magic")
+            assertTrue(body.contains("black mana token"), "$id grants a black mana token")
+            assertTrue(!body.contains("crystal"), "$id must not grant a crystal")
+        }
+    }
+
+    @Test
     fun `Oasis is an Apocalypse Dragon settlement you interact at that grants Move 2 at the start of your turn`() {
         val oasis = assertNotNull(SiteCatalogue.byId("oasis"))
         assertEquals(SiteExpansion.APOCALYPSE_DRAGON, oasis.expansion)
@@ -236,6 +260,11 @@ class SiteCatalogueTest {
         // The Oasis's Magical-Glade-like twist: a start-of-turn Move bonus (physical reminder token
         // reads "Gain +2 Move for starting on the Oasis Site").
         assertTrue(bodyOf("oasis", "Revitalizing").contains("Move 2"), "Oasis grants Move 2 at start of turn")
+        // Prices from the Oasis Site Description card (AD Rulebook p.5 component photo).
+        val interaction = bodyOf("oasis", "Interaction")
+        assertTrue(interaction.contains("1 point of Healing for 3 Influence"), "Oasis healing costs 3 Influence")
+        assertTrue(interaction.contains("2 Influence"), "Oasis buys crystals for 2 Influence each")
+        assertTrue(interaction.contains("4 Influence"), "Oasis sells crystals for 4 Influence each")
     }
 
     @Test
@@ -252,10 +281,33 @@ class SiteCatalogueTest {
         // Per-floor reward tiers (Floor 1 crystals / Floor 2 Spell / Floor 3 Artifact), card p.9.
         val reward = bodyOf("ziggurat", "Reward")
         assertTrue(reward.contains("Spell") && reward.contains("Artifact"), "Ziggurat rewards a Spell and an Artifact")
+        assertTrue(reward.contains("Floor 1: two random mana crystals"), "Ziggurat floor 1 pays two random crystals")
     }
 
     @Test
-    fun `Pyramid mirrors the Ziggurat but fights gray, white, and red enemies`() {
+    fun `Ziggurat and Pyramid count only Wounds added to your hand during combat toward knockout`() {
+        // AD Rulebook p.8: Wounds from traps (taken before the combat) do not count toward knockout.
+        listOf("ziggurat", "pyramid").forEach { id ->
+            assertTrue(
+                bodyOf(id, "Entering").contains("only Wounds added to your hand during combat count toward knockout"),
+                "$id knockout counts only combat Wounds",
+            )
+        }
+    }
+
+    @Test
+    fun `Pyramid rewards add two crystals of your choice on every floor`() {
+        // Pyramid Site Description card (AD Rulebook p.5, confirmed against the physical card):
+        // unlike the Ziggurat's two random crystals, every Pyramid floor pays two chosen crystals.
+        val reward = bodyOf("pyramid", "Reward")
+        assertTrue(reward.contains("Floor 1: two mana crystals of your choice"), "floor 1: two chosen crystals")
+        assertTrue(reward.contains("Floor 2: a Spell and two mana crystals of your choice"), "floor 2: Spell + crystals")
+        assertTrue(reward.contains("Floor 3: an Artifact and two mana crystals of your choice"), "floor 3: Artifact + crystals")
+        assertTrue(!reward.contains("random"), "Pyramid crystals are chosen, not random")
+    }
+
+    @Test
+    fun `Pyramid shares the Ziggurat structure but fights gray, white, and red enemies`() {
         val pyramid = assertNotNull(SiteCatalogue.byId("pyramid"))
         assertEquals(SiteExpansion.APOCALYPSE_DRAGON, pyramid.expansion)
         assertEquals(SiteCategory.ADVENTURE_SITE, pyramid.category)
