@@ -11,10 +11,10 @@ The expansion's full campaign-style scenario: stop the Four Horsemen (which empo
 
 ## Not extracted here
 
-Pages 35–37 describe the full Horseman-revealing schedule (tile-count thresholds per player count) and each Horseman's per-turn movement/site-destruction logic, plus how destroying a site increases the corresponding Dragon head's level. This is needed to *simulate* the Horsemen and Dragon, not to *score* the scenario — same exclusion rationale as `against-the-dragon.md` and `volkares-quest.md`. Extract it separately if/when a Horsemen/Dragon-driving feature is built.
+Pages 35–36 describe the full Horseman-revealing schedule (tile-count thresholds per player count) and each Horseman's per-turn movement/site-destruction logic, plus how destroying a site increases the corresponding Dragon head's level. This is needed to *simulate* the Horsemen and Dragon, not to *score* the scenario — same exclusion rationale as `against-the-dragon.md` and `volkares-quest.md`. Extract it separately if/when a Horsemen/Dragon-driving feature is built.
 
 Key facts relevant to scoring/setup only:
-- At game start, five Apocalypse Dragon large enemy tokens are placed (page 36's Special Rules): one Control head plus four others, so "each head except the Control head" always means exactly 4 heads - a fixed total, same as the Four Horsemen.
+- At game start, five Apocalypse Dragon large enemy tokens are placed (page 34's Special Rules): one Control head plus four others, so "each head except the Control head" always means exactly 4 heads - a fixed total, same as the Four Horsemen.
 - The Control head can never be attacked directly; its level always tracks the highest level among the other four heads, and "once the other four heads are defeated, so is the Control head" (page 10, "The Apocalypse Dragon" section). So defeating the Apocalypse Dragon (the Outcome condition) is equivalent to defeating all 4 non-Control heads - not an independent fact.
 - The Horsemen always take the last turn each Round (before the Dragon exists on the map).
 - The Apocalypse Dragon is placed when the second City tile is revealed (covering the city space and 2 spaces above it); any rampaging enemies on that City tile become Apocalypse-possessed.
@@ -91,4 +91,4 @@ Won iff the Apocalypse Dragon was defeated; Lost otherwise. A score is always co
 
 ## Note: The Council versus the Apocalypse
 
-The rulebook (pages 38–39) also includes a related Competitive-only scenario, "The Council versus the Apocalypse" — a 6-round, faction-alignment variant (Council of the Void vs. Apocalypse vs. independent) layered on top of similar mechanics. Not extracted here: it's Competitive-only (no Solo variant exists, so it's out of this app's scope entirely, not just deferred) and wasn't part of this extraction's requested scope.
+The rulebook (pages 38–39) also includes "The Council versus the Apocalypse" — a separate, standalone Competitive-only scenario (6 rounds; each player allies with the Council of the Void, the Apocalypse, or stays independent). Despite the name it is not a variant of Apocalypse is Here: it uses no Horsemen and no Apocalypse Dragon. It is documented on its own in [`council-versus-the-apocalypse.md`](council-versus-the-apocalypse.md).

@@ -33,7 +33,7 @@ spend**:
 3. **Spend** — using the effect (or cashing it in for Fame/Influence) discards the token. In the app,
    "spend" is a checkbox, reusing the Draw Log's defeated/checked-off flag.
 
-**Not scored.** The app deliberately does not wire any of this into the Score Calculator (this is the
+**Not scored by the app (an app-scope decision, not a game rule).** The app deliberately does not wire any of this into the Score Calculator (this is the
 rescope of the old issue #190): the Fame/Influence discard option is shown as reference text so the
 player can act on it themselves, but the app tracks no Fame or reward state (ADR-0006).
 
