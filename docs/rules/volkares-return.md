@@ -69,7 +69,7 @@ Won iff Volkare was defeated — the same yes/no already needed for the Volkare 
 
 The rulebook is explicit that the real goal is just to defeat Volkare — scoring is a secondary "how well did you do" measure, using the same shape as other cooperative scenarios:
 
-1. Base: take Fame (in solo, just your own Fame).
+1. Base: take the lowest Fame of all players (in solo, just your own Fame) — Expansion Rule Books p.14.
 2. Apply Standard Achievements Scoring — best player in each category, no Titles (in solo, just your own totals, same as Solo Conquest).
 3. +20 points if the city was conquered.
 4. If Volkare was defeated, compute a separate **Volkare combat bonus** and add it to the total from steps 1–3:
