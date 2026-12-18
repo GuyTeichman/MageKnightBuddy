@@ -439,13 +439,19 @@ internal fun VolkareEvent.describe(scenario: Scenario, turnInRound: Int?): Volka
         icon = "⚡",
         title = "Frenzy",
         meta = roundTurnMeta(round, turnInRound),
-        // Frenzy plays as a blue Spell for direction (two moves/attacks) but never rerolls a die
-        // (docs/rules/volkares-return.md's "Frenzy"); the blue dot stands in for the color word.
-        description = listOf(
-            VolkareDescriptionSpan.Words("Deck empty: move 2 as "),
-            VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
-            VolkareDescriptionSpan.Words(" Spell; no reroll."),
-        ),
+        // Frenzy plays as a Spell (two moves; he attacks a Knight whose space he enters, like any
+        // move) but never rerolls a die (docs/rules/volkares-return.md's "Frenzy"). Before City
+        // Revealed the Spell counts as blue for direction; after it, every Spell heads for the city
+        // whatever its color, so the line reads like the other City Revealed lines instead.
+        description = if (cityRevealed) {
+            listOf(VolkareDescriptionSpan.Words("Deck empty: move 2 toward the city; no reroll. $BATTLE_FOR_THE_CITY_REMINDER"))
+        } else {
+            listOf(
+                VolkareDescriptionSpan.Words("Deck empty: move 2 as "),
+                VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
+                VolkareDescriptionSpan.Words(" ${CardColor.BLUE.label} Spell; no reroll."),
+            )
+        },
     )
     is VolkareEvent.RoundEnded -> VolkareLogEntryText(
         icon = "⚑",
@@ -553,7 +559,7 @@ private fun movementClause(color: CardColor, isSpell: Boolean, scenario: Scenari
 private fun advanceTowardCityClause(color: CardColor, isSpell: Boolean): List<VolkareDescriptionSpan> {
     val moves = if (isSpell) 2 else 1
     return sourceDieReroll(color) +
-        VolkareDescriptionSpan.Words("; move $moves toward the city. Next to it: Battle for the City.")
+        VolkareDescriptionSpan.Words("; move $moves toward the city. $BATTLE_FOR_THE_CITY_REMINDER")
 }
 
 /**
@@ -567,18 +573,39 @@ private fun exploringClause(color: CardColor, isSpell: Boolean): List<VolkareDes
 }
 
 /**
- * The Source-die reroll every non-Wound card triggers: one die of the card's [color] (shown as its
- * dot), or the gold die by day if no die of that color is in the Source. A Spell rerolls only one
- * die even though it acts twice, so Action and Spell share this text (Expansion Rule Books p.13 /
- * p.16, docs/rules/volkares-return.md/volkares-quest.md's "Volkare's turn").
+ * The Source-die reroll every non-Wound card triggers, read as "reroll [die] Blue/[die] Gold die":
+ * one die of the card's [color], or the gold die if no die of that color is in the Source (the
+ * rule says gold only by day; owner decision keeps the line short and leaves that to the rules
+ * doc). Uses the *die* marker ([VolkareDescriptionSpan.ManaDot]), not the card marker, since it's a
+ * die being rerolled. A Spell rerolls only one die even though it acts twice, so Action and Spell
+ * share this text (Expansion Rule Books p.13 / p.16, docs/rules/volkares-return.md/
+ * volkares-quest.md's "Volkare's turn").
  */
-private fun sourceDieReroll(color: CardColor): List<VolkareDescriptionSpan> = listOf(
-    VolkareDescriptionSpan.Words("reroll "),
-    VolkareDescriptionSpan.ColorDot(color),
-    VolkareDescriptionSpan.Words(" die, else "),
-    VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
-    VolkareDescriptionSpan.Words(" by day"),
-)
+private fun sourceDieReroll(color: CardColor): List<VolkareDescriptionSpan> {
+    val die = color.manaDie()
+    return listOf(
+        VolkareDescriptionSpan.Words("reroll "),
+        VolkareDescriptionSpan.ManaDot(die),
+        VolkareDescriptionSpan.Words(" ${die.label}/"),
+        VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+        VolkareDescriptionSpan.Words(" ${ManaColor.GOLD.label} die"),
+    )
+}
+
+/** The mana die face matching a card [CardColor] - the four card colors are all basic mana colors. */
+private fun CardColor.manaDie(): ManaColor = when (this) {
+    CardColor.RED -> ManaColor.RED
+    CardColor.GREEN -> ManaColor.GREEN
+    CardColor.BLUE -> ManaColor.BLUE
+    CardColor.WHITE -> ManaColor.WHITE
+}
+
+/**
+ * Appended to every City Revealed move line (card reveals and Frenzy): the app can't see whether he's
+ * already next to the city, so this reminds the player that the move then becomes the Battle for the
+ * City (docs/rules/volkares-return.md's "Race for the City" / "Battle for the City").
+ */
+private const val BATTLE_FOR_THE_CITY_REMINDER = "Next to it: Battle for the City."
 
 /**
  * Volkare's Quest narration for a green/blue/white card: the [sourceDieReroll], then one move (two

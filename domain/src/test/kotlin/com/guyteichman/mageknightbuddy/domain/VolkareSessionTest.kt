@@ -167,9 +167,24 @@ class VolkareSessionTest {
 
         val next = session.playTurn()
 
-        assertEquals(VolkareEvent.Frenzy(round = 1), next.log.last())
+        assertEquals(VolkareEvent.Frenzy(round = 1, cityRevealed = false), next.log.last())
         assertEquals(emptyList(), next.deckOrder)
         assertEquals(false, next.lost)
+    }
+
+    @Test
+    fun `Frenzy records City Revealed as it was at that turn, like a card reveal`() {
+        val session = VolkareSession.start(Scenario.VolkaresReturn, RaceLevel.FAIR, woundCount = 0, deckOrder = emptyList())
+
+        val beforeAndAfter = session.playTurn().toggleCityRevealed().playTurn()
+
+        assertEquals(
+            listOf(VolkareEvent.Frenzy(round = 1, cityRevealed = false), VolkareEvent.Frenzy(round = 1, cityRevealed = true)),
+            beforeAndAfter.log.drop(1), // Drop the initial RoundStarted entry.
+        )
+        assertEquals(true, beforeAndAfter.cityRevealed)
+        assertEquals(emptyList(), beforeAndAfter.deckOrder)
+        assertEquals(false, beforeAndAfter.lost)
     }
 
     @Test
@@ -179,7 +194,7 @@ class VolkareSessionTest {
         val afterMany = session.playTurn().playTurn().playTurn()
 
         assertEquals(
-            listOf(VolkareEvent.Frenzy(round = 1), VolkareEvent.Frenzy(round = 1), VolkareEvent.Frenzy(round = 1)),
+            listOf(VolkareEvent.Frenzy(round = 1, cityRevealed = false), VolkareEvent.Frenzy(round = 1, cityRevealed = false), VolkareEvent.Frenzy(round = 1, cityRevealed = false)),
             afterMany.log.drop(1), // Drop the initial RoundStarted entry.
         )
         assertEquals(emptyList(), afterMany.deckOrder)
