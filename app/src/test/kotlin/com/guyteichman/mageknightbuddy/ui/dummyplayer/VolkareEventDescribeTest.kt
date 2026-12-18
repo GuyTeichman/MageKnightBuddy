@@ -77,7 +77,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Green - "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
                 VolkareDescriptionSpan.Words(" die, else "),
@@ -101,7 +101,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Blue - "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
                 VolkareDescriptionSpan.Words(" die, else "),
@@ -123,7 +123,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words("no move; attack top-Fame adjacent Knight; "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
@@ -146,7 +146,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words("no move; attack top-Fame Knight adjacent, else 2 away, then return; "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
@@ -169,7 +169,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words("no move; attack top-Fame adjacent Knight; "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
@@ -194,7 +194,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words("no move; attack top-Fame Knight adjacent, else 2 away, then return; "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
@@ -217,7 +217,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" White - "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
                 VolkareDescriptionSpan.Words(" die, else "),
@@ -239,7 +239,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Green - "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
                 VolkareDescriptionSpan.Words(" die, else "),
@@ -261,7 +261,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Blue - "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
                 VolkareDescriptionSpan.Words(" die, else "),
@@ -283,7 +283,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
                 VolkareDescriptionSpan.Words(" die, else "),
@@ -305,7 +305,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" White - "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
                 VolkareDescriptionSpan.Words(" die, else "),
@@ -330,7 +330,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Green - "),
                 VolkareDescriptionSpan.Words("reroll "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
                 VolkareDescriptionSpan.Words(" die, else "),
