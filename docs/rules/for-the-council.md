@@ -55,7 +55,7 @@ A Reputation track space carries two numbers: its **position** (spaces counted f
 In this scenario **every Reputation figure is read as the printed modifier**:
 - **"Reputation modifier"** (the quest-point bonus/penalty) - the rulebook says so explicitly. The X space prints no number; it scores −10 instead.
 - **"Reputation of +N or higher"** (the success conditions) - also the printed modifier, **by owner ruling**: solo needs a space printing +2 or more, competitive/co-op a space printing +1 or more. The rulebook wording is ambiguous (elsewhere a bare "Reputation +2" is a position), but the position reading would make the scenario too easy.
-- **"Highest Reputation"** (Greatest Esteem, competitive only, not implemented) - not yet ruled on; it could compare printed modifiers or positions.
+- **"Highest Reputation"** (Greatest Esteem, competitive only, not implemented) - **by owner ruling**, compare the printed modifiers and break ties by track position. Because the modifier never decreases along the track, this is the same as comparing positions: the player furthest along the track wins, and players count as tied (+1 each) only when they share a space. Implementing it would therefore need the full 15-space track, not just the 10 printed values.
 
 The app currently scores only the Solo variant. Its Reputation step asks for the printed value under your token (the 10 distinct values X, −5, −3, −2, −1, 0, +1, +2, +3, +5 - `ReputationTrackSpace` in `domain/`), which is all Solo needs.
 
