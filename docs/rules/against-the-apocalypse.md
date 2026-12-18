@@ -12,6 +12,8 @@ A short scenario centered on possessed enemies and destroyed/restorable sites. N
 
 ## Setup (all variants)
 
+**The scenario card is not reproduced in the rulebook.** The rules below refer to it for the row order (which mana colour starts on which row, which site type each row names, where the Rampaging Enemies row is), each site type's restore requirement, and the restore rewards; none of that is printed in the rulebook text, and the card appears only as an illegible thumbnail in the component list (p.6). That data has to be taken from the physical Against the Apocalypse Scenario card.
+
 Place the Against the Apocalypse scenario card nearby. Roll a mana die and place a neutral Shield token on the card, covering the mana symbol of the color rolled.
 
 ### Special rules

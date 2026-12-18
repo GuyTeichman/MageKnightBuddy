@@ -11,7 +11,7 @@ A scenario where the Apocalypse Dragon actively destroys sites and attacks playe
 
 ## Not extracted here
 
-The full turn-by-turn logic for what the Apocalypse Dragon destroys/attacks each Round (pages 31–32: the "destroy a site" / "attack a player" decision table, targeting rules, and per-player response options when attacked) is needed to *simulate* the Dragon's turns, not to *score* the scenario. Extract it separately if/when a Dragon-driving feature is built — analogous to the Volkare movement logic excluded from `volkares-quest.md`. Likewise, "Combat Versus The Apocalypse Dragon" (referenced, not reproduced) is needed to *fight* it, not to score.
+The full turn-by-turn logic for what the Apocalypse Dragon destroys/attacks each Round (pages 31–33: the "destroy a site" / "attack a player" decision table, targeting rules, per-player response options when attacked, head avoidance by site, and the lair) is needed to *simulate* the Dragon's turns, not to *score* the scenario, so it lives in its own doc: see [`dragon-and-horsemen.md`](dragon-and-horsemen.md) ("Against the Dragon: the Dragon's turn"). Likewise, "Combat Versus The Apocalypse Dragon" (pages 10–11) is needed to *fight* it, not to score — also in [`dragon-and-horsemen.md`](dragon-and-horsemen.md).
 
 Key facts relevant to scoring/setup only:
 - The Apocalypse Dragon component always has five heads (page 10, "The Apocalypse Dragon"): one Control head plus four others, so "each head except the Control head" always means exactly 4 heads - a fixed total.
