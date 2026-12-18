@@ -31,7 +31,7 @@ internal fun DefensiveAbility.describe(): Pair<String, String> = when (this) {
 internal fun OffensiveAbility.describe(): Pair<String, String> = when (this) {
     OffensiveAbility.SWIFT -> "Swift" to "Needs twice as much Block as its Attack value to block."
     OffensiveAbility.BRUTAL -> "Brutal" to "If unblocked, deals twice its Attack value in damage."
-    OffensiveAbility.POISON -> "Poison" to "A wounded figure takes a second Wound (into the discard pile)."
+    OffensiveAbility.POISON -> "Poison" to "A wounded Unit gets two Wounds and must be healed twice; a Hero also puts one Wound into the discard pile for each Wound taken into hand."
     OffensiveAbility.PARALYZE -> "Paralyze" to "A wounded Unit is destroyed; a wounded Hero discards non-Wound cards."
     OffensiveAbility.CUMBERSOME -> "Cumbersome" to "May be reduced by spending Move points during the Block phase."
     OffensiveAbility.ASSASSINATION -> "Assassination" to "Unblocked damage must all be assigned to the Hero, never Units."
