@@ -1,7 +1,11 @@
 {
   "Fame": {
-    "text": "Your Fame total at the end of the game — the base of your score, before any Achievements or scenario bonuses.",
+    "text": "Your Fame total at game end, before Achievements and bonuses. Unused faction tokens go in their own field.",
     "source": "Solo Conquest scoring, rulebook p.19"
+  },
+  "Unused Faction Tokens": {
+    "text": "1 Fame per faction token you still hold at game end.",
+    "source": "Faction Tokens, Shades of Tezla rules p.21; Apocalypse Dragon rulebook p.6"
   },
   "Greatest Knowledge": {
     "text": "2 Fame per Spell in your deck, plus 1 Fame per Advanced Action in your deck.",
@@ -12,8 +16,8 @@
     "source": "Standard Achievements Scoring, rulebook p.15"
   },
   "Greatest Adventurer": {
-    "text": "2 Fame per Shield token you placed on an adventure site (dungeons, tombs, monster dens, ziggurats/pyramids, etc.).",
-    "source": "Standard Achievements Scoring, rulebook p.15"
+    "text": "2 Fame per Shield token you placed on an adventure site, including mazes and labyrinths.",
+    "source": "Standard Achievements Scoring, rulebook p.15; Maze/Labyrinth, Lost Legion rulebook p.5"
   },
   "Greatest Loot": {
     "text": "2 Fame per Artifact (in your deck or on a Unit), plus 1 Fame for every 2 crystals in your Inventory.",
@@ -72,7 +76,7 @@
     "source": "For the Council scoring, Solo, Apocalypse Dragon rulebook p.25"
   },
   "For the Council: Reputation": {
-    "text": "Tap the space your Shield token is actually on. You score (or lose) Quest Points equal to the modifier printed there — or −10 instead on an X space. Reputation +2 or higher (2 spaces past center) determines whether you Won or Lost.",
+    "text": "Tap the number under your Shield token: that many Quest Points, or −10 on X. +2 or higher wins.",
     "source": "For the Council scoring, Solo, Apocalypse Dragon rulebook p.25"
   },
   "Round-Prep Offers": {
@@ -136,7 +140,7 @@
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Puppet Master": {
-    "text": "Krang only: replaces all six Standard Achievements. Score Fame equal to the highest Fame value among Enemy tokens still held from the Puppet Master Skill, plus 2 Fame for each distinct Fame value among those tokens. Having at least 4 distinct Fame values is also required to Win.",
+    "text": "Krang only, on top of Standard Achievements: highest Fame among Puppet Master tokens, +2 per distinct Fame value. 4+ distinct values needed to Win.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "All Basic Actions in Deck": {
@@ -144,7 +148,7 @@
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Advanced Action Colors in Deck": {
-    "text": "Braevalar only: check every color you have at least one Advanced Action card of in your deck. Having all 4 is required to Win.",
+    "text": "Braevalar only: colors of Advanced Actions in your deck (a dual-color card counts as one color). All 4 needed to Win.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Final Space Move Cost": {

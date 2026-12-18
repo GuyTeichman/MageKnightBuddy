@@ -535,6 +535,186 @@ class EnemyPickerSessionTest {
         assertEquals(listOf("brown_x"), defeated.piles.getValue(TokenPileId.BROWN).discardPile)
     }
 
+    // ---- Ruin auto-resolve (issue #342) ----
+    //
+    // Walkthrough p.16 ("Enemies With Treasure"): "Whoever defeats the last enemy removes the ruins
+    // token". These build the state with the session's own draw -> summon(ephemeral = false) ->
+    // setDefeated, never a hand-made log. RUIN pile = [ruin_red_brown, ruin_altar_red] under the
+    // identity shuffle, so the first RUIN draw is the Enemies-With-Treasure ruin. Its children are
+    // drawn from GREEN + BROWN (the session never checks a ruin's printed piles - the caller does).
+
+    /** Draws the EWT ruin (log index 0) and its two enemies: GREEN "orc_a" (index 1), BROWN "brown_x" (index 2). */
+    private fun ruinWithEnemies(drawWithReplacement: Boolean = false, ruins: List<RuinToken> = listOf(ruinEwt, ruinAltar)) =
+        EnemyPickerSession.start(catalogue, drawWithReplacement = drawWithReplacement, shuffle = noShuffle, ruinCatalogue = ruins)
+            .draw(mapOf(TokenPileId.RUIN to 1), batchId = 1L, shuffle = noShuffle)
+            .summon(parentIndex = 0, pileIds = listOf(TokenPileId.GREEN, TokenPileId.BROWN), ephemeral = false, batchId = 2L, shuffle = noShuffle)
+
+    @Test
+    fun `defeating the last enemy of a ruin auto-resolves the ruin into the RUIN discard`() {
+        val session = ruinWithEnemies()
+
+        // One of two enemies down: the ruin stays unresolved, on the board.
+        val oneDown = session.setDefeated(index = 1)
+        assertFalse(oneDown.drawLog[0].defeated)
+        assertEquals(TokenPile(drawPile = listOf("ruin_altar_red"), discardPile = emptyList()), oneDown.piles.getValue(TokenPileId.RUIN))
+
+        // The last one down: the ruin is resolved too, its token discarded like a manual Resolve.
+        val allDown = oneDown.setDefeated(index = 2)
+        assertTrue(allDown.drawLog[0].defeated)
+        assertTrue(allDown.drawLog[1].defeated)
+        assertTrue(allDown.drawLog[2].defeated)
+        assertEquals(TokenPile(drawPile = listOf("ruin_altar_red"), discardPile = listOf("ruin_red_brown")), allDown.piles.getValue(TokenPileId.RUIN))
+        // The children went to their own piles' discards, unaffected by the cascade.
+        assertEquals(TokenPile(drawPile = listOf("orc_a", "orc_b", "orc_c"), discardPile = listOf("orc_a")), allDown.piles.getValue(TokenPileId.GREEN))
+        assertEquals(TokenPile(drawPile = emptyList(), discardPile = listOf("brown_x")), allDown.piles.getValue(TokenPileId.BROWN))
+        assertEquals(0, allDown.onBoardCount(TokenPileId.RUIN))
+    }
+
+    @Test
+    fun `un-defeating a ruin enemy reverts the ruin's auto-resolve`() {
+        val resolved = ruinWithEnemies().setDefeated(index = 1).setDefeated(index = 2)
+
+        val reverted = resolved.setDefeated(index = 2, defeated = false)
+
+        // The ruin is back on the board, unresolved, and out of the RUIN discard.
+        assertFalse(reverted.drawLog[0].defeated)
+        assertEquals(TokenPile(drawPile = listOf("ruin_altar_red"), discardPile = emptyList()), reverted.piles.getValue(TokenPileId.RUIN))
+        // The un-defeated enemy is back on the board; the other stays defeated.
+        assertFalse(reverted.drawLog[2].defeated)
+        assertTrue(reverted.drawLog[1].defeated)
+        assertEquals(TokenPile(drawPile = emptyList(), discardPile = emptyList()), reverted.piles.getValue(TokenPileId.BROWN))
+        assertEquals(TokenPile(drawPile = listOf("orc_a", "orc_b", "orc_c"), discardPile = listOf("orc_a")), reverted.piles.getValue(TokenPileId.GREEN))
+    }
+
+    @Test
+    fun `un-defeating a ruin enemy also un-resolves a manually-resolved ruin`() {
+        // Ruin resolved by hand while one enemy is still standing (e.g. the player gave up tracking).
+        val manual = ruinWithEnemies().setDefeated(index = 1).setDefeated(index = 0)
+        assertTrue(manual.drawLog[0].defeated)
+
+        val reverted = manual.setDefeated(index = 1, defeated = false)
+
+        // An undefeated enemy means the ruin isn't cleared, however it was resolved.
+        assertFalse(reverted.drawLog[0].defeated)
+        assertEquals(TokenPile(drawPile = listOf("ruin_altar_red"), discardPile = emptyList()), reverted.piles.getValue(TokenPileId.RUIN))
+        assertFalse(reverted.drawLog[1].defeated)
+        assertEquals(TokenPile(drawPile = listOf("orc_a", "orc_b", "orc_c"), discardPile = emptyList()), reverted.piles.getValue(TokenPileId.GREEN))
+    }
+
+    @Test
+    fun `a ruin whose token was reshuffled and re-drawn stays resolved when an enemy is un-defeated`() {
+        // A one-ruin RUIN pile: after the ruin resolves, the next RUIN draw replenishes from the
+        // discard and re-draws that same token (log index 3), so the old ruin can't be un-resolved.
+        val redrawn = ruinWithEnemies(ruins = listOf(ruinEwt))
+            .setDefeated(index = 1).setDefeated(index = 2)
+            .draw(mapOf(TokenPileId.RUIN to 1), batchId = 3L, shuffle = noShuffle)
+        assertFalse(redrawn.canUndefeat(0))
+
+        val after = redrawn.setDefeated(index = 2, defeated = false)
+
+        // The enemy still comes back on the board...
+        assertFalse(after.drawLog[2].defeated)
+        assertEquals(TokenPile(drawPile = emptyList(), discardPile = emptyList()), after.piles.getValue(TokenPileId.BROWN))
+        // ...but the ruin stays resolved and the RUIN pile is untouched (its one copy is on the board).
+        assertTrue(after.drawLog[0].defeated)
+        assertEquals(TokenPile(drawPile = emptyList(), discardPile = emptyList()), after.piles.getValue(TokenPileId.RUIN))
+    }
+
+    @Test
+    fun `auto-resolving a ruin keeps the ruin's own note`() {
+        // A note-only edit on the undefeated ruin (no lifecycle transition) gives it a note first.
+        val session = ruinWithEnemies().setDefeated(index = 0, defeated = false, note = "ruin note")
+
+        val resolved = session.setDefeated(index = 1).setDefeated(index = 2, note = "enemy note")
+
+        assertTrue(resolved.drawLog[0].defeated)
+        assertEquals("ruin note", resolved.drawLog[0].note)
+        assertEquals("enemy note", resolved.drawLog[2].note)
+        assertEquals(listOf("ruin_red_brown"), resolved.piles.getValue(TokenPileId.RUIN).discardPile)
+    }
+
+    @Test
+    fun `a note-only edit on an already-defeated ruin enemy never touches the ruin`() {
+        // Manually resolved ruin: a note edit on its defeated enemy leaves the ruin as it was.
+        val manual = ruinWithEnemies().setDefeated(index = 1).setDefeated(index = 0)
+        val edited = manual.setDefeated(index = 1, defeated = true, note = "x")
+        assertEquals(manual.drawLog[0], edited.drawLog[0])
+        assertEquals(manual.piles.getValue(TokenPileId.RUIN), edited.piles.getValue(TokenPileId.RUIN))
+        assertEquals("x", edited.drawLog[1].note)
+
+        // Auto-resolved then manually un-resolved: all enemies are defeated, but a note edit is not
+        // a fresh defeat, so it must not re-resolve the ruin.
+        val unresolved = ruinWithEnemies().setDefeated(index = 1).setDefeated(index = 2).setDefeated(index = 0, defeated = false)
+        assertFalse(unresolved.drawLog[0].defeated)
+        val edited2 = unresolved.setDefeated(index = 2, defeated = true, note = "x")
+        assertFalse(edited2.drawLog[0].defeated)
+        assertEquals(TokenPile(drawPile = listOf("ruin_altar_red"), discardPile = emptyList()), edited2.piles.getValue(TokenPileId.RUIN))
+    }
+
+    @Test
+    fun `a refused ruin enemy un-defeat never touches the ruin`() {
+        // BROWN holds one copy: after the ruin resolves, a fresh BROWN draw replenishes and re-draws
+        // brown_x (log index 3), so the ruin enemy at index 2 can't come back.
+        val redrawn = ruinWithEnemies().setDefeated(index = 1).setDefeated(index = 2)
+            .draw(mapOf(TokenPileId.BROWN to 1), batchId = 3L, shuffle = noShuffle)
+        assertFalse(redrawn.canUndefeat(2))
+
+        val after = redrawn.setDefeated(index = 2, defeated = false)
+
+        // Refused: the enemy stays defeated, and so does the ruin, its RUIN discard untouched.
+        assertTrue(after.drawLog[2].defeated)
+        assertTrue(after.drawLog[0].defeated)
+        assertEquals(TokenPile(drawPile = listOf("ruin_altar_red"), discardPile = listOf("ruin_red_brown")), after.piles.getValue(TokenPileId.RUIN))
+        assertEquals(TokenPile(drawPile = emptyList(), discardPile = emptyList()), after.piles.getValue(TokenPileId.BROWN))
+    }
+
+    @Test
+    fun `only the ruin's current enemy batch counts towards auto-resolve`() {
+        // A stale batch (index 1, GREEN) superseded by a re-draw (index 2, BROWN).
+        val session = EnemyPickerSession.start(catalogue, shuffle = noShuffle, ruinCatalogue = listOf(ruinEwt, ruinAltar))
+            .draw(mapOf(TokenPileId.RUIN to 1), batchId = 1L, shuffle = noShuffle)
+            .summon(parentIndex = 0, pileIds = listOf(TokenPileId.GREEN), ephemeral = false, batchId = 2L, shuffle = noShuffle)
+            .summon(parentIndex = 0, pileIds = listOf(TokenPileId.BROWN), ephemeral = false, batchId = 3L, shuffle = noShuffle)
+
+        // Defeating the stale child doesn't resolve the ruin...
+        val staleDown = session.setDefeated(index = 1)
+        assertFalse(staleDown.drawLog[0].defeated)
+        assertEquals(emptyList(), staleDown.piles.getValue(TokenPileId.RUIN).discardPile)
+
+        // ...defeating the current batch's only child does.
+        val currentDown = staleDown.setDefeated(index = 2)
+        assertTrue(currentDown.drawLog[0].defeated)
+        assertEquals(listOf("ruin_red_brown"), currentDown.piles.getValue(TokenPileId.RUIN).discardPile)
+    }
+
+    @Test
+    fun `defeating every non-ephemeral child of a non-ruin parent leaves the parent alone`() {
+        val session = EnemyPickerSession.start(catalogue, shuffle = noShuffle)
+            .draw(mapOf(TokenPileId.GREEN to 1), batchId = 1L, shuffle = noShuffle) // GREEN parent at index 0
+            .summon(parentIndex = 0, pileIds = listOf(TokenPileId.BROWN), ephemeral = false, batchId = 2L, shuffle = noShuffle)
+
+        val after = session.setDefeated(index = 1)
+
+        // Auto-resolve is a ruin rule only: an enemy parent is never defeated by its children.
+        assertFalse(after.drawLog[0].defeated)
+        assertEquals(TokenPile(drawPile = listOf("orc_a", "orc_b", "orc_c"), discardPile = emptyList()), after.piles.getValue(TokenPileId.GREEN))
+    }
+
+    @Test
+    fun `with replacement a ruin auto-resolves and reverts by flag only, leaving every pile untouched`() {
+        val session = ruinWithEnemies(drawWithReplacement = true)
+        val pilesBefore = session.piles
+
+        val resolved = session.setDefeated(index = 1).setDefeated(index = 2)
+        assertTrue(resolved.drawLog[0].defeated)
+        assertEquals(pilesBefore, resolved.piles)
+
+        val reverted = resolved.setDefeated(index = 1, defeated = false)
+        assertFalse(reverted.drawLog[0].defeated)
+        assertFalse(reverted.drawLog[1].defeated)
+        assertEquals(pilesBefore, reverted.piles)
+    }
+
     @Test
     fun `a restored pile with an already-empty draw pile still replenishes on the next draw`() {
         // Simulates a pile whose draw pile is empty but whose discard still holds defeated tokens

@@ -530,3 +530,142 @@ revision (see above). For the three Apocalypse Dragon sites, the Pyramid rewards
 the physical card, and so are the Oasis prices; still open is most of the trap table
 (white / green / black values, and whether the Pyramid's traps match the Ziggurat's) — all detailed in
 the Apocalypse Dragon section above and worth checking against the physical Site Description cards.
+
+---
+
+## Additional rulings (Walkthrough)
+
+Rulings for the **base-game** sites that the Ultimate Edition **Walkthrough**
+(`Mage-Knight-Board-Game-Ultimate-Edition-Walkthrough.pdf`, chapters VII "Revealing New Tiles" and
+VIII "Night Rules") spells out but the Site Description cards / QRS entries above leave out. They
+add detail; none of them contradicts a card above. General rules these lean on (end-of-turn order,
+safe spaces, rewards, Night mana) are in `round-and-turn-structure.md` and `reference-tables.md`;
+city rules are in `cities.md`.
+
+### Village (Walkthrough p.9)
+- Plundering is **not an action**. You do it **after your turn has ended**, during another
+  player's turn: announce it, take Reputation -1, draw two cards, and plan your next turn with them.
+- The village is unaffected: you can still recruit and buy Healing there, and if you stay you may
+  plunder it again after your next turn (losing Reputation each time).
+- You may also plunder the village you're on **before your first turn of a Round**.
+- Recruiting a Unit does **not** refill the Unit offer; it is refilled only at the start of the next
+  Round.
+
+### Crystal Mines (Walkthrough p.13)
+- The crystal arrives **after you announce the end of your turn**, so you can't use it that turn.
+- Staying on the mine for consecutive turns gives a crystal each turn, up to the limit of 3 crystals
+  of one colour.
+- If you **announce the End of the Round** you don't play a turn, so you get nothing from the mine
+  (and likewise no Wound removal on a Magical Glade).
+
+### Magical Glade (Walkthrough p.12)
+- Healing Essence is **not regular Healing**: it can't heal Units, but unlike regular Healing it
+  can take the Wound from your **discard pile**.
+- The Imbued With Magic mana token must be used **before the end of that turn** or it disappears.
+- A Resting (or exhausted) Hero still gets the end-of-turn benefit of the space they're on
+  (Walkthrough p.12, "Resting" / "Exhaustion").
+
+### Keep (Walkthrough pp.13-14)
+- A garrison revealed by a Hero moving adjacent **during the Day** stays **face up, even at
+  Night**. A garrison not revealed before Night falls stays **face down all Night** unless someone
+  assaults the keep.
+- Unlike rampaging enemies, the garrison **doesn't restrict movement** on adjacent spaces and
+  **can't be attacked from an adjacent space** - you must move onto the keep (an assault).
+- Entering the keep **ends your movement** immediately - you can't pass through an unconquered keep.
+- A **failed** assault: return to the space you moved in from. You may try again next turn (another
+  Reputation -1).
+- The garrison is fortified as if it had the Fortified icon: Ranged Attacks can't target it in the
+  Ranged and Siege phase (Siege only, or wait for the Attack phase). A garrison token that **also**
+  has the Fortified ability is fortified twice - not even Siege Attacks work in that phase.
+- Rampaging enemies provoked by the assaulting move **join the fight**; they are **not** fortified,
+  and you don't need to defeat them to conquer the keep. (Recommended: deal with them first, or
+  approach without provoking them.)
+- You **can't recruit** at a keep on the turn you conquer it - the assault was your action.
+- Hand-limit example: owning three keeps and ending your turn on or next to any one of them gives
+  +3.
+- **Another player's keep:** if the owner is **in** it, assaulting it is a Player vs. Player attack.
+  If not, draw a random grey garrison; on success you get **half Fame (rounded up)** and replace
+  their Shield with yours; on failure **discard** the drawn token (a new random one defends next
+  time) and return to the space you attacked from. Every such attempt costs Reputation -1, owner
+  present or not.
+
+### Mage Tower (Walkthrough p.14)
+- Works like a neutral keep with a **violet** garrison: revealed when someone is adjacent by Day,
+  hidden at Night unless assaulted; fortified defenders; Reputation -1 per assault. (Example from the
+  book: a tower on desert costs Move 5 to assault by Day.)
+- Your Shield on a conquered tower only records that **you broke its garrison** - it doesn't make
+  the tower yours. **Any** player may interact there afterwards.
+- The conquest reward Spell is **chosen at the end of your turn** from the 3-card Spell offer, goes
+  **on top of your Deed deck**, and the offer is refilled (remaining cards shift down, the new card
+  enters at the **top**). Rewards are claimed **before** you draw, so you'll likely draw the Spell
+  at once.
+- Buying a Spell needs 7 Influence **and** a mana of the Spell's colour - remember only one Source
+  die per turn.
+
+### Monastery (Walkthrough p.15)
+- The Advanced Action drawn when a monastery is revealed goes to the **Unit offer**, not the Advanced
+  Action offer; it can be learned at **any** monastery. Several can be bought in one turn if several
+  are available.
+- Advanced Actions in the Unit offer aren't refilled mid-Round. At the End of the Round unbought ones
+  go to the **bottom** of the Advanced Action deck, and one new card is added per monastery on the
+  map that **hasn't been burned**.
+- Burning is your **action** - not possible after interacting there (or after any other action).
+  Your Units can neither be activated nor be assigned damage in that fight.
+- Win: an **Artifact** at the end of your turn, Shield on the space, and the monastery becomes an
+  empty space. The Advanced Action it already put in the Unit offer **stays** (learnable elsewhere),
+  but it adds **no** new card at the next Round. Lose: nothing happens beyond the Reputation loss
+  (and any Wounds).
+- Gaining an Artifact: draw **two**, keep one on top of your Deed deck, put the other on the
+  **bottom** of the Artifact deck. Gaining several in one turn: draw that many **plus one**, keep
+  the ones you gain in any order, return one to the bottom.
+
+### Monster Den (Walkthrough p.15)
+- An adventure site can be **ignored** entirely - you may move through or stop on it, even with an
+  undefeated enemy token there, as long as you don't announce you're entering.
+- Entering is your action for the turn (not possible after another action, e.g. fighting a
+  rampaging enemy).
+- The two reward crystals are claimed at the end of your turn, rolled on a **spare** mana die (not
+  one from the Source). **Gold** lets you choose the colour **even at Night**; **black** gives Fame +1
+  instead of that crystal.
+- If you lose, you **stay on the space**; the undefeated token goes back on the space face up (or
+  face down if you prefer, but then anyone may look at it at any time).
+- Entering an adventure site never changes Reputation.
+
+### Dungeon (Walkthrough p.15)
+- Your Units **won't go in** - no Unit abilities, no assigning damage to Units.
+- **Night rules** apply even by Day: no gold mana; black mana is usable (e.g. for Spells' strong
+  effects).
+- On a failed fight, **discard** the enemy token; the next visitor draws a new one.
+- A conquered dungeon can be entered again by the same or another player: a new random brown enemy,
+  same conditions, Fame only - no Shield, no reward.
+
+### Ancient Ruins (Walkthrough p.16, p.18)
+- A face-down (Night) ruins token is revealed at the start of the next Day **or when someone moves
+  onto the space** - and that player can still decide whether to enter after seeing it.
+- **Altar:** paying the 3 mana gives the 7 Fame **immediately**; discard the ruins token and mark the
+  space with your Shield. If you can't or won't pay, nothing happens.
+- **Enemies:** if you don't defeat both, the undefeated ones stay (you may leave them face up, but
+  keep the ruins token visible so they aren't mistaken for rampaging enemies or garrisons).
+  **Defeated enemies are not replaced.** Whoever defeats the **last** enemy removes the ruins token,
+  marks the space with their Shield and claims the reward at the end of their turn.
+- **Orcs and Draconum met in ruins give no Reputation** when defeated.
+- Rewards: **Artifact** (as at a monastery: draw 2, keep 1); **Spell** (from the Spell offer, as at
+  a mage tower); **Advanced Action** (from the **Advanced Action offer**, not the monastery cards in
+  the Unit offer; refill the offer); **four crystals** (one of each basic colour); **Unit** (any one
+  Unit from the offer, free, regardless of where it can normally be recruited; you still need a free
+  Command token or must disband a Unit - and you may resolve a Level up gained this turn first to
+  get the Command token).
+- Red and white enemy tokens can turn up in ruins, including Cold Fire attackers (only Cold Fire
+  Blocks are efficient against Cold Fire; only Units with **both** Fire and Ice resistance resist
+  it).
+
+### Core tile sites (Walkthrough p.16)
+- **Spawning Grounds** play like a Monster Den, **Tomb** like a Dungeon, and **Draconum** like
+  Marauding Orcs - with stronger enemies and bigger rewards. Each similar pair is printed on the two
+  sides of one Site Description card.
+
+### Night visibility (Walkthrough p.18)
+- Ruins tokens are placed face down at Night (see above).
+- Keep and mage tower garrisons not already revealed stay hidden until assaulted.
+- **Cities** are revealed whenever a Hero is adjacent, Day **or Night** (`cities.md`).
+- Rampaging enemies are always visible.
