@@ -38,8 +38,10 @@ both state "Apocalypse Dragon is NOT in this mod." That is wrong — the mod con
 Tokens" bag (+ discards) and both faction reward-token sets ("Apocalypse Cult" / "Council of the
 Void", which the memory note mislabels as homebrew). AD content extracts by the established method.
 
-**Pending author verification against the physical components**, same caveat as the base/Lost
-Legion/Shades piles.
+**Confirmed against the rulebook:** the Quick Reference page (p.48) prints all 12 possessed tokens
+with their copy counts, and every row of the table below matches it (types and counts; checked for
+issue #362 against the rendered page). Only the token *faces in hand* remain unchecked against the
+physical components, the same caveat as the base/Lost Legion/Shades piles.
 
 ## What a possessed enemy is
 
@@ -109,6 +111,25 @@ window), not logic the app computes:
 - Only Psychic Block (or Influence spent as Psychic Block) blocks it efficiently; all other Block is
   halved. Damage from an unblocked Psychic Attack is assigned using a Unit's *level* (not its Armor)
   as Armor, or the Hero's Armor for the Hero.
+- Influence spent as Psychic Block may, **unlike Block**, be split: Influence points from the same
+  source may be spent to block **different** Psychic Attacks (p.8, p.48).
+- Psychic Block can **only** block a Psychic Attack — never a physical, Ice, Fire or Cold Fire
+  attack (p.8, p.48).
+
+FAQ rulings (p.47):
+
+- **Psychic damage reductions:** Krang's Battle Hardened Skill and the Shades of Tezla Elemental
+  Resistance Skill each let you ignore 1 point of damage from a Psychic Attack.
+- **Unit resistance:** a Unit can be resistant to Psychic Attack damage (e.g. via the Lost Legion
+  spell Veil of Mist). Handle the resistance normally, still using the Unit's level as its Armor.
+
+## Other possessed-enemy rulings (p.47 FAQ)
+
+- **Elusive (Lost Legion):** an enemy with Elusive has **both** of its Armor values changed by the
+  possessed token's Armor modifier (by the same amount), so any summed Armor shown for such an
+  enemy must apply the delta to both values.
+- **Krang's Puppet Master:** you keep **only the circular enemy token**; the possession ends when
+  the enemy is defeated, so the possessed token is not kept.
 
 ## Faction-token reward (reference only)
 
@@ -169,6 +190,6 @@ it is universal.)
 
 Faction-token inventory/Spend/scoring (separate work; rulebook p.6), the AD scenarios that *use*
 possessed enemies (all deferred — see `docs/rules/against-the-apocalypse.md`,
-`against-the-dragon.md`, `apocalypse-is-here.md`), Coral the new Hero, Quest cards, and the new map
-features (Oasis/Ziggurat/Pyramid). Only the possessed-enemy token mechanics needed by the Enemy
+`against-the-dragon.md`, `apocalypse-is-here.md`), Coral the new Hero (`apocalypse-dragon-misc.md`),
+Quest cards (`quests.md`), and the new map features (Oasis/Ziggurat/Pyramid, `sites.md`). Only the possessed-enemy token mechanics needed by the Enemy
 Picker are captured above.
