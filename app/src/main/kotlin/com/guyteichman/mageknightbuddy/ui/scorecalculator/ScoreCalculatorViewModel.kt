@@ -35,6 +35,8 @@ import com.guyteichman.mageknightbuddy.domain.Scenario
 import com.guyteichman.mageknightbuddy.domain.ScoringInput
 import com.guyteichman.mageknightbuddy.domain.ScoringSession
 import com.guyteichman.mageknightbuddy.domain.SoloConquestChallengeScoringInput
+import com.guyteichman.mageknightbuddy.domain.SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE
+import com.guyteichman.mageknightbuddy.domain.SoloBlitzScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.StandardAchievements
 import com.guyteichman.mageknightbuddy.domain.UnitTally
@@ -293,6 +295,20 @@ class ScoreCalculatorViewModel(
                 standardAchievements = standardAchievements,
                 citiesConquered = listOf(city1Conquered, city2Conquered).count { it },
                 roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
+                endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
+            )
+            // Solo Blitz has one city, so only city1Conquered is read - a stale city2Conquered tick
+            // left over from a Solo Conquest entry is ignored rather than counted. Rounds early is
+            // clamped (coerceIn) to the 0-3 its 4-Round limit allows, for the same stale-value
+            // reason: the wizard's Solo Blitz page shows the same clamped value in its pill picker,
+            // and SoloBlitzScoringInput would reject anything outside that range.
+            Scenario.SoloBlitz -> SoloBlitzScoringInput(
+                fame = fame.toIntOrZero(),
+                standardAchievements = standardAchievements,
+                citiesConquered = if (city1Conquered) 1 else 0,
+                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero().coerceIn(SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
                 questPoints = questPoints.toIntOrZero(),

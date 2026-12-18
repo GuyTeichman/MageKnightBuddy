@@ -103,6 +103,16 @@ sealed interface Scenario {
         override val displayName = "Volkare's Return"
     }
 
+    // Solo-only, shorter face of the Conquest family (docs/rules/solo-blitz.md, Apocalypse Dragon
+    // rulebook p.24): 1 city, 4 Rounds. ADR-0008 kept it out of SoloConquest's "whole Conquest
+    // family" reuse and deferred it to this separate entry, because it scores differently (1 city,
+    // a different Round limit). Its displayName keeps "Solo" - there's no non-solo Solo Blitz face
+    // for the name to cover, and "Blitz" alone would be confused with the competitive Blitz Conquest.
+    data object SoloBlitz : Scenario {
+        override val id = "solo_blitz"
+        override val displayName = "Solo Blitz"
+    }
+
     companion object {
         // All known scenarios with a working scoring engine (see the matching *Scoring object
         // in this package for each one's rules).
@@ -122,6 +132,7 @@ sealed interface Scenario {
             SoloConquestChallenge,
             VolkaresQuest,
             VolkaresReturn,
+            SoloBlitz,
         )
 
         /** Looks up a [Scenario] by its stored [id] (e.g. when reading back from persistence). */

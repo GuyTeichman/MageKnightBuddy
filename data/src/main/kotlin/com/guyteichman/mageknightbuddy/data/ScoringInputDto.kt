@@ -51,6 +51,22 @@ sealed interface ScoringInputDto {
         val questPoints: Int,
     ) : ScoringInputDto
 
+    // Solo Blitz (issue #382): the same fields as SoloConquest above, but its own type tag, so a
+    // stored session decodes back to SoloBlitzScoringInput (scored against 1 city, not 2). Purely
+    // additive: records written before this variant existed never carry this tag, so they decode
+    // exactly as before - no Room migration or backup formatVersion bump is needed.
+    @Serializable
+    @SerialName("solo_blitz")
+    data class SoloBlitz(
+        val fame: Int,
+        val standardAchievements: StandardAchievementsDto,
+        val citiesConquered: Int,
+        val roundsFinishedEarly: Int,
+        val cardsRemainingInDummyDeck: Int,
+        val endOfRoundAnnounced: Boolean,
+        val questPoints: Int,
+    ) : ScoringInputDto
+
     @Serializable
     @SerialName("first_reconnaissance")
     data class FirstReconnaissance(

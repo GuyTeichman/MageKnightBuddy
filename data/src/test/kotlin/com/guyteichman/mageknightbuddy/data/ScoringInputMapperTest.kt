@@ -16,6 +16,7 @@ import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.RealmOfTheDeadScoringInput
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.ScoringInput
+import com.guyteichman.mageknightbuddy.domain.SoloBlitzScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestChallengeScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.StandardAchievements
@@ -62,6 +63,57 @@ class ScoringInputMapperTest {
             endOfRoundAnnounced = false,
             questPoints = 9,
         )
+
+        assertRoundTrips(input)
+    }
+
+    @Test
+    fun `SoloBlitzScoringInput maps to its own solo_blitz DTO variant and round-trips through JSON`() {
+        val input = SoloBlitzScoringInput(
+            fame = 41,
+            standardAchievements = achievements,
+            citiesConquered = 1,
+            roundsFinishedEarly = 2,
+            cardsRemainingInDummyDeck = 5,
+            endOfRoundAnnounced = false,
+            questPoints = 3,
+        )
+
+        // Independently derived expected values (not read off the mapper's output): Solo Blitz must
+        // land in its *own* DTO variant, tagged "solo_blitz" - if it reused Solo Conquest's
+        // "solo_conquest" tag, it would come back as a SoloConquestScoringInput and be scored
+        // against 2 cities.
+        val dto = input.toDto()
+        assertEquals(
+            ScoringInputDto.SoloBlitz(
+                fame = 41,
+                standardAchievements = achievements.let {
+                    StandardAchievementsDto(
+                        spellsInDeck = 3,
+                        advancedActionsInDeck = 2,
+                        units = listOf(
+                            UnitTallyDto(level = 1, healthyCount = 1, woundedCount = 2),
+                            UnitTallyDto(level = 2, healthyCount = 3, woundedCount = 0),
+                            UnitTallyDto(level = 3, healthyCount = 0, woundedCount = 1),
+                            UnitTallyDto(level = 4, healthyCount = 2, woundedCount = 2),
+                        ),
+                        shieldsOnAdventureSites = 5,
+                        artifacts = 4,
+                        crystalsInInventory = 7,
+                        shieldsOnConquerSites = 6,
+                        woundsInDeck = 3,
+                    )
+                },
+                citiesConquered = 1,
+                roundsFinishedEarly = 2,
+                cardsRemainingInDummyDeck = 5,
+                endOfRoundAnnounced = false,
+                questPoints = 3,
+            ),
+            dto,
+        )
+        val json = Json.encodeToString<ScoringInputDto>(dto)
+        assertEquals(true, json.startsWith("""{"type":"solo_blitz","fame":41,"""), json)
 
         assertRoundTrips(input)
     }

@@ -23,6 +23,7 @@ import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.RealmOfTheDeadScoringInput
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.Scenario
+import com.guyteichman.mageknightbuddy.domain.SoloBlitzScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestChallengeScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.VolkaresQuestScoringInput
@@ -95,6 +96,53 @@ class ScoreCalculatorViewModelTest {
         viewModel.save()
 
         assertEquals(null, fakeDao.inserted.single().toDomain().playerName)
+    }
+
+    @Test
+    fun `save builds a SoloBlitzScoringInput from the single-city checkbox when Solo Blitz is selected`() = runTest {
+        val fakeDao = FakeScoringSessionDao()
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(fakeDao), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+
+        viewModel.scenarioId = Scenario.SoloBlitz.id
+        viewModel.fame = "30"
+        viewModel.spellsInDeck = "1"
+        viewModel.questPoints = "2"
+        viewModel.city1Conquered = true
+        viewModel.roundsFinishedEarly = "2"
+        viewModel.cardsRemainingInDummyDeck = "4"
+        viewModel.endOfRoundAnnounced = true
+
+        viewModel.save()
+
+        val saved = fakeDao.inserted.single().toDomain()
+        assertEquals(Scenario.SoloBlitz, saved.scenario)
+        // docs/rules/solo-blitz.md: 30 Fame + Greatest Knowledge (2*1) + 2 quest points + 10 (city)
+        // + 15 (all cities - Solo Blitz has just the one) + 2*30 Rounds early + 4 Dummy cards
+        // + 0 (End of the Round announced) = 123
+        assertEquals(123, saved.score)
+        assertEquals(Outcome.WON, saved.outcome)
+        val input = assertIs<SoloBlitzScoringInput>(saved.input)
+        assertEquals(1, input.citiesConquered)
+        assertEquals(2, input.roundsFinishedEarly)
+        assertEquals(2, input.questPoints)
+    }
+
+    @Test
+    fun `Solo Blitz ignores a stale second-city tick and clamps stale Rounds-early to its 4-Round limit`() = runTest {
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+
+        // Values left over from a Solo Conquest entry before switching scenario: Solo Conquest's
+        // second city and 5 Rounds early (possible with its 6-Round limit) can't exist in Solo
+        // Blitz, and SoloBlitzScoringInput rejects them - so the wizard must not pass them through.
+        viewModel.city1Conquered = false
+        viewModel.city2Conquered = true
+        viewModel.roundsFinishedEarly = "5"
+        viewModel.scenarioId = Scenario.SoloBlitz.id
+
+        val input = assertIs<SoloBlitzScoringInput>(viewModel.input)
+        assertEquals(0, input.citiesConquered)
+        assertEquals(3, input.roundsFinishedEarly)
+        assertEquals(Outcome.LOST, viewModel.outcome)
     }
 
     @Test
