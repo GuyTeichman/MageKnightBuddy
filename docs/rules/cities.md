@@ -52,7 +52,7 @@ A city assault works like assaulting any fortified site (keep, mage tower) - Rul
   | **Red** | Defenders with a **physical** Attack gain **Brutal** |
   | **Green** | Defenders with a **physical** Attack gain **Poison** |
 
-  The bonus is for the city's own defenders; the text does not extend it to rampaging enemies that join the fight (they are described as joining "the defenders" but explicitly not getting fortification - the book is silent on whether they get the colour bonus; the defender wording suggests **no**).
+  The bonus is for the city's own defenders only: it does **not** apply to enemies outside the city, such as rampaging enemies that join the assault (**owner ruling**; the book describes them as joining "the defenders" but is silent on the colour bonus, and explicitly denies them fortification).
 
 ### Shields on the City card (Rule Book p.10, "Combat Outcomes" 1a)
 
