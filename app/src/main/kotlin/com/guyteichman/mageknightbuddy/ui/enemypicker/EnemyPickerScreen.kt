@@ -1046,7 +1046,7 @@ private fun DrawLogRow(
     // A reward token's "defeated" flag means "spent", so its toggle reads differently.
     val doneDesc = when {
         reward != null -> if (entry.defeated) "Spent" else "Mark spent"
-        entry.discarded -> "Discarded, not defeated"
+        entry.discarded -> "Discarded"
         else -> if (entry.defeated) "Defeated" else "Mark defeated"
     }
     Card(modifier = Modifier.fillMaxWidth()) {
@@ -1075,8 +1075,8 @@ private fun DrawLogRow(
                 Text(
                     text = entry.pile.displayName() +
                         (if (possessed != null) " · Possessed" else "") +
-                        // Spelled out so a discarded row can't be mistaken for a defeated one (#379).
-                        (if (entry.discarded) " · Discarded, not defeated" else "") +
+                        // Labelled so a discarded row can't be mistaken for a defeated one (#379).
+                        (if (entry.discarded) " · Discarded" else "") +
                         (if (entry.note.isNotBlank()) " · ${entry.note}" else ""),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
