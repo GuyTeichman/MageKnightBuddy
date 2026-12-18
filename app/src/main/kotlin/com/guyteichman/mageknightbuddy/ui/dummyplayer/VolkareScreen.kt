@@ -523,10 +523,12 @@ private fun movementClause(color: CardColor, isSpell: Boolean, scenario: Scenari
         return advanceTowardCityClause(isSpell)
     }
     if (color == CardColor.RED) {
-        val text = if (scenario == Scenario.VolkaresReturn && isSpell) {
-            // Only Volkare's Return's red Spell gets the "two spaces away, then returns" nuance -
-            // Volkare's Quest treats red Action/Spell identically (docs/rules/volkares-quest.md).
-            "Volkare doesn't move - he attacks the highest-Fame Mage Knight within two spaces, then returns."
+        val text = if (isSpell) {
+            // A red Spell widens the search to two spaces only when no one is adjacent, and he steps
+            // back to his own space after the fight - identical in both scenarios (Expansion Rule
+            // Books p.13 for Return, p.16 for Quest; docs/rules/volkares-return.md/volkares-quest.md).
+            "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight; if no one is adjacent, " +
+                "the highest-Fame one two spaces away, then returns to his space."
         } else {
             "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight."
         }
@@ -553,11 +555,20 @@ private fun exploringClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
     return listOf(VolkareDescriptionSpan.Words(text))
 }
 
+/**
+ * Volkare's Quest narration for a green/blue/white card. He follows the direction printed on the
+ * scenario card - not "toward the portal" - and only steps closer to the portal when that direction
+ * would lead off the map, or onto it when he's already next to it (docs/rules/volkares-quest.md's
+ * "Volkare's turn", Expansion Rule Books p.16). A Spell is two such moves, each judged separately.
+ */
 private fun questClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
     val text = if (isSpell) {
-        "Volkare moves twice toward the portal (one Source die reroll) - enters the portal instead if already adjacent."
+        "Volkare moves twice in this direction (one Source die reroll), each move resolved on its own: a move " +
+            "that would lead off the map goes one space closer to the portal instead, and if he's next to the " +
+            "portal he moves onto it."
     } else {
-        "Volkare moves one space toward the portal in this direction (or closer, if that leaves the map) - enters the portal instead if already adjacent."
+        "Volkare moves one space in this direction (one space closer to the portal instead, if that would " +
+            "lead off the map) - if he's next to the portal, he moves onto it instead."
     }
     return listOf(VolkareDescriptionSpan.Words(text))
 }

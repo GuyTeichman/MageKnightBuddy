@@ -57,10 +57,22 @@ Same as Volkare's Return — see `volkares-return.md`'s "Tactic selection".
 - Reveal the top card of Volkare's deck; it determines his action this turn.
 - **Wound card**: Volkare makes camp — he does not move. Roll Volkare's mana die. If a Unit-offer slot marked with the rolled color still holds a Unit, remove it from the game (it's scared off; **unlike Volkare's Return, no army token is added**). That slot stays empty until the next Round.
 - **Non-Wound card (Action or Spell), any color**: reroll a matching-color Source die (or the gold die by day, if none of that color exists) — same rule as Volkare's Return.
-- **Green, blue, or white Action card**: move Volkare one space in that color's direction, printed on the Volkare's Quest scenario card, always choosing whichever of up to two equally-valid directions gets him closer to the portal. Distance is measured directly, even through unrevealed tiles — in this scenario Volkare walks over unexplored tiles without exploring them (unlike Volkare's Return). If his move would lead off the map shape, he instead moves one space closer to the portal.
-  - **Exception**: once Volkare is adjacent to the portal space, he always moves onto it on any non-Wound reveal, regardless of card color. If he's already on the portal space, revealing a green/blue/white card means he enters it and wins (see Scenario end).
-- **Green, blue, or white Spell card**: same as two consecutive Action cards of that color (double move, only one die rerolled) — the two moves can end up in different directions if the first one reveals the portal or would lead off the map.
-- **Red Action or Spell card**: Volkare does not move. He attacks the highest-Fame adjacent Mage Knight instead (ties broken by earlier Round Order) — same targeting rule as Volkare's Return. **Unlike Volkare's Return, there is no later phase where red cards start moving him** — this rule holds for the entire scenario.
+- **Green, blue, or white Action card**: move Volkare one space in the direction shown for that color on the Volkare's Quest scenario card (the card is attached to the map at setup so its picture matches the map's orientation — p.15; the exact arrow per color is **Unverified - check the physical component**, the card thumbnail on p.16 is too small to read). He does not pick between directions or steer toward the portal — he just follows the printed direction. While moving:
+  - He ignores terrain and anything else on the map.
+  - He walks over unexplored (face-down) tiles without exploring them.
+  - He always moves. If the printed direction would lead off the map shape, he moves one space closer to the portal instead.
+  - **Exception — next to the portal**: if Volkare is next to the portal space, a green, blue or white Action card moves him onto the portal space, whichever of those three colors it is. If he is already on the portal space, revealing a green, blue or white card means he wins and the players lose (see Scenario end). (Red cards never move him — see below — so a red reveal next to the portal does not take him onto it.)
+  - If a Hero figure is on the space Volkare moves to, Volkare attacks that Hero. Unless Volkare is completely defeated, he stays on his new space and the Hero must withdraw — see "A player attacked by Volkare".
+- **Green, blue, or white Spell card**: as if two Action cards of that color were revealed one after the other (a double move, but only one Source die is rerolled). Each of the two moves follows the Action-card rules above on its own, so:
+  - The two moves can go in different directions — if the first move leads next to the portal (the second then goes onto it), or if either move would lead off the map (that move goes one space closer to the portal instead).
+  - If Volkare starts next to the portal, a Spell wins it for him: the first move takes him onto the portal and the second move wins.
+  - A double move can cause combat with two Heroes, if both are in his way.
+  - **Exception**: if the first move causes combat and Volkare then moves on, the attacked Hero does not withdraw.
+- **Red Action card**: Volkare does not move. He looks for a Mage Knight to fight on the neighboring spaces and attacks the one with the most Fame (ties broken by whoever is earlier in the Round Order) — same targeting rule as Volkare's Return. Unlike combat caused by movement, he doesn't move onto the attacked player's space and that player never withdraws afterward.
+- **Red Spell card**: same as a red Action card, but if no one is on an adjacent space, Volkare looks two spaces away. Even if he attacks a player two spaces away, he returns to his own space once the combat is over (so a red Spell never moves him either) — same as Volkare's Return.
+- **Unlike Volkare's Return, there is no later phase where red cards start moving him** — this rule holds for the entire scenario (red Action and red Spell alike).
+
+Source: Expansion Rule Books p.16 (The Lost Legion, Volkare's Quest, "Volkare's Turn"). Note that the "closer of two directions" choice and "distance is measured directly, even through unrevealed tiles" belong to Volkare's Return's Race-for-the-City phase (p.13, see `volkares-return.md`) — they are **not** part of this scenario's movement.
 
 ### Frenzy (deck exhausted)
 
