@@ -194,9 +194,8 @@
       { "heading": "Entering", "body": "You may enter a maze as your action. If you do so, you may choose one ready unwounded Unit to accompany you. You cannot use any Unit other than the chosen one during the entire action. Then choose a path and fight." },
       { "heading": "Choosing Path", "body": "Pay 2, 4, or 6 Move. (Move points left from the Move phase cannot be used for this.)" },
       { "heading": "Combat", "body": "Draw and fight a brown (Dungeon Monster) enemy token. Whether you defeat it or not, discard it afterwards (next time, a new token will be drawn)." },
-      { "heading": "Reward", "body": "If you defeat it, claim your reward according to the amount of Move points you have paid - 2 Move: two crystals of your choice (you choose them, you do not roll); 4 Move: a Spell; 6 Move: an Artifact. Put your Shield on the corresponding spot on the map to mark this path as conquered." },
-      { "heading": "Partially Conquered", "body": "Another player may enter the maze, but will have to choose another path. No player may successfully conquer the same maze twice, and each path may be conquered only once." },
-      { "heading": "Final Scoring", "body": "During final scoring, each maze provides 2 Fame (toward the Greatest Adventurer title) for anyone who has a Shield token on it." }
+      { "heading": "Reward", "body": "If you defeat it, claim your reward according to the amount of Move points you have paid - 2 Move: two crystals of your choice; 4 Move: a Spell; 6 Move: an Artifact. Put your Shield on the corresponding spot on the map to mark this path as conquered." },
+      { "heading": "Partially Conquered", "body": "Another player may enter the maze, but will have to choose another path. No player may successfully conquer the same maze twice, and each path may be conquered only once." }
     ],
     "art": "maze.jpg"
   },
@@ -209,9 +208,8 @@
       { "heading": "Entering", "body": "You may enter a labyrinth as your action. If you do so, you may choose one ready unwounded Unit to accompany you. You cannot use any Unit other than the chosen one during the entire action. Then choose a path and fight." },
       { "heading": "Choosing Path", "body": "Pay 2, 4, or 6 Move. (Move points left from the Move phase cannot be used for this.)" },
       { "heading": "Combat", "body": "Draw and fight a red Draconum enemy token. Whether you defeat it or not, discard it afterwards (next time, a new token will be drawn)." },
-      { "heading": "Reward", "body": "If you defeat it, claim your reward according to the amount of Move points you have paid - 2 Move: two crystals of your choice (you choose them, you do not roll); 4 Move: a Spell; 6 Move: an Artifact. In all three cases, you also gain an Advanced Action. Put your Shield on the corresponding spot on the map to mark this path as conquered." },
-      { "heading": "Partially Conquered", "body": "Another player may enter the labyrinth, but will have to choose another path. No player may successfully conquer the same labyrinth twice, and each path may be conquered only once." },
-      { "heading": "Final Scoring", "body": "During final scoring, each labyrinth provides 2 Fame (toward the Greatest Adventurer title) for anyone who has a Shield token on it." }
+      { "heading": "Reward", "body": "If you defeat it, claim your reward according to the amount of Move points you have paid - 2 Move: two crystals of your choice; 4 Move: a Spell; 6 Move: an Artifact. In all three cases, you also gain an Advanced Action. Put your Shield on the corresponding spot on the map to mark this path as conquered." },
+      { "heading": "Partially Conquered", "body": "Another player may enter the labyrinth, but will have to choose another path. No player may successfully conquer the same labyrinth twice, and each path may be conquered only once." }
     ],
     "art": "labyrinth.jpg"
   },
@@ -257,7 +255,7 @@
     "category": "SETTLEMENT",
     "expansion": "APOCALYPSE_DRAGON",
     "sections": [
-      { "heading": "Interaction", "body": "During interaction at an oasis, you may recruit Units that can be recruited at villages (Units with the village icon), buy healing, and buy and sell mana crystals. You may buy 1 point of Healing for 3 Influence. You may sell mana crystals for 2 Influence each, and buy mana crystals for 4 Influence each." },
+      { "heading": "Interaction", "body": "During interaction at an oasis, you may recruit Units that can be recruited at villages, buy healing, and buy and sell mana crystals. Buy 1 point of Healing for 3 Influence. Sell mana crystals for 2 Influence each; buy them for 4 Influence each." },
       { "heading": "Revitalizing", "body": "An oasis also revitalizes you; if you start your turn on an oasis, you get Move 2." }
     ],
     "art": "oasis.jpg"
@@ -268,7 +266,7 @@
     "category": "ADVENTURE_SITE",
     "expansion": "APOCALYPSE_DRAGON",
     "sections": [
-      { "heading": "Entering", "body": "You may enter a ziggurat as your action; as usual for an adventure site, you can ignore it even if you are on its space. You start on Floor 1 and continue until you leave. You cannot use any Units during the action (neither to activate their abilities nor to assign damage to them). Healing may be used before combat starts, and only Wounds added to your hand during combat count toward knockout (Wounds taken from traps beforehand do not)." },
+      { "heading": "Entering", "body": "You may enter a ziggurat as your action; as usual for an adventure site, you can ignore it even if you are on its space. You start on Floor 1 and continue until you leave. You cannot use any Units during the action (neither to activate their abilities nor to assign damage to them). Healing may be used before combat starts, and only Wounds added to your hand during combat count toward knockout." },
       { "heading": "Floors", "body": "On each floor you encounter a trap and then decide whether to fight an apocalypse possessed enemy and leave, or ascend to the next floor. Floor 1: roll 3 mana dice, then fight an apocalypse possessed green enemy or ascend to floor 2. Floor 2: roll 2 mana dice, then fight an apocalypse possessed purple enemy or ascend to floor 3. Floor 3: roll 1 mana die, then fight an apocalypse possessed brown enemy and leave. To fight, reveal a random possessed enemy token together with a random enemy token of the floor's color and combine them into an apocalypse possessed enemy (see the Enemy Picker's possessed-enemy rules)." },
       { "heading": "Traps", "body": "After rolling, choose one of the colors rolled (on floor 3 there is only one die, so no choice) and face the corresponding trap shown on the Site Description card. Block its attack or assign its damage as if in combat. A trap cannot be prevented from attacking, but effects that reduce the value of an attack still apply." },
       { "heading": "Reward", "body": "If you defeat the enemy, claim that floor's reward - Floor 1: two random mana crystals; Floor 2: a Spell; Floor 3: an Artifact - and mark that floor with your Shield token on the corresponding number. Because you defeated an apocalypse possessed enemy, you also gain an Apocalypse Faction token. If you do not defeat the enemy, discard the tokens and the action ends with no reward." },
@@ -283,7 +281,7 @@
     "category": "ADVENTURE_SITE",
     "expansion": "APOCALYPSE_DRAGON",
     "sections": [
-      { "heading": "Entering", "body": "You may enter a pyramid as your action; as usual for an adventure site, you can ignore it even if you are on its space. You start on Floor 1 and continue until you leave. You cannot use any Units during the action (neither to activate their abilities nor to assign damage to them). Healing may be used before combat starts, and only Wounds added to your hand during combat count toward knockout (Wounds taken from traps beforehand do not)." },
+      { "heading": "Entering", "body": "You may enter a pyramid as your action; as usual for an adventure site, you can ignore it even if you are on its space. You start on Floor 1 and continue until you leave. You cannot use any Units during the action (neither to activate their abilities nor to assign damage to them). Healing may be used before combat starts, and only Wounds added to your hand during combat count toward knockout." },
       { "heading": "Floors", "body": "A pyramid works like a ziggurat, differing in the colors of the enemies you fight and in its rewards. On each floor you encounter a trap and then decide whether to fight an apocalypse possessed enemy and leave, or ascend to the next floor. Floor 1: roll 3 mana dice, then fight an apocalypse possessed gray enemy or ascend to floor 2. Floor 2: roll 2 mana dice, then fight an apocalypse possessed white enemy or ascend to floor 3. Floor 3: roll 1 mana die, then fight an apocalypse possessed red enemy and leave. To fight, reveal a random possessed enemy token together with a random enemy token of the floor's color and combine them into an apocalypse possessed enemy (see the Enemy Picker's possessed-enemy rules)." },
       { "heading": "Traps", "body": "After rolling, choose one of the colors rolled (on floor 3 there is only one die, so no choice) and face the corresponding trap shown on the Site Description card. Block its attack or assign its damage as if in combat. A trap cannot be prevented from attacking, but effects that reduce the value of an attack still apply." },
       { "heading": "Reward", "body": "If you defeat the enemy, claim that floor's reward - Floor 1: two mana crystals of your choice; Floor 2: a Spell and two mana crystals of your choice; Floor 3: an Artifact and two mana crystals of your choice - and mark that floor with your Shield token on the corresponding number. Because you defeated an apocalypse possessed enemy, you also gain an Apocalypse Faction token. If you do not defeat the enemy, discard the tokens and the action ends with no reward." },

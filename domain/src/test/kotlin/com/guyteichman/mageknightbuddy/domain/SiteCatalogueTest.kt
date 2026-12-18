@@ -198,14 +198,13 @@ class SiteCatalogueTest {
     }
 
     @Test
-    fun `Maze and Labyrinth pair each path cost with its reward and score 2 Fame`() {
+    fun `Maze and Labyrinth pair each path cost with its reward`() {
         // Path cost -> reward, per the Maze card's 2/4/6 reward row (Expansion Rulebook p.5).
         listOf("maze", "labyrinth").forEach { id ->
             val reward = bodyOf(id, "Reward")
             assertTrue(reward.contains("2 Move: two crystals of your choice"), "$id: 2 Move pays two crystals")
             assertTrue(reward.contains("4 Move: a Spell"), "$id: 4 Move pays a Spell")
             assertTrue(reward.contains("6 Move: an Artifact"), "$id: 6 Move pays an Artifact")
-            assertTrue(bodyOf(id, "Final Scoring").contains("2 Fame"), "$id is worth 2 Fame at final scoring")
         }
         // The Labyrinth's shield goes on the path's numbered spot, the same as the Maze's (QRS p.2).
         assertTrue(bodyOf("labyrinth", "Reward").contains("corresponding spot on the map"))
