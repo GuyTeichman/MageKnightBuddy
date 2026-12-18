@@ -621,6 +621,54 @@ class EnemyPickerSessionTest {
     }
 
     @Test
+    fun `auto-resolving a ruin keeps the ruin's own note`() {
+        // A note-only edit on the undefeated ruin (no lifecycle transition) gives it a note first.
+        val session = ruinWithEnemies().setDefeated(index = 0, defeated = false, note = "ruin note")
+
+        val resolved = session.setDefeated(index = 1).setDefeated(index = 2, note = "enemy note")
+
+        assertTrue(resolved.drawLog[0].defeated)
+        assertEquals("ruin note", resolved.drawLog[0].note)
+        assertEquals("enemy note", resolved.drawLog[2].note)
+        assertEquals(listOf("ruin_red_brown"), resolved.piles.getValue(TokenPileId.RUIN).discardPile)
+    }
+
+    @Test
+    fun `a note-only edit on an already-defeated ruin enemy never touches the ruin`() {
+        // Manually resolved ruin: a note edit on its defeated enemy leaves the ruin as it was.
+        val manual = ruinWithEnemies().setDefeated(index = 1).setDefeated(index = 0)
+        val edited = manual.setDefeated(index = 1, defeated = true, note = "x")
+        assertEquals(manual.drawLog[0], edited.drawLog[0])
+        assertEquals(manual.piles.getValue(TokenPileId.RUIN), edited.piles.getValue(TokenPileId.RUIN))
+        assertEquals("x", edited.drawLog[1].note)
+
+        // Auto-resolved then manually un-resolved: all enemies are defeated, but a note edit is not
+        // a fresh defeat, so it must not re-resolve the ruin.
+        val unresolved = ruinWithEnemies().setDefeated(index = 1).setDefeated(index = 2).setDefeated(index = 0, defeated = false)
+        assertFalse(unresolved.drawLog[0].defeated)
+        val edited2 = unresolved.setDefeated(index = 2, defeated = true, note = "x")
+        assertFalse(edited2.drawLog[0].defeated)
+        assertEquals(TokenPile(drawPile = listOf("ruin_altar_red"), discardPile = emptyList()), edited2.piles.getValue(TokenPileId.RUIN))
+    }
+
+    @Test
+    fun `a refused ruin enemy un-defeat never touches the ruin`() {
+        // BROWN holds one copy: after the ruin resolves, a fresh BROWN draw replenishes and re-draws
+        // brown_x (log index 3), so the ruin enemy at index 2 can't come back.
+        val redrawn = ruinWithEnemies().setDefeated(index = 1).setDefeated(index = 2)
+            .draw(mapOf(TokenPileId.BROWN to 1), batchId = 3L, shuffle = noShuffle)
+        assertFalse(redrawn.canUndefeat(2))
+
+        val after = redrawn.setDefeated(index = 2, defeated = false)
+
+        // Refused: the enemy stays defeated, and so does the ruin, its RUIN discard untouched.
+        assertTrue(after.drawLog[2].defeated)
+        assertTrue(after.drawLog[0].defeated)
+        assertEquals(TokenPile(drawPile = listOf("ruin_altar_red"), discardPile = listOf("ruin_red_brown")), after.piles.getValue(TokenPileId.RUIN))
+        assertEquals(TokenPile(drawPile = emptyList(), discardPile = emptyList()), after.piles.getValue(TokenPileId.BROWN))
+    }
+
+    @Test
     fun `only the ruin's current enemy batch counts towards auto-resolve`() {
         // A stale batch (index 1, GREEN) superseded by a re-draw (index 2, BROWN).
         val session = EnemyPickerSession.start(catalogue, shuffle = noShuffle, ruinCatalogue = listOf(ruinEwt, ruinAltar))

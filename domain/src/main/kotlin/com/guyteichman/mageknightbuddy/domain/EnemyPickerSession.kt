@@ -260,8 +260,10 @@ data class EnemyPickerSession private constructor(
      *   (docs/rules/enemy-tokens.md).
      * - An un-defeat of one of those enemies un-resolves the ruin if it is resolved, **however it got
      *   resolved** (auto or the manual Resolve button): an enemy standing means the ruin isn't
-     *   cleared. The ruin's own un-defeat follows the usual [canUndefeat] rule, so if its token was
-     *   reshuffled and re-drawn the ruin stays resolved while the enemy still returns to the board.
+     *   cleared. The ruin's own un-defeat follows the usual [canUndefeat] rule: if its token is no
+     *   longer in the RUIN pile's draw or discard, the ruin stays resolved while the enemy still
+     *   returns to the board. (Known gap, issue #345: [canUndefeat] matches on token id only, so if
+     *   the same ruin token was re-drawn *and resolved again*, the old ruin is un-resolved too.)
      *
      * Only real lifecycle transitions cascade - a note-only edit, a refused un-defeat, or a stale
      * (superseded) batch's child never touches the ruin. The ruin keeps its own note. Under
@@ -286,7 +288,8 @@ data class EnemyPickerSession private constructor(
             freshDefeat && !ruin.defeated &&
                 updated.currentChildrenOf(parentIndex).all { updated.drawLog[it].defeated } ->
                 updated.setDefeatedSingle(parentIndex, defeated = true, note = ruin.note)
-            // setDefeatedSingle itself no-ops if the ruin's token can't come back (canUndefeat).
+            // setDefeatedSingle itself no-ops if the ruin's token is in neither RUIN pile list
+            // (canUndefeat; see #345 for the re-drawn-and-resolved-again gap).
             realUndefeat && ruin.defeated ->
                 updated.setDefeatedSingle(parentIndex, defeated = false, note = ruin.note)
             else -> updated
