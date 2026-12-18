@@ -78,7 +78,12 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
                 VolkareDescriptionSpan.Words(" - "),
-                VolkareDescriptionSpan.Words("Volkare moves one space in this direction and rerolls a matching Source die (gold, if none)."),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
+                VolkareDescriptionSpan.Words(" die, else "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words(" by day"),
+                VolkareDescriptionSpan.Words("; move 1 this way."),
             ),
             text.description,
         )
@@ -97,7 +102,12 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
                 VolkareDescriptionSpan.Words(" - "),
-                VolkareDescriptionSpan.Words("Volkare moves twice in this direction (one Source die reroll)."),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
+                VolkareDescriptionSpan.Words(" die, else "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words(" by day"),
+                VolkareDescriptionSpan.Words("; move 2 this way."),
             ),
             text.description,
         )
@@ -252,10 +262,12 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
                 VolkareDescriptionSpan.Words(" - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare advances one space toward the city and rerolls a matching Source die. " +
-                        "If this brings him into the city, resolve the Battle for the City.",
-                ),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
+                VolkareDescriptionSpan.Words(" die, else "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words(" by day"),
+                VolkareDescriptionSpan.Words("; move 1 toward the city. Next to it: Battle for the City."),
             ),
             text.description,
         )
@@ -272,10 +284,12 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
                 VolkareDescriptionSpan.Words(" - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare advances one space toward the city and rerolls a matching Source die. " +
-                        "If this brings him into the city, resolve the Battle for the City.",
-                ),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ColorDot(CardColor.RED),
+                VolkareDescriptionSpan.Words(" die, else "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words(" by day"),
+                VolkareDescriptionSpan.Words("; move 1 toward the city. Next to it: Battle for the City."),
             ),
             text.description,
         )
@@ -292,10 +306,12 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
                 VolkareDescriptionSpan.Words(" - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare advances twice toward the city (one Source die reroll). " +
-                        "If this brings him into the city, resolve the Battle for the City.",
-                ),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
+                VolkareDescriptionSpan.Words(" die, else "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words(" by day"),
+                VolkareDescriptionSpan.Words("; move 2 toward the city. Next to it: Battle for the City."),
             ),
             text.description,
         )
@@ -335,9 +351,9 @@ class VolkareEventDescribeTest {
         assertEquals("Round 4 · Turn 2", text.meta)
         assertEquals(
             listOf(
-                VolkareDescriptionSpan.Words(
-                    "Volkare's deck is empty. He moves/attacks twice as if a blue Spell were revealed, with no Source die reroll.",
-                ),
+                VolkareDescriptionSpan.Words("Deck empty: move 2 as "),
+                VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
+                VolkareDescriptionSpan.Words(" Spell; no reroll."),
             ),
             text.description,
         )
