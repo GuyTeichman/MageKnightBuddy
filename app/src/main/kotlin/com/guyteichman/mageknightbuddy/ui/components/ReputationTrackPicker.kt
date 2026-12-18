@@ -20,13 +20,14 @@ import androidx.compose.ui.unit.dp
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 
 /**
- * Which physical space on the Reputation track the player's Shield token sits on, shown as a
- * vertical list of all 10 spaces - a phone screen is much taller than it is wide, and a vertical
- * list is a reasonable stand-in for the physical track's curved fan shape. Negative spaces are
- * tinted red, positive spaces gold, deepening toward each end, mirroring the real board's own
- * coloring. Each row shows the one number the board actually prints there (see
- * [ReputationTrackSpace] - there's no second "position" number to show, since the game never
- * tracks one), so the player just taps where their token is.
+ * Which value is printed on the Reputation track space the player's Shield token sits on, shown
+ * as a vertical list of the track's 10 distinct printed values - a phone screen is much taller
+ * than it is wide, and a vertical list is a reasonable stand-in for the physical track's curved
+ * fan shape. The real track has 15 spaces (several values repeat - see [ReputationTrackSpace]),
+ * but two spaces printing the same number score identically and fall on the same side of
+ * For the Council's win threshold, so one row per value is enough: the player taps the number
+ * printed under their token. Negative values are tinted red, positive ones gold, deepening
+ * toward each end, mirroring the real board's own coloring.
  *
  * Specific to [ReputationTrackSpace] on purpose, not generalized into some generic track-picker -
  * see docs/design/architecture.md's Score Calculator flow notes: if a second scenario ever needs

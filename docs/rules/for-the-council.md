@@ -48,16 +48,17 @@ To set up the Countryside tile stack: shuffle all Countryside tiles with a villa
 
 At the end of the second day.
 
-## Reputation modifier
+## Reputation vs. Reputation modifier
 
-Every "Reputation" figure below - the scoring bonus/penalty and the Outcome thresholds alike - refers to the single **Reputation modifier** number: the physical Reputation track prints exactly one number per space (per the base rulebook's Reputation track illustration, `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf`, p.2, p.7), and that's it - there's no separate raw step-count printed anywhere on the board, and no rule ever asks a player to count how many spaces they've moved from center. "Reputation +2" and "a Reputation modifier of +2" are the same thing.
+This scenario uses both numbers a Reputation track space carries, so keep them apart. The full 15-space track, with each space's position and printed modifier, is recorded once in `docs/context-scoring.md`'s **Reputation Track Space** entry (source: base rulebook p.2 board illustration, Walkthrough p.6; interaction rules base rulebook p.8). In short: the track prints X, −5, −3, −2, −1, −1, 0, **0**, 0, +1, +1, +2, +2, +3, +5, and everyone starts on the bold central 0.
 
-The track, most-negative to most-positive (`ReputationTrackSpace` in `domain/` encodes this table exactly):
+- **"Reputation of +N or higher"** (the success conditions) and **"highest Reputation"** (Greatest Esteem) refer to the token's **position**: how many spaces it sits past the starting 0. This follows the convention the rulebooks set for a bare "Reputation +N" - the base rulebook p.19 says starting with "+2 Reputation" means "a bonus of +1", and this same rulebook writes it "2(+1) Reputation" on p.24. So:
+  - "+2 or higher" (Solo) is met on the first +1 space (position +2) or any space beyond it - i.e. on any space printing **+1 or more**.
+  - "+1 or higher" (Competitive/Cooperative) is met from the 0 space just right of the start (position +1) onward. That space prints 0, the same as the start and the space left of it, so this condition **cannot** be read off the printed number alone - you have to know which 0 the token is on.
+  - Greatest Esteem compares positions, so two players whose tokens sit on the two different +1 spaces are *not* tied.
+- **"Reputation modifier"** (the quest-point bonus/penalty) is the number **printed** on the space - e.g. +1 on either +1 space. The X space prints no number; it scores −10 instead.
 
-| Modifier | X | -5 | -3 | -2 | -1 | 0 | +1 | +2 | +3 | +5 |
-|---|---|---|---|---|---|---|---|---|---|---|
-
-The **X** space is at the negative end only (see the -10 quest-point line below) - the positive end has no X space, it simply tops out at +5. A Shield token sitting on X has no modifier at all, which is its own case for both scoring and the Outcome check. The app's Reputation step of the Score wizard shows this whole track as one tappable list - pick the space your token is actually on.
+The app currently scores only the Solo variant. Its Reputation step asks for the printed value under your token (the 10 distinct values X, −5, −3, −2, −1, 0, +1, +2, +3, +5 - `ReputationTrackSpace` in `domain/`), which is enough for Solo: the modifier is that value, and "+2 or higher" is exactly "printed +1 or more".
 
 ## Scoring
 
@@ -86,7 +87,7 @@ Score = quest points, plus (or minus) quest points equal to your Reputation modi
 
 ## Outcome (Won/Lost)
 
-- Competitive/Cooperative: Won iff every player ended with Reputation +1 or higher.
-- Solo: Won iff you ended with Reputation +2 or higher.
+- Competitive/Cooperative: Won iff every player ended with Reputation +1 or higher (position +1 - the 0 space right of the start - or beyond).
+- Solo: Won iff you ended with Reputation +2 or higher (position +2 or beyond, i.e. on a space printing +1 or more).
 
 A score is always computed either way.
