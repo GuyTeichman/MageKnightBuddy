@@ -24,7 +24,7 @@ class SoloConquestChallengeScoringTest {
     }
 
     @Test
-    fun `breakdown lists all 13 scoring rules for a Knight with no line-count override, summing to the same total as score`() {
+    fun `breakdown lists all 14 scoring rules for a Knight with no line-count override, summing to the same total as score`() {
         val input = minimalInput(
             knight = Knight.TOVAK,
             fame = 50,
@@ -37,7 +37,9 @@ class SoloConquestChallengeScoringTest {
 
         val breakdown = SoloConquestChallengeScoring.breakdown(input)
 
-        assertEquals(13, breakdown.size)
+        assertEquals(14, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(136, breakdown.sumOf { it.value })
         assertEquals(12, breakdown.single { it.label == "Greatest Conqueror" }.value)
     }
@@ -125,7 +127,9 @@ class SoloConquestChallengeScoringTest {
 
         // Greatest Knowledge: 2*1 spell + 2*2 advanced actions = 6 (standard would be 2+2=4).
         val breakdown = SoloConquestChallengeScoring.breakdown(input)
-        assertEquals(14, breakdown.size)
+        assertEquals(15, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(6, breakdown.single { it.label == "Greatest Knowledge" }.value)
         assertEquals(5, breakdown.single { it.label == "Final Space Move Cost" }.value)
     }
@@ -140,9 +144,11 @@ class SoloConquestChallengeScoringTest {
         )
 
         val breakdown = SoloConquestChallengeScoring.breakdown(input)
-        // 8 lines: Fame, Puppet Master, Greatest Quester, Cities Conquered, All Cities
+        // 9 lines: Fame, Unused Faction Tokens, Puppet Master, Greatest Quester, Cities Conquered, All Cities
         // Conquered, Rounds Finished Early, Dummy Player's Deck, End of Round.
-        assertEquals(8, breakdown.size)
+        assertEquals(9, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(null, breakdown.find { it.label == "Greatest Knowledge" })
         // Puppet Master: highest Fame value (7) + 2 Fame per distinct value (4) = 15.
         assertEquals(15, breakdown.single { it.label == "Puppet Master" }.value)

@@ -61,15 +61,17 @@ Influence."* Its lifecycle is **draw → hold → spend**, not draw → discard 
 In the UI (issue #252) the held tokens collapse into a **single pinned Draw Log entry** at the top;
 tapping it opens a grid where each held token shows its effect and a **Spend** checkbox, and spending
 one moves it to the dimmed "done" history — reusing the Draw Log's checked-off flag rather than a
-bespoke inventory panel. **Deliberately not scored** (the rescope of closed issue #190): the app shows
-the discard-for-Fame/Influence option as reference text but tracks no Fame or reward state (ADR-0006);
-the player takes it themselves.
+bespoke inventory panel. **The picker does not score it** (the rescope of closed issue #190): it shows
+the discard-for-Fame/Influence option as reference text but tracks no Fame (ADR-0006); the player takes
+it themselves. End-of-game Fame for tokens still held is entered separately in the Score Calculator
+(see `docs/context-scoring.md`'s **Unused Faction Tokens**, issue #377), not read from the picker.
 Its held/spent state is now **pile-correct** (issue #251, done): a drawn reward is held **on the
 board** (out of both piles) until spent, and "spend" (the checked-off flag) moves it into the pile's
 discard, exactly the enemy defeat lifecycle — so a **Replenish** reshuffles only spent rewards, never
 held ones.
 _Avoid_: Treating a faction reward token like an enemy draw (its lifecycle is draw → hold → spend);
-assuming it is scored (it isn't — #190 was closed); the bare name "Faction Token" (prefer "Faction
+assuming the picker scores it (it doesn't — #190 was closed; the Score Calculator asks for the
+unused count instead, #377); the bare name "Faction Token" (prefer "Faction
 Reward Token" to distinguish it from a faction's *enemy* tokens, which mix into the colour piles)
 
 **Summon Draw**:

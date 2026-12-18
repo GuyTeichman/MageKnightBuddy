@@ -83,7 +83,9 @@ import kotlinx.coroutines.launch
  */
 private enum class WizardPage(val title: String, val helpKeys: List<String> = emptyList()) {
     SETUP("Setup"),
-    FAME("Fame", listOf("Fame")),
+    // Unused faction tokens (issue #377) share the Fame page rather than getting their own page:
+    // they are Fame too, and every scenario that visits FAME can hand them out.
+    FAME("Fame", listOf("Fame", "Unused Faction Tokens")),
     GREATEST_KNOWLEDGE("Greatest Knowledge", listOf("Greatest Knowledge")),
     GREATEST_LEADER("Greatest Leader", listOf("Greatest Leader")),
     GREATEST_ADVENTURER("Greatest Adventurer", listOf("Greatest Adventurer")),
@@ -494,7 +496,21 @@ private fun WizardContent(
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                WizardPage.FAME -> NumberField(label = "Fame", value = viewModel.fame, onValueChange = { viewModel.fame = it })
+                WizardPage.FAME -> {
+                    NumberField(
+                        label = "Fame",
+                        value = viewModel.fame,
+                        onValueChange = { viewModel.fame = it },
+                        imeAction = ImeAction.Next,
+                    )
+                    // Scored as its own breakdown line (1 Fame each), so it's kept out of the
+                    // Fame total above - the Fame help entry says so too.
+                    NumberField(
+                        label = "Unused faction tokens",
+                        value = viewModel.unusedFactionTokens,
+                        onValueChange = { viewModel.unusedFactionTokens = it },
+                    )
+                }
                 WizardPage.GREATEST_KNOWLEDGE -> {
                     // Two fields on this page: the first offers "Next" (jump to the second), the
                     // second keeps NumberField's default "Done" (dismiss the keyboard). Same

@@ -128,6 +128,10 @@ class ScoreCalculatorViewModel(
     var playerName: String by resettable("playerName", "")
 
     var fame: String by resettable("fame", "0")
+    // Faction tokens still unused at game end, 1 Fame each (issue #377). Asked on the Fame page of
+    // every scenario that has Fame; a String like the other free-text number fields. A draft saved
+    // before this field existed simply has no such key, so it stays at "0" (see [restoreDraft]).
+    var unusedFactionTokens: String by resettable("unusedFactionTokens", "0")
 
     var spellsInDeck: String by resettable("spellsInDeck", "0")
     var advancedActionsInDeck: String by resettable("advancedActionsInDeck", "0")
@@ -290,6 +294,7 @@ class ScoreCalculatorViewModel(
         get() = when (scenario) {
             Scenario.SoloConquest -> SoloConquestScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 citiesConquered = listOf(city1Conquered, city2Conquered).count { it },
                 roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
@@ -299,6 +304,7 @@ class ScoreCalculatorViewModel(
             )
             Scenario.FirstReconnaissance -> FirstReconnaissanceScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 cityRevealed = cityRevealed,
                 roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
@@ -307,6 +313,7 @@ class ScoreCalculatorViewModel(
             )
             Scenario.HiddenValley -> HiddenValleyScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 highPriestessDefeated = highPriestessDefeated,
                 roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
@@ -315,6 +322,7 @@ class ScoreCalculatorViewModel(
             )
             Scenario.RealmOfTheDead -> RealmOfTheDeadScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 graveyardsSealed = graveyardsSealed,
                 necromancerDefeated = necromancerDefeated,
@@ -328,6 +336,7 @@ class ScoreCalculatorViewModel(
             )
             Scenario.AgainstTheDragon -> AgainstTheDragonScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 headsDefeated = headsDefeated,
                 roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
@@ -336,6 +345,7 @@ class ScoreCalculatorViewModel(
             )
             Scenario.AgainstTheHorsemen -> AgainstTheHorsemenScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 horsemenDefeated = horsemenDefeated,
                 roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
@@ -344,6 +354,7 @@ class ScoreCalculatorViewModel(
             )
             Scenario.ApocalypseIsHere -> ApocalypseIsHereScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 horsemenDefeated = horsemenDefeated,
                 headsDefeated = headsDefeated,
@@ -353,11 +364,13 @@ class ScoreCalculatorViewModel(
             )
             Scenario.FracturedLands -> FracturedLandsScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 questPoints = questPoints.toIntOrZero(),
             )
             Scenario.LifeAndDeath -> LifeAndDeathScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 tezlaSpiritDefeated = tezlaSpiritDefeated,
                 darkTezlaDefeated = darkTezlaDefeated,
@@ -367,6 +380,7 @@ class ScoreCalculatorViewModel(
             )
             Scenario.LostRelic -> LostRelicScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 relicPiecesFound = relicPiecesFound,
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
@@ -374,6 +388,7 @@ class ScoreCalculatorViewModel(
             )
             Scenario.AgainstTheApocalypse -> AgainstTheApocalypseScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 destroyedSiteTokens = destroyedSiteTokens.toIntOrZero(),
                 zigguratFloorsConquered = if (zigguratFloorConquered) 1 else 0,
@@ -385,6 +400,7 @@ class ScoreCalculatorViewModel(
             Scenario.SoloConquestChallenge -> SoloConquestChallengeScoringInput(
                 knight = knight,
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 citiesConquered = listOf(city1Conquered, city2Conquered).count { it },
                 roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
@@ -411,6 +427,7 @@ class ScoreCalculatorViewModel(
             )
             Scenario.VolkaresQuest -> VolkaresQuestScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 citiesConquered = volkareCitiesConquered,
                 combatLevel = combatLevel,
@@ -420,6 +437,7 @@ class ScoreCalculatorViewModel(
             )
             Scenario.VolkaresReturn -> VolkaresReturnScoringInput(
                 fame = fame.toIntOrZero(),
+                unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 cityConquered = cityConquered,
                 volkareDefeated = volkareDefeated,
