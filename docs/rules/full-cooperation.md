@@ -58,7 +58,7 @@ If all cities were conquered, **everyone wins**; otherwise **everyone loses**. A
 
 ## Variants
 
-Source: base rulebook p.20. These are listed under Full Cooperation and, since Blitz Cooperation inherits all of Full Cooperation's rules, apply to it too (the PDF doesn't say so explicitly).
+Source: base rulebook p.20. These are listed under Full Cooperation and apply to Blitz Cooperation too: Blitz Cooperation is Full Cooperation, just shorter (owner ruling; the PDF doesn't say so for the variants specifically).
 
 - **City levels**: you may adjust the city levels to set the challenge you want.
 - **Megapolis (2 players)**: in a 2-player game the **last** city may be a Megapolis (see [`megapolis.md`](megapolis.md)).
