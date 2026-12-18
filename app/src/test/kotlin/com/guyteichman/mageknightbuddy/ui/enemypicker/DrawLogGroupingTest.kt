@@ -19,7 +19,8 @@ class DrawLogGroupingTest {
         batchId: Long = 1L,
         defeated: Boolean = false,
         parentIndex: Int? = null,
-    ) = DrawLogEntry(tokenId = tokenId, pile = pile, batchId = batchId, defeated = defeated, parentIndex = parentIndex)
+        discarded: Boolean = false,
+    ) = DrawLogEntry(tokenId = tokenId, pile = pile, batchId = batchId, defeated = defeated, parentIndex = parentIndex, discarded = discarded)
 
     @Test
     fun `single-entry batches each become their own group`() {
@@ -82,32 +83,54 @@ class DrawLogGroupingTest {
     }
 
     @Test
-    fun `a batch is not allDefeated while any member is on the board`() {
+    fun `a batch is not allOffBoard while any member is on the board`() {
         val log = listOf(
             entry(batchId = 1L, defeated = true),
             entry(batchId = 1L, defeated = false),
         )
         val group = groupDrawLog(log).single()
 
-        assertTrue(!group.allDefeated(log))
+        assertTrue(!group.allOffBoard(log))
     }
 
     @Test
-    fun `a batch is allDefeated only once every member is defeated`() {
+    fun `a batch is allOffBoard only once every member is defeated`() {
         val log = listOf(
             entry(batchId = 1L, defeated = true),
             entry(batchId = 1L, defeated = true),
         )
         val group = groupDrawLog(log).single()
 
-        assertTrue(group.allDefeated(log))
+        assertTrue(group.allOffBoard(log))
     }
 
     @Test
-    fun `a single undefeated entry is its own not-allDefeated group`() {
+    fun `a single undefeated entry is its own not-allOffBoard group`() {
         val log = listOf(entry(defeated = false))
         val group = groupDrawLog(log).single()
 
-        assertTrue(!group.allDefeated(log))
+        assertTrue(!group.allOffBoard(log))
+    }
+
+    @Test
+    fun `a batch whose members were defeated or discarded undefeated is allOffBoard (issue 379)`() {
+        val log = listOf(
+            entry(batchId = 1L, defeated = true),
+            entry(batchId = 1L, discarded = true),
+        )
+        val group = groupDrawLog(log).single()
+
+        assertTrue(group.allOffBoard(log))
+    }
+
+    @Test
+    fun `a batch with a discarded member and an on-board member is not allOffBoard`() {
+        val log = listOf(
+            entry(batchId = 1L, discarded = true),
+            entry(batchId = 1L),
+        )
+        val group = groupDrawLog(log).single()
+
+        assertTrue(!group.allOffBoard(log))
     }
 }

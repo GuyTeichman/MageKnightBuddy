@@ -128,7 +128,7 @@
       },
       {
         "title": "Marking defeats",
-        "body": "Tap the checkmark on a log entry to mark it Defeated once you beat it. Undefeated tokens stay \"on the board\" at the top; defeated ones drop into the pile's discard and are reshuffled back only once that pile runs out."
+        "body": "Tap the checkmark on a log entry to mark it Defeated once you beat it. Undefeated tokens stay \"on the board\" at the top; defeated ones drop into the pile's discard and are reshuffled back only once that pile runs out. Failed to beat the enemies at a dungeon, tomb or monastery? They're discarded, not defeated: use Discard undefeated in the token's view, or the Discarded switch on its log entry."
       },
       {
         "title": "Choosing your tokens",
