@@ -700,4 +700,63 @@ class ScoreCalculatorViewModelTest {
         assertEquals("0", viewModel.fame)
         assertEquals(Knight.ARYTHEA, viewModel.knight)
     }
+
+    // Issue #377: unused faction tokens (1 Fame each) are entered on the Fame page of every
+    // scenario that has Fame.
+
+    @Test
+    fun `save passes unused faction tokens into a Life and Death input and adds 1 Fame each`() = runTest {
+        val fakeDao = FakeScoringSessionDao()
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(fakeDao), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+
+        viewModel.scenarioId = Scenario.LifeAndDeath.id
+        viewModel.fame = "25"
+        viewModel.unusedFactionTokens = "3"
+
+        viewModel.save()
+
+        val saved = fakeDao.inserted.single().toDomain()
+        // Hand-derived: 25 Fame + 3 unused faction tokens x 1 Fame = 28 (no Avatars, End of Round
+        // announced by default, nothing else scored).
+        assertEquals(28, saved.score)
+        assertEquals(3, assertIs<LifeAndDeathScoringInput>(saved.input).unusedFactionTokens)
+    }
+
+    @Test
+    fun `save passes unused faction tokens into every Fame-bearing scenario's input`() = runTest {
+        Scenario.entries.filter { it != Scenario.ForTheCouncil }.forEach { scenario ->
+            val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+            viewModel.scenarioId = scenario.id
+            val withoutTokens = viewModel.score
+
+            viewModel.unusedFactionTokens = "4"
+
+            // Hand-derived: 4 tokens x 1 Fame each, whatever the scenario.
+            assertEquals(withoutTokens + 4, viewModel.score, scenario.id)
+        }
+    }
+
+    @Test
+    fun `unused faction tokens default to 0 and reset back to 0`() = runTest {
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+        assertEquals("0", viewModel.unusedFactionTokens)
+
+        viewModel.unusedFactionTokens = "6"
+        viewModel.reset()
+
+        assertEquals("0", viewModel.unusedFactionTokens)
+    }
+
+    @Test
+    fun `restoring a draft saved before unusedFactionTokens existed leaves it at 0`() = runTest {
+        val draftDao = FakeScoreCalculatorDraftDao()
+        // A draft autosaved by a build without the field: no "unusedFactionTokens" key at all.
+        draftDao.saved = mapOf("scenarioId" to Scenario.HiddenValley.id, "fame" to "31").toEntity()
+
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(draftDao))
+        advanceUntilIdle()
+
+        assertEquals("31", viewModel.fame)
+        assertEquals("0", viewModel.unusedFactionTokens)
+    }
 }

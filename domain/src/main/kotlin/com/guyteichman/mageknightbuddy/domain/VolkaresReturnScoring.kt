@@ -21,6 +21,10 @@ data class VolkaresReturnScoringInput(
     val combatLevel: CombatLevel,
     val raceLevel: RaceLevel,
     val cardsRemainingInVolkareDeck: Int,
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    val unusedFactionTokens: Int = 0,
 ) : ScoringInput
 
 /**
@@ -44,7 +48,7 @@ object VolkaresReturnScoring {
         // if/else as an expression, assigned straight to the val.
         val cityConqueredBonus = if (input.cityConquered) CITY_CONQUERED_BONUS else 0
         // `+` appends this scenario's own bonus lines onto the shared Fame/Achievements block.
-        return standardScoreLines(input.fame, input.standardAchievements) +
+        return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
             listOf(
                 ScoreLineItem("City Conquered", cityConqueredBonus),
                 ScoreLineItem("Volkare Combat Bonus", volkareCombatBonus(input)),

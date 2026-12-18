@@ -53,6 +53,17 @@ Every player starts with a Shield token on the central 0 (position 0, base ruleb
 Modeled in `domain/` as `ReputationTrackSpace`, which deliberately has only the 10 distinct printed values (X, −5, −3, −2, −1, 0, +1, +2, +3, +5), not the 15 spaces: the only consumer, solo **For the Council** (`ForTheCouncilScoringInput.reputationTrackSpace`), needs only the printed modifier, for both its scoring and its Outcome. A future rule that needs a real position would need the full 15 spaces - e.g. competitive For the Council's Greatest Esteem, "highest Reputation", which by owner ruling compares printed modifiers and breaks ties by position (the same as comparing positions). See `docs/rules/for-the-council.md`'s "Reputation vs. Reputation modifier" section for how that scenario uses each number.
 _Avoid_: Fame (a separate track entirely, despite sharing a physical board with Reputation); "Reputation" alone where it could mean either number - say "position" or "modifier"
 
+**Unused Faction Tokens**:
+The number of faction tokens (Shades of Tezla Elementalist / Dark Crusader, Apocalypse Dragon
+Apocalypse Cult / Council of the Void) a player still holds, unused, at game end — worth 1 Fame each
+(Expansion Rule Books p.21; Apocalypse Dragon rulebook p.6; issue #377). An optional count on every
+scenario that has a Fame input (default 0), entered on the Fame page and scored as its own breakdown
+line, kept out of the Fame total so it can't be counted twice. Not read from the Enemy Picker's held
+tokens — the player counts and types it. Ground truth: `docs/rules/faction-reward-tokens.md`'s
+"End-of-game scoring".
+_Avoid_: adding these tokens into Fame as well; counting a token already discarded for 1 Fame during
+an interaction (that Fame is already in the total)
+
 **Quest Point**:
 A unit of progress gained by completing a step on a Quest Card (Apocalypse Dragon expansion). Feeds the optional Greatest Quester category of Achievements Scoring (1 Fame per Quest Point). Distinct from Fame itself.
 _Avoid_: Quest score, quest fame

@@ -33,9 +33,39 @@ spend**:
 3. **Spend** — using the effect (or cashing it in for Fame/Influence) discards the token. In the app,
    "spend" is a checkbox, reusing the Draw Log's defeated/checked-off flag.
 
-**Not scored.** The app deliberately does not wire any of this into the Score Calculator (this is the
-rescope of the old issue #190): the Fame/Influence discard option is shown as reference text so the
-player can act on it themselves, but the app tracks no Fame or reward state (ADR-0006).
+**Not tracked by the Enemy Picker; counted by the Score Calculator.** The Enemy Picker does not feed
+any of this into scoring (the rescope of the old issue #190): the Fame/Influence discard option is
+shown as reference text so the player can act on it themselves, and the picker tracks no Fame
+(ADR-0006). The Score Calculator, on the other hand, asks for the **number of unused faction tokens**
+at game end (issue #377) — see "End-of-game scoring" below. The two are not linked: the player counts
+the tokens they still hold and types the number in.
+
+## End-of-game scoring
+
+Each faction token still held, unused, at the end of the game is worth **1 Fame** in final scoring.
+Both rulebooks say so in the same words: Expansion Rule Books p.21 (Shades of Tezla, "Faction
+Tokens") and Apocalypse Dragon rulebook p.6 ("Faction Tokens"). Edge cases:
+
+- A token **discarded during an interaction for 1 Fame** is already in the player's Fame total; it is
+  no longer held, so it doesn't count again.
+- **"Just Fame"** (both books, same pages): a group may play without faction tokens, gaining 1 Fame
+  instead of each token (Shades of Tezla: "add 1 extra Fame when you defeat the enemy"). That Fame is
+  already in the Fame total and there are no tokens left to count, so the count is 0.
+- Defeating a Shades of Tezla **faction leader** does not give a faction token (Expansion Rule Books
+  p.21, "Once Combat is Over"). A regular-colour stand-in token used because a faction's pile of
+  that colour ran out also gives none (Expansion Rule Books p.20, "Running out of Faction Enemy
+  Tokens"). Summoned possessed enemies (the Apocalypse Dragon's Control head) give no Fame and no
+  faction token (Apocalypse Dragon rulebook p.10).
+
+**Which scenarios.** Faction tokens are not limited to the scenarios that are built around them:
+Shades of Tezla faction enemies "can be mixed in with the regular enemy tokens" in any other scenario
+(Expansion Rule Books p.20, "Variants for Other Scenarios"), and an Apocalypse Dragon ziggurat or
+pyramid awards an Apocalypse faction token for its possessed enemy wherever those tiles are used
+(Apocalypse Dragon rulebook p.8). The Apocalypse Dragon "Starting at a Higher Level" campaign rules
+(pp.20-21) and an optional black-mana-die variant (p.45) can hand them out too. So the Score
+Calculator asks for the count in **every scenario that has a Fame input** — all of them except For the
+Council, which scores only Quest Points and Reputation. It is entered on the Fame page and shown as
+its own "Unused Faction Tokens" breakdown line (0 when none are held).
 
 > **Pile behaviour (issue #251, done).** A drawn reward token is held **on the board** (out of both
 > the draw pile and the discard) until it is spent; "spend" (the checked-off flag) then moves it into

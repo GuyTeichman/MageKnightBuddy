@@ -17,6 +17,10 @@ data class LostRelicScoringInput(
     val relicPiecesFound: Int,
     val cardsRemainingInDummyDeck: Int,
     val endOfRoundAnnounced: Boolean,
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    val unusedFactionTokens: Int = 0,
 ) : ScoringInput {
     // init runs on every construction (including copy()), so an out-of-range tally can never
     // reach the scoring math below - it fails fast at the point the bad value was created.
@@ -54,7 +58,7 @@ object LostRelicScoring {
         // `+` appends this scenario's own bonus lines onto the shared Fame/Achievements block.
         // Not using dummyEndgameLines here: unlike most scenarios, Lost Relic has no Rounds-
         // Finished-Early field/line at all, only Dummy Player's Deck and End of Round.
-        return standardScoreLines(input.fame, input.standardAchievements) +
+        return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
             listOf(
                 ScoreLineItem("Relic Pieces Found", input.relicPiecesFound * 5),
                 ScoreLineItem("All Relic Pieces Found", allRelicPiecesBonus),
