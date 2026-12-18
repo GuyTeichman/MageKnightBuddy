@@ -508,8 +508,10 @@ private fun describeMove(round: Int, color: CardColor, isSpell: Boolean, scenari
     val icon = if (isSpell) "✦" else "▶"
     val description = buildList {
         add(VolkareDescriptionSpan.Words("Revealed "))
+        // The dot alone names the color - no color word after it (owner feedback: icon, not word).
+        // Screen readers still hear the color: VolkareLogRow passes its label as the dot's alternate text.
         add(VolkareDescriptionSpan.ColorDot(color))
-        add(VolkareDescriptionSpan.Words(" ${color.label} - "))
+        add(VolkareDescriptionSpan.Words(" - "))
         addAll(movementClause(color, isSpell, scenario, cityRevealed))
     }
     return VolkareLogEntryText(icon = icon, title = title, meta = roundTurnMeta(round, turnInRound), description = description)
@@ -527,16 +529,16 @@ private fun movementClause(color: CardColor, isSpell: Boolean, scenario: Scenari
             // A red Spell widens the search to two spaces only when no one is adjacent, and he steps
             // back to his own space after the fight - identical in both scenarios (Expansion Rule
             // Books p.13 for Return, p.16 for Quest; docs/rules/volkares-return.md/volkares-quest.md).
-            "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight; if no one is adjacent, " +
-                "the highest-Fame one two spaces away, then returns to his space."
+            "no move; attack top-Fame Knight adjacent, else 2 away, then return; "
         } else {
-            "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight."
+            "no move; attack top-Fame adjacent Knight; "
         }
         // Not moving doesn't skip the reroll: both scenarios reroll a Source die on *every*
         // non-Wound card, red included (Expansion Rule Books p.13 / p.16; issue #380).
-        return listOf(VolkareDescriptionSpan.Words("$text He still ${sourceDieReroll(isSpell)}."))
+        // listOf(...) + list concatenates the two span lists into one.
+        return listOf(VolkareDescriptionSpan.Words(text)) + sourceDieReroll(color) + VolkareDescriptionSpan.Words(".")
     }
-    return if (scenario == Scenario.VolkaresReturn) exploringClause(isSpell) else questClause(isSpell)
+    return if (scenario == Scenario.VolkaresReturn) exploringClause(isSpell) else questClause(color, isSpell)
 }
 
 private fun advanceTowardCityClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
@@ -558,34 +560,28 @@ private fun exploringClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
 }
 
 /**
- * The Source-die reroll every non-Wound card triggers, phrased to follow "Volkare"/"He still": one
- * die of the card's color, or the gold die by day if no die of that color is in the Source - and a
- * Spell rerolls only one die even though it acts twice (Expansion Rule Books p.13 / p.16,
- * docs/rules/volkares-return.md/volkares-quest.md's "Volkare's turn").
+ * The Source-die reroll every non-Wound card triggers: one die of the card's [color] (shown as its
+ * dot), or the gold die by day if no die of that color is in the Source. A Spell rerolls only one
+ * die even though it acts twice, so Action and Spell share this text (Expansion Rule Books p.13 /
+ * p.16, docs/rules/volkares-return.md/volkares-quest.md's "Volkare's turn").
  */
-private fun sourceDieReroll(isSpell: Boolean): String =
-    "rerolls ${if (isSpell) "one" else "a"} matching Source die (by day, the gold one if none matches)"
+private fun sourceDieReroll(color: CardColor): List<VolkareDescriptionSpan> = listOf(
+    VolkareDescriptionSpan.Words("reroll "),
+    VolkareDescriptionSpan.ColorDot(color),
+    VolkareDescriptionSpan.Words(" die, else "),
+    VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+    VolkareDescriptionSpan.Words(" by day"),
+)
 
 /**
- * Volkare's Quest narration for a green/blue/white card. He follows the direction printed on the
- * scenario card - not "toward the portal" - and only steps closer to the portal when that direction
- * would lead off the map, or onto it when he's already next to it (docs/rules/volkares-quest.md's
- * "Volkare's turn", Expansion Rule Books p.16). A Spell is two such moves, each judged separately.
- *
- * The app never knows where Volkare stands (ADR-0004), so the closing sentence reminds the player of
- * the one board state that ends the game on this card: a green/blue/white move made *from* the
- * portal space is the "enters the portal and then performs another move" loss (p.16-17). A Spell
- * also wins from next to the portal - its first move lands on it, its second is the winning move.
+ * Volkare's Quest narration for a green/blue/white card: the [sourceDieReroll], then one move (two
+ * for a Spell) in the direction printed on the scenario card for this color - not "toward the
+ * portal" (docs/rules/volkares-quest.md's "Volkare's turn", Expansion Rule Books p.16). The
+ * off-map and portal edge cases are deliberately left out of every line (owner feedback: terse
+ * narration): the Volkare tutorial in tutorials.json states the off-map rule once, and the rules
+ * doc covers the rest.
  */
-private fun questClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
-    val text = if (isSpell) {
-        "Volkare ${sourceDieReroll(isSpell)} and moves twice in this direction, each move resolved on its own: " +
-            "a move that would lead off the map goes one space closer to the portal instead, and if he's next to " +
-            "the portal he moves onto it. If he's already on the portal, or next to it, he wins and you lose this scenario."
-    } else {
-        "Volkare ${sourceDieReroll(isSpell)} and moves one space in this direction (one space closer to the " +
-            "portal instead, if that would lead off the map) - if he's next to the portal, he moves onto it instead. " +
-            "If he's already on the portal, he wins and you lose this scenario."
-    }
-    return listOf(VolkareDescriptionSpan.Words(text))
+private fun questClause(color: CardColor, isSpell: Boolean): List<VolkareDescriptionSpan> {
+    val moves = if (isSpell) 2 else 1
+    return sourceDieReroll(color) + VolkareDescriptionSpan.Words("; move $moves this way.")
 }
