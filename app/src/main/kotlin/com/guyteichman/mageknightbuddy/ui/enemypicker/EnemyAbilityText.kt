@@ -7,9 +7,9 @@ import com.guyteichman.mageknightbuddy.domain.OffensiveAbility
 
 /**
  * User-facing display text for the enemy info window ("?" on a drawn token). Kept in the UI layer,
- * not the domain, since these are player-facing descriptions - the wording is condensed from the
- * Quick Reference Sheet's "Enemy Token Abilities" and "Multiple Attacks" sections (p.2), with details
- * from The Lost Legion p.6 and Shades of Tezla p.20 where the sheet is too terse. (Ability *icons* extracted from the same
+ * not the domain, since these are player-facing descriptions. The wording deliberately stays close to
+ * the Quick Reference Sheet's abbreviated "Enemy Token Abilities" and "Multiple Attacks" text (p.2) -
+ * the owner's call: match the printed reference, don't paraphrase the full rulebook. (Ability *icons* extracted from the same
  * sheet are a later art follow-up; text stands in until then.)
  */
 
@@ -23,21 +23,21 @@ internal fun AttackElement.displayName(): String = when (this) {
 
 /** Title + one-line rules description for a whole-token [DefensiveAbility]. */
 internal fun DefensiveAbility.describe(): Pair<String, String> = when (this) {
-    DefensiveAbility.FORTIFIED -> "Fortified" to "Only Siege attacks in the Ranged & Siege phase; none at all if at a fortified site."
-    DefensiveAbility.ELUSIVE -> "Elusive" to "Uses the higher Armor, except the lower in the Attack phase if all its attacks were blocked."
-    DefensiveAbility.ARCANE_IMMUNITY -> "Arcane Immunity" to "Ignores non-Attack/Block effects, except those on its attacks."
-    DefensiveAbility.UNFORTIFIED -> "Unfortified" to "Ignores site fortifications."
+    DefensiveAbility.FORTIFIED -> "Fortified" to "Only Siege Attacks can be used against it in the Ranged and Siege Attacks phase (no attacks at all if it also defends a fortified site)."
+    DefensiveAbility.ELUSIVE -> "Elusive" to "Increased Armor value. The lower value is used only in the Attack phase, and only if all its attacks are successfully Blocked. Any Armor modifications apply to both values."
+    DefensiveAbility.ARCANE_IMMUNITY -> "Arcane Immunity" to "Not affected by any non-Attack/Block effects. Effects that directly affect its attacks still apply."
+    DefensiveAbility.UNFORTIFIED -> "Unfortified" to "All site fortifications are ignored for this enemy."
 }
 
 /** Title + one-line rules description for a whole-token [OffensiveAbility]. */
 internal fun OffensiveAbility.describe(): Pair<String, String> = when (this) {
     OffensiveAbility.SWIFT -> "Swift" to "Needs twice as much Block as its Attack value to block."
     OffensiveAbility.BRUTAL -> "Brutal" to "If unblocked, deals twice its Attack value in damage."
-    OffensiveAbility.POISON -> "Poison" to "A wounded Unit gets 2 Wounds; a Hero also discards 1 Wound per Wound taken."
+    OffensiveAbility.POISON -> "Poison" to "A wounded Unit gets two Wounds and must be healed twice; a Hero also puts one Wound into the discard pile for each Wound taken into hand."
     OffensiveAbility.PARALYZE -> "Paralyze" to "A wounded Unit is destroyed; a wounded Hero discards non-Wound cards."
-    OffensiveAbility.CUMBERSOME -> "Cumbersome" to "In the Block phase, each Move point spent reduces an attack by 1; 0 counts as blocked."
+    OffensiveAbility.CUMBERSOME -> "Cumbersome" to "In the Block phase, you may spend Move points; each one reduces the attack by 1 for the rest of the turn. An attack reduced to 0 is successfully blocked."
     OffensiveAbility.ASSASSINATION -> "Assassination" to "Unblocked damage must all be assigned to the Hero, never Units."
-    OffensiveAbility.VAMPIRIC -> "Vampiric" to "+1 Armor this combat per Unit it wounds and per Wound it adds to a hand."
+    OffensiveAbility.VAMPIRIC -> "Vampiric" to "+1 Armor for the rest of the combat for each Unit its attacks wound and each Wound its attacks add to a player's hand."
 }
 
 
@@ -48,12 +48,12 @@ internal fun OffensiveAbility.describe(): Pair<String, String> = when (this) {
  * played sideways, since those are physical Attacks.
  */
 internal fun AttackElement.resistanceDescription(): Pair<String, String> = displayName() + " Resistance" to when (this) {
-    AttackElement.PHYSICAL -> "Physical Attacks are halved."
-    AttackElement.FIRE -> "Fire Attacks are halved. Ignores non-Attack effects of red cards and red-mana Units."
-    AttackElement.ICE -> "Ice Attacks are halved. Ignores non-Attack effects of blue cards and blue-mana Units."
+    AttackElement.PHYSICAL -> "All physical Attacks (incl. cards played sideways) are inefficient (halved)."
+    AttackElement.FIRE -> "All Fire Attacks are inefficient (halved). Ignores any non-Attack effects of red cards or Unit abilities powered by red mana."
+    AttackElement.ICE -> "All Ice Attacks are inefficient (halved). Ignores any non-Attack effects of blue cards or Unit abilities powered by blue mana."
     // No catalogue token prints a Cold Fire resistance (Cold Fire is resisted only via Fire + Ice,
     // handled in abilityLines()), but `when` must cover every enum entry.
-    AttackElement.COLD_FIRE -> "Cold Fire Attacks are halved."
+    AttackElement.COLD_FIRE -> "All Cold Fire Attacks are inefficient (halved)."
 }
 
 /**
@@ -77,22 +77,28 @@ private fun EnemyToken.rawAbilityLines(): List<Pair<String, String>> = buildList
     // Fire + Ice together also halve Cold Fire Attacks (Rule Book p.9, Ranged 4a) - a property of the
     // pair, so it gets its own line rather than being repeated on both.
     if (AttackElement.FIRE in resistances && AttackElement.ICE in resistances) {
-        add("Fire + Ice Resistance" to "Cold Fire Attacks are also halved.")
+        add("Fire + Ice Resistance" to "Also all Cold Fire Attacks are inefficient (halved).")
     }
     defensiveAbilities.forEach { add(it.describe()) }
     // Defend is a valued defensive trait (a number, not an enum), so it's described inline here
     // rather than via DefensiveAbility.describe() (Shades of Tezla p.20, "New Enemy Token Abilities").
     // `?.let` runs the block only when defend is non-null.
-    defend?.let { add("Defend $it" to "The first enemy you attack this combat gets +$it Armor.") }
+    defend?.let { add("Defend $it" to "The first enemy you attack in combat (Ranged or Attack phase) gets +$it Armor until the end of that combat.") }
     offensiveAbilities.forEach { add(it.describe()) }
     // Summon isn't an ability - it's a whole different kind of attack - so describe it here, once per
     // summon attack (the Lost Legion's Dragon Summoner has two; abilityLines() merges the duplicates).
     attacks.filter { it.isSummon }.forEach {
-        add("Summon" to "Block phase: draw a ${it.summons?.summonName() ?: "token"} token to fight in its place; then discard it, no Fame.")
+        add(
+            "Summon" to "At the start of the Block phase, draw a random ${it.summons?.summonName() ?: "enemy"} token for this enemy. " +
+                "It replaces the enemy in the Block and Assign Damage phases, then it is discarded.",
+        )
     }
     // Multiple Attacks (Quick Reference Sheet p.2; The Lost Legion p.6) - any token printing more than
     // one attack, summon attacks included (a double summon is handled the same way).
     if (attacks.size > 1) {
-        add("Multiple Attacks" to "Block each separately; blocked only if all are. Preventing its attack stops all.")
+        add(
+            "Multiple Attacks" to "Each attack is handled (blocked or assigned damage) separately. Effects that prevent it from " +
+                "attacking prevent all its attacks. It is successfully blocked only if all its attacks are blocked.",
+        )
     }
 }

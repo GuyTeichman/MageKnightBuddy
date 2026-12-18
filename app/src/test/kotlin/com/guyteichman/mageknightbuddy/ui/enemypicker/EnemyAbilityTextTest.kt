@@ -53,12 +53,13 @@ class EnemyAbilityTextTest {
         val (title, text) = OffensiveAbility.POISON.describe()
 
         assertEquals("Poison", title)
-        // Unit case: two Wounds on the Unit (so it must be healed twice).
+        // Unit case: two Wounds on the Unit, so it must be healed twice.
         assertTrue("Unit" in text, "should mention the Unit case: $text")
-        assertTrue("2 Wounds" in text, "Unit gets two Wounds: $text")
+        assertTrue("two Wounds" in text, "Unit gets two Wounds: $text")
+        assertTrue("healed twice" in text, "Unit must be healed twice: $text")
         // Hero case: one extra Wound into the discard pile per Wound taken into hand.
         assertTrue("Hero" in text, "should mention the Hero case: $text")
-        assertTrue("discards 1 Wound per Wound" in text, "Hero's extra Wound goes to the discard pile: $text")
+        assertTrue("discard pile" in text, "Hero's extra Wound goes to the discard pile: $text")
     }
 
     @Test
@@ -69,7 +70,7 @@ class EnemyAbilityTextTest {
         // QRS p.2 / Lost Legion p.6: non-Attack/Block effects don't affect it...
         assertTrue("non-Attack/Block" in text, text)
         // ...but effects that affect its attacks still do.
-        assertTrue("except those on its attacks" in text, "should say its attacks are not protected: $text")
+        assertTrue("its attacks still apply" in text, "should say its attacks are not protected: $text")
     }
 
     @Test
@@ -78,7 +79,7 @@ class EnemyAbilityTextTest {
 
         assertEquals("Unfortified", title)
         // Lost Legion p.6: only *site* fortifications (garrison, wall) are ignored.
-        assertTrue("Ignores site fortifications" in text, text)
+        assertTrue("site fortifications are ignored" in text, text)
         assertFalse("never counts as Fortified" in text, "overclaims beyond site fortifications: $text")
     }
 
@@ -87,22 +88,23 @@ class EnemyAbilityTextTest {
         val (title, text) = DefensiveAbility.FORTIFIED.describe()
 
         assertEquals("Fortified", title)
-        assertTrue("Only Siege attacks" in text, text)
-        assertTrue("Ranged & Siege phase" in text, text)
+        assertTrue("Only Siege Attacks" in text, text)
+        assertTrue("Ranged and Siege Attacks phase" in text, text)
         // QRS p.2 / Rule Book p.9: also defending a fortified site -> no attacks at all in that phase.
         assertTrue("fortified site" in text, "should cover double fortification: $text")
         assertTrue("at all" in text, "double fortified means no attacks at all: $text")
     }
 
     @Test
-    fun `Elusive gives the lower Armor only in the Attack phase after a full block`() {
+    fun `Elusive gives the lower Armor only in the Attack phase after a full block, modifiers hit both`() {
         val (title, text) = DefensiveAbility.ELUSIVE.describe()
 
         assertEquals("Elusive", title)
-        assertTrue("higher Armor" in text, text)
-        assertTrue("lower" in text, text)
-        assertTrue("Attack phase" in text, "lower Armor is Attack-phase only: $text")
-        assertTrue("all its attacks were blocked" in text, "every attack must be blocked: $text")
+        assertTrue("Increased Armor" in text, text)
+        assertTrue("lower value" in text, text)
+        assertTrue("only in the Attack phase" in text, "lower Armor is Attack-phase only: $text")
+        assertTrue("all its attacks are successfully Blocked" in text, "every attack must be blocked: $text")
+        assertTrue("both values" in text, "Armor modifiers apply to both values: $text")
     }
 
     @Test
@@ -111,9 +113,10 @@ class EnemyAbilityTextTest {
 
         assertEquals("Cumbersome", title)
         assertTrue("Block phase" in text, text)
-        assertTrue("each Move point" in text, text)
+        assertTrue("spend Move points" in text, text)
         assertTrue("by 1" in text, "1 Move = -1 attack: $text")
-        assertTrue("0 counts as blocked" in text, text)
+        assertTrue("rest of the turn" in text, text)
+        assertTrue("reduced to 0 is successfully blocked" in text, text)
     }
 
     @Test
@@ -122,17 +125,19 @@ class EnemyAbilityTextTest {
 
         assertEquals("Vampiric", title)
         assertTrue("+1 Armor" in text, text)
-        assertTrue("this combat" in text, text)
-        assertTrue("per Unit it wounds" in text, text)
+        assertTrue("rest of the combat" in text, text)
+        assertTrue("each Unit its attacks wound" in text, text)
         // Only Wounds added to a hand count (not Poison's extra discard-pile Wounds).
-        assertTrue("per Wound it adds to a hand" in text, "counts Wounds added to a hand: $text")
+        assertTrue("player's hand" in text, "counts Wounds added to a hand: $text")
     }
 
     @Test
-    fun `Physical Resistance halves physical Attacks`() {
+    fun `Physical Resistance halves physical Attacks including sideways cards`() {
         val text = assertNotNull(token(resistances = setOf(AttackElement.PHYSICAL)).line("Physical Resistance"))
 
-        assertEquals("Physical Attacks are halved.", text)
+        assertTrue("physical Attacks" in text, text)
+        assertTrue("sideways" in text, "cards played sideways are physical: $text")
+        assertTrue("halved" in text, text)
     }
 
     @Test
@@ -163,19 +168,19 @@ class EnemyAbilityTextTest {
     fun `Defend raises the first attacked enemy's Armor until the end of the combat`() {
         val text = assertNotNull(token(defend = 2).line("Defend 2"))
 
-        assertTrue("first enemy you attack this combat" in text, text)
+        assertTrue("first enemy you attack in combat" in text, text)
         assertTrue("+2 Armor" in text, text)
+        assertTrue("end of that combat" in text, text)
     }
 
     @Test
-    fun `Summon draws a token to fight in the summoner's place, then discards it for no Fame`() {
+    fun `Summon replaces the summoner in the Block and Assign Damage phases, then is discarded`() {
         val text = assertNotNull(token(attacks = listOf(EnemyAttack(summons = TokenPileId.BROWN))).line("Summon"))
 
-        assertTrue("Block phase" in text, text)
+        assertTrue("start of the Block phase" in text, text)
         assertTrue("Brown" in text, text)
-        assertTrue("in its place" in text, text)
-        assertTrue("discard it" in text, text)
-        assertTrue("no Fame" in text, text)
+        assertTrue("Block and Assign Damage phases" in text, text)
+        assertTrue("discarded" in text, text)
     }
 
     @Test
@@ -194,8 +199,8 @@ class EnemyAbilityTextTest {
         val multi = token(attacks = listOf(EnemyAttack(value = 3), EnemyAttack(value = 4, element = AttackElement.FIRE)))
         val text = assertNotNull(multi.line("Multiple Attacks"))
         assertTrue("separately" in text, "each attack is handled separately: $text")
-        assertTrue("Preventing its attack stops all" in text, "preventing the enemy's attack stops all of them: $text")
-        assertTrue("blocked only if all are" in text, "successfully blocked only if all are: $text")
+        assertTrue("prevent all its attacks" in text, "preventing the enemy's attack stops all of them: $text")
+        assertTrue("only if all its attacks are blocked" in text, "successfully blocked only if all are: $text")
 
         assertNull(token().line("Multiple Attacks"))
     }
