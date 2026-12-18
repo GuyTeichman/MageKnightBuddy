@@ -121,6 +121,7 @@ A non-Wound card reveal triggers an attack on the city:
 ### Frenzy (out of cards)
 
 - If Volkare's deck runs out before the scenario ends, discards are **not** reshuffled back in. On every subsequent turn, he plays as if a Spell card had been revealed (moves/attacks twice), treated as blue for choosing direction — but no die is rerolled while frenzied.
+- Combined with the phase rules above (no separate Frenzy rule covers it): once the city is revealed, a frenzied turn is a blue Spell in the Race for the City / Battle for the City phases — two moves toward the city, blue only breaking a tie between two equally-close spaces, and the Battle for the City if he's already next to it.
 
 ### End of the Round
 

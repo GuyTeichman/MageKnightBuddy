@@ -26,9 +26,12 @@ sealed interface VolkareEvent {
      * Recorded in Volkare's Return only, each time [VolkareSession.playTurn] is called with an
      * empty deck - see `CONTEXT.md`'s "Frenzy" entry. Unlike the standard Dummy Player's deck
      * (which reshuffles at End of Round), Volkare's deck never reshuffles once empty, so this
-     * event can recur indefinitely across repeated turns.
+     * event can recur indefinitely across repeated turns. [cityRevealed] is the session's City
+     * Revealed flag at the moment of this turn, captured for the same reason as on [CardRevealed]:
+     * a frenzied Volkare heads for the city once it's revealed, and a later toggle mustn't rewrite
+     * how an already-logged turn reads.
      */
-    data class Frenzy(val round: Int) : VolkareEvent
+    data class Frenzy(val round: Int, val cityRevealed: Boolean) : VolkareEvent
 
     /** Recorded after [VolkareSession.endRound] advances to the next round. */
     data class RoundEnded(val round: Int) : VolkareEvent

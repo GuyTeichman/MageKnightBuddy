@@ -51,7 +51,7 @@ private fun String.toVolkareCardList(): List<VolkareCard> = Json.decodeFromStrin
 private fun VolkareEvent.toDto(): VolkareEventDto = when (this) {
     is VolkareEvent.RoundStarted -> VolkareEventDto.RoundStarted(round)
     is VolkareEvent.CardRevealed -> VolkareEventDto.CardRevealed(round, card.toDto(), cityRevealed, manaRoll?.name)
-    is VolkareEvent.Frenzy -> VolkareEventDto.Frenzy(round)
+    is VolkareEvent.Frenzy -> VolkareEventDto.Frenzy(round, cityRevealed)
     is VolkareEvent.RoundEnded -> VolkareEventDto.RoundEnded(round)
     is VolkareEvent.QuestLost -> VolkareEventDto.QuestLost(round)
     is VolkareEvent.TacticPicked -> VolkareEventDto.TacticPicked(round, isDay, card, pickedByPlayer)
@@ -61,7 +61,7 @@ private fun VolkareEvent.toDto(): VolkareEventDto = when (this) {
 private fun VolkareEventDto.toDomain(): VolkareEvent = when (this) {
     is VolkareEventDto.RoundStarted -> VolkareEvent.RoundStarted(round)
     is VolkareEventDto.CardRevealed -> VolkareEvent.CardRevealed(round, card.toDomain(), cityRevealed, manaRoll?.let { ManaColor.valueOf(it) })
-    is VolkareEventDto.Frenzy -> VolkareEvent.Frenzy(round)
+    is VolkareEventDto.Frenzy -> VolkareEvent.Frenzy(round, cityRevealed)
     is VolkareEventDto.RoundEnded -> VolkareEvent.RoundEnded(round)
     is VolkareEventDto.QuestLost -> VolkareEvent.QuestLost(round)
     is VolkareEventDto.TacticPicked -> VolkareEvent.TacticPicked(round, isDay, card, pickedByPlayer)

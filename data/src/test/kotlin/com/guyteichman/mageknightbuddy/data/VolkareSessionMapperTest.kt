@@ -77,7 +77,8 @@ class VolkareSessionMapperTest {
         // anything. playTurn() #2 reveals the last card, CompetitiveSpell(BLUE), now with
         // cityRevealed = true (the flag is captured at reveal time, per CardRevealed's doc
         // comment - toggling it afterward never rewrites an already-logged reveal). playTurn() #3
-        // hits an empty deck: Volkare's Return logs Frenzy instead of reshuffling or losing.
+        // hits an empty deck: Volkare's Return logs Frenzy instead of reshuffling or losing, and
+        // that Frenzy captures cityRevealed = true too (same reveal-time rule as CardRevealed).
         // endRound() logs RoundEnded for the completed round (1) and increments round to 2 - unlike
         // DummyPlayerSession, it has no reshuffle or crystal/offer interaction to apply (see
         // VolkareSession.kt's endRound() doc comment: "ending round is purely a player convenience
@@ -105,7 +106,7 @@ class VolkareSessionMapperTest {
                     cityRevealed = true,
                     manaRoll = null,
                 ),
-                VolkareEvent.Frenzy(round = 1),
+                VolkareEvent.Frenzy(round = 1, cityRevealed = true),
                 VolkareEvent.RoundEnded(round = 1),
             ),
             roundTripped.log,
