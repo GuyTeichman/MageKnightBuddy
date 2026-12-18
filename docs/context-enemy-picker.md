@@ -24,7 +24,11 @@ the **Token Set** like enemy tokens (via `RuinToken.expansion`). Two kinds:
   `ruin_green_green` = two from Green), and Lost Legion adds a three-enemy token. The drawn enemies
   are attached under the ruin via the same **Summon Draw** machinery, but - unlike summoned tokens -
   they render in full (defensive abilities matter) and can be **partially defeated** (each is its own
-  Draw Log flag; a ruin group is drawn once, never re-drawn).
+  Draw Log flag; a ruin group is drawn once, never re-drawn). Defeating the **last** of them
+  **auto-resolves** the ruin (its own Draw Log flag set and its token discarded, same as the manual
+  Resolve), and un-defeating one of them un-resolves it again (issue #342) - see
+  `docs/rules/enemy-tokens.md`'s "Ruin tokens" section. An Ancient Altar has no enemies, so the manual
+  Resolve stays its only path.
 
 The printed `reward` is **displayed as reference text but never tracked or scored**
 ([ADR-0006](adr/0006-enemy-picker-owns-pile-state-but-models-no-map.md), amended by issue #201):
