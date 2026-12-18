@@ -601,7 +601,7 @@ private fun WizardContent(
                 // applies), and written back as text so every other scenario's NumberField still
                 // reads it unchanged.
                 WizardPage.BLITZ_ROUNDS_FINISHED_EARLY -> NumberPillPicker(
-                    label = "Rounds finished before the Round 4 limit",
+                    label = "Rounds finished early",
                     range = SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE,
                     selected = viewModel.roundsFinishedEarly.toIntOrNull()?.coerceIn(SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE) ?: 0,
                     onSelect = { viewModel.roundsFinishedEarly = it.toString() },
