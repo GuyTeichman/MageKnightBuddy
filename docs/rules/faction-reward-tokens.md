@@ -24,8 +24,8 @@ Unlike an enemy (draw → fight → discard), a faction reward token's lifecycle
 spend**:
 
 1. **Earn & draw** — you earn a reward by defeating that faction's enemies (Shades of Tezla faction
-   enemies; Apocalypse Dragon possessed enemies of that faction), then draw one **at random** from the
-   face-down reward pile. In the app this is a manual pile tap, like a ruin — the app owns the
+   enemies; Apocalypse Dragon possessed enemies of that faction), then take the **top** token of that
+   faction's shuffled face-down pile (effectively a random draw; see "Usage rules" below). In the app this is a manual pile tap, like a ruin — the app owns the
    randomness but does **not** auto-draw a reward when an enemy is defeated (it models no board;
    ADR-0006).
 2. **Hold** — the drawn token is kept face up in your play area until used. The app collects held
@@ -33,15 +33,76 @@ spend**:
 3. **Spend** — using the effect (or cashing it in for Fame/Influence) discards the token. In the app,
    "spend" is a checkbox, reusing the Draw Log's defeated/checked-off flag.
 
-**Not scored.** The app deliberately does not wire any of this into the Score Calculator (this is the
-rescope of the old issue #190): the Fame/Influence discard option is shown as reference text so the
-player can act on it themselves, but the app tracks no Fame or reward state (ADR-0006).
+**Not tracked by the Enemy Picker; counted by the Score Calculator.** The Enemy Picker does not feed
+any of this into scoring (the rescope of the old issue #190): the Fame/Influence discard option is
+shown as reference text so the player can act on it themselves, and the picker tracks no Fame
+(ADR-0006). The Score Calculator, on the other hand, asks for the **number of unused faction tokens**
+at game end (issue #377) — see "End-of-game scoring" below. The two are not linked: the player counts
+the tokens they still hold and types the number in.
+
+## End-of-game scoring
+
+Each faction token still held, unused, at the end of the game is worth **1 Fame** in final scoring.
+Both rulebooks say so in the same words: Expansion Rule Books p.21 (Shades of Tezla, "Faction
+Tokens") and Apocalypse Dragon rulebook p.6 ("Faction Tokens"). Edge cases:
+
+- A token **discarded during an interaction for 1 Fame** is already in the player's Fame total; it is
+  no longer held, so it doesn't count again.
+- **"Just Fame"** (both books, same pages): a group may play without faction tokens, gaining 1 Fame
+  instead of each token (Shades of Tezla: "add 1 extra Fame when you defeat the enemy"). That Fame is
+  already in the Fame total and there are no tokens left to count, so the count is 0.
+- Defeating a Shades of Tezla **faction leader** does not give a faction token (Expansion Rule Books
+  p.21, "Once Combat is Over"). A regular-colour stand-in token used because a faction's pile of
+  that colour ran out also gives none (Expansion Rule Books p.20, "Running out of Faction Enemy
+  Tokens"). Summoned possessed enemies (the Apocalypse Dragon's Control head) give no Fame and no
+  faction token (Apocalypse Dragon rulebook p.10).
+
+**Which scenarios.** Faction tokens are not limited to the scenarios that are built around them:
+Shades of Tezla faction enemies "can be mixed in with the regular enemy tokens" in any other scenario
+(Expansion Rule Books p.20, "Variants for Other Scenarios"), and an Apocalypse Dragon ziggurat or
+pyramid awards an Apocalypse faction token for its possessed enemy wherever those tiles are used
+(Apocalypse Dragon rulebook p.8). The Apocalypse Dragon "Starting at a Higher Level" campaign rules
+(pp.20-21) and an optional black-mana-die variant (p.45) can hand them out too. So the Score
+Calculator asks for the count in **every scenario that has a Fame input** — all of them except For the
+Council, which scores only Quest Points and Reputation. It is entered on the Fame page and shown as
+its own "Unused Faction Tokens" breakdown line (0 when none are held).
 
 > **Pile behaviour (issue #251, done).** A drawn reward token is held **on the board** (out of both
 > the draw pile and the discard) until it is spent; "spend" (the checked-off flag) then moves it into
 > the discard, where a **Replenish** can reshuffle it. Held (unspent) rewards are never reshuffled, so
 > an unspent reward can't be re-drawn — the same pile-correct lifecycle as a drawn enemy, applied to
 > enemies, ruins, and reward tokens at once. See `enemy-tokens.md`'s "Token pile lifecycle".
+
+## Usage rules (rulebooks)
+
+Source: Expansion Rule Books p.21 (Shades of Tezla, "Faction Tokens"); Apocalypse Dragon rulebook p.6
+("Faction Tokens"), which repeats the same rules for its two factions.
+
+- **Setup.** At the start of the game shuffle each faction's tokens separately into its own face-down
+  draw pile.
+- **Gaining one.** When you defeat an enemy belonging to a faction, take the **top** token of that
+  faction's pile as a combat reward and place it face up in your play area. (In Apocalypse Dragon you
+  gain tokens at various moments, e.g. defeating a possessed enemy; the triggering text names the
+  faction.)
+- **Faction leaders give none.** Defeating a Shades of Tezla faction **leader** does not give a
+  faction token (EXP p.21; `faction-leaders.md`).
+- **Regular tokens standing in give none.** A regular enemy token used because a faction's tokens of
+  that colour ran out counts as that faction but awards **no** faction token (EXP p.20;
+  `shades-of-tezla-rules.md`).
+- **When.** Unless a token's text says otherwise, use it only on **your own turn**.
+- **Limit.** You may not use more than **one token with the same name per turn**.
+- **Knocked out.** Like Skill tokens, faction tokens may be used while you are knocked out.
+- **After use.** Put a used token on that faction's discard pile. When a faction's draw pile runs out,
+  shuffle that faction's discards into a new draw pile.
+- **Cashing in.** Instead of using its ability, a token may be discarded while interacting for
+  **1 Fame or 3 Influence** (the footer above).
+- **End of game.** Each **unused** faction token still held at the end of the game is worth **1 Fame**
+  in final scoring.
+- **"Just Fame" variant.** Players may leave the tokens out and gain 1 extra Fame per faction enemy
+  defeated instead (EXP p.21; AD p.6 words it as "gain 1 Fame instead of gaining a token"). See
+  `shades-of-tezla-rules.md`.
+- **FAQ rulings** on individual tokens (Mystical Map, Tome of Relearning, Vial of Toxin, Ice Shard /
+  Fire Gem, Vampiric Chalice) are in `shades-of-tezla-rules.md`, "FAQ".
 
 ## Piles and gating
 
@@ -112,6 +173,6 @@ left intact.
 project carries — no more, no less. (An earlier project assumption that Apocalypse Dragon wasn't in
 this mod at all was wrong: the mod is actively maintained, and its Apocalypse Cult / Council of the
 Void content is the **official** expansion's, not homebrew.) The "how you earn a reward" mechanic
-above (defeat a faction/possessed enemy → draw from that pile) is the standard rule but is likewise
-worth confirming against the Shades of Tezla and Apocalypse Dragon rulebooks; the app does not depend
-on it (drawing is a manual tap).
+above (defeat a faction/possessed enemy → take the top token of that pile) is now confirmed against
+both rulebooks (Expansion Rule Books p.21, Apocalypse Dragon rulebook p.6; see "Usage rules"); the app
+still does not depend on it (drawing is a manual tap).

@@ -260,11 +260,61 @@ data class EnemyPickerSession private constructor(
      * relabels it (sets [DrawLogEntry.defeated], clears [DrawLogEntry.discarded]) without moving any
      * token, since its token is already in the discard; un-defeating it changes only the note.
      *
+     * **Ruin auto-resolve (issue #342).** When [index] is a ruin enemy - a non-ephemeral [summon]
+     * child whose parent entry was drawn from [TokenPileId.RUIN] - its parent ruin follows it:
+     * - A fresh defeat of the **last** undefeated enemy in the ruin's current batch
+     *   ([currentChildrenOf]) also resolves the ruin (flag + RUIN discard, exactly like a manual
+     *   Resolve), per the rulebook's "whoever defeats the last enemy removes the ruins token"
+     *   (docs/rules/enemy-tokens.md).
+     * - An un-defeat of one of those enemies un-resolves the ruin if it is resolved, **however it got
+     *   resolved** (auto or the manual Resolve button): an enemy standing means the ruin isn't
+     *   cleared. The ruin's own un-defeat follows the usual [canUndefeat] rule: if its token is no
+     *   longer in the RUIN pile's draw or discard, the ruin stays resolved while the enemy still
+     *   returns to the board. (Known gap, issue #345: [canUndefeat] matches on token id only, so if
+     *   the same ruin token was re-drawn *and resolved again*, the old ruin is un-resolved too.)
+     *
+     * Only real lifecycle transitions cascade - a note-only edit, a refused un-defeat, or a stale
+     * (superseded) batch's child never touches the ruin. The ruin keeps its own note. Under
+     * [drawWithReplacement] the cascade still flips the ruin's flag but, as above, moves no pile.
+     *
      * Fields touched: the entry's [DrawLogEntry.defeated], [DrawLogEntry.discarded] and
      * [DrawLogEntry.note]; that entry's pile in [piles] (discard and, for an un-defeat of a
-     * reshuffled token, the draw pile). Nothing else.
+     * reshuffled token, the draw pile); and, via the ruin cascade above, the parent ruin's
+     * [DrawLogEntry.defeated] and RUIN pile. Nothing else.
      */
     fun setDefeated(index: Int, defeated: Boolean = true, note: String = ""): EnemyPickerSession {
+        val entry = drawLog[index]
+        val updated = setDefeatedSingle(index, defeated, note)
+
+        // Not a ruin enemy -> nothing else to update. `?: return` exits early when parentIndex is null.
+        val parentIndex = entry.parentIndex ?: return updated
+        if (entry.ephemeral || drawLog[parentIndex].pile != TokenPileId.RUIN) return updated
+        // A child from a superseded batch no longer belongs to the ruin's current fight.
+        if (index !in updated.currentChildrenOf(parentIndex)) return updated
+
+        val ruin = updated.drawLog[parentIndex]
+        val freshDefeat = defeated && !entry.defeated
+        // `updated` still says defeated if the un-defeat was refused (token in neither pile).
+        val realUndefeat = !defeated && entry.defeated && !updated.drawLog[index].defeated
+        return when {
+            // `all { ... }` is true only if every current child is defeated - this was the last one.
+            freshDefeat && !ruin.defeated &&
+                updated.currentChildrenOf(parentIndex).all { updated.drawLog[it].defeated } ->
+                updated.setDefeatedSingle(parentIndex, defeated = true, note = ruin.note)
+            // setDefeatedSingle itself no-ops if the ruin's token is in neither RUIN pile list
+            // (canUndefeat; see #345 for the re-drawn-and-resolved-again gap).
+            realUndefeat && ruin.defeated ->
+                updated.setDefeatedSingle(parentIndex, defeated = false, note = ruin.note)
+            else -> updated
+        }
+    }
+
+    /**
+     * The single-entry body of [setDefeated]: flips the flag/note on the entry at [index] and moves
+     * its token between the board and its pile's discard, with no ruin cascade. Split out so the
+     * cascade can apply the very same rules to the parent ruin without recursing into itself.
+     */
+    private fun setDefeatedSingle(index: Int, defeated: Boolean, note: String): EnemyPickerSession {
         val entry = drawLog[index]
 
         // Refuse an un-defeat we can't honour (token in neither pile), leaving flag + pile consistent.
