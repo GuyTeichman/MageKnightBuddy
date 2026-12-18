@@ -30,7 +30,7 @@ Treat the pair as one city:
 - You can **assault** it from any space adjacent to **either** of its spaces.
 - You face the **entire garrison**. Every defender is fortified and gets the **combat bonuses of both cities at once** (e.g. White + Red: +1 Armor, and Brutal for physical attackers - see the bonus table in `cities.md`).
 - **Cooperative City Assault:** any player adjacent to **any** space of the Megapolis can be invited. Shuffle and deal **all** its enemies randomly, regardless of who stands next to which half.
-- It is **conquered once all defenders are eliminated**. Determine a City leader as normal (most Shields on the City cards; tie → first Shield placed). The Rule Book doesn't say how Shields are split between the two City cards; since the garrison is one pool, keeping all Megapolis Shields in one row (e.g. on the first City card) is the natural reading.
+- It is **conquered once all defenders are eliminated**. Determine a City leader as normal (most Shields on the City cards; tie → first Shield placed). The Rule Book doesn't say how Shields are split between the two City cards; **by owner ruling**, Shields go on the Megapolis as **one combined city** made of the two City cards, not on either half separately.
 
 ## A conquered Megapolis
 
@@ -49,4 +49,4 @@ If the scenario is played with two Megapolis (e.g. Full Conquest's Team Game opt
 
 ## Status
 
-Transcribed from Rule Book p.18 text. One reading choice is flagged inline: where to keep the Shields for a Megapolis (the book is silent).
+Transcribed from Rule Book p.18 text. Where to keep the Shields for a Megapolis (the book is silent) is settled by an owner ruling, noted inline.
