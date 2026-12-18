@@ -398,8 +398,8 @@ repo's rules-doc discipline):
   against the physical Pyramid card: floor 1 two crystals of your choice / floor 2 a Spell and two
   crystals of your choice / floor 3 an Artifact and two crystals of your choice. This is **not** the
   Ziggurat's reward ladder (an earlier draft wrongly inferred the two were identical; issue #348).
-- **Oasis prices — read off the p.5 thumbnail.** Legible but tiny; see the Oasis entry.
-  **Unverified - check the physical component.**
+- **Oasis prices — verified.** Read off the p.5 thumbnail and confirmed by the project author
+  against the physical Oasis card; see the Oasis entry.
 - **Trap table — partly legible.** Each floor's trap is chosen by rolling mana dice and picking a
   rolled color; the attack for each color is an icon row on the card. The Ziggurat row (p.9 card) is
   transcribed below as far as it can be read; the Pyramid's row on the p.5 thumbnail has the same
@@ -432,8 +432,9 @@ A new inhabited map feature; it interacts like a village and also revitalizes yo
   - **Healing:** 1 point of Healing for 3 Influence (the same price as a Village).
   - **Crystal trading:** sell a mana crystal for 2 Influence; buy a mana crystal for 4 Influence.
 
-  **Unverified - check the physical component** (prices read off the p.5 thumbnail; the card's own
-  section headings read as "Recruiting", "Healing", "Crystal Trading" and "Revitalized").
+  Confirmed by the project author against the physical Oasis card (first read off the p.5
+  thumbnail; the card's own section headings read as "Recruiting", "Healing", "Crystal Trading" and
+  "Revitalized").
 - **Revitalizing:** An oasis also revitalizes you; if you start your turn on an oasis, you get Move 2.
   *(The physical Oasis reminder token states the same: "Gain +2 Move for starting on the Oasis
   Site.")*
@@ -451,7 +452,8 @@ Pyramid entry).
   cannot be used (the card says so in those words) for the whole action part of your turn, neither
   to activate their abilities nor to assign damage to them. Healing may be used before combat
   starts, and **only** Wounds added to your hand during combat count toward knockout — so Wounds
-  taken from the traps beforehand do not (AD Rulebook p.8).
+  taken from the traps beforehand do not (AD Rulebook p.8; the trap consequence is an owner-confirmed
+  reading).
 - **Floors:** On each floor you encounter a trap and then decide whether to fight an apocalypse
   possessed enemy and leave, or ascend to the next floor. Floor 1: roll 3 mana dice, then fight an
   apocalypse possessed **green** enemy or ascend to floor 2. Floor 2: roll 2 mana dice, then fight an
@@ -525,6 +527,6 @@ First-draft transcription from the QRS + Expansion Rulebook + AD Rulebook, **pen
 the project author against the physical Site Description cards** (same sourcing caveat as
 `docs/rules/enemy-tokens.md`). The `category` taxonomy in particular is an app-side grouping open to
 revision (see above). For the three Apocalypse Dragon sites, the Pyramid rewards are verified against
-the physical card; still open are the Oasis prices (read off a thumbnail) and most of the trap table
+the physical card, and so are the Oasis prices; still open is most of the trap table
 (white / green / black values, and whether the Pyramid's traps match the Ziggurat's) — all detailed in
 the Apocalypse Dragon section above and worth checking against the physical Site Description cards.
