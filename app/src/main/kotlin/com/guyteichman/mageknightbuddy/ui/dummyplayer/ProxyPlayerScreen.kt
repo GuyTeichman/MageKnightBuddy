@@ -43,7 +43,7 @@ import com.guyteichman.mageknightbuddy.domain.objectiveLabel
 import com.guyteichman.mageknightbuddy.domain.ProxyPlayerEvent
 import com.guyteichman.mageknightbuddy.domain.ProxyPlayerSession
 import com.guyteichman.mageknightbuddy.domain.turnsRemaining
-import com.guyteichman.mageknightbuddy.ui.components.CardColorDot
+import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
 import com.guyteichman.mageknightbuddy.ui.components.CrystalIcon
 import com.guyteichman.mageknightbuddy.ui.components.KnightShieldIcon
 import com.guyteichman.mageknightbuddy.ui.components.label
@@ -461,7 +461,7 @@ private fun ProxyPlayerTableauBody(session: ProxyPlayerSession, fieldHelp: Map<S
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        CardColorDot(color = color)
+                        CardColorMarker(color = color)
                         Text(
                             session.remainingByColor.getValue(color).toString(),
                             style = MaterialTheme.typography.bodySmall,
