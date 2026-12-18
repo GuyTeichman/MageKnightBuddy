@@ -583,12 +583,14 @@ private fun exploringClause(color: CardColor, isSpell: Boolean): List<VolkareDes
  */
 private fun sourceDieReroll(color: CardColor): List<VolkareDescriptionSpan> {
     val die = color.manaDie()
+    // "\u00A0" is a non-breaking space: it keeps each die marker on the same line as its color
+    // word, so a wrap can't strand "[gold marker]" at a line end with "Gold die" on the next line.
     return listOf(
         VolkareDescriptionSpan.Words("reroll "),
         VolkareDescriptionSpan.ManaDot(die),
-        VolkareDescriptionSpan.Words(" ${die.label}/"),
+        VolkareDescriptionSpan.Words("\u00A0${die.label}/"),
         VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
-        VolkareDescriptionSpan.Words(" ${ManaColor.GOLD.label} die"),
+        VolkareDescriptionSpan.Words("\u00A0${ManaColor.GOLD.label} die"),
     )
 }
 
