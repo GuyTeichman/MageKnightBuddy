@@ -77,7 +77,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Green - "),
                 VolkareDescriptionSpan.Words("Volkare moves one space in this direction and rerolls a matching Source die (gold, if none)."),
             ),
             text.description,
@@ -96,7 +96,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Blue - "),
                 VolkareDescriptionSpan.Words("Volkare moves twice in this direction (one Source die reroll)."),
             ),
             text.description,
@@ -113,7 +113,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words("no move; attack top-Fame adjacent Knight."),
             ),
             text.description,
@@ -130,7 +130,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words("no move; attack top-Fame Knight adjacent, else 2 away, then return."),
             ),
             text.description,
@@ -147,7 +147,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words("no move; attack top-Fame adjacent Knight."),
             ),
             text.description,
@@ -166,7 +166,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words("no move; attack top-Fame Knight adjacent, else 2 away, then return."),
             ),
             text.description,
@@ -183,7 +183,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" White - "),
                 VolkareDescriptionSpan.Words("move 1 this way."),
             ),
             text.description,
@@ -200,7 +200,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Green - "),
                 VolkareDescriptionSpan.Words("move 2 this way, reroll 1 die."),
             ),
             text.description,
@@ -217,7 +217,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Blue - "),
                 VolkareDescriptionSpan.Words(
                     "Volkare advances one space toward the city and rerolls a matching Source die. " +
                         "If this brings him into the city, resolve the Battle for the City.",
@@ -237,7 +237,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words(
                     "Volkare advances one space toward the city and rerolls a matching Source die. " +
                         "If this brings him into the city, resolve the Battle for the City.",
@@ -257,7 +257,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" White - "),
                 VolkareDescriptionSpan.Words(
                     "Volkare advances twice toward the city (one Source die reroll). " +
                         "If this brings him into the city, resolve the Battle for the City.",
@@ -280,7 +280,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
-                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words(" Green - "),
                 VolkareDescriptionSpan.Words("move 1 this way."),
             ),
             text.description,
