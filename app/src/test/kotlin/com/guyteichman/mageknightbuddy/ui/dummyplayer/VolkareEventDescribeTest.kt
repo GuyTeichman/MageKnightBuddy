@@ -132,7 +132,8 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
                 VolkareDescriptionSpan.Words(" Red - "),
                 VolkareDescriptionSpan.Words(
-                    "Volkare doesn't move - he attacks the highest-Fame Mage Knight within two spaces, then returns.",
+                    "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight; if no one is adjacent, " +
+                        "the highest-Fame one two spaces away, then returns to his space.",
                 ),
             ),
             text.description,
@@ -140,7 +141,7 @@ class VolkareEventDescribeTest {
     }
 
     @Test
-    fun `red Basic Action in Volkares Quest attacks too, but never gets the two-spaces-away nuance`() {
+    fun `red Basic Action in Volkares Quest attacks adjacent Mage Knights only`() {
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.BasicAction(CardColor.RED), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresQuest, turnInRound = 1)
@@ -157,7 +158,9 @@ class VolkareEventDescribeTest {
     }
 
     @Test
-    fun `red Competitive Spell in Volkares Quest also lacks the Return-only two-spaces-away nuance`() {
+    fun `red Competitive Spell in Volkares Quest gets the same two-spaces-away nuance as Volkares Return`() {
+        // Expansion Rule Books p.16 (Volkare's Quest): a red Spell works like a red Action, but if
+        // no one is adjacent Volkare looks two spaces away, and returns to his space after combat.
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.CompetitiveSpell(CardColor.RED), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresQuest, turnInRound = 1)
@@ -167,14 +170,17 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
                 VolkareDescriptionSpan.Words(" Red - "),
-                VolkareDescriptionSpan.Words("Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight."),
+                VolkareDescriptionSpan.Words(
+                    "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight; if no one is adjacent, " +
+                        "the highest-Fame one two spaces away, then returns to his space.",
+                ),
             ),
             text.description,
         )
     }
 
     @Test
-    fun `non-red Basic Action in Volkares Quest moves toward the portal, with the adjacency exception noted`() {
+    fun `non-red Basic Action in Volkares Quest moves in the card direction, with the off-map and portal exceptions noted`() {
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.BasicAction(CardColor.WHITE), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresQuest, turnInRound = 1)
@@ -185,8 +191,8 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
                 VolkareDescriptionSpan.Words(" White - "),
                 VolkareDescriptionSpan.Words(
-                    "Volkare moves one space toward the portal in this direction (or closer, if that leaves the map) - " +
-                        "enters the portal instead if already adjacent.",
+                    "Volkare moves one space in this direction (one space closer to the portal instead, if that would " +
+                        "lead off the map) - if he's next to the portal, he moves onto it instead.",
                 ),
             ),
             text.description,
@@ -194,7 +200,7 @@ class VolkareEventDescribeTest {
     }
 
     @Test
-    fun `non-red Competitive Spell in Volkares Quest moves twice toward the portal`() {
+    fun `non-red Competitive Spell in Volkares Quest moves twice, each move resolved on its own`() {
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.CompetitiveSpell(CardColor.GREEN), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresQuest, turnInRound = 1)
@@ -205,7 +211,9 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
                 VolkareDescriptionSpan.Words(" Green - "),
                 VolkareDescriptionSpan.Words(
-                    "Volkare moves twice toward the portal (one Source die reroll) - enters the portal instead if already adjacent.",
+                    "Volkare moves twice in this direction (one Source die reroll), each move resolved on its own: a move " +
+                        "that would lead off the map goes one space closer to the portal instead, and if he's next to the " +
+                        "portal he moves onto it.",
                 ),
             ),
             text.description,
@@ -287,8 +295,8 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
                 VolkareDescriptionSpan.Words(" Green - "),
                 VolkareDescriptionSpan.Words(
-                    "Volkare moves one space toward the portal in this direction (or closer, if that leaves the map) - " +
-                        "enters the portal instead if already adjacent.",
+                    "Volkare moves one space in this direction (one space closer to the portal instead, if that would " +
+                        "lead off the map) - if he's next to the portal, he moves onto it instead.",
                 ),
             ),
             text.description,
