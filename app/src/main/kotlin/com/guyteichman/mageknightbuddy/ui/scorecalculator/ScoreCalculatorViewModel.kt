@@ -124,7 +124,8 @@ class ScoreCalculatorViewModel(
     // every time it's read, instead of storing the Scenario itself.
     val scenario: Scenario get() = Scenario.fromId(scenarioId)
 
-    var knight: Knight by resettable("knight", Knight.entries.first())
+    // Knight.default is the top row of the alphabetical Knight picker (issue #122).
+    var knight: Knight by resettable("knight", Knight.default)
     var playerName: String by resettable("playerName", "")
 
     var fame: String by resettable("fame", "0")
