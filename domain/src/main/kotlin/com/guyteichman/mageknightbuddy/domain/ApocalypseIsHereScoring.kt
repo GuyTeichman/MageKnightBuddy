@@ -26,6 +26,10 @@ data class ApocalypseIsHereScoringInput(
     val roundsFinishedEarly: Int,
     val cardsRemainingInDummyDeck: Int,
     val endOfRoundAnnounced: Boolean,
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    val unusedFactionTokens: Int = 0,
 ) : ScoringInput {
     // init runs on every construction (including copy()), so an out-of-range tally can never
     // reach the scoring math below - it fails fast at the point the bad value was created.
@@ -62,7 +66,7 @@ object ApocalypseIsHereScoring {
         val allHeadsBonus = if (input.headsDefeated == TOTAL_NON_CONTROL_HEADS) ALL_HEADS_DEFEATED_BONUS else 0
         // `+` concatenates lists here: the shared Fame/Achievements block, this scenario's own
         // bonus lines, then the shared Rounds-Finished-Early/Dummy-Deck/End-of-Round trio.
-        return standardScoreLines(input.fame, input.standardAchievements) +
+        return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
             listOf(
                 ScoreLineItem("Horsemen Defeated", input.horsemenDefeated * 3),
                 ScoreLineItem("Heads Defeated", input.headsDefeated * 5),

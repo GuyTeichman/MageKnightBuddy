@@ -41,6 +41,17 @@ _Avoid_: Standard Achievements Scoring (that term is reserved for the fixed six;
 One of the 13 spaces a Knight's Shield token can occupy on the Reputation track, modeled as `ReputationTrackSpace`. Each space bundles two numbers that are easy to conflate: its **position** (how many steps from center, e.g. "+2 Reputation" - what the rulebook's Outcome thresholds check) and its **modifier** (the different, usually smaller value actually printed there, e.g. position +2 prints a +1 modifier - what gets added to/subtracted from a score). The two end spaces are marked "X" instead of a modifier. Currently only consumed by **For the Council**'s scoring (`ForTheCouncilScoringInput.reputationTrackSpace`) - the player picks the space their token is on, and both numbers are derived from that one choice rather than entered separately. See `docs/rules/for-the-council.md`'s "Reputation vs. Reputation modifier" section for the full track table.
 _Avoid_: Fame (a separate track entirely, despite sharing a physical board with Reputation); "Reputation" alone (ambiguous between the space's position and its modifier - say which)
 
+**Unused Faction Tokens**:
+The number of faction tokens (Shades of Tezla Elementalist / Dark Crusader, Apocalypse Dragon
+Apocalypse Cult / Council of the Void) a player still holds, unused, at game end — worth 1 Fame each
+(Expansion Rule Books p.21; Apocalypse Dragon rulebook p.6; issue #377). An optional count on every
+scenario that has a Fame input (default 0), entered on the Fame page and scored as its own breakdown
+line, kept out of the Fame total so it can't be counted twice. Not read from the Enemy Picker's held
+tokens — the player counts and types it. Ground truth: `docs/rules/faction-reward-tokens.md`'s
+"End-of-game scoring".
+_Avoid_: adding these tokens into Fame as well; counting a token already discarded for 1 Fame during
+an interaction (that Fame is already in the total)
+
 **Quest Point**:
 A unit of progress gained by completing a step on a Quest Card (Apocalypse Dragon expansion). Feeds the optional Greatest Quester category of Achievements Scoring (1 Fame per Quest Point). Distinct from Fame itself.
 _Avoid_: Quest score, quest fame
