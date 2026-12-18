@@ -7,7 +7,7 @@ The base game's cooperative counterpart to Solo Conquest (`solo-conquest.md`) �
 ## Overview
 
 - **Full Cooperation**: 2–3 players, six rounds (3 days and 3 nights).
-- **Blitz Cooperation**: 2–3 players, four rounds (2 days and 2 nights) — otherwise identical rules and setup shape to Full Cooperation, just shorter (fewer Countryside tiles, lower city levels, and the standard Blitz starting bonuses: 1 Fame, 2(+1) Reputation, +1 Fame per level gained, one extra Source die and Unit in the offer).
+- **Blitz Cooperation**: 2–3 players, four rounds (2 days and 2 nights) — otherwise identical rules and setup shape to Full Cooperation, just shorter (fewer Countryside tiles, one fewer core city tile and one fewer core non-city tile — so one fewer city, not lower-level cities — and the standard Blitz starting bonuses: 1 Fame, 2(+1) Reputation, +1 Fame per level gained, one extra Source die and Unit in the offer).
 - Purpose: "Standard cooperative scenario — the ultimate challenge for those who want to beat the game together." Team-based: one shared score, rewarded (or penalized) by the team's weakest link and best achievements.
 
 ## Setup
@@ -15,8 +15,8 @@ The base game's cooperative counterpart to Solo Conquest (`solo-conquest.md`) �
 - Map Shape: Fully open.
 - Countryside tiles: 8 or 10 (Full); 7 or 8 (Blitz).
 - Core city tiles: 3 or 4 (one more than players) (Full); 2 or 3, equal to the number of players (Blitz).
-- Core non-city tiles: 2 or 3, equal to the number of players (both).
-- Cities: level 5, except the final one revealed is level 8 (2 players) or 11 (3 players) (Full); level 5 and 8 (2 players), or 5, 8, and 11 (3 players), in the order revealed (Blitz).
+- Core non-city tiles: 2 or 3, equal to the number of players (Full); 1 or 2, one less than the number of players (Blitz).
+- Cities: level 5, except the final one revealed is level 8 (2 players) or 11 (3 players) (Full); level 5 and 8 (2 players), or 5, 8, and 11 (3 players), in the order revealed (Blitz). So a 2-player game has cities 5, 5, 8 (Full) vs 5, 8 (Blitz), and a 3-player game 5, 5, 5, 11 (Full) vs 5, 8, 11 (Blitz).
 - Dummy Player: one standard Dummy Player (see `dummy-player.md`).
 - Cards/Skills removed: the four competitive Spells (#109–112), and the one interactive Skill from each player's Skill deck (marked with the interactive-Skill icon).
 
