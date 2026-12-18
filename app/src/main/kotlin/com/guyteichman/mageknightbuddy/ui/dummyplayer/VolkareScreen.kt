@@ -508,8 +508,10 @@ private fun describeMove(round: Int, color: CardColor, isSpell: Boolean, scenari
     val icon = if (isSpell) "✦" else "▶"
     val description = buildList {
         add(VolkareDescriptionSpan.Words("Revealed "))
+        // The dot alone names the color - no color word after it (owner feedback: icon, not word).
+        // Screen readers still hear the color: VolkareLogRow passes its label as the dot's alternate text.
         add(VolkareDescriptionSpan.ColorDot(color))
-        add(VolkareDescriptionSpan.Words(" ${color.label} - "))
+        add(VolkareDescriptionSpan.Words(" - "))
         addAll(movementClause(color, isSpell, scenario, cityRevealed))
     }
     return VolkareLogEntryText(icon = icon, title = title, meta = roundTurnMeta(round, turnInRound), description = description)
@@ -527,10 +529,9 @@ private fun movementClause(color: CardColor, isSpell: Boolean, scenario: Scenari
             // A red Spell widens the search to two spaces only when no one is adjacent, and he steps
             // back to his own space after the fight - identical in both scenarios (Expansion Rule
             // Books p.13 for Return, p.16 for Quest; docs/rules/volkares-return.md/volkares-quest.md).
-            "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight; if no one is adjacent, " +
-                "the highest-Fame one two spaces away, then returns to his space."
+            "no move; attack top-Fame Knight adjacent, else 2 away, then return."
         } else {
-            "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight."
+            "no move; attack top-Fame adjacent Knight."
         }
         return listOf(VolkareDescriptionSpan.Words(text))
     }
@@ -557,18 +558,12 @@ private fun exploringClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
 
 /**
  * Volkare's Quest narration for a green/blue/white card. He follows the direction printed on the
- * scenario card - not "toward the portal" - and only steps closer to the portal when that direction
- * would lead off the map, or onto it when he's already next to it (docs/rules/volkares-quest.md's
- * "Volkare's turn", Expansion Rule Books p.16). A Spell is two such moves, each judged separately.
+ * scenario card for this color - not "toward the portal" (docs/rules/volkares-quest.md's "Volkare's
+ * turn", Expansion Rule Books p.16). A Spell is two such moves. The off-map/next-to-the-portal
+ * exceptions are deliberately left out of every line (owner feedback: terse narration) - the Volkare
+ * tutorial in tutorials.json states them once instead.
  */
 private fun questClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
-    val text = if (isSpell) {
-        "Volkare moves twice in this direction (one Source die reroll), each move resolved on its own: a move " +
-            "that would lead off the map goes one space closer to the portal instead, and if he's next to the " +
-            "portal he moves onto it."
-    } else {
-        "Volkare moves one space in this direction (one space closer to the portal instead, if that would " +
-            "lead off the map) - if he's next to the portal, he moves onto it instead."
-    }
+    val text = if (isSpell) "move 2 this way, reroll 1 die." else "move 1 this way."
     return listOf(VolkareDescriptionSpan.Words(text))
 }
