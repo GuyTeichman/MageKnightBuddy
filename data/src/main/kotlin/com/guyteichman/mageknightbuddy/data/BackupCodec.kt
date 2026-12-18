@@ -23,8 +23,12 @@ object BackupCodec {
      * an empty default, so *this* build reads an old v1 file fine (missing key -> no favorites); the
      * bump exists so an *older* build cleanly reports a v2 file as UnsupportedVersion instead of
      * choking on the unknown key (its strict parser rejects unknown fields - see [decode]).
+     *
+     * Bumped 2 -> 3: added `unusedFactionTokens` to every Fame-bearing [ScoringInputDto] variant
+     * (issue #377). Same reasoning: it defaults to 0, so this build reads v1/v2 files fine, and the
+     * bump makes an older build report a v3 file as UnsupportedVersion instead of Malformed.
      */
-    const val FORMAT_VERSION = 2
+    const val FORMAT_VERSION = 3
 
     // Compact (not pretty-printed) so the on-disk format is stable and byte-exactly testable;
     // kotlinx.serialization emits object keys in declaration order deterministically. The bare

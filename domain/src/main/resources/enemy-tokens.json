@@ -370,7 +370,8 @@
     "fame": 4,
     "attacks": [{ "value": 7 }],
     "resistances": ["PHYSICAL"],
-    "defensiveAbilities": ["FORTIFIED"]
+    "defensiveAbilities": ["FORTIFIED"],
+    "offensiveAbilities": ["CUMBERSOME"]
   },
   {
     "id": "grey_thugs",
@@ -551,7 +552,8 @@
     "armor": 7,
     "fame": 7,
     "attacks": [{ "value": 8, "element": "FIRE" }],
-    "defensiveAbilities": ["FORTIFIED"]
+    "defensiveAbilities": ["FORTIFIED"],
+    "offensiveAbilities": ["CUMBERSOME"]
   },
   {
     "id": "white_ice_catapult",
@@ -562,7 +564,8 @@
     "armor": 6,
     "fame": 7,
     "attacks": [{ "value": 9, "element": "ICE" }],
-    "defensiveAbilities": ["FORTIFIED"]
+    "defensiveAbilities": ["FORTIFIED"],
+    "offensiveAbilities": ["CUMBERSOME"]
   },
   {
     "id": "white_delphana_masters",
@@ -832,7 +835,7 @@
   },
   {
     "id": "red_vampire_dragon",
-    "name": "Vampire Dragon",
+    "name": "Vampiric Dragon",
     "pile": "RED",
     "expansion": "SHADES_OF_TEZLA_DARK_CRUSADER",
     "copies": 2,

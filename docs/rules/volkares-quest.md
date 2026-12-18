@@ -30,7 +30,7 @@ Same two independent axes as Volkare's Return, with this scenario's own values:
 | Tight | 16 | 2 |
 | Thrilling | 12 | 3 |
 
-(Solo column shown since that's this app's current scope — 2/3/4-player values are in the full table on p.15 if needed later.)
+(Solo column shown since that's this app's current scope — the full solo / 2 / 3 / 4-player table is in "Full difficulty table" below.)
 
 ## Setup
 
@@ -130,3 +130,134 @@ Same shape as Volkare's Return — defeating Volkare is the real goal, scoring i
    - Multiply *that bonus only* by 1 / 1.5 / 2 for Fair / Tight / Thrilling Race Level.
 
    The multiplier applies solely to this Volkare-combat bonus (base value + per-card bonus) — it does **not** multiply the Fame/Achievements/city-conquest total from steps 1–3. Identical mechanic to Volkare's Return (see `volkares-return.md`), just with this scenario's own base-bonus/city-bonus numbers.
+
+## Full difficulty table (solo and 2–4 players)
+
+Source: same PDF, p.15. Every cell re-read from the page.
+
+The two axes are **independent** — any Combat level can be combined with any Race level. The printed values are **suggestions**: you may interpolate or extrapolate them for difficulties between, below or above the printed levels. "Volkare's level" feeds his army table in `volkare-combat.md` (levels above 15: halve the level, double the tokens).
+
+| Combat level | City levels: solo / 2 / 3 / 4 players | Volkare's level: solo / 2 / 3 / 4 players |
+|---|---|---|
+| Daring | 3 / 4 / 4 / 5 | 8 / 14 / 20 / 26 |
+| Heroic | 4 / 4 / 5 / 5 | 10 / 18 / 26 / 34 |
+| Legendary | 4 / 5 / 5 / 6 | 14 / 26 / 38 / 50 |
+
+| Race level | Wounds in Volkare's deck: solo / 2 / 3 / 4 players | Fearful Units: solo / 2 / 3 / 4 players |
+|---|---|---|
+| Fair | 20 / 20 / 20 / 20 | 1 / 2 / 3 / 4 |
+| Tight | 16 / 16 / 16 / 16 | 2 / 3 / 4 / 5 |
+| Thrilling | 12 / 12 / 12 / 12 | 3 / 4 / 5 / 6 |
+
+(Volkare's level here grows by 6, 8 and 12 per extra player for Daring, Heroic and Legendary.)
+
+## Predefined map shape (p.15 diagrams)
+
+Source: the four map diagrams on p.15 (solo, 2, 3 and 4 players), transcribed from renders at zoom 4–7. The diagrams draw face-down tiles by their backs: green = countryside, brown = Core. Volkare's Camp is drawn as a green tile too (the same green tile pictured as "Volkare's Camp Tile" on p.7), sitting next to the scenario card. **Unverified - check against the physical setup**: the positions below are read off small pictures, though the tile counts agree exactly with the printed setup text (see the check after the tables).
+
+**How to read the grids.** The map is a diagonal band running from the portal starting tile at the **lower left** to Volkare's Camp at the **upper right**. Tiles are given in a skewed grid:
+
+- moving **up one table row** = one tile toward the **upper right** (along the band, toward the camp);
+- moving **right one table column** = one tile to the **right and slightly down** (across the band).
+
+Two tiles are adjacent if they differ by one row, by one column, or by one row up **and** one column left (the band's third tile direction). Legend: **P** = portal starting tile (face up), **u** = face-up tile next to the portal, **c** = face-down countryside tile, **C** = face-down Core tile, **V** = Volkare's Camp (face up, with the scenario card laid beside it), blank = no tile.
+
+**Solo**
+
+| row \ col | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| +3 | C | **V** | | |
+| +2 | C | C | C | |
+| +1 | c | C | C | |
+| 0 | c | c | c | |
+| −1 | u | u | c | |
+| −2 | | **P** | u | |
+
+**2 players** — the same shape as solo; only the tile at row +1, column 1 is countryside instead of Core.
+
+| row \ col | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| +3 | C | **V** | | |
+| +2 | C | C | C | |
+| +1 | c | c | C | |
+| 0 | c | c | c | |
+| −1 | u | u | c | |
+| −2 | | **P** | u | |
+
+**3 players** — the band is one column wider.
+
+| row \ col | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| +3 | C | **V** | | |
+| +2 | C | C | C | |
+| +1 | c | c | C | C |
+| 0 | c | c | c | C |
+| −1 | u | u | c | c |
+| −2 | | **P** | u | c |
+
+**4 players** — the same shape as 3 players; only the tile at row 0, column 3 is countryside instead of Core.
+
+| row \ col | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| +3 | C | **V** | | |
+| +2 | C | C | C | |
+| +1 | c | c | C | C |
+| 0 | c | c | c | c |
+| −1 | u | u | c | c |
+| −2 | | **P** | u | c |
+
+**Check against the setup text.** Counting the diagrams: face-down countryside 5 / 6 / 8 / 9, face-down Core 6 / 5 / 7 / 6, plus three face-up tiles next to the portal. The text's tile counts are countryside 8 / 9 / 11 / 12 and Core (city + non-city) 2+4 / 2+3 / 3+4 / 3+3 = 6 / 5 / 7 / 6. These match exactly if the **three face-up tiles next to the portal come out of the countryside count** — so: place the portal tile, reveal three countryside tiles around it, and fill the rest face down. The rulebook does not say which Core positions hold the city tiles (nor that cities go anywhere in particular), so presumably the Core tiles are shuffled and placed at random — **Unverified**.
+
+## Setup details
+
+Source: same PDF, p.15. These complete the "Setup" section above.
+
+- Unless stated otherwise, the general Volkare rules apply — `volkare-combat.md`.
+- Volkare **counts towards the number of players** (unlike the Dummy Player): one extra die in the Source and one extra Unit in the offer — the rulebook gives the totals as **number of real players + 3** for each.
+- Attach the Volkare's Quest **scenario card** to the map so its picture is oriented exactly like the map. In the p.15 diagrams the card lies just beyond Volkare's Camp at the top of the band, tilted to follow the band's angle.
+- Use Volkare's large token and put **one mana die** on it.
+- Volkare's level (from the difficulty table) is the size of his army: deal that many enemy tokens, per the army table in `volkare-combat.md`, **face down** next to his token. At a very high level you may hold some back so enough tokens remain for the map, and give them to him before the first encounter.
+- **Shuffle Volkare's deck very well** so Wounds and Spells don't bunch together; put it next to his token.
+- Put Volkare's figure on the Volkare's Camp space.
+- **Unit offer**: Units added during a Round (Norowas' *Bonds of Loyalty* Skill, or the White City's interaction) never go into marked (fearful) slots, so never have a colour. **Volkare's Camp tile does not count as a Core tile for Unit dealing**: no Elite Units go into the offer until another Core tile is revealed.
+
+## Volkare's figure and the portal (p.16)
+
+Source: same PDF, p.16, "Volkare's Figure".
+
+- Volkare's figure moves across the map.
+- **Volkare's space is not safe.** A player who moves onto it ends their move immediately, and that counts as an attack on Volkare (see "Attack or cooperative attack on Volkare").
+- **The portal closes**: when Volkare moves to a **distance of 3 spaces from the portal**, the Council of the Void closes it. Any player standing on the portal space at that moment is **out of the game**. From then on the portal space is an ordinary space: only one player may be on it, and Volkare may be attacked there.
+
+## Combat edge rules (p.16)
+
+Source: same PDF, p.16. These complete "A player attacked by Volkare", "Attack or cooperative attack on Volkare" and "Combat outcome" above.
+
+- **Withdrawal after an attack**: whether the player fought or retreated, if Volkare **ends his turn on the player's space**, the player must withdraw to any safe adjacent space except the one Volkare came from, moving there free of charge. If Volkare ends his turn elsewhere — he attacked via a red card (he never moves onto the target's space), or he passed through the player's space during a Spell's double move — the player does not withdraw. With a Spell's double move, if the first move causes a combat and Volkare then moves on, the attacked Hero does not withdraw.
+- **Retreat Wounds**: 2 during the first Day or Night, 3 during the second, 4 during the third — the same numbers as Volkare's Return.
+- **Attacking Volkare**: Volkare himself joins the fight (his own attack, `volkare-combat.md`). After such an assault you return to the space you attacked from.
+- **Slowing him down**: the "at least twice as many tokens as there are players" threshold counts regardless of who started the combat. If his Round Order token is already face down, it stays face down (it isn't flipped twice).
+- **Set-aside kills**: if a combat kills fewer tokens than that threshold, the killed tokens may be **set aside**. If another player attacks Volkare before he next moves, add the set-aside tokens to what that player kills (towards the threshold). The set-aside tokens are discarded when it is Volkare's turn to play. So if the players together kill twice as many of his troops as there are players before Volkare plays, he misses his next turn.
+- **No carry-over**: kills beyond the threshold do not carry over to later turns; to slow him down again the players must eliminate a new set of tokens.
+- **After a win** (p.17): if you want a score, every player may play one more turn — for some players this just means flipping their Round Order token face up.
+
+## Scenario card (p.16 picture)
+
+Source: the Volkare's Quest scenario card as pictured on p.16 (and, partly hidden, on p.3). **Unverified - check the physical component**: the card is about 300 px wide in the 150 dpi scan.
+
+The card's map picture has Volkare's Camp (circled in red) at the **top centre**, with the map extending down and to both sides. Three arrows leave the camp. Read **relative to the card held upright** (title at the top):
+
+| Card colour | Arrow direction on the card |
+|---|---|
+| **Green** | **down and to the left** (steeply) |
+| **White** | **down and to the right** |
+| **Blue** | **down and to the right**, drawn side by side with the white arrow and nearly parallel to it (the white one very slightly steeper) |
+
+Because the card is attached to the map with its picture oriented like the map, these arrows give Volkare's direction for each colour on the real map — all of them lead from the camp toward the portal side. Whether white and blue truly point in the same direction, or in two adjacent hex directions, can't be settled from the scan. Red has no arrow — a red card triggers an attack, not a move.
+
+Icon rows on the card, top to bottom (read from the picture):
+
+1. **Wound card** → roll his die → a marked Unit in the offer is removed (no grey token, unlike Volkare's Return's card).
+2. **Green / white / blue Action** → reroll a Source die → move.
+3. **Red Action** → reroll a Source die → attack.
+4. **Spell** → reroll a Source die → twice move-or-attack.
