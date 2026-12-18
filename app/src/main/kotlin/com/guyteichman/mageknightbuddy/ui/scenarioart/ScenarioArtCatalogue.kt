@@ -62,7 +62,7 @@ data class ScenarioArtEntry(
  * place of [ScenarioArt]'s bronze placeholder.
  *
  * The slate is public-domain fine art (Friedrich, Turner, Church, Cole, Cropsey, Waterhouse, John
- * Martin, Hubert Robert, N. C. Wyeth, Marszewski, Dmochowski) plus one CC0 museum scan, with two
+ * Martin, Hubert Robert, N. C. Wyeth, Marszewski, Dmochowski, Claude Lorrain) plus one CC0 museum scan, with two
  * [ArtLicense.OFFICIAL] WizKids pieces where the real villain reads best (see [ArtLicense]).
  *
  * `object` is a Kotlin singleton, so this is a single shared catalogue with no instance to construct.
@@ -197,6 +197,14 @@ object ScenarioArtCatalogue {
             author = "WizKids",
             sourceUrl = WIZKIDS_URL,
             license = ArtLicense.OFFICIAL,
+        ),
+        ScenarioArtEntry(
+            scenarioId = Scenario.SoloBlitz.id,
+            filename = "solo_blitz.jpg",
+            workTitle = "The Enchanted Castle (1664)",
+            author = "Claude Lorrain",
+            sourceUrl = "https://commons.wikimedia.org/wiki/File:The_Enchanted_Castle.jpg",
+            license = ArtLicense.PUBLIC_DOMAIN,
         ),
     )
 
