@@ -50,15 +50,14 @@ At the end of the second day.
 
 ## Reputation vs. Reputation modifier
 
-This scenario uses both numbers a Reputation track space carries, so keep them apart. The full 15-space track, with each space's position and printed modifier, is recorded once in `docs/context-scoring.md`'s **Reputation Track Space** entry (source: base rulebook p.2 board illustration, Walkthrough p.6; interaction rules base rulebook p.8). In short: the track prints X, −5, −3, −2, −1, −1, 0, **0**, 0, +1, +1, +2, +2, +3, +5, and everyone starts on the bold central 0.
+A Reputation track space carries two numbers: its **position** (spaces counted from the start, which is what a bare "Reputation +N" means in e.g. the Blitz rules - base rulebook p.19: "+2 Reputation, i.e. a bonus of +1") and its printed **Reputation modifier**. The full 15-space track, with both numbers, is recorded once in `docs/context-scoring.md`'s **Reputation Track Space** entry (source: base rulebook p.2 board illustration, Walkthrough p.6; interaction rules base rulebook p.8). In short: the track prints X, −5, −3, −2, −1, −1, 0, **0**, 0, +1, +1, +2, +2, +3, +5, everyone starts on the bold central 0, and the single X space is at the negative end.
 
-- **"Reputation of +N or higher"** (the success conditions) and **"highest Reputation"** (Greatest Esteem) refer to the token's **position**: how many spaces it sits past the starting 0. This follows the convention the rulebooks set for a bare "Reputation +N" - the base rulebook p.19 says starting with "+2 Reputation" means "a bonus of +1", and this same rulebook writes it "2(+1) Reputation" on p.24. So:
-  - "+2 or higher" (Solo) is met on the first +1 space (position +2) or any space beyond it - i.e. on any space printing **+1 or more**.
-  - "+1 or higher" (Competitive/Cooperative) is met from the 0 space just right of the start (position +1) onward. That space prints 0, the same as the start and the space left of it, so this condition **cannot** be read off the printed number alone - you have to know which 0 the token is on.
-  - Greatest Esteem compares positions, so two players whose tokens sit on the two different +1 spaces are *not* tied.
-- **"Reputation modifier"** (the quest-point bonus/penalty) is the number **printed** on the space - e.g. +1 on either +1 space. The X space prints no number; it scores −10 instead.
+In this scenario **every Reputation figure is read as the printed modifier**:
+- **"Reputation modifier"** (the quest-point bonus/penalty) - the rulebook says so explicitly. The X space prints no number; it scores −10 instead.
+- **"Reputation of +N or higher"** (the success conditions) - also the printed modifier, **by owner ruling**: solo needs a space printing +2 or more, competitive/co-op a space printing +1 or more. The rulebook wording is ambiguous (elsewhere a bare "Reputation +2" is a position), but the position reading would make the scenario too easy.
+- **"Highest Reputation"** (Greatest Esteem, competitive only, not implemented) - not yet ruled on; it could compare printed modifiers or positions.
 
-The app currently scores only the Solo variant. Its Reputation step asks for the printed value under your token (the 10 distinct values X, −5, −3, −2, −1, 0, +1, +2, +3, +5 - `ReputationTrackSpace` in `domain/`), which is enough for Solo: the modifier is that value, and "+2 or higher" is exactly "printed +1 or more".
+The app currently scores only the Solo variant. Its Reputation step asks for the printed value under your token (the 10 distinct values X, −5, −3, −2, −1, 0, +1, +2, +3, +5 - `ReputationTrackSpace` in `domain/`), which is all Solo needs.
 
 ## Scoring
 
@@ -87,7 +86,7 @@ Score = quest points, plus (or minus) quest points equal to your Reputation modi
 
 ## Outcome (Won/Lost)
 
-- Competitive/Cooperative: Won iff every player ended with Reputation +1 or higher (position +1 - the 0 space right of the start - or beyond).
-- Solo: Won iff you ended with Reputation +2 or higher (position +2 or beyond, i.e. on a space printing +1 or more).
+- Competitive/Cooperative: Won iff every player ended on a space printing a Reputation modifier of +1 or higher (owner ruling - see above).
+- Solo: Won iff you ended on a space printing a Reputation modifier of +2 or higher (owner ruling - see above).
 
 A score is always computed either way.
