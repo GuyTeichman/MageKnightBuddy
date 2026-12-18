@@ -34,4 +34,32 @@ When all cities are conquered, all players except the Dummy Player have one last
 
 ## Scoring
 
-Not extracted here — not a v1 scoring target (v1 is Solo Conquest only), and this doc exists solely to support issue #179's Tactic-selection work. Extract scoring separately if this scenario's Score Calculator support is ever built.
+Source: base rulebook p.20 (Full Cooperation). Blitz Cooperation prints no scoring of its own — "all the rules and setup conditions for Full Cooperation apply" — so it scores identically (only the Round limit differs: 4 instead of 6).
+
+The team has **one** score:
+
+1. **Base**: the **lowest** Fame among the real players (the team is judged by its weakest link). Only the real players count — the Dummy Player is not part of the team score.
+2. **Standard Achievements scoring** (the six categories — see `solo-scoring-overview.md`), with two changes:
+   - In each category, count **only the one player who scored highest** in it (for **Greatest Beating**, which is negative, count the player with the **most negative** result — i.e. the biggest penalty).
+   - **No Titles** are awarded.
+3. **Goal and time bonuses** (from the back of the Scoring card):
+   - **+10** for each city conquered.
+   - **+10** more if **every** player is the leader of at least one conquered city.
+   - **+15** more if **all** cities were conquered.
+   - **+30** for each Round the game finished **before** the Round limit (6 for Full, 4 for Blitz).
+   - **+1** for each card in the Dummy Player's Deed deck that has not yet been flipped this Round.
+   - **+5** if "End of the Round" had not yet been announced in the last Round.
+
+Compared to Solo Conquest (`solo-conquest.md`) this is the same bonus list plus the **"every player leads a city" +10**, with the lowest-Fame base and highest-per-category Achievements replacing the single player's own values. City leadership comes from the city-conquest rules (base rulebook, Combat with Enemies — City Assaults / Cooperative City Assault).
+
+## Outcome (Won/Lost)
+
+If all cities were conquered, **everyone wins**; otherwise **everyone loses**. A team score is computed either way (base rulebook p.20).
+
+## Variants
+
+Source: base rulebook p.20. These are listed under Full Cooperation and, since Blitz Cooperation inherits all of Full Cooperation's rules, apply to it too (the PDF doesn't say so explicitly).
+
+- **City levels**: you may adjust the city levels to set the challenge you want.
+- **Megapolis (2 players)**: in a 2-player game the **last** city may be a Megapolis (see [`megapolis.md`](megapolis.md)).
+- **"Lowest score counts" Achievements**: the players may agree to score each Achievements category using the **lowest**-scoring player instead of the highest, to reward developing all Heroes evenly rather than specialising. **Greatest Beating** is the exception: it still counts the **biggest penalty** (most negative result), exactly as in the standard rule above.
