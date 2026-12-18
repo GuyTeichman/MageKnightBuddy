@@ -77,7 +77,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
-                VolkareDescriptionSpan.Words(" Green - "),
+                VolkareDescriptionSpan.Words(" - "),
                 VolkareDescriptionSpan.Words("Volkare moves one space in this direction and rerolls a matching Source die (gold, if none)."),
             ),
             text.description,
@@ -96,7 +96,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
-                VolkareDescriptionSpan.Words(" Blue - "),
+                VolkareDescriptionSpan.Words(" - "),
                 VolkareDescriptionSpan.Words("Volkare moves twice in this direction (one Source die reroll)."),
             ),
             text.description,
@@ -113,8 +113,8 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" Red - "),
-                VolkareDescriptionSpan.Words("Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight."),
+                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words("no move; attack top-Fame adjacent Knight."),
             ),
             text.description,
         )
@@ -130,11 +130,8 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" Red - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight; if no one is adjacent, " +
-                        "the highest-Fame one two spaces away, then returns to his space.",
-                ),
+                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words("no move; attack top-Fame Knight adjacent, else 2 away, then return."),
             ),
             text.description,
         )
@@ -150,8 +147,8 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" Red - "),
-                VolkareDescriptionSpan.Words("Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight."),
+                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words("no move; attack top-Fame adjacent Knight."),
             ),
             text.description,
         )
@@ -169,18 +166,15 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" Red - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare doesn't move - he attacks the highest-Fame adjacent Mage Knight; if no one is adjacent, " +
-                        "the highest-Fame one two spaces away, then returns to his space.",
-                ),
+                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words("no move; attack top-Fame Knight adjacent, else 2 away, then return."),
             ),
             text.description,
         )
     }
 
     @Test
-    fun `non-red Basic Action in Volkares Quest moves in the card direction, with the off-map and portal exceptions noted`() {
+    fun `non-red Basic Action in Volkares Quest moves one space in the card direction`() {
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.BasicAction(CardColor.WHITE), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresQuest, turnInRound = 1)
@@ -189,18 +183,15 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
-                VolkareDescriptionSpan.Words(" White - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare moves one space in this direction (one space closer to the portal instead, if that would " +
-                        "lead off the map) - if he's next to the portal, he moves onto it instead.",
-                ),
+                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words("move 1 this way."),
             ),
             text.description,
         )
     }
 
     @Test
-    fun `non-red Competitive Spell in Volkares Quest moves twice, each move resolved on its own`() {
+    fun `non-red Competitive Spell in Volkares Quest moves twice and rerolls one die`() {
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.CompetitiveSpell(CardColor.GREEN), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresQuest, turnInRound = 1)
@@ -209,12 +200,8 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
-                VolkareDescriptionSpan.Words(" Green - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare moves twice in this direction (one Source die reroll), each move resolved on its own: a move " +
-                        "that would lead off the map goes one space closer to the portal instead, and if he's next to the " +
-                        "portal he moves onto it.",
-                ),
+                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words("move 2 this way, reroll 1 die."),
             ),
             text.description,
         )
@@ -230,7 +217,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
-                VolkareDescriptionSpan.Words(" Blue - "),
+                VolkareDescriptionSpan.Words(" - "),
                 VolkareDescriptionSpan.Words(
                     "Volkare advances one space toward the city and rerolls a matching Source die. " +
                         "If this brings him into the city, resolve the Battle for the City.",
@@ -250,7 +237,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
-                VolkareDescriptionSpan.Words(" Red - "),
+                VolkareDescriptionSpan.Words(" - "),
                 VolkareDescriptionSpan.Words(
                     "Volkare advances one space toward the city and rerolls a matching Source die. " +
                         "If this brings him into the city, resolve the Battle for the City.",
@@ -270,7 +257,7 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
-                VolkareDescriptionSpan.Words(" White - "),
+                VolkareDescriptionSpan.Words(" - "),
                 VolkareDescriptionSpan.Words(
                     "Volkare advances twice toward the city (one Source die reroll). " +
                         "If this brings him into the city, resolve the Battle for the City.",
@@ -293,11 +280,8 @@ class VolkareEventDescribeTest {
             listOf(
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
-                VolkareDescriptionSpan.Words(" Green - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare moves one space in this direction (one space closer to the portal instead, if that would " +
-                        "lead off the map) - if he's next to the portal, he moves onto it instead.",
-                ),
+                VolkareDescriptionSpan.Words(" - "),
+                VolkareDescriptionSpan.Words("move 1 this way."),
             ),
             text.description,
         )
