@@ -136,7 +136,7 @@
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Puppet Master": {
-    "text": "Krang only: scored on top of the six Standard Achievements, which Krang still scores as normal. Score Fame equal to the highest Fame value among Enemy tokens still held from the Puppet Master Skill, plus 2 Fame for each distinct Fame value among those tokens (the highest one included). Having at least 4 distinct Fame values is also required to Win.",
+    "text": "Krang only, on top of Standard Achievements: highest Fame among Puppet Master tokens, +2 per distinct Fame value. 4+ distinct values needed to Win.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "All Basic Actions in Deck": {
@@ -144,7 +144,7 @@
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Advanced Action Colors in Deck": {
-    "text": "Braevalar only: check every color you have at least one Advanced Action card of in your deck. A dual-color Advanced Action counts as only one of its two colors here. Having all 4 is required to Win.",
+    "text": "Braevalar only: colors of Advanced Actions in your deck (a dual-color card counts as one color). All 4 needed to Win.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Final Space Move Cost": {
