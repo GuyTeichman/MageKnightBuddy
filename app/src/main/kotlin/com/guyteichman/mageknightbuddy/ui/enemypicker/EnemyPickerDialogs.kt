@@ -125,8 +125,8 @@ internal fun ZoomNavRow(state: ZoomState, onNavigate: (Int) -> Unit) {
  * whole batch was drawn at once, a Summon/Re-summon button when the token has a Summon attack
  * (issue #191), and a Defeat button (D2/D11) that also closes the window (issue #227).
  *
- * Below that, for an ordinary drawn enemy ([canDiscard], issue #379), a secondary "Discard
- * undefeated" text button - for enemies at a dungeon, tomb or monastery that you fail to defeat
+ * Below that, for an ordinary drawn enemy ([canDiscard], issue #379), a secondary "Discard"
+ * text button (discard without defeating) - for enemies at a dungeon, tomb or monastery that you fail to defeat
  * (rulebook p.10, 3b) - which [onSetDiscarded]s the entry and closes the window; once discarded, the
  * dialog says so and offers "Return to board" instead. The Defeat button stays enabled on a
  * discarded entry, relabelling it as defeated.
@@ -292,14 +292,14 @@ internal fun TokenZoomDialog(
                 if (canDiscard(logIndex)) {
                     if (entry.discarded) {
                         Text(
-                            "Discarded without being defeated",
+                            "Discarded",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         TextButton(onClick = { onSetDiscarded(logIndex, false) }) { Text("Return to board") }
                     } else if (!entry.defeated) {
                         // Discarding also closes the window, like Defeat (issue #227).
-                        TextButton(onClick = { onSetDiscarded(logIndex, true); onDismiss() }) { Text("Discard undefeated") }
+                        TextButton(onClick = { onSetDiscarded(logIndex, true); onDismiss() }) { Text("Discard") }
                     }
                 }
             }
@@ -746,7 +746,7 @@ private fun TokenGridCell(
             IconButton(onClick = onOpen) {
                 Icon(
                     imageVector = Icons.Filled.Delete,
-                    contentDescription = "Discarded, not defeated",
+                    contentDescription = "Discarded",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -1048,7 +1048,7 @@ internal fun RuinInfoDialog(ruin: RuinToken, onDismiss: () -> Unit) {
  * saved together. This is the per-log-row entry point (note-editing needs the dialog); the zoom
  * and grid views instead use a one-tap Defeat button/checkbox with no note.
  *
- * When [canDiscard] (an ordinary drawn enemy, issue #379) it also shows a "Discarded, not defeated"
+ * When [canDiscard] (an ordinary drawn enemy, issue #379) it also shows a "Discarded"
  * switch, for enemies at a dungeon, tomb or monastery that you fail to defeat (rulebook p.10, 3b).
  * The two switches are mutually exclusive - turning one on turns the other off - and [onSave]
  * receives both (defeated, discarded, note); the caller picks the session call. */
@@ -1087,7 +1087,7 @@ internal fun DefeatDialog(
                 LabeledSwitch(label = doneLabel, checked = defeated, onCheckedChange = { defeated = it; if (it) discarded = false })
                 if (canDiscard) {
                     LabeledSwitch(
-                        label = "Discarded, not defeated",
+                        label = "Discarded",
                         checked = discarded,
                         onCheckedChange = { discarded = it; if (it) defeated = false },
                     )
