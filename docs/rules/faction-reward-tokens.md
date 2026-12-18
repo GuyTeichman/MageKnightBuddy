@@ -24,8 +24,8 @@ Unlike an enemy (draw → fight → discard), a faction reward token's lifecycle
 spend**:
 
 1. **Earn & draw** — you earn a reward by defeating that faction's enemies (Shades of Tezla faction
-   enemies; Apocalypse Dragon possessed enemies of that faction), then draw one **at random** from the
-   face-down reward pile. In the app this is a manual pile tap, like a ruin — the app owns the
+   enemies; Apocalypse Dragon possessed enemies of that faction), then take the **top** token of that
+   faction's shuffled face-down pile (effectively a random draw; see "Usage rules" below). In the app this is a manual pile tap, like a ruin — the app owns the
    randomness but does **not** auto-draw a reward when an enemy is defeated (it models no board;
    ADR-0006).
 2. **Hold** — the drawn token is kept face up in your play area until used. The app collects held
@@ -42,6 +42,37 @@ player can act on it themselves, but the app tracks no Fame or reward state (ADR
 > the discard, where a **Replenish** can reshuffle it. Held (unspent) rewards are never reshuffled, so
 > an unspent reward can't be re-drawn — the same pile-correct lifecycle as a drawn enemy, applied to
 > enemies, ruins, and reward tokens at once. See `enemy-tokens.md`'s "Token pile lifecycle".
+
+## Usage rules (rulebooks)
+
+Source: Expansion Rule Books p.21 (Shades of Tezla, "Faction Tokens"); Apocalypse Dragon rulebook p.6
+("Faction Tokens"), which repeats the same rules for its two factions.
+
+- **Setup.** At the start of the game shuffle each faction's tokens separately into its own face-down
+  draw pile.
+- **Gaining one.** When you defeat an enemy belonging to a faction, take the **top** token of that
+  faction's pile as a combat reward and place it face up in your play area. (In Apocalypse Dragon you
+  gain tokens at various moments, e.g. defeating a possessed enemy; the triggering text names the
+  faction.)
+- **Faction leaders give none.** Defeating a Shades of Tezla faction **leader** does not give a
+  faction token (EXP p.21; `faction-leaders.md`).
+- **Regular tokens standing in give none.** A regular enemy token used because a faction's tokens of
+  that colour ran out counts as that faction but awards **no** faction token (EXP p.20;
+  `shades-of-tezla-rules.md`).
+- **When.** Unless a token's text says otherwise, use it only on **your own turn**.
+- **Limit.** You may not use more than **one token with the same name per turn**.
+- **Knocked out.** Like Skill tokens, faction tokens may be used while you are knocked out.
+- **After use.** Put a used token on that faction's discard pile. When a faction's draw pile runs out,
+  shuffle that faction's discards into a new draw pile.
+- **Cashing in.** Instead of using its ability, a token may be discarded while interacting for
+  **1 Fame or 3 Influence** (the footer above).
+- **End of game.** Each **unused** faction token still held at the end of the game is worth **1 Fame**
+  in final scoring.
+- **"Just Fame" variant.** Players may leave the tokens out and gain 1 extra Fame per faction enemy
+  defeated instead (EXP p.21; AD p.6 words it as "gain 1 Fame instead of gaining a token"). See
+  `shades-of-tezla-rules.md`.
+- **FAQ rulings** on individual tokens (Mystical Map, Tome of Relearning, Vial of Toxin, Ice Shard /
+  Fire Gem, Vampiric Chalice) are in `shades-of-tezla-rules.md`, "FAQ".
 
 ## Piles and gating
 
@@ -112,6 +143,6 @@ left intact.
 project carries — no more, no less. (An earlier project assumption that Apocalypse Dragon wasn't in
 this mod at all was wrong: the mod is actively maintained, and its Apocalypse Cult / Council of the
 Void content is the **official** expansion's, not homebrew.) The "how you earn a reward" mechanic
-above (defeat a faction/possessed enemy → draw from that pile) is the standard rule but is likewise
-worth confirming against the Shades of Tezla and Apocalypse Dragon rulebooks; the app does not depend
-on it (drawing is a manual tap).
+above (defeat a faction/possessed enemy → take the top token of that pile) is now confirmed against
+both rulebooks (Expansion Rule Books p.21, Apocalypse Dragon rulebook p.6; see "Usage rules"); the app
+still does not depend on it (drawing is a manual tap).
