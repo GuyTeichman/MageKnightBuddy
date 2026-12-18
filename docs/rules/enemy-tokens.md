@@ -424,6 +424,28 @@ the Ultimate Edition Walkthrough), a Ruin token is one of two kinds:
   a three-enemy token) - this generalises the old "two badges" reading. The reward is `RuinToken.reward`,
   **displayed as reference text but never tracked or scored** (ADR-0006, amended by #201).
 
+  **What happens to the ruin token** (Walkthrough p.16, "Enemies With Treasure"; rulebook p.10,
+  Combat step 2b / 3c): the enemies need not all fall in one fight. If you fail to defeat them all,
+  "nothing happens" - the *undefeated* enemies stay on the space with the ruin token (still
+  visible), and defeated ones are **not replaced**, so the next Hero fights only what's left.
+  "**Whoever defeats the last enemy removes the ruins token** and marks the space with a Shield
+  token"; the reward is claimed at the end of that turn. So the ruin token leaves the map exactly
+  when its last enemy is defeated, not before. (An Ancient Altar's token is likewise discarded the
+  moment the altar is paid - same page: "gain 7 Fame immediately, discard the ruins token".) The
+  rulebook says "removes" for the Enemies-With-Treasure case and "discard" for the altar; the app
+  treats both the same way - the token goes to the RUIN pile's discard - since the Walkthrough
+  never defines a separate "removed from the game" fate for a ruin token.
+
+  **App behaviour (issue #342):** in `EnemyPickerSession.setDefeated`, defeating the last
+  undefeated enemy of a ruin's current enemy batch also resolves the ruin (flag + RUIN discard,
+  identical to the manual Resolve). Un-defeating one of those enemies (a mis-tap correction)
+  un-resolves the ruin - whether it had been resolved automatically *or* by the manual Resolve
+  button, since an enemy standing means the ruin isn't cleared - unless the ruin token is no longer
+  in the RUIN pile's draw or discard (`canUndefeat`), in which case the ruin stays resolved. Known
+  gap (issue #345): `canUndefeat` matches on token id only, so if the same ruin token was re-drawn
+  *and resolved again*, its copy is back in the discard and the old ruin is un-resolved too. The manual
+  Resolve stays available for the altar (no enemies) and as an override.
+
   The full base + Lost Legion ruin data below was **re-transcribed against ground truth** during #201
   - the TTS mod's "Enemy Tokens List" reference sheet (which reproduces every token face) cross-checked
   against the Lost Legion rulebook p.20 token strip. This **corrected two pile-pair errors and several
