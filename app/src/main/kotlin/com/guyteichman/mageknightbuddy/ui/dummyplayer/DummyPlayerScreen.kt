@@ -90,7 +90,8 @@ import com.guyteichman.mageknightbuddy.domain.Scenario
 import com.guyteichman.mageknightbuddy.domain.TurnEstimate
 import com.guyteichman.mageknightbuddy.domain.coopTacticScenarios
 import com.guyteichman.mageknightbuddy.domain.turnsRemaining
-import com.guyteichman.mageknightbuddy.ui.components.CardColorDot
+import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
+import com.guyteichman.mageknightbuddy.ui.components.CardMarkerInlinePlaceholder
 import com.guyteichman.mageknightbuddy.ui.components.CrystalIcon
 import com.guyteichman.mageknightbuddy.ui.components.KnightShieldIcon
 import com.guyteichman.mageknightbuddy.ui.components.LabeledCheckbox
@@ -540,10 +541,10 @@ private fun KnightOnlyPicker(
                     expanded = false
                 },
             )
-            // Sorted alphabetically by displayName for the picker only (matches the Score
-            // Calculator's Setup page Knight picker, issue #110) - Knight.entries itself stays
-            // in rulebook/release order, since other code has no reason to care about it.
-            Knight.entries.sortedBy { it.displayName }.forEach { option ->
+            // Knight.pickerOrder is the shared alphabetical order (issue #110) also used by the
+            // Score Calculator's Knight picker, whose first entry is the pre-selected default
+            // (issue #122) - Knight.entries itself stays in rulebook/release order.
+            Knight.pickerOrder.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option.displayName) },
                     leadingIcon = { KnightShieldIcon(knight = option) },
@@ -887,7 +888,7 @@ private fun TableauBody(session: DummyPlayerSession, fieldHelp: Map<String, Fiel
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        CardColorDot(color = color)
+                        CardColorMarker(color = color)
                         Text(
                             session.remainingByColor.getValue(color).toString(),
                             style = MaterialTheme.typography.bodySmall,
@@ -975,7 +976,7 @@ internal fun StatGridBody(remainingByColor: Map<CardColor, Int>, crystals: Map<C
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier.widthIn(max = 56.dp),
             ) {
-                CardColorDot(color = color)
+                CardColorMarker(color = color)
                 Text(remainingByColor.getValue(color).toString(), style = MaterialTheme.typography.titleMedium)
                 // Crystal icons instead of a "N crystal(s)" caption - matches how TableauBody
                 // shows crystals, so the count is read the same way in both views.
@@ -1110,7 +1111,7 @@ private fun CardIdentity.sortKey(): Int = colors().minOf { it.ordinal }
 internal val CardIdentity.displayLabel: String
     get() = colors().joinToString("/") { it.label }
 
-// CardColorDot, CrystalIcon, DiamondShape, and the CardColor.swatch/label mappings moved to
+// CardColorMarker, CrystalIcon, DiamondShape, and the CardColor.swatch/label mappings moved to
 // ui/components/CardColorIcons.kt - the Score Calculator's Solo Conquest Challenge pages need the
 // same color icons for its Knight-specific color checkboxes, so this is no longer single-use.
 
@@ -1138,7 +1139,7 @@ internal fun LogRow(entry: LogEntryText) {
                 Text(title, style = MaterialTheme.typography.labelLarge)
                 Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            // buildAnnotatedString + inlineContent renders the CardColorDot spans inline with the
+            // buildAnnotatedString + inlineContent renders the CardColorMarker spans inline with the
             // surrounding text, wrapping naturally as part of the paragraph rather than as a
             // separate row - the same "color indicators inside the sentence" the prototype used.
             Text(
@@ -1162,7 +1163,7 @@ internal fun LogRow(entry: LogEntryText) {
 internal data class LogEntryText(val icon: String, val title: String, val meta: String, val description: List<DescriptionSpan>)
 
 /**
- * One chunk of a [LogEntryText.description]: plain words, an inline [CardColorDot] for a card of
+ * One chunk of a [LogEntryText.description]: plain words, an inline [CardColorMarker] for a card of
  * that color, or an inline [CrystalIcon] for a crystal of that color - kept distinct so the log
  * always draws the right glyph for what's actually being described (e.g. a Spell offer discard's
  * color denotes the crystal it grants, not a card, so it renders as [CrystalDot]).
@@ -1196,9 +1197,9 @@ internal fun crystalDotInlineContentId(color: CardColor) = "crystal_dot_${color.
  */
 internal val colorDotInlineContent: Map<String, InlineTextContent> = CardColor.entries.associate { color ->
     colorDotInlineContentId(color) to InlineTextContent(
-        placeholder = Placeholder(width = 12.sp, height = 12.sp, placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter),
+        placeholder = CardMarkerInlinePlaceholder,
     ) {
-        CardColorDot(color = color)
+        CardColorMarker(color = color, size = 12.dp)
     }
 }
 
@@ -1441,12 +1442,12 @@ internal fun IdentityPickerRow(
                     selected = identity == selected,
                     onClick = { onSelect(identity) },
                     label = { Text(identity.displayLabel) },
-                    // A card of this/these color(s) is what's added to the deck - CardColorDot
-                    // fits, one dot per color the card counts as (1 for a single-color chip, 2 for
+                    // A card of this/these color(s) is what's added to the deck - CardColorMarker
+                    // fits, one marker per color the card counts as (1 for a single-color chip, 2 for
                     // a dual-color one).
                     leadingIcon = {
                         Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                            identity.colors().forEach { color -> CardColorDot(color = color, size = 12.dp) }
+                            identity.colors().forEach { color -> CardColorMarker(color = color, size = 12.dp) }
                         }
                     },
                 )

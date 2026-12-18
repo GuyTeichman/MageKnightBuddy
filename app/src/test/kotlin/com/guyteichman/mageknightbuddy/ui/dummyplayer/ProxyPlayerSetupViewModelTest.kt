@@ -34,11 +34,11 @@ class ProxyPlayerSetupViewModelTest {
     }
 
     @Test
-    fun `defaults to the first Knight, not random, and no saved session`() = runTest {
+    fun `defaults to the first Knight alphabetically (Arythea), not random, and no saved session`() = runTest {
         val viewModel = ProxyPlayerSetupViewModel(SavedStateHandle(), ProxyPlayerSessionRepository(FakeProxyPlayerSessionDao()))
         advanceUntilIdle()
 
-        assertEquals(Knight.entries.first(), viewModel.knight)
+        assertEquals(Knight.ARYTHEA, viewModel.knight)
         assertEquals(false, viewModel.wasRandom)
         assertEquals(false, viewModel.hasSavedSession)
     }

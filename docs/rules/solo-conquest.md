@@ -28,7 +28,7 @@ This is the **v1 target scenario** for the Score Calculator.
 ## Variants
 
 - "You may adjust the city levels to set up the right challenge for you" — the Level 5 / Level 8 split above is the default, not a fixed rule; scoring itself (+10/city, +15 for all cities) is unaffected by which levels are actually in play.
-- You may also use a Megapolis (see the rulebook's Variants section for Megapolis rules).
+- You may also use a Megapolis (see `megapolis.md`).
 
 ## Scenario end
 
