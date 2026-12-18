@@ -253,6 +253,18 @@ class TokenCatalogueTest {
     // The spot-checks below use values derived by hand from docs/rules/enemy-tokens.md's table.
 
     @Test
+    fun `Orc Stonethrower, Fire Catapult and Ice Catapult are Cumbersome`() {
+        // Issue #349: the Cumbersome icon is on all three Lost Legion tokens (Expansion Rule Books
+        // p.4 token strip, confirmed by the author against the physical tokens). It is their only
+        // offensive ability.
+        for (id in listOf("green_orc_stonethrower", "white_fire_catapult", "white_ice_catapult")) {
+            val token = assertNotNull(TokenCatalogue.byId(id), id)
+            assertEquals(setOf(OffensiveAbility.CUMBERSOME), token.offensiveAbilities, id)
+        }
+    }
+
+
+    @Test
     fun `Ironclads is a physically-resistant brutal attacker`() {
         val ironclads = assertNotNull(TokenCatalogue.byId("green_ironclads"))
         assertEquals(3, ironclads.armor)
@@ -578,7 +590,7 @@ class TokenCatalogueTest {
     @Test
     fun `Dark Crusader red pile has the two Dark Crusader Draconum types`() {
         assertEquals(
-            setOf("Vampire Dragon", "Death Dragon"),
+            setOf("Vampiric Dragon", "Death Dragon"),
             shadesNamesIn(Expansion.SHADES_OF_TEZLA_DARK_CRUSADER, TokenPileId.RED),
         )
     }
@@ -706,7 +718,7 @@ class TokenCatalogueTest {
     }
 
     @Test
-    fun `Vampire Dragon is a Vampiric Elusive with armor 8 rising to 16`() {
+    fun `Vampiric Dragon is a Vampiric Elusive with armor 8 rising to 16`() {
         val dragon = assertNotNull(TokenCatalogue.byId("red_vampire_dragon"))
         assertEquals(8, dragon.armor)
         assertEquals(16, dragon.elusiveArmor)

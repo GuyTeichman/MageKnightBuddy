@@ -12,26 +12,47 @@ How a token moves through its pile once play starts — the rule the Enemy Picke
 rulebook states once at setup and then assumes throughout:
 
 - **Setup.** Sort the round enemy and hexagonal ruin tokens by their reverse side and stack them in
-  face-down piles, with a space beside each for its **discarded** tokens (rulebook p.3, "seven face
-  down piles").
+  face-down piles, with a space beside each for its **discarded** tokens (Ultimate Edition Rule Book
+  p.3, "Enemy and Ruin token piles").
 - **Draw / reveal.** A token's identity is undetermined until it is revealed, at which point it is
   taken from the top of its face-down pile and placed **on the board** (its space). It is now out of
   the draw pile but **not** in the discard.
-- **Defeated → discard.** Only when an enemy is **defeated** is its token put on that pile's
-  **discard** pile. An **undefeated** enemy stays on its space — a rampaging enemy standing from tile
-  reveal until it is killed, a garrison sitting on a keep for several Rounds, or a monster that
-  survives a failed fight at a den / spawning grounds / ruins (rulebook p.11, 3c) — so it is in
-  *neither* pile. This defeated-→-discard step is the piece the rulebook never states as its own line
-  (it follows from the general combat rules); it is **pending author verification** against the
-  physical rulebook for an exact page, the same caveat every pile in this file carries.
+- **Defeated → discard.** A **defeated** enemy's token is discarded at once to the discard pile next
+  to its own pile, and takes no further part in that combat (Ultimate Edition Rule Book p.9, Ranged
+  and Siege Attack phase step 5a; the Attack phase works the same way, p.10). You also gain its Fame.
+- **Undefeated → depends on where it was fought** (Ultimate Edition Rule Book p.10, "Combat
+  Outcomes" step 3). An enemy you failed to defeat goes one of two ways:
+  - **Stays on the board** (in *neither* pile): a **rampaging** enemy stays on its space (3a); the
+    monster at a **monster den**, and whichever monsters are left at a **spawning grounds** or
+    **ruins**, are returned **face up** to the space, and the next Hero to fight there faces the same
+    tokens (3c). The rulebook lets you return them face down so they are not mistaken for rampaging
+    enemies, but any revealed token may be looked at by anyone. Garrisons of a **keep, mage tower or
+    city** also stay where they are: 3d says only that the attacker withdraws, so the defenders'
+    tokens are never moved.
+  - **Discarded without being defeated**: enemies drawn in a **dungeon, tomb or monastery** that you
+    fail to defeat are **discarded** (3b) - to their pile's discard, the same place a defeated token
+    goes, but with no Fame. The next Hero to fight there draws **new** enemies of the right colour.
+    So "in the discard" does not mean "defeated": a token can reach the discard either way.
+    **Enemy Picker gap (issue #350):** the app has no separate "discard without defeating" action.
+    Its Defeat toggle (`EnemyPickerSession.setDefeated`) is what moves an on-board token into the
+    discard, and the picker tracks no Fame (ADR-0006), so marking such a token **Defeated** puts it
+    in exactly the right pile - only the Draw Log's "Defeated" label is wrong for this case.
+  - **Spawning grounds: survivors stay, defeated ones are replaced.** After a failed fight at a
+    spawning grounds, the undefeated tokens are returned face up (Rule Book p.10, 3c) **and each
+    defeated one is replaced by a new face-down brown token** (Quick Reference Sheet p.1, "Spawning
+    Grounds"), so the next visitor always fights two. The rulebook just does not mention the
+    replacement draw; **by owner ruling** the two statements do not contradict and both apply.
+    `sites.md` gives the same rule. The defeated token itself goes to the discard.
 - **Replenish.** When a pile's face-down stack runs out, reshuffle **its discard** into a new
-  face-down pile (rulebook p.3, "If you run out of tokens, reshuffle the discarded ones and create a
-  new face down pile"). On-board tokens are still in play and are **not** reshuffled — so a pile can
-  be genuinely empty (nothing left to draw) while its tokens stand on the board, until one is
-  defeated back into the discard.
+  face-down pile (Ultimate Edition Rule Book p.3, "Enemy and Ruin token piles"). On-board tokens are
+  still in play and are **not** reshuffled - so a pile can be genuinely empty (nothing left to draw)
+  while its tokens stand on the board, until one is discarded.
 - **Summoned tokens** are the exception: a token drawn for a **Summon** attack fills the summoner's
-  fight slot and is **discarded when the combat ends**, never independently defeated (rulebook p.9) —
-  so the app treats it as discarded the instant it is drawn.
+  fight slot for the Block and Assign Damage phases and is never independently defeated, and gives
+  no Fame. It is discarded to its pile's discard either **when it is successfully blocked** (Rule
+  Book p.9, Block phase step 7a) or, if unblocked, **right after its attack has dealt its damage**
+  (p.10, Assign Damage step 6c) - in both cases before the Attack phase. The app treats it as
+  discarded the instant it is drawn, which ends in the same place.
 - **Faction reward tokens** follow the same shape with "spend" in place of "defeat" (held on the
   board until spent, then discarded) — see `faction-reward-tokens.md`.
 
@@ -61,8 +82,9 @@ Each round enemy token prints three numbers plus icons:
 - **Attack** — left, in a stone-fist badge for a physical attack (a coloured element badge for a
   magical one). Offensive-ability icons print beside it (winged arrow = **Swift**; flaming skull =
   **Brutal**; green skull-droplet = **Poison**). Although these icons sit next to the attack, they
-  are **whole-token** abilities that apply to *every* attack the enemy makes (Lost Legion, "Multiple
-  Attacks") — not per-attack modifiers. A **Summon** token shows a brown-token icon here instead of
+  are **whole-token** abilities that apply to *every* attack the enemy makes (confirmed by the owner,
+  issue #381; Expansion Rule Books p.6 (The Lost Legion), "Enemies With Multiple Attacks", does not
+  state this in general) — not per-attack modifiers. A **Summon** token shows a brown-token icon here instead of
   an attack number — it draws a brown token to fight in its place, so it has no printed attack value.
 - **Fame** — bottom, in a red banner.
 
@@ -171,11 +193,15 @@ catalogue so the Enemy Picker's Token Set can include or exclude them per game.
 token faces in each pile's "Lost Legion …" bag in the TTS mod (Workshop `1721301081`), read
 icon-by-icon, cross-checked against the mod's **"Enemy Tokens List"** reference sheet (its second
 page, "The Lost Legion Enemy Tokens", which prints every token's name and copy count). Ability
-*meanings* for the new keywords are quoted from the official **The Lost Legion rulebook** (2013),
-"New Enemy Token Abilities" — not just inferred from the icons. Still **pending author verification
+*meanings* for the new keywords are taken from The Lost Legion's rules in the **Ultimate Edition
+Expansion Rule Books** (p.6, "New Enemy Token Abilities"; the token strip showing every new token
+with its copy count is p.4) — not just inferred from the icons. (Earlier revisions of this file cited
+the 2013 standalone Lost Legion rulebook's page numbers; those books are not in the repo, so every
+Lost Legion page below is now an Ultimate Edition Expansion Rule Books page.) Still **pending author verification
 against the physical components**, same caveat as the base piles.
 
-**New abilities introduced here** (all defined in the Lost Legion rulebook, p.5):
+**New abilities introduced here** (all defined in the Expansion Rule Books p.6 (The Lost Legion); Cumbersome, which these
+tokens also use, is defined on the same page - see the note after the White table):
 
 - **Elusive** (`DefensiveAbility.ELUSIVE`): the enemy has *two* Armor values. The higher one is
   always used in the Ranged & Siege phase, and stays in use for the rest of combat unless **all** of
@@ -185,13 +211,16 @@ against the physical components**, same caveat as the base piles.
 - **Unfortified** (`DefensiveAbility.UNFORTIFIED`): the logical opposite of Fortified — the enemy
   ignores all site fortifications, so a keep/city garrison or wall never makes it count as Fortified.
 - **Multiple Attacks**: some tokens print *several* separate attack values, each blocked and assigned
-  as if from a different enemy (rulebook, "Enemies With Multiple Attacks"). Modelled as several
+  as if from a different enemy (Expansion Rule Books p.6 (The Lost Legion), "Enemies With Multiple Attacks"). Modelled as several
   entries in `EnemyToken.attacks`; per-attack `element` can differ (a "Heroes" token below mixes a
-  physical and an elemental attack), while offensive abilities remain whole-token. Note the rulebook
-  clarifies Multiple Attacks and Summon are *types of attack*, not offensive abilities.
+  physical and an elemental attack), while offensive abilities remain whole-token. The same page has
+  an "Abilities and Attack Types" heading, but in the Ultimate Edition it only says that some effects
+  need a definition of "enemy token ability" and stops there - it does **not** state that Multiple
+  Attacks and Summon are attack types rather than abilities. Treating them as attack shapes (not
+  `OffensiveAbility` entries) is this app's modelling choice, not a quoted rule.
 - **Reputation as a reward** (`EnemyToken.reputation`): five Lost Legion grey tokens print a
   Reputation change beside their Fame — **+1 for Thugs**, **−1 for each of the four Heroes** —
-  gained/lost when you defeat them (rulebook p.5, "Reputation as a Reward"). Every other token prints
+  gained/lost when you defeat them (Expansion Rule Books p.6 (The Lost Legion), "Reputation as a Reward"). Every other token prints
   none (`reputation` defaults to `0`). It's a printed token attribute, shown in the zoom stat line
   like Fame ("Armor 5 · Fame 2 · Reputation +1"); the Enemy Picker still keeps no Fame or rewards as
   *scoring* state (ADR-0006) — this just mirrors what's on the cardboard.
@@ -200,7 +229,8 @@ Icon legend used while transcribing: a stone tower = Fortified; a tower with a r
 Unfortified; two stacked Armor shields (e.g. `3`/faded `6`) = Elusive; element pentagons = the
 matching resistance; a fist pentagon = Physical resistance; a purple pentagram = Arcane Immunity;
 winged arrow = Swift; flaming skull = Brutal; green skull-droplet = Poison; bloody dagger =
-Assassination; grey statue/bust = Paralyze; a tan rubble token = a Summon drawing from the Brown pile.
+Assassination; grey statue/bust = Paralyze; a grey boulder = Cumbersome; a tan rubble token = a
+Summon drawing from the Brown pile.
 
 ### Green pile — Marauding Orcs (Lost Legion)
 
@@ -211,7 +241,7 @@ Assassination; grey statue/bust = Paralyze; a tan rubble token = a Summon drawin
 | Orc Skirmishers  | 2 | 4     | 1 + 1 | Physical | Multiple Attacks | 2 | — |
 | Orc Trackers     | 2 | 3 (6) | 4     | Physical | Assassination    | 3 | Elusive |
 | Orc War Beasts   | 2 | 5     | 3     | Physical | Brutal           | 3 | Unfortified; Fire + Ice Resistance |
-| Orc Stonethrower | 2 | 2     | 7     | Physical | —                | 4 | Fortified; Physical Resistance |
+| Orc Stonethrower | 2 | 2     | 7     | Physical | Cumbersome       | 4 | Fortified; Physical Resistance |
 
 ### Grey pile — Keep Guardians (Lost Legion)
 
@@ -257,8 +287,9 @@ name. Thugs and Shocktroops have two copies each.
 | Dragon Summoner | 2 | 8      | — | —        | Summon → Brown ×2 | 9 | Arcane Immunity; Physical Resistance |
 | Storm Dragon    | 2 | 7 (14) | 4 | Ice      | Swift           | 7 | Elusive; Ice Resistance |
 
-**Dragon Summoner** is the rulebook's "Summoning Dragon": it has a *double* Summon attack — it draws
-**two** Brown tokens, blocked separately (rulebook p.5, "Enemies With Multiple Attacks"). It's the
+**Dragon Summoner** (so named on the Expansion Rule Books p.4 token strip; the p.6 rules text calls it
+the "Summoning Dragon") has a *double* Summon attack — it draws **two** Brown tokens, blocked
+separately (Expansion Rule Books p.6 (The Lost Legion), "Enemies With Multiple Attacks"). It's the
 first catalogue token with more than one Summon attack, exercising the multi-summon path #191 built.
 
 ### White pile — City Garrisons (Lost Legion)
@@ -267,16 +298,25 @@ first catalogue token with more than one Summon attack, exercising the multi-sum
 
 | Token | Copies | Armor | Attack | Element | Modifiers | Fame | Resistances / abilities |
 |-------|:------:|:-----:|:------:|---------|-----------|:----:|-------------------------|
-| Fire Catapult     | 1 | 7  | 8  | Fire      | —                        | 7 | Fortified |
-| Ice Catapult      | 1 | 6  | 9  | Ice       | —                        | 7 | Fortified |
+| Fire Catapult     | 1 | 7  | 8  | Fire      | Cumbersome               | 7 | Fortified |
+| Ice Catapult      | 1 | 6  | 9  | Ice       | Cumbersome               | 7 | Fortified |
 | Delphana Masters  | 2 | 8  | 5  | Cold Fire | Assassination, Paralyze  | 9 | Fire + Ice Resistance |
 | Grim Legionnaires | 2 | 10 | 11 | Physical  | —                        | 8 | Unfortified; Arcane Immunity |
+
+**Cumbersome** (`OffensiveAbility.CUMBERSOME`) is on Orc Stonethrower, Fire Catapult and Ice Catapult
+(issue #349 - the boulder icon shows on all three in the Expansion Rule Books p.4 token strip, and
+the author confirmed it on the physical tokens; earlier revisions of this file missed it). Defined in
+the Expansion Rule Books p.6 (The Lost Legion): in the Block phase you may spend Move
+points, each lowering one attack of a Cumbersome enemy by 1 for both blocking and damage; an attack
+brought to 0 counts as successfully blocked. Only Move effects played during the combat count -
+surplus Move from earlier in the turn can't be used.
 
 **Lost Legion ruin tokens: transcribed and wired (issue #201).** The Lost Legion adds 3 hexagonal
 ruin tokens - a four-colour "pay one of each → 10 Fame" Altar and two Enemies-With-Treasure tokens,
 one of which draws **three** enemies (which is exactly why `enemyPiles` is a variable-length list,
 not a fixed pair). Their exact data is in the "Ruin tokens" section's table below, transcribed from
-the rulebook p.20 token strip and the TTS "Enemy Tokens List" reference sheet. Their face art lives
+the token strip on Expansion Rule Books p.4 (The Lost Legion, "3 new yellow hexagonal ruin
+tokens") and the TTS "Enemy Tokens List" reference sheet. Their face art lives
 in a *separate* `/Lost Legion/Lost Legion Ruins` bag in the mod (not the base "Ruins" bag), so all
 three are now bundled too. The Shades of Tezla enemy tokens are transcribed in their own
 section below.
@@ -296,7 +336,7 @@ Enemy Picker's Token Set can't express yet (deferred to the possessed-enemy/fact
 What the app *does* model is the rulebook's explicitly-sanctioned looser mode — *"faction enemy
 tokens can be mixed in with the regular enemy tokens … In some scenarios only one faction is used. In
 this case you can mix the other faction's enemy tokens in with the regular enemy tokens if you wish"*
-(Shades of Tezla rules, "Variants for Other Scenarios"). So each faction is its own
+(Expansion Rule Books p.20 (Shades of Tezla), "Variants for Other Scenarios"). So each faction is its own
 `Expansion.SHADES_OF_TEZLA_ELEMENTALIST` / `Expansion.SHADES_OF_TEZLA_DARK_CRUSADER` — a separately
 tickable Token Set entry that mixes into the piles, exactly like Lost Legion.
 
@@ -306,7 +346,7 @@ against the mod's own per-token combat-script stat table** (the "Highly Scripted
 token's armour/attack/element/abilities in Lua for its combat automation, keyed by token GUID — a
 machine-readable second source, unlike the base/Lost Legion piles which relied on eye-read reference
 sheets). Ability *meanings* for the new keywords are quoted from the official **Shades of Tezla
-rulebook** ("New Enemy Token Abilities"). Still **pending author verification against the physical
+rules** in the Ultimate Edition Expansion Rule Books (p.20, "New Enemy Token Abilities"). Still **pending author verification against the physical
 components**, same caveat as the other piles.
 
 **New ability introduced here**:
@@ -314,7 +354,9 @@ components**, same caveat as the other piles.
 - **Defend** (`EnemyToken.defend`, a nullable number — the reserved "valued defensive ability" from
   `DefensiveAbility`'s doc): *"The first enemy that you attack in combat (either in the Ranged phase
   or the normal attack phase) has its Armor value increased by the value of the Defend ability, until
-  the end of that combat"* (rulebook p.2). Printed as a small numbered shield beside the Armor. Like
+  the end of that combat"* (Expansion Rule Books p.20 (Shades of Tezla), "Defend"). If several
+  enemies in one combat have Defend, each Defend bonus must go to a **different** enemy, in an order
+  the fighting player chooses; a Defend enemy defeated before its bonus is applied gives none. Printed as a small numbered shield beside the Armor. Like
   `elusiveArmor`, it's a number on the token rather than a `DefensiveAbility` enum entry, since the
   enum can't carry the value. Written in the tables below as "Defend N".
 
@@ -393,14 +435,22 @@ token grants on defeat, neither of which the Enemy Picker tracks (ADR-0006), so 
 
 | Token | Copies | Armor | Attack | Element | Modifiers | Fame | Resistances / abilities |
 |-------|:------:|:------:|:-----:|---------|-----------|:----:|-------------------------|
-| Vampire Dragon | 2 | 8 (16) | 8 | Physical | Vampiric               | 7 | Elusive |
+| Vampiric Dragon | 2 | 8 (16) | 8 | Physical | Vampiric              | 7 | Elusive |
 | Death Dragon   | 2 | 9      | 7 | Physical | Paralyze, Assassination | 6 | — |
 
+The name is **Vampiric Dragon** on the Expansion Rule Books p.20 token strip (earlier revisions of
+this file and the catalogue said "Vampire Dragon"). Only the display name changed; its catalogue id
+stays `red_vampire_dragon`, since ids are persisted in saved Enemy Picker sessions.
+
 **Shades of Tezla ruins & other non-enemy tokens are out of scope here.** The expansion also adds new
-location tokens (Necropolis, Hidden Valley, Cemetery), faction leaders and a faction die — none of
-which are round-enemy tokens, so they're not part of the Enemy Picker's pile model. Its **faction
-reward tokens** *are* now modelled, but as their own concept in `docs/rules/faction-reward-tokens.md`
-(`FactionRewardToken`, issue #252) rather than here — they're held rewards, not enemies.
+location markers (1 Necropolis, 1 Hidden Valley and 5 Graveyard markers) and 2 faction leader tokens
+(Expansion Rule Books p.19, "Components") — none of which are round-enemy tokens, so they're not part
+of the Enemy Picker's pile model. There is **no faction die**: when a scenario says to place an enemy
+from a random faction, you roll an ordinary **mana die** - gold, green or white gives an Elementalist
+token, black, red or blue a Dark Crusader token (Expansion Rule Books p.20, "Placing Enemy Tokens from
+a Random Faction"). Its **faction reward tokens** *are* now modelled, but as their own concept in
+`docs/rules/faction-reward-tokens.md` (`FactionRewardToken`, issue #252) rather than here — they're
+held rewards, not enemies.
 
 ## Ruin tokens (base game)
 
@@ -448,7 +498,10 @@ the Ultimate Edition Walkthrough), a Ruin token is one of two kinds:
 
   The full base + Lost Legion ruin data below was **re-transcribed against ground truth** during #201
   - the TTS mod's "Enemy Tokens List" reference sheet (which reproduces every token face) cross-checked
-  against the Lost Legion rulebook p.20 token strip. This **corrected two pile-pair errors and several
+  against a ruin token strip cited at the time as "Lost Legion rulebook p.20" (the 2013 standalone
+  book, not in the repo; the Ultimate Edition's Expansion Rule Books p.4 strip shows only the three
+  Lost Legion ruins, so the base-ruin half of that cross-check can't be re-done from the repo's PDFs).
+  This **corrected two pile-pair errors and several
   rewards** from the original #187 transcription: the tokens read then as "Grey + Red" and "Red +
   Violet" are actually **Grey + Brown** and **Brown + Violet** (a tan sword badge, not the red-dragon
   badge), and "Grey + White" gives a **Spell** (violet card), not an Advanced Action. Reward-icon key:
