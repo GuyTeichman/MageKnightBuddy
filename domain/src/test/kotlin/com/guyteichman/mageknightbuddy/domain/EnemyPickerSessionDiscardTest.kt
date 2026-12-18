@@ -245,4 +245,36 @@ class EnemyPickerSessionDiscardTest {
         // The summoner itself is an ordinary drawn enemy.
         assertTrue(session.canDiscard(2))
     }
+
+    @Test
+    fun `defeated and discarded stay mutually exclusive through every transition, and the token moves only on and off the board`() {
+        val inDiscard = TokenPile(drawPile = listOf("orc_b"), discardPile = listOf("orc_a"))
+        // Log 1 (the other orc_a) stays on the board throughout; only log 0 changes.
+        val start = twoDrawn()
+        assertEquals(TokenPile(drawPile = listOf("orc_b"), discardPile = emptyList()), start.piles.getValue(TokenPileId.GREEN))
+
+        // on board -> discarded: token into the discard.
+        val discarded = start.setDiscarded(index = 0)
+        assertEquals(true to false, discarded.drawLog[0].discarded to discarded.drawLog[0].defeated)
+        assertEquals(inDiscard, discarded.piles.getValue(TokenPileId.GREEN))
+
+        // discarded -> defeated: relabel, discarded cleared, nothing moves.
+        val defeated = discarded.setDefeated(index = 0)
+        assertEquals(false to true, defeated.drawLog[0].discarded to defeated.drawLog[0].defeated)
+        assertEquals(inDiscard, defeated.piles.getValue(TokenPileId.GREEN))
+
+        // defeated -> discarded: relabel, defeated cleared, nothing moves.
+        val discardedAgain = defeated.setDiscarded(index = 0)
+        assertEquals(true to false, discardedAgain.drawLog[0].discarded to discardedAgain.drawLog[0].defeated)
+        assertEquals(inDiscard, discardedAgain.piles.getValue(TokenPileId.GREEN))
+
+        // discarded -> back on the board: both flags clear, the one orc_a leaves the discard.
+        val returned = discardedAgain.setDiscarded(index = 0, discarded = false)
+        assertEquals(false to false, returned.drawLog[0].discarded to returned.drawLog[0].defeated)
+        assertEquals(TokenPile(drawPile = listOf("orc_b"), discardPile = emptyList()), returned.piles.getValue(TokenPileId.GREEN))
+        assertEquals(2, returned.onBoardCount(TokenPileId.GREEN))
+
+        // The untouched entry never changed.
+        assertEquals(DrawLogEntry(tokenId = "orc_a", pile = TokenPileId.GREEN, batchId = 1L), returned.drawLog[1])
+    }
 }

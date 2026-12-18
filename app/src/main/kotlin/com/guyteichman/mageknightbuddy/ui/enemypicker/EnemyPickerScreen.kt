@@ -311,6 +311,9 @@ fun EnemyPickerTab(
             currentChildOf = currentChildOf,
             onOpenDetail = { position -> zoom = ZoomState(grid.logIndices, position); summonGrid = null; summonZoom = null },
             onToggleDefeated = { index, defeated -> requestSetDefeated(index, defeated, "") },
+            // Tapping a discarded cell's bin icon returns it to the board (issue #379), the mirror
+            // of tapping a defeated cell's filled checkmark to un-defeat it.
+            onReturnDiscarded = { index -> requestSetDiscarded(index, false, null) },
             onDismiss = { gridState = null; zoom = null; summonGrid = null; summonZoom = null },
         )
     }
@@ -456,14 +459,12 @@ fun EnemyPickerTab(
             entry = entry,
             canDiscard = session.canDiscard(index),
             onSave = { defeated, discarded, note ->
-                // The dialog's two switches are mutually exclusive, so route by the chosen state:
-                // discarded -> setDiscarded; a discarded entry switched back to neither -> return it
-                // to the board; everything else (including discarded -> defeated, a relabel) ->
-                // setDefeated as before.
-                when {
-                    discarded -> requestSetDiscarded(index, true, note)
-                    entry.discarded && !defeated -> requestSetDiscarded(index, false, note)
-                    else -> requestSetDefeated(index, defeated, note)
+                // The dialog's two switches are mutually exclusive; routeDefeatDialogSave picks the
+                // one session call that state needs (see its doc), and `when` on the sealed result
+                // dispatches it.
+                when (val save = routeDefeatDialogSave(entry, defeated, discarded)) {
+                    is DefeatDialogSave.SetDiscarded -> requestSetDiscarded(index, save.discarded, note)
+                    is DefeatDialogSave.SetDefeated -> requestSetDefeated(index, save.defeated, note)
                 }
                 defeatDialogIndex = null
             },
