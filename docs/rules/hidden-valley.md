@@ -68,6 +68,8 @@ Source: `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-
 - +1 point for each card remaining in the Dummy Player's Deed deck not yet flipped this Round.
 - +5 points if "End of the Round" was not yet announced this Round.
 
+**Greatest Quester (optional).** If Quest cards were added to this game, also add 1 point per quest point (Apocalypse Dragon rulebook pp.12 and 43; no Title in solo). Quest cards may be used in any scenario, so the Score Calculator always offers this input, default 0 — see `solo-scoring-overview.md`.
+
 ## Outcome (Won/Lost) — all variants
 
 Won iff the High Priestess was defeated; Lost otherwise. A score is always counted either way — the rulebook is explicit that failing still lets you "count your score to see how good you were."
