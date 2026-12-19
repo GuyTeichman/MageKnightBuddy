@@ -85,7 +85,7 @@ object AgainstTheApocalypseScoring {
             greatestQuesterLine(input.questPoints) +
             listOf(
                 ScoreLineItem("Destroyed Sites", input.destroyedSiteTokens * 3),
-                ScoreLineItem("Ziggurat/Pyramid Floors Conquered", sitesConquered * 5),
+                ScoreLineItem("Ziggurats/Pyramids Conquered", sitesConquered * 5),
                 ScoreLineItem("Victorious", victoryBonus),
             ) +
             dummyEndgameLines(input.roundsFinishedEarly, input.cardsRemainingInDummyDeck, input.endOfRoundAnnounced)
