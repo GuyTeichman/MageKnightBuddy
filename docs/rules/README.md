@@ -1,7 +1,8 @@
 # Rules docs index
 
-Rules extracted from the rulebook PDFs, with page citations. They are the app's ground truth (see
-`CLAUDE.md`). "Scored" means the Score Calculator has this scenario; "reference" means the app does
+Rules extracted from the official rulebooks, restated in our own words, with page citations. The
+rulebook PDFs are copyrighted and are not kept in this repo (issue #182), so these docs are the app's
+ground truth (see `CLAUDE.md`). File names in a doc's "Source" line name the publisher's PDF. "Scored" means the Score Calculator has this scenario; "reference" means the app does
 not use it.
 
 ## Scoring and automated players
@@ -72,6 +73,7 @@ not use it.
 
 ## General game rules (reference)
 
+- [`player-vs-player.md`](player-vs-player.md) — Player versus Player combat.
 - [`round-and-turn-structure.md`](round-and-turn-structure.md) — Round and turn structure.
 - [`map-shapes.md`](map-shapes.md) — map shapes, tile deck and tile placement.
 - [`team-rules.md`](team-rules.md) — two-team and all-one-team rules.
