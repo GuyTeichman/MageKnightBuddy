@@ -78,6 +78,7 @@ Read from the Day/Night board picture (Walkthrough p.6 at high zoom; Rule Book p
 - **Pure mana** = a die or a mana token in your play area; it must be used this turn or it's lost. **Crystals** = tokens in your Inventory; turn one into pure mana at any moment of your turn. Pure mana never becomes a crystal unless an effect says so.
 - **Crystal limit: 3 per basic colour** (12 total). Gaining a 4th via a "gain a crystal" effect gives a mana **token** in your play area instead (Rule Book p.5); from a **mine** or a **crystal reward** you get nothing (Rule Book p.11).
 - Dungeons and tombs use Night mana rules even by Day (Walkthrough p.15; `sites.md`).
+- Each basic colour belongs to an element (Walkthrough p.6): **red** = fire (flames, destruction, rage), **blue** = water (frost, magic, crystals), **green** = earth (nature, protection, healing), **white** = wind (spirit, speed, mind). Gold is the sun, black is darkness. This is why red cards are stopped by Fire resistance and blue cards by Ice resistance (`enemy-abilities.md`, "Resistances").
 
 ### The Source (Rule Book pp.3-5; Walkthrough p.6)
 
@@ -131,6 +132,8 @@ The layout of the Reputation track (its spaces and printed modifiers) is defined
 - A newly recruited Unit can be used at once, but its own Influence ability can't pay for itself.
 - With no free Command token you must **disband** a Unit (remove it from the game) to recruit; the new Unit is Ready and unwounded either way.
 - You can't recruit at a keep the same turn you conquer it (the assault was your action - Walkthrough p.14).
+- As with Move points, you may **alternate** playing Influence and spending it during one interaction; the Reputation modifier still counts only once (Walkthrough p.9).
+- Every inhabited site's Site Description card shows that site's **recruit icon** in its upper-right corner; a Unit can be recruited there only if that icon is among the Unit's own recruit icons. With no matching Unit in the offer, nobody can recruit there (Walkthrough p.9).
 
 ## Units (Rule Book p.5; Walkthrough p.9)
 
@@ -141,6 +144,10 @@ The layout of the Reputation track (its spaces and printed modifiers) is defined
 - Card anatomy: Influence cost upper-left, **level** (Roman numeral) upper-right - its healing cost and its value for Greatest Leader -, recruit-site icons, Armor, abilities (horizontal lines mean "or").
 - **Banners** (Artifacts): assign to a Unit any time on your turn (one per Unit; a new one replaces and discards the old). The Unit gets the basic effect; the strong effect is unavailable while attached. Destroyed/disbanded Unit → Banner to your discard pile. At Round end, keep it on the Unit or shuffle it into your deck.
 - Spent Units aren't readied at end of turn; all Units ready at the start of each Round (Wounded ones stay Wounded).
+- Unit abilities that **give mana or crystals** are special effects, so they can be activated at any point of your turn (Walkthrough p.9).
+- Each Unit can be activated **once per Round**. Some advanced cards **ready** a Spent Unit early, but never during combat to let the same Unit act twice in one fight (Walkthrough p.10).
+- A Spent Unit may still be disbanded to make room for a recruit; the newcomer arrives Ready either way (Walkthrough p.10).
+- Some Banner abilities are usable **once per Round**: flip the Banner face down when used; it flips back up at the start of the next Round (Walkthrough pp.15, 18).
 
 ## Skills (Rule Book pp.3, 5; Walkthrough pp.5, 17)
 
@@ -153,6 +160,7 @@ The layout of the Reputation track (its spaces and printed modifiers) is defined
 - No Skill can be used more than once per turn.
 - **Cooperative interactive Skills:** always started by their owner, who takes any benefit on their own turn. Cooperative games: **another** player may use the secondary effect (some trigger automatically, e.g. on the first mana of a colour or the first combat), and it's wasted if unused before the owner's next turn or the End of the Round. **Solo games:** the owner may use the secondary effect on their **next turn only**; it's wasted if unused then or if played on the last turn of the Round.
 - Interactive Skills expire by **normal turn order** - when it's your turn, even if your Round Order token is face down, and not earlier if you take a turn in advance (PvP). With two consecutive turns (**The Right Moment** Tactic, **Time Bending** Spell) they expire between the two turns.
+- A used **once-per-turn** Skill (no icon) is put in your Play area to show it's been used, stacked with the cards or Units it adds to (e.g. a Move Skill on your Move column, a mana-changing Skill on the mana it changes); it returns at the end of the turn. Skills never need to be drawn - they're always available (Walkthrough p.17).
 
 ## Deed cards (Rule Book p.4; Walkthrough p.4)
 
@@ -163,6 +171,42 @@ The layout of the Reputation track (its spaces and printed modifiers) is defined
 - **Wound**: can't be played at all.
 - Any non-Wound card may be played **sideways** for **Move 1, Influence 1, Attack 1 or Block 1** - never Ranged/Siege, never elemental, never powered by mana, never for Healing.
 - **Discard** = to your discard pile (never a Wound unless the effect allows). **Throw away** = remove from the game (a thrown-away Wound goes back to the Wound pile).
+- **Telling the types apart** (Walkthrough p.4): Basic Actions carry their Hero's Shield symbol in the top-right corner, and each Hero's two unique Basic Actions show that Hero's portrait; Advanced Actions have a **golden frame** around the text and **no** corner icon; Spells have a **violet** frame and two named halves (top = basic, bottom = the strong, Night-only effect); Artifacts have a **gold** frame and text box, the darker lower part being the one-time strong effect; Wounds all share one dark red face and lie in a face-up pile.
+- **Action card anatomy** (Walkthrough p.7): card-type icon top left, name, Hero symbol top right, picture, basic effect, a coloured gem (the strong-effect cost, which also tints the whole card and is "the card's colour"), strong effect. The **type icon** says when the card is normally played: **Move** during movement, **Influence** when interacting, **Combat** in combat, **Special** at any time, **Healing** at any time except in combat (`round-and-turn-structure.md`, "Regular turn or Rest").
+- Most cards stack: play several with the same kind of effect in one overlapping column and add them up (Walkthrough p.7). Generating more points than you spend is allowed; the surplus is simply lost (Walkthrough p.8).
+
+### Cards legible in the Walkthrough pictures
+
+The PDFs never list the card decks. These are the only card texts that can be read off the Walkthrough's example pictures (Walkthrough pp.4, 8, 12, 15). Everything here is read from small pictures, sometimes partly covered by other cards: **Unverified - check the physical component.** Colours come from the card frame/gem.
+
+| Card | Type, colour | Basic effect | Strong effect | Picture |
+|---|---|---|---|---|
+| Stamina | Basic Action, blue | Move 2 | Move 4 | p.8 |
+| March | Basic Action, green | Move 2 | Move 4 | pp.8, 12 |
+| Swiftness | Basic Action, white | Move 2 | Ranged Attack 3 | pp.4, 12 |
+| Rage | Basic Action, red | Attack or Block 2 | Attack 4 | p.12 |
+| Determination | Basic Action, blue | Attack or Block 2 | Block 5 | p.12 |
+| Improvisation | Basic Action, red | Discard another card: Move 3, Influence 3, Attack 3 or Block 3 | Discard another card: Move 5, Influence 5, Attack 5 or Block 5 | p.8 |
+| Concentration | Basic Action, green | Gain a blue, white or red mana token | Play another Action card with it and get that card's strong effect free; if that effect gives Move, Influence, Block or any Attack, add 2 (partly covered in the picture; the p.8 text confirms "Stamina with a bonus, Move 6") | pp.8, 12 |
+| Mana Draw | Basic Action, white | You may use one extra mana die from the Source this turn | Take a die from the Source, set it to any colour except gold, gain two mana tokens of that colour; the die is not rerolled when returned (partly covered; the p.8 text confirms "gain 2 green mana") | p.8 |
+| Fire Bolt | Advanced Action, red | Gain a red crystal | Ranged Fire Attack 3 | p.4 |
+| Snowstorm / Blizzard | Spell, blue | Snowstorm: Ranged Ice Attack 5 | Blizzard: take a Wound; Siege Ice Attack 8 | p.4 |
+| Golden Grail | Artifact | Heal 2; Fame +1 per Healing point from this card spent this turn | (throw away) Heal 6; draw a card each time you heal a Wound from your hand this turn | p.4 |
+| Endless Bag of Gold | Artifact | Influence 4, Fame +2 | (throw away) Influence 9, Fame +3 | p.15 |
+| Banner of Glory | Artifact (Banner) | Assign to a Unit: it gets Armor +1 and +1 to any attack or block it makes; Fame +1 whenever it attacks or blocks | (throw away) your Units get Armor +1 and +1 to attacks and blocks this turn; Fame +1 per Unit that attacks or blocks this turn | p.15 |
+
+Unit card legible in the pictures (Walkthrough pp.9, 12): **Peasants** - cost 4 Influence, level I, village recruit icon, Armor 3; abilities Attack or Block 2 / Influence 2 / Move 2. **Unverified - check the physical component.**
+
+## Effects, composite effects and costs (Rule Book pp.4-5)
+
+- **Stacking:** cards giving the same kind of effect - even different card types - can be played together and their values added (put them in one column) (p.4, Deed cards 4).
+- **Effects with a cost:** if an effect tells you to pay extra mana, **discard** a card or **throw away** a card, you can't play it unless you can pay that. Wounds never count as payment unless the effect says so: "any card" means any non-Wound card in your hand (p.4, Deed cards 6).
+- **Shorthand effects** such as Move X or Heal X are defined in the rules. Effects that change a value or a rule take effect at once and last **until the end of the current turn** unless the card says otherwise (p.5, Effects 1). (Against a player they last for the whole combat - `player-vs-player.md`.)
+- **Who provides effects:** Deed cards, Units, Skill tokens and some Tactic cards (p.5, Effects 1).
+- **Composite effects** (p.5) - cards such as *Concentration* or *Magic Talent* that let you use the effect of another card or token as part of their own (*Maximal Effect* even several times):
+  - The whole thing counts as **one** effect. Example from the book: *Maximal Effect* used with *Determination* can't split the resulting Block between different enemy attacks.
+  - All limits of the copied effects still apply. For resistances, each copied effect keeps its **colour**, even though no mana of that colour was paid (so e.g. a red effect copied this way is still ignored by a Fire-resistant enemy - see `enemy-abilities.md`).
+  - Special case: the *Time Bending* Spell must be **set aside** after it is played. If another card (e.g. *Magic Talent*) is used to play Time Bending's effect, **that card** is set aside instead.
 
 ## Wounds and healing (Rule Book p.11; Walkthrough p.12)
 
@@ -197,6 +241,24 @@ From Rule Book pp.2-3 and Walkthrough pp.2, 4-6 (counts as printed in the text):
 | Boards | Fame and Reputation board; Day/Night board (move costs + Source) |
 | Shield tokens | per Hero; supply treated as unlimited (use substitutes if you run out) |
 
+## Table layout and player area (Walkthrough pp.3, 5)
+
+The Walkthrough's setup photo (p.3, the First Reconnaissance setup; the Rule Book p.2 diagram is the full-game version) lays the shared components out like this, described in words from the picture:
+
+- **Top row, left to right:** Advanced Action deck; the **seven enemy and ruin token piles** in a row (each with a discard space above it); Spell deck; Wound pile; Artifact deck.
+- **Middle:** the **Fame and Reputation board** in the centre. Under the Advanced Action deck, a vertical column of three spaces for the **Advanced Action offer**; under the Spell deck, a column of three for the **Spell offer** (in both, new cards enter at the top and older ones shift down). Far left: space for the **Common Skill offer**. Far right: the **Tile deck**, and below it the **Site Description and Scoring cards**.
+- **Below the board:** the **Regular Unit deck** at the left; the **Round Order tokens** in a column just left of the **Day/Night board** (Move costs on its left, the Source on its right, the depleted-dice area in its top-right corner); the face-down **Night Tactic** pile beside the board.
+- **Unit offer row:** one space per Unit card (players + 2), then, at its right end, space for Advanced Action cards put there by monasteries.
+- **Bottom:** spare mana dice and the bank of mana tokens at the left; the **map** (starting tile plus the tiles revealed at setup) in the centre, with room to grow; the displayed **Day Tactic** cards at the right.
+
+**Player area** (Walkthrough p.5 photo and its note):
+
+- The **Hero card** (with the Level-token stack on it; its Inventory holds crystals) top left; the face-down **Deed deck** below it; the face-down pile of unused **Skill tokens** at the far left.
+- The **Play area** - where cards and effects are played this turn - across the middle-top; gained **Skill tokens** go in a space to its right.
+- The **Unit area** below the Play area: one slot per Command token, with the Command token above each recruited Unit.
+- The **discard pile** (face up) at the far **right**, deliberately far from the Deed deck so the two never mix.
+- Shield tokens, the Hero figure and the Skill Description card nearby; the hand is held, not on the table.
+
 ## Credits (Rule Book p.22)
 
 *Mage Knight Ultimate Edition* - a game by **Vlaada Chvátil**.
@@ -206,6 +268,9 @@ From Rule Book pp.2-3 and Walkthrough pp.2, 4-6 (counts as printed in the text):
 - Graphic design: Chris Raimo, Filip Murmak, Scott Hartman.
 - Rulebook editing: Gaming Rules! - Paul Grogan and Phil Pettifer.
 - Publisher: WizKids/NECA, LLC (© 2018 WizKids/NECA, LLC; WizKids and related marks and logos are trademarks of WizKids).
+- Playtesting: Filip, David, Hanka, Miloš, Aneken, Vítek, Kreten, Fanda, Michal, Flygon, Paul, Falco, Glee, Rumun, Monča, Ese, Yuyka, Jéňa, Bianco, Jirka Bauma, and many others from the Czech Republic, the US and the UK.
+- Special thanks (as printed): Filip Murmak; David Korejtko (playtesting and balancing); Paul Grogan, Philip Pettifer and friends (rules proofreading and language corrections); Bryan Kinsella and Wilson Price of WizKids; WizKids and Czech Games Edition (support with playtesting).
+- Publisher address as printed: WizKids/NECA, LLC, 603 Sweetland Ave., Hillside, NJ 07205, USA - www.wizkids.com.
 
 ## Status
 

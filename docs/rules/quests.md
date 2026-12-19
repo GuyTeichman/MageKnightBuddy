@@ -156,7 +156,10 @@ Some adventure sites and quests reward random mana crystals. For each, roll a ma
 
 - On every Quest card, "player" means a **real** player, never a Dummy player.
 - **Card 5 "Prove Yourself":** Magic Familiars (Lost Legion) can't be recruited through this quest — keep revealing Regular Units until a *different* level II Unit appears and put that one under the card. Steps 2 and 3 may be completed in the same turn when fighting several enemies, provided at least one of them is worth 4 or more Fame.
-- **Card 7 "Random Objects":** illustrated only — the diagram outlines every space in a straight line with each space carrying a 7.X Quest marker (i.e. the six hex lines out from each marker). The card's text isn't reproduced.
+- **Card 7 "Random Objects":** illustrated only. The example (p.47) shows three Quest markers 7.1, 7.2 and 7.3 on the map
+  and outlines exactly the spaces that lie in a straight hex line with **every one** of the 7.X markers at the same time
+  (in the example, three spaces). A space in line with only some of the markers does not count. The card's own text
+  isn't reproduced in the rulebook; this is the reading of "in a straight line with all spaces with a 7.X Quest marker".
 - **Card 10 "Free Wine":** the Wound added to your hand in step 1a does not count toward knockout.
 - **Card 12 "A Very Personal Quest":** Magic Familiars (Lost Legion) can't be recruited through this quest.
 - **Card 13 "The Burned Monastery":** a monastery carrying a Destroyed Site token can be restored through this quest.

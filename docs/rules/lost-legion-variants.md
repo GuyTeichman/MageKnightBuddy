@@ -9,6 +9,11 @@ The Scenario Book introduces these as optional rules to mix into other scenarios
 
 The general Volkare rules these variants lean on (army by level, his attack, assaulting him, cooperative assault) are in `volkare-combat.md`.
 
+Designer note (Expansion Rule Books p.10, Scenario Book intro): some variants and scenarios use this
+expansion's content, others only add variety or adjust base-game mechanics. The designers present Mage
+Knight as an open game system - they playtested many options, kept the ones they liked, and encourage
+players to experiment, combine the variants and scenarios, or invent their own.
+
 ## Volkare's Camp in Place of a City (any format) — p.10
 
 Volkare's Camp is a Core map tile. In **any scenario that doesn't already include Volkare but has unconquered enemy cities** (the rulebook names Conquest, Solo and Cooperation scenarios), the camp can replace one city. This is also the rulebook's suggested way to face Volkare in a **competitive** game (p.12), since all three Volkare scenarios are solo/cooperative only.
