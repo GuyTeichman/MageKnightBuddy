@@ -30,6 +30,7 @@ class ScenarioTest {
         assertEquals(Scenario.SoloConquestChallenge, Scenario.fromId("solo_conquest_challenge"))
         assertEquals(Scenario.VolkaresQuest, Scenario.fromId("volkares_quest"))
         assertEquals(Scenario.VolkaresReturn, Scenario.fromId("volkares_return"))
+        assertEquals(Scenario.SoloBlitz, Scenario.fromId("solo_blitz"))
     }
 
     @Test
@@ -51,8 +52,17 @@ class ScenarioTest {
                 Scenario.SoloConquestChallenge,
                 Scenario.VolkaresQuest,
                 Scenario.VolkaresReturn,
+                Scenario.SoloBlitz,
             ),
             Scenario.entries,
         )
+    }
+
+    @Test
+    fun `SoloBlitz keeps the rulebook's own name, since it has no non-solo face to drop Solo for`() {
+        // Unlike SoloConquest's "Conquest" (which also stands for the coop Conquest faces - see
+        // ADR-0008), Solo Blitz is solo-only (Apocalypse Dragon rulebook p.24).
+        assertEquals("Solo Blitz", Scenario.SoloBlitz.displayName)
+        assertEquals("solo_blitz", Scenario.SoloBlitz.id)
     }
 }

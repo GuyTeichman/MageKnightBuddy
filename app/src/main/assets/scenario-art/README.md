@@ -4,9 +4,10 @@ Background art for each scenario (`domain/.../Scenario.kt`), shown by `ScenarioA
 (`app/.../ui/scenarioart/ScenarioArt.kt`) behind the Score Calculator's scenario picker and the
 Scoreboard cards (issue #171).
 
-Filled by issue #288: all 15 scenarios are illustrated. Each file is `<scenarioId>.jpg`, matched 1:1
-to a row in `ScenarioArtCatalogue.entries`. `ScenarioArt` still degrades to a bronze placeholder for
-any *future* scenario added without art, so a new scenario renders before its image lands.
+Filled by issue #288 (15 scenarios), plus Solo Blitz (issue #382): all 16 scenarios are illustrated.
+Each file is `<scenarioId>.jpg`, matched 1:1 to a row in `ScenarioArtCatalogue.entries`. `ScenarioArt`
+still degrades to a bronze placeholder for any *future* scenario added without art, so a new scenario
+renders before its image lands.
 
 ## Adding / replacing an image
 
@@ -64,5 +65,6 @@ files were grabbed from.
 | Solo Conquest Challenge | Dolbadern Castle (1800) | J. M. W. Turner | Public domain |
 | Volkare's Quest | Illustration for *The Boy's King Arthur* (1917) | N. C. Wyeth | Public domain (via Artvee) |
 | Volkare's Return | Mage Knight: Lost Legion expansion art | WizKids | **© WizKids** (ADR-0010) |
+| Solo Blitz | The Enchanted Castle (Landscape with Psyche outside the Palace of Cupid, 1664) | Claude Lorrain | Public domain (`PD-Art`, National Gallery, London NG 6471) |
 
 The exact `sourceUrl` for each is the machine-readable record in `ScenarioArtCatalogue.entries`.
