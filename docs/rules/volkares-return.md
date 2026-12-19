@@ -237,7 +237,7 @@ Source: same PDF, pp.13–14. These complete the "Course of the Game" section ab
 
 ## Scenario card (p.13 picture)
 
-Source: the Volkare's Return scenario card as pictured on p.13 (and, smaller, on p.3). **Unverified - check the physical component**: the card is about 300 px wide in the 150 dpi scan; the arrows are clear, the small icons less so.
+Source: the Volkare's Return scenario card as pictured on p.13 (and, smaller, on p.3), verified against the full-size card scan in the TTS mod (issue #383): the arrow directions and every icon row below match.
 
 The card's map picture has Volkare's Camp (circled in red) at its **lower-left**, with the map extending up and to the right. Three arrows leave the camp. Read **relative to the card held upright** (title at the top):
 

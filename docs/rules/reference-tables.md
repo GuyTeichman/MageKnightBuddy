@@ -27,7 +27,7 @@ The Fame track has **10 rows, one per level**. Crossing the end of a row = gaini
 - **Cap:** level 10. Fame beyond **119** wraps to the first space of the track, with no more Level ups (Walkthrough p.17). Negative Fame (Auctioning the Heroes variant) is counted back from 119 (`base-variants.md`).
 - Final scoring ignores Level ups (Walkthrough p.19).
 
-**Unverified - check the physical component:** the per-row ranges above come from a picture (the text confirms only the 3 and 8 thresholds); the board itself is the authority.
+The per-row ranges were first read from a picture (the text confirms only the 3 and 8 thresholds); they and the row icons are verified against the Fame/Reputation board scan in the TTS mod (issue #383).
 
 ## Level tokens: Armor, Hand limit, Command
 
@@ -37,12 +37,12 @@ Each Hero has **six** octagonal Level tokens (Rule Book p.3; Walkthrough p.5): f
 |---|---|---|---|
 | 1-2 | **2** | **5** | Rule Book p.3, Walkthrough p.5 (text) |
 | 3-4 | **3** | **5** | Walkthrough p.5 picture (text only says "a higher Armor") |
-| 5-6 | not printed | **6** | Walkthrough p.5 text: "Once you advance to level 5, your Hand limit increases to 6" |
-| 7-8 | not printed | not printed | - |
-| 9-10 | not printed | not printed | - |
+| 5-6 | 3 (see below) | **6** | Walkthrough p.5 text: "Once you advance to level 5, your Hand limit increases to 6" |
+| 7-8 | 4 (see below) | 6 (see below) | - |
+| 9-10 | 4 (see below) | 7 (see below) | - |
 
 - Each odd-level Level up removes the top token (so only Armor **or** Hand limit increases per step - Walkthrough p.17), flips it, and adds it as a Command token. **Command tokens: 1 at start, +1 at levels 3, 5, 7, 9 → at most 5.** The 9-10 token is never flipped.
-- Armor at levels 5-6 is presumably still 3 (only one stat rises per step and level 5 raised the Hand limit), but that is an inference. **Unverified - check the physical component** for the 5-6, 7-8 and 9-10 values; they may also differ per Hero.
+- The 5-6, 7-8 and 9-10 values marked "see below" come from the TTS mod's per-Hero Level ("Command") tokens: 5-6 = Armor 3 / Hand 6, 7-8 = 4 / 6, 9-10 = 4 / 7, identical for Arythea and Tovak (the two checked), and they agree with the 1-2 and 3-4 rows above and the one-stat-per-step rule. Those mod tokens are **redrawn by the mod author, not scans** of the cardboard (the set even adds a non-official 11-12 token), so treat them as weaker evidence than the scans used elsewhere: **Unverified - check the physical component** for the 5-6, 7-8 and 9-10 values.
 
 ## Terrain move costs (Day/Night board)
 
@@ -63,7 +63,7 @@ Read from the Day/Night board picture (Walkthrough p.6 at high zoom; Rule Book p
 - You pay the cost of the space you **enter**; the space you leave doesn't matter (Walkthrough p.8).
 - **Exploring** a new tile costs **2 Move** (Rule Book p.7).
 - Cost-reducing effects stack in any order; a cost can go down to 0 but never below (Rule Book p.7, 7a).
-- **Unverified - check the physical component:** the terrain-to-number mapping is read from the board art (each number sits on a terrain picture; plains/hills/forest/wasteland/desert/swamp identified by the art, matching the costs the docs already use elsewhere, e.g. forest 3 in `sites.md`).
+- The terrain-to-number mapping was read from the board art and is verified against the Move Costs card scan in the TTS mod, which names each terrain in text (issue #383): Plains 2, Hills 3, Forest 3 / Night 5, Wasteland 4, Desert 5 / Night 3, Swamp 5, City 2, Lake and Mountain X, Exploring 2.
 
 ## Mana
 
@@ -209,4 +209,4 @@ From Rule Book pp.2-3 and Walkthrough pp.2, 4-6 (counts as printed in the text):
 
 ## Status
 
-Text-sourced values are cited per section. Picture-sourced values (Fame row ranges, Level token 3-4 values, terrain costs) are marked unverified; Level token stats for levels 5-10 (except the level-5 Hand limit) are not in any PDF.
+Text-sourced values are cited per section. Picture-sourced Fame row ranges and terrain costs are verified against component scans in the TTS mod (issue #383). Level token stats for levels 5-10 (except the level-5 Hand limit) are not in any PDF; the values given come from the mod's redrawn tokens and stay marked unverified.

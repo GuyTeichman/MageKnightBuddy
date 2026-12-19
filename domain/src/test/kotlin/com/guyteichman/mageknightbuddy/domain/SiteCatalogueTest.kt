@@ -255,15 +255,48 @@ class SiteCatalogueTest {
         val oasis = assertNotNull(SiteCatalogue.byId("oasis"))
         assertEquals(SiteExpansion.APOCALYPSE_DRAGON, oasis.expansion)
         assertEquals(SiteCategory.SETTLEMENT, oasis.category)
-        assertTrue(bodyOf("oasis", "Interaction").contains("recruit"), "Oasis interaction recruits Units")
-        // The Oasis's Magical-Glade-like twist: a start-of-turn Move bonus (physical reminder token
-        // reads "Gain +2 Move for starting on the Oasis Site").
-        assertTrue(bodyOf("oasis", "Revitalizing").contains("Move 2"), "Oasis grants Move 2 at start of turn")
-        // Prices from the Oasis Site Description card (AD Rulebook p.5 component photo).
-        val interaction = bodyOf("oasis", "Interaction")
-        assertTrue(interaction.contains("1 point of Healing for 3 Influence"), "Oasis healing costs 3 Influence")
-        assertTrue(interaction.contains("2 Influence"), "Oasis buys crystals for 2 Influence each")
-        assertTrue(interaction.contains("4 Influence"), "Oasis sells crystals for 4 Influence each")
+        // Section headings follow the Oasis Site Description card (scan in the TTS mod).
+        assertEquals(
+            listOf("Recruiting", "Healing", "Crystal Trading", "Revitalized"),
+            oasis.sections.map { it.heading },
+        )
+        assertTrue(bodyOf("oasis", "Recruiting").contains("village"), "Oasis recruits village Units")
+        // The Oasis's Magical-Glade-like twist: a start-of-turn Move bonus.
+        assertTrue(bodyOf("oasis", "Revitalized").contains("Move 2"), "Oasis grants Move 2 at start of turn")
+        // Prices from the Oasis Site Description card.
+        assertTrue(bodyOf("oasis", "Healing").contains("1 Healing for 3 Influence"), "Oasis healing costs 3 Influence")
+        val trading = bodyOf("oasis", "Crystal Trading")
+        assertTrue(trading.contains("Sell crystals for 2 Influence each"), "Oasis buys crystals for 2 Influence each")
+        assertTrue(trading.contains("buy them for 4 Influence each"), "Oasis sells crystals for 4 Influence each")
+    }
+
+    @Test
+    fun `Refugee Camp spells out the cost increase per site type`() {
+        // The Refugee Camp Site Description card shows this as an icon table (scan in the TTS mod);
+        // Expansion Rule Books p.5 states the same numbers: a village Unit costs its normal price,
+        // a keep / mage tower / monastery Unit 1 Influence more, a city Unit 3 more.
+        val cost = bodyOf("refugee_camp", "Cost Increase")
+        listOf("Village: +0", "Keep, mage tower, monastery: +1", "City: +3").forEach {
+            assertTrue(cost.contains(it), "Refugee Camp cost line '$it'")
+        }
+    }
+
+    @Test
+    fun `Ziggurat and Pyramid list every trap by die color, Pyramid traps one stronger`() {
+        // Hand-read from the Ziggurat and Pyramid Site Description cards (scans in the TTS mod;
+        // the mod's own trap script agrees): each Pyramid trap is the Ziggurat trap + 1.
+        val zigguratTraps = listOf(
+            "Blue: Ice Attack 2", "Red: Fire Attack 2", "White: Attack 3, Swift",
+            "Green: Attack 3, Poison", "Gold: Psychic Attack 4", "Black: Attack 4, Cumbersome, Brutal",
+        )
+        val pyramidTraps = listOf(
+            "Blue: Ice Attack 3", "Red: Fire Attack 3", "White: Attack 4, Swift",
+            "Green: Attack 4, Poison", "Gold: Psychic Attack 5", "Black: Attack 5, Cumbersome, Brutal",
+        )
+        val ziggurat = bodyOf("ziggurat", "Traps")
+        zigguratTraps.forEach { assertTrue(ziggurat.contains(it), "Ziggurat trap '$it'") }
+        val pyramid = bodyOf("pyramid", "Traps")
+        pyramidTraps.forEach { assertTrue(pyramid.contains(it), "Pyramid trap '$it'") }
     }
 
     @Test
