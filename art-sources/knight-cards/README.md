@@ -1,6 +1,6 @@
 # Knight identity-card art
 
-Full Hero identity-card art for all 8 Knights this app models (`domain/.../Knight.kt`). No screen loads these files at runtime. They are the source art for the circular knight-face avatars in `app/src/main/assets/knight-faces/` (issue #285), which the app does use. They were added under issue #70 in `app/src/main/assets/knight-cards/` and shipped in the APK until the pre-release housekeeping PR moved them here, to `art-sources/`, which Gradle does not package: the repo keeps them only so the face crops can be regenerated.
+Full Hero identity-card art for all 8 Knights this app models (`domain/.../Knight.kt`). No screen loads these files at runtime. They are the source art for the circular knight-face avatars in `app/src/main/assets/knight-faces/` (issue #285), which the app does use. They were added under issue #70 in `app/src/main/assets/knight-cards/` and shipped in the APK until the pre-release housekeeping PR (#425) moved them here, to `art-sources/`, which Gradle does not package: the repo keeps them only so the face crops can be regenerated.
 
 ## Source and provenance
 
