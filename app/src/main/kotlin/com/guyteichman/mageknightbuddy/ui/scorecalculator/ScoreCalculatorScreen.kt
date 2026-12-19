@@ -54,6 +54,7 @@ import com.guyteichman.mageknightbuddy.domain.Outcome
 import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.Scenario
+import com.guyteichman.mageknightbuddy.domain.ScoresRoundsFinishedEarly
 import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
 import com.guyteichman.mageknightbuddy.ui.components.CrystalIcon
 import com.guyteichman.mageknightbuddy.ui.components.KnightShieldIcon
@@ -97,7 +98,9 @@ private enum class WizardPage(val title: String, val helpKeys: List<String> = em
     CITY_REVEALED("City Revealed", listOf("City Revealed")),
     HIGH_PRIESTESS_DEFEATED("High Priestess Defeated", listOf("High Priestess Defeated")),
     GRAVEYARDS_SEALED("Graveyards Sealed", listOf("Graveyards Sealed", "Necromancer Defeated")),
-    ROUNDS_FINISHED_EARLY("Rounds Finished Early", listOf("Rounds Finished Early")),
+    // Help key is per scenario ("<displayName>: Rounds Finished Early"), since each scenario has
+    // its own Round limit and rulebook page - see [helpKeysFor] (issue #393).
+    ROUNDS_FINISHED_EARLY("Rounds Finished Early"),
     DUMMY_PLAYER_STATUS("Dummy Player Status", listOf("Dummy Player's Deck", "End of Round")),
     COUNCIL_QUEST_POINTS("Quest Points", listOf("For the Council: Quest Points")),
     COUNCIL_REPUTATION("Reputation", listOf("For the Council: Reputation")),
@@ -270,6 +273,16 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
             WizardPage.CITY_AND_VOLKARE,
             WizardPage.RESULT,
         )
+}
+
+/**
+ * The [FieldHelp] keys for [page]'s "?" button. Usually just [WizardPage.helpKeys]; the shared
+ * Rounds Finished Early page instead picks [scenario]'s own entry, so the help names that
+ * scenario's Round limit and cites its own rulebook page (issue #393).
+ */
+private fun helpKeysFor(page: WizardPage, scenario: Scenario): List<String> = when (page) {
+    WizardPage.ROUNDS_FINISHED_EARLY -> listOf("${scenario.displayName}: Rounds Finished Early")
+    else -> page.helpKeys
 }
 
 /**
@@ -446,8 +459,9 @@ private fun WizardContent(
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
-                if (currentPage.helpKeys.isNotEmpty()) {
-                    HelpButton(keys = currentPage.helpKeys, fieldHelp = fieldHelp)
+                val helpKeys = helpKeysFor(currentPage, viewModel.scenario)
+                if (helpKeys.isNotEmpty()) {
+                    HelpButton(keys = helpKeys, fieldHelp = fieldHelp)
                 }
             }
             LinearProgressIndicator(
@@ -621,11 +635,17 @@ private fun WizardContent(
                     selected = ReputationTrackSpace.valueOf(viewModel.reputationTrackSpaceName),
                     onSelect = { viewModel.reputationTrackSpaceName = it.name },
                 )
-                WizardPage.ROUNDS_FINISHED_EARLY -> NumberField(
-                    label = "Rounds finished before the Round 6 limit",
-                    value = viewModel.roundsFinishedEarly,
-                    onValueChange = { viewModel.roundsFinishedEarly = it },
-                )
+                // Bounded to 0..(Round limit - 1) for the selected scenario (issue #393). `as?` is a
+                // safe cast (null instead of a crash if it fails); every scenario that visits this
+                // page implements ScoresRoundsFinishedEarly, so the null branch never renders.
+                WizardPage.ROUNDS_FINISHED_EARLY -> (viewModel.scenario as? ScoresRoundsFinishedEarly)?.let { rules ->
+                    NumberPillPicker(
+                        label = "Rounds finished early",
+                        range = rules.roundsFinishedEarlyRange,
+                        selected = viewModel.roundsFinishedEarlyFor(rules),
+                        onSelect = { viewModel.roundsFinishedEarly = it.toString() },
+                    )
+                }
                 WizardPage.DUMMY_PLAYER_STATUS -> {
                     NumberField(
                         label = "Cards remaining in Dummy Player's deck",

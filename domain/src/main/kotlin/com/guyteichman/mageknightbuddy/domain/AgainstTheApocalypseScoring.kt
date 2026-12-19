@@ -37,6 +37,8 @@ data class AgainstTheApocalypseScoringInput(
     // init runs on every construction (including copy()), so an out-of-range tally can never
     // reach the scoring math below - it fails fast at the point the bad value was created.
     init {
+        // Bounded by this scenario's own Round limit (issue #393).
+        requireRoundsFinishedEarly(roundsFinishedEarly, Scenario.AgainstTheApocalypse)
         require(zigguratFloorsConquered in 0..TOTAL_FLOORS_PER_STRUCTURE) {
             "zigguratFloorsConquered must be between 0 and $TOTAL_FLOORS_PER_STRUCTURE, was $zigguratFloorsConquered"
         }
