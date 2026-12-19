@@ -79,6 +79,8 @@ The rulebook is explicit that the real goal is just to defeat Volkare — scorin
 
    The multiplier applies solely to this Volkare-combat bonus (base value + per-card bonus) — it does **not** multiply the Fame/Achievements/city-conquest total from steps 1–3.
 
+**Greatest Quester (optional).** If Quest cards were added to this game, also add 1 point per quest point (Apocalypse Dragon rulebook pp.12 and 43; no Title in solo). Quest cards may be used in any scenario, so the Score Calculator always offers this input, default 0 — see `solo-scoring-overview.md`.
+
 ## Course of the Game
 
 Source: same PDF, p.13. Extracted for the Dummy Player tab's Volkare mode — see `docs/context-dummy-player.md`'s **Volkare Session** entry and [ADR-0004](../adr/0004-volkare-narrates-cards-not-simulates-board.md) for how much of this the app actually simulates (short answer: none of the board/combat parts below — only the card-triggered procedural instructions).

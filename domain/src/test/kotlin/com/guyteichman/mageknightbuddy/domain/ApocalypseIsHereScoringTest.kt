@@ -33,7 +33,7 @@ class ApocalypseIsHereScoringTest {
     }
 
     @Test
-    fun `breakdown lists all 14 scoring rules and sums to the same total as score`() {
+    fun `breakdown lists all 15 scoring rules and sums to the same total as score`() {
         val input = ApocalypseIsHereScoringInput(
             fame = 40,
             standardAchievements = StandardAchievements(
@@ -55,7 +55,9 @@ class ApocalypseIsHereScoringTest {
 
         val breakdown = ApocalypseIsHereScoring.breakdown(input)
 
-        assertEquals(14, breakdown.size)
+        assertEquals(15, breakdown.size)
+        // Issue #420: the Greatest Quester line is always present (0 when no quest points).
+        assertEquals(0, breakdown.single { it.label == "Greatest Quester" }.value)
         // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
         assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(125, breakdown.sumOf { it.value })

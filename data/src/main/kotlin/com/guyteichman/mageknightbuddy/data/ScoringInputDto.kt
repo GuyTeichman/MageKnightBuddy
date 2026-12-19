@@ -92,6 +92,9 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 
     @Serializable
@@ -115,6 +118,9 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 
     @Serializable
@@ -130,6 +136,9 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 
     @Serializable
@@ -144,6 +153,9 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 
     @Serializable
@@ -158,6 +170,9 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 
     @Serializable
@@ -173,6 +188,9 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 
     @Serializable
@@ -199,6 +217,9 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 
     @Serializable
@@ -212,6 +233,9 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 
     @Serializable
@@ -228,6 +252,9 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 
     @Serializable
@@ -271,6 +298,9 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 
     @Serializable
@@ -286,5 +316,8 @@ sealed interface ScoringInputDto {
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
     // backup written before it existed (no such key) decodes as "no unused faction tokens".
     val unusedFactionTokens: Int = 0,
+        // Issue #420 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+        // backup written before it existed (no such key) decodes as "no quest points".
+        val questPoints: Int = 0,
 ) : ScoringInputDto
 }
