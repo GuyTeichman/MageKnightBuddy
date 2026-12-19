@@ -117,7 +117,7 @@ private enum class WizardPage(val title: String, val helpKeys: List<String> = em
     AVATARS_DEFEATED("Avatars of Tezla Defeated", listOf("Avatars Defeated", "Both Avatars Defeated")),
     RELIC_PIECES_FOUND("Relic Pieces Found", listOf("Relic Pieces Found", "All Relic Pieces Found")),
     DESTROYED_SITE_TOKENS("Destroyed Site Tokens", listOf("Destroyed Site Tokens")),
-    ZIGGURAT_PYRAMID_CONQUERED("Ziggurat & Pyramid", listOf("Ziggurat/Pyramid Floors Conquered")),
+    ZIGGURAT_PYRAMID_CONQUERED("Ziggurat & Pyramid", listOf("Ziggurats/Pyramids Conquered")),
     ARYTHEA_CHALLENGE("Arythea's Challenge", listOf("Wound Cards on Units")),
     GOLDYX_CHALLENGE("Goldyx's Challenge", listOf("Crystal Colors in Inventory")),
     KRANG_CHALLENGE("Krang's Challenge", listOf("Puppet Master")),
