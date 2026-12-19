@@ -67,7 +67,7 @@ class AgainstTheApocalypseScoringTest {
         assertEquals(120, breakdown.sumOf { it.value })
         assertEquals(40, breakdown.single { it.label == "Fame" }.value)
         assertEquals(9, breakdown.single { it.label == "Destroyed Sites" }.value)
-        assertEquals(10, breakdown.single { it.label == "Ziggurat/Pyramid Floors Conquered" }.value)
+        assertEquals(10, breakdown.single { it.label == "Ziggurats/Pyramids Conquered" }.value)
         assertEquals(15, breakdown.single { it.label == "Victorious" }.value)
         assertEquals(30, breakdown.single { it.label == "Rounds Finished Early" }.value)
         assertEquals(5, breakdown.single { it.label == "Dummy Player's Deck" }.value)
