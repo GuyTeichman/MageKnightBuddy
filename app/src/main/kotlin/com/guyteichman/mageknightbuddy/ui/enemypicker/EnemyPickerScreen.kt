@@ -144,7 +144,7 @@ fun EnemyPickerTab(
     // Whether the held-faction-rewards grid (issue #252) is open - the pinned Draw Log entry's target.
     var heldRewardsOpen by remember { mutableStateOf(false) }
     // Set when an un-defeat was blocked (issue #251): the token has been reshuffled out of the discard
-    // and re-drawn, so it's in neither pile and can't be returned to the board without duplicating it.
+    // and re-drawn (issue #345 counts copies), so returning it to the board would duplicate it.
     var undefeatBlocked by remember { mutableStateOf(false) }
     // The same guard for taking back a *discard* (issue #379): set when that token was reshuffled out
     // of the discard and re-drawn, so returning it to the board would duplicate it.
@@ -162,7 +162,7 @@ fun EnemyPickerTab(
 
     // Every Defeat / Spend toggle funnels through here so the one un-defeat guard lives in a single
     // place (issue #251): un-defeating a token that's been reshuffled out of the discard and re-drawn
-    // (so it's in neither pile) would duplicate it, so instead of silently no-opping we warn. Defeats
+    // (its copy is on the board again) would duplicate it, so instead of silently no-opping we warn. Defeats
     // (and any un-defeat that can be honoured) go straight through to the ViewModel. A null note
     // keeps the entry's current one (issue #399): only the log-row dialog edits notes.
     val requestSetDefeated: (Int, Boolean, String?) -> Unit = { index, defeated, note ->
