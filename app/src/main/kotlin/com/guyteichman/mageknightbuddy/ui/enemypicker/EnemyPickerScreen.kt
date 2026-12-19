@@ -616,6 +616,7 @@ private fun EnemyPickerContent(
                             pile = pile,
                             // Tokens drawn from this pile that are still on the board (issue #251) -
                             // derived from the Draw Log, shown alongside the remaining-to-draw count.
+                            // For POSSESSED: tokens standing under on-board possessed enemies (#419).
                             onBoard = session.onBoardCount(pileId),
                             withReplacement = session.drawWithReplacement,
                             quantity = quantities[pileId] ?: 0,
