@@ -393,6 +393,7 @@ class ScoringInputMapperTest {
     // its docs/rules file's "Length" line - 6 Rounds -> 150, 4 Rounds -> 90, 3 Rounds -> 60.
     private val maxRoundsEarlyFameByType = mapOf(
         "solo_conquest" to 150,
+        "solo_blitz" to 90,
         "first_reconnaissance" to 90,
         "hidden_valley" to 90,
         "realm_of_the_dead" to 90,

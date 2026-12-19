@@ -53,7 +53,6 @@ import com.guyteichman.mageknightbuddy.domain.Knight
 import com.guyteichman.mageknightbuddy.domain.Outcome
 import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
-import com.guyteichman.mageknightbuddy.domain.SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE
 import com.guyteichman.mageknightbuddy.domain.Scenario
 import com.guyteichman.mageknightbuddy.domain.ScoresRoundsFinishedEarly
 import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
@@ -96,12 +95,11 @@ private enum class WizardPage(val title: String, val helpKeys: List<String> = em
     GREATEST_BEATING("Greatest Beating", listOf("Greatest Beating")),
     GREATEST_QUESTER("Greatest Quester", listOf("Greatest Quester")),
     CITIES_CONQUERED("Cities Conquered", listOf("Cities Conquered", "All Cities Conquered")),
-    // Solo Blitz's own versions of CITIES_CONQUERED/ROUNDS_FINISHED_EARLY: same scoring lines, but
-    // one city and a 4-Round limit (docs/rules/solo-blitz.md), so they need their own field
-    // widgets (one checkbox, a bounded 0-3 picker) and help text that doesn't cite Solo Conquest's
-    // two cities and 6 Rounds.
+    // Solo Blitz's own version of CITIES_CONQUERED: same scoring lines, but one city
+    // (docs/rules/solo-blitz.md), so it needs its own widget (one checkbox) and help text that
+    // doesn't cite Solo Conquest's two cities. Its Round limit is handled by the shared
+    // ROUNDS_FINISHED_EARLY page (issue #393).
     BLITZ_CITY_CONQUERED("City Conquered", listOf("Solo Blitz: City Conquered")),
-    BLITZ_ROUNDS_FINISHED_EARLY("Rounds Finished Early", listOf("Solo Blitz: Rounds Finished Early")),
     CITY_REVEALED("City Revealed", listOf("City Revealed")),
     HIGH_PRIESTESS_DEFEATED("High Priestess Defeated", listOf("High Priestess Defeated")),
     GRAVEYARDS_SEALED("Graveyards Sealed", listOf("Graveyards Sealed", "Necromancer Defeated")),
@@ -178,12 +176,12 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
             WizardPage.RESULT,
         )
     // Same page sequence as Solo Conquest (same input shape - see SoloBlitzScoringInput), with the
-    // two pages that depend on the city count / Round limit swapped for Solo Blitz's own.
+    // page that depends on the city count swapped for Solo Blitz's own.
     Scenario.SoloBlitz -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
         listOf(
             WizardPage.GREATEST_QUESTER,
             WizardPage.BLITZ_CITY_CONQUERED,
-            WizardPage.BLITZ_ROUNDS_FINISHED_EARLY,
+            WizardPage.ROUNDS_FINISHED_EARLY,
             WizardPage.DUMMY_PLAYER_STATUS,
             WizardPage.RESULT,
         )
@@ -626,16 +624,6 @@ private fun WizardContent(
                     label = "City conquered",
                     checked = viewModel.city1Conquered,
                     onCheckedChange = { viewModel.city1Conquered = it },
-                )
-                // Drives the shared String-backed roundsFinishedEarly field through a bounded pill
-                // picker: shown clamped to 0-3 (the same coerceIn the ViewModel's Solo Blitz input
-                // applies), and written back as text so every other scenario's NumberField still
-                // reads it unchanged.
-                WizardPage.BLITZ_ROUNDS_FINISHED_EARLY -> NumberPillPicker(
-                    label = "Rounds finished early",
-                    range = SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE,
-                    selected = viewModel.roundsFinishedEarly.toIntOrNull()?.coerceIn(SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE) ?: 0,
-                    onSelect = { viewModel.roundsFinishedEarly = it.toString() },
                 )
                 WizardPage.CITY_REVEALED -> LabeledSwitch(
                     label = "Capital city revealed",

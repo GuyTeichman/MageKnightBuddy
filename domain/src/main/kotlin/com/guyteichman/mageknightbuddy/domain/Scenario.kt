@@ -129,7 +129,9 @@ sealed interface Scenario {
     // family" reuse and deferred it to this separate entry, because it scores differently (1 city,
     // a different Round limit). Its displayName keeps "Solo" - there's no non-solo Solo Blitz face
     // for the name to cover, and "Blitz" alone would be confused with the competitive Blitz Conquest.
-    data object SoloBlitz : Scenario {
+    data object SoloBlitz : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/solo-blitz.md, Solo length.
+        override val roundLimit = 4
         override val id = "solo_blitz"
         override val displayName = "Solo Blitz"
     }
