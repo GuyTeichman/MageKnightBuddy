@@ -79,6 +79,8 @@ The rulebook is explicit that the real goal is just to defeat Volkare — scorin
 
    The multiplier applies solely to this Volkare-combat bonus (base value + per-card bonus) — it does **not** multiply the Fame/Achievements/city-conquest total from steps 1–3.
 
+**Greatest Quester (optional).** If Quest cards were added to this game, also add 1 point per quest point (Apocalypse Dragon rulebook pp.12 and 43; no Title in solo). Quest cards may be used in any scenario, so the Score Calculator always offers this input, default 0 — see `solo-scoring-overview.md`.
+
 ## Course of the Game
 
 Source: same PDF, p.13. Extracted for the Dummy Player tab's Volkare mode — see `docs/context-dummy-player.md`'s **Volkare Session** entry and [ADR-0004](../adr/0004-volkare-narrates-cards-not-simulates-board.md) for how much of this the app actually simulates (short answer: none of the board/combat parts below — only the card-triggered procedural instructions).
@@ -139,6 +141,32 @@ Whether fighting or retreating, if Volkare ends his turn on the player's space, 
 ### Attack or cooperative attack on Volkare
 
 A player or players may also attack Volkare using the standard attacking-Volkare rules (`volkare-combat.md`, "Assaulting Volkare" and "Cooperative assault on Volkare"). Volkare is never moved or slowed down as a result. The scenario's intended flow is for the first fight with Volkare to happen as a (cooperative) defense of the city, though attacking him proactively is possible.
+
+### A Few Tips (p.14)
+
+Strategy advice printed with the scenario (not rules), useful for understanding its intended pacing:
+
+- **Hurry**, especially at a higher Race level. Playing even good cards sideways can be worth it to
+  give Volkare one turn fewer; in a cooperative game one player may skip playing the rest of their
+  hand and end the Round early, if everyone else is ready for their last turn.
+- **Don't overdo the speed**: you must become strong enough to conquer the city **and** then hold off
+  Volkare. In particular, don't let the third Night end before (or just as) Volkare reaches the city
+  gates.
+- **Timing is everything**: watch Volkare's progress and aim to be at your strongest when he arrives.
+  Arriving right after you conquered the city is bad; so is running out of deck and discarding good
+  cards while you wait for him (remember you must play or discard at least one card each turn).
+- Expect **more than one battle** to defeat him; a first encounter at the end of the last Night may
+  leave too little time and power to finish him.
+- **Choose where to reveal the city** (it is the last tile): not too early, since Volkare then heads
+  straight for it, but conquer it in time - certainly before the last Night, since fighting both the
+  city and Volkare in the last Night is unlikely to work. Place it so you have enough time before he
+  arrives.
+- **Cooperative game**: cooperation matters more than usual - the city level is high and is easier to
+  take together. Agree where to reveal the city so at least two or three of you can join a cooperative
+  assault.
+- (p.13, end of "Attack or Cooperative Attack on Volkare") Attacking Volkare alone can be very hard,
+  but if most of his troops are already destroyed, going out to meet him instead of waiting at the
+  city can be a sensible choice.
 
 ## Not modeled by this app
 
@@ -237,7 +265,7 @@ Source: same PDF, pp.13–14. These complete the "Course of the Game" section ab
 
 ## Scenario card (p.13 picture)
 
-Source: the Volkare's Return scenario card as pictured on p.13 (and, smaller, on p.3). **Unverified - check the physical component**: the card is about 300 px wide in the 150 dpi scan; the arrows are clear, the small icons less so.
+Source: the Volkare's Return scenario card as pictured on p.13 (and, smaller, on p.3), verified against the full-size card scan in the TTS mod (issue #383): the arrow directions and every icon row below match.
 
 The card's map picture has Volkare's Camp (circled in red) at its **lower-left**, with the map extending up and to the right. Three arrows leave the camp. Read **relative to the card held upright** (title at the top):
 

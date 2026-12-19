@@ -151,57 +151,56 @@ Page 21 then states (restating the key city conditions, plus the leader-specific
    **initiated** the assault stays in the leader's space; every other participant returns to the
    space they were in before the attack.
 
-## Per-level stat wheels (pp.19, 21) — Unverified
+## Per-level stat wheels (pp.19, 21)
 
-**Unverified - check the physical component.** The per-level values are printed only on the two
-cardboard tokens. The rulebook shows them as small photos (about 380 px across in the 150 dpi scan on
-p.19, slightly larger on p.21, where an emblem hides levels 11–12 of each wheel); digits are rotated
-around the wheel and abilities are tiny icons. The tables below are a best-effort reading of both
-photos, cross-checked against each other. Use them only as a placeholder until someone transcribes
-the physical tokens.
+The per-level values are printed only on the two cardboard tokens; the rulebook shows them as small
+photos (p.19, and p.21 where an emblem hides levels 11–12). The tables below were first read from
+those photos and are now **verified against the full-resolution token scans in the TTS mod** (issue
+#383; each wheel segment rotated upright and read individually). Corrections that check made are
+called out under each table.
 
 How to read a level: centre ring = Armor (black shield icon) plus resistance icons; middle ring =
 attack(s); outer rim = coloured circles giving how many **green / brown / red** faction enemy tokens
 come with a leader starting at that level. Centre of each token: the faction emblem, the Arcane
-Immunity icon, and a red Fame shield reading **3** — read as **3 Fame per level defeated**
-(Unverified).
+Immunity icon, and a red Fame shield reading **3** — **3 Fame per level defeated** (the TTS mod's
+own token description also says Fame 3).
 
-Icon interpretations used below (all Unverified): a white human-figure icon = **Paralyze**; a
-crossed-dagger icon = **Assassination**; a green skull-drop = **Poison**; a red fang = **Vampiric**;
-a red skull next to an attack = probably **Brutal**; the small "6" beside Armor 3 on the
-Elementalist's levels 1, 5 and 9 = probably **Elusive** (Armor 6 when Elusive applies); a grey
-shield icon = Physical resistance.
+Icons, identified with the TTS mod's enemy-ability icon sheet: white human figure = **Paralyze**;
+dagger = **Assassination**; green skull-drop = **Poison**; fang = **Vampiric**; orange/red skull =
+**Brutal**; grey shield with a number = **Elusive** (the Elementalist's "6" beside Armor 3 on levels
+1, 5 and 9 is Elusive 6); grey pentagon = Physical resistance; red / blue pentagon = Fire / Ice
+resistance.
 
 ### Elementalist leader (blue token: Tezla's Spirit / the High Priestess)
 
 | Level | Armor / resistances | Attack(s) | Followers G / B / R |
 |---|---|---|---|
-| 1 | 3 (6 Elusive?), Fire res. | Fire 2, Ice 2, Cold Fire 2 | ? / 0 / 0 — one green circle, **digit unreadable** |
+| 1 | 3 (Elusive 6), Fire res. | Fire 2, Ice 2, Cold Fire 2 | 2 / 0 / 0 |
 | 2 | 5, Ice res. | Ice 4, Paralyze | 1 / 1 / 0 |
-| 3 | 4, Fire + Ice res. | Cold Fire 4 (red skull) | 2 / 1 / 0 |
+| 3 | 4, Fire + Ice res. | Cold Fire 4, Brutal | 2 / 1 / 0 |
 | 4 | 4, Fire res. | Fire 4, Fire 4 | 2 / 0 / 1 |
-| 5 | 3 (6 Elusive?) | Fire 3, Ice 3, Cold Fire 3 | 1 / 1 / 1 |
+| 5 | 3 (Elusive 6), no resistance | Fire 3, Ice 3, Cold Fire 3 | 1 / 1 / 1 |
 | 6 | 4, Fire res. | Fire 5, Fire 5 | 2 / 1 / 1 |
-| 7 | 4, Fire + Ice res. | Cold Fire 6 (red skull) | 3 / 1 / 1 |
+| 7 | 4, Fire + Ice res. | Cold Fire 6, Brutal | 3 / 1 / 1 |
 | 8 | 5, Ice res. | Ice 7, Paralyze | 2 / 2 / 1 |
-| 9 | 3 (6 Elusive?) | Fire 4, Ice 4, Cold Fire 4 | 2 / 1 / 2 |
+| 9 | 3 (Elusive 6), plus a Swift (bow) icon beside the Armor | Fire 4, Ice 4, Cold Fire 4 | 2 / 1 / 2 |
 | 10 | 5, Ice res. | Ice 8, Paralyze | 3 / 1 / 2 |
-| 11 | 4, Fire + Ice res. | Cold Fire 8 (red skull) | 2 / 2 / 2 |
+| 11 | 4, Fire + Ice res. | Cold Fire 8, Brutal | 2 / 2 / 2 |
 | 12 | 4, Fire res. | Fire 8, Fire 8 | 3 / 2 / 2 |
 
-Level 1's rim shows one green circle; its digit looks like "2" in both photos, giving 2 / 0 / 0. That
-is more than level 2's total, so treat level 1's count as **unreadable**. Several rim digits are
-rotated "1"s that look like "7"s at this resolution; they were read as 1.
+Corrections from the token scan: level 1's green circle clearly reads **2** (2 / 0 / 0 — more
+followers than level 2, but that is what is printed; an earlier draft marked it unreadable); the
+level-9 Swift icon was not visible in the rulebook photos. Everything else matched the photo reading.
 
 ### Dark Crusader leader (red token: Dark Tezla / the Necromancer)
 
 | Level | Armor / resistances | Attack(s) | Followers G / B / R |
 |---|---|---|---|
-| 1 | 5, Physical res. | 5, Vampiric (red skull) | 0 / 1 / 0 |
+| 1 | 5, Physical res. | 5, Brutal + Vampiric | 0 / 1 / 0 |
 | 2 | 4, Physical res. | 6, Vampiric | 0 / 0 / 1 |
 | 3 | 3, Physical res. | 8, Vampiric | 1 / 0 / 1 |
 | 4 | 4 | Summon green, Summon green (two green summon circles) | 0 / 1 / 1 |
-| 5 | 4 | 6, Poison | 2 / 1 / 1 — **green digit unreadable (1 or 2)** |
+| 5 | 4 | 6, Poison | 1 / 1 / 1 |
 | 6 | 4 | 6, Paralyze + Assassination | 2 / 1 / 1 |
 | 7 | 4 | Summon brown, Summon brown | 1 / 2 / 1 |
 | 8 | 4 | 8, Poison | 1 / 1 / 2 |
@@ -210,5 +209,7 @@ rotated "1"s that look like "7"s at this resolution; they were read as 1.
 | 11 | 4 | 10, Poison | 2 / 2 / 2 |
 | 12 | 4 | 10, Paralyze + Assassination | 3 / 2 / 2 |
 
-Levels 11 and 12 of both tokens were read only from the smaller p.19 photo (the p.21 photo hides
-them).
+Corrections from the token scan: level 1 shows **both** a Brutal skull and a Vampiric fang; level 5's
+followers are **1 / 1 / 1** (an earlier draft had 2 / 1 / 1 with the green digit unreadable). All
+attacks without an element are Physical. Levels 11 and 12 of both tokens, which the p.21 photo hides,
+match the scans.

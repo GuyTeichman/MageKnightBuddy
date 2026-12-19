@@ -25,6 +25,10 @@ data class VolkaresReturnScoringInput(
     // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
     // (and a game played without faction tokens) scores exactly as before.
     val unusedFactionTokens: Int = 0,
+    // Quest points for the optional Greatest Quester variant - 1 Fame each (issue #420; see
+    // greatestQuesterLine). Defaults to 0 so a session saved before this field existed (and a
+    // game played without Quest cards) scores exactly as before.
+    val questPoints: Int = 0,
 ) : ScoringInput
 
 /**
@@ -41,7 +45,7 @@ object VolkaresReturnScoring {
 
     /**
      * Itemized score breakdown, one line per rule in docs/rules/volkares-return.md's "Scoring"
-     * section: Fame, the six Standard Achievements, the City Conquered bonus, and the Volkare
+     * section: Fame, the six Standard Achievements, Greatest Quester, the City Conquered bonus, and the Volkare
      * Combat Bonus.
      */
     fun breakdown(input: VolkaresReturnScoringInput): List<ScoreLineItem> {
@@ -49,6 +53,7 @@ object VolkaresReturnScoring {
         val cityConqueredBonus = if (input.cityConquered) CITY_CONQUERED_BONUS else 0
         // `+` appends this scenario's own bonus lines onto the shared Fame/Achievements block.
         return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
+            greatestQuesterLine(input.questPoints) +
             listOf(
                 ScoreLineItem("City Conquered", cityConqueredBonus),
                 ScoreLineItem("Volkare Combat Bonus", volkareCombatBonus(input)),

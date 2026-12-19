@@ -31,6 +31,14 @@ Not relevant to the Dummy/Proxy Player flip procedure, which never draws hands (
 - **Coordinated Attack (Skill):** to decide whether an attack is "of a different value" and gets +1, compare its **original** value (before +1) with the original values of the attacks already played. The Skill's own Attack 1 counts, so e.g. a card played sideways for Attack 1 gets no +1. Example: against a High Dragon (Armor 9): Coordinated Attack (1) + a sideways card (1, no bonus) + Determination (2+1) + Improvisation (3+1) = 9.
 - **Combat Healer (Skill):** you still may not assign damage to the same Unit twice in one combat — but a Wound the Skill prevented doesn't count as an assignment. E.g. wound Utem Swordsmen for their Block 6, prevent that Wound with the Skill, and you may still assign damage to them later in the same combat.
 - **Commandeer Vessel (Skill):** a **coastline space** is a space on the **edge of the map** that extends from the coastline on the portal tile. Moving along revealed coastline spaces works like **Wings of Wind**: decide how many Move points to spend and which space you end in; you are not considered to have been in the spaces in between. Unlike Wings of Wind you may do it **several times** in one turn and explore in between, just like normal moving and exploring — so you'll usually move one coastline space at a time. The p.46 diagrams show four map shapes with their coastline spaces marked along the outer edge; they are not transcribed here. (In Against the Horsemen every map-edge space counts as coastline — `against-the-horsemen.md`.)
+  - **What the p.46 diagrams show (read from the pictures, Apocalypse Dragon rulebook p.46):** four example maps of
+    different shapes, each starting from the portal tile at the bottom left with the map growing away from it. Every
+    space marked "C" (coastline) lies on the map's **outer edge**: the marks start on the portal tile's own coastline
+    spaces and run outward along **both** long sides of the map, across revealed tiles and not-yet-revealed tile
+    positions alike. Spaces inside the map, including those on the borders between two tiles, are never marked. Along
+    the **far end** of the map (the edge opposite the portal) the marks stop: on at least one diagram the far-end
+    spaces carry no "C" except where the side edges reach them. **Unverified - check the physical component** for the
+    far-end reading (the diagrams are small); the side-edge reading is clear.
 - **Improve Fate & Change Fate:** the card you discard may **not** be a Wound.
 
 Coral's Skill list and card texts are **not** printed in the rulebook (only small pictures on p.5); they come from her Skill Description cards and her deck.
@@ -77,18 +85,18 @@ Coral's Skill list and card texts are **not** printed in the rulebook (only smal
 
 Setup note (p.5): add the new Countryside and Core tiles to your existing map-tile piles.
 
-The **Against the Apocalypse Scenario card** appears only as an illegible thumbnail on p.6; its contents (row order, restore requirements, rewards) are not in the rulebook — see `against-the-apocalypse.md`. The **Campaign book** is a separate book; only its first page is sampled on p.6 (campaigns chain scenarios along a storyline, let you keep certain cards between scenarios, can be played competitively, cooperatively or solo with slightly different scoring, and are tracked on a campaign sheet). Its contents are not in this PDF.
+The **Against the Apocalypse Scenario card** appears only as an illegible thumbnail on p.6; its contents (row order, restore requirements, rewards) are not in the rulebook; they are transcribed from the card scan in the TTS mod in `against-the-apocalypse.md`. The **Campaign book** is a separate book; only its first page is sampled on p.6 (campaigns chain scenarios along a storyline, let you keep certain cards between scenarios, can be played competitively, cooperatively or solo with slightly different scoring, and are tracked on a campaign sheet). Its contents are not in this PDF.
 
 ## New map tiles (p.5 picture)
 
-The five new tiles are shown in one small picture, unlabelled individually. The tile numbers below assume the picture's order matches the caption's order (15, 16, 17 left to right on the top row; \*11\*, \*12\* left to right below). Each tile is a centre space plus six surrounding ones. **Unverified - check the physical component** (tile numbers, and every site/terrain reading below).
+The five new tiles are shown in one small picture on p.5, unlabelled individually. Each tile is a centre space plus six surrounding ones. Every tile number and site/terrain reading below is verified against the tile scans in the TTS mod (each scan has its number printed on the tile edge; issue #383).
 
 | Tile | Centre | Top-left | Top-right | Right | Bottom-right | Bottom-left | Left |
 |---|---|---|---|---|---|---|---|
 | 15 (Countryside) | desert, oasis | hills | hills, mage tower | plains | desert | desert, marauding orcs | wasteland, crystal mine (red and green crystals pictured) |
 | 16 (Countryside) | mountain | plains, village | lake | hills, ziggurat | plains, marauding orcs | forest | forest, magical glade |
 | 17 (Countryside) | hills, crystal mine (blue and white crystals pictured) | lake | swamp | plains, keep | wasteland | desert, ziggurat | desert, oasis |
-| \*11\* (Core non-city) | lake | forest | wasteland, pyramid | desert | wasteland | plains, village | swamp, an adventure site (a bone/skull-ring icon — not identified) |
+| \*11\* (Core non-city) | lake | forest | wasteland, pyramid | desert | wasteland | plains, village | swamp, ancient ruins |
 | \*12\* (Core non-city) | wasteland, draconum | hills | desert, oasis | desert, pyramid | mountain | forest | swamp, monastery |
 
 Cross-checks: the two ziggurat tiles are Countryside and the two pyramid tiles are Core, matching Against the Apocalypse's setup and `solo-conquest-challenge.md`'s Coral row (the Ziggurat tiles are 16 and 17). The tile shown in the p.14 "Child Seer" quest example has the same layout as \*12\* above.
@@ -162,6 +170,29 @@ Section titles with their printed page numbers (PDF page = printed page).
 | Scenario: The Fractured Lands | 47 |
 | Credits | 47 |
 | **Quick Reference** | 48 |
+
+The printed table of contents gives p.44 for "Order of Choosing Tactic Cards (Competitive)", but the section actually
+starts on **p.45** (p.44 is all Mage Knight In A City). Citations in these docs use the actual page.
+
+## Setting and story (flavour, pp.2, 4–6)
+
+No rules content; kept so the expansion's background survives without the PDF.
+
+- **The Dragon (pp.2, 4):** in the Age of Mists, more than a thousand years before Tezla, the Apocalypse
+  Cult and the four-armed, mind-controlling Shyft stole an egg from the Draconum and hatched the
+  five-headed Apocalypse Dragon. Four heroes, later called the Dragonslayers, defeated it, but an egg
+  survived. Centuries later the egg fell back into the Cult's hands; the Four Horsemen now ride the land
+  performing a ritual to empower the reborn Dragon.
+- **Coral (p.5):** a Xandressan sailor and treasure hunter from the Atlantean Empire, daughter of Dagon
+  (who defected to the Apocalypse Cult) and younger sister of Pearl (lost fighting the Cult in the North
+  after "the breaking"). She joins the Council of the Void to fight the Cult.
+- **New tiles (p.5):** the Cult lives in harsh terrain, hiding in ziggurats and pyramids; an oasis can
+  offer respite.
+- **Possessed enemies (p.5):** creatures taken over by spirits, relics or spells, serving another power
+  that may grant them new abilities.
+- **Faction tokens / Quests / Campaign (p.6):** faction tokens are minor one-use magical items taken from
+  their guardians; quests are requests from locals in need; a campaign follows the Council of the Void
+  waking the Mage Knights from their pocket dimension for a day of action.
 
 ## Credits (p.47)
 

@@ -13,12 +13,28 @@ private const val TOTAL_CITIES_IN_SOLO_CONQUEST = 2
  * `*ScoringInput` data class (and so its own persisted/dispatched type).
  */
 interface ConquestScoringTallies {
+    /** Fame on the player's Fame track at game end. */
     val fame: Int
+
+    /** The tallies behind the six Standard Achievements (see [StandardAchievements]). */
     val standardAchievements: StandardAchievements
+
+    /** Cities conquered during the game; scored +10 each, and all of them means the win. */
     val citiesConquered: Int
+
+    /** Rounds finished before the scenario's Round limit, [ROUNDS_EARLY_FAME] each. */
     val roundsFinishedEarly: Int
+
+    /** Cards left in the Dummy Player's deck at game end, 1 point each. */
     val cardsRemainingInDummyDeck: Int
+
+    /**
+     * Whether "End of the Round" was already announced in the final Round (if not,
+     * +[END_OF_ROUND_BONUS]).
+     */
     val endOfRoundAnnounced: Boolean
+
+    /** Quest points, scored as-is on the Greatest Quester line. */
     val questPoints: Int
 
     /** Unused faction tokens held at game end, 1 Fame each (issue #377); 0 if none/not in play. */
@@ -38,7 +54,7 @@ internal fun conquestBreakdown(input: ConquestScoringTallies, totalCities: Int):
     // family's own bonus lines, then the shared Rounds-Finished-Early/Dummy-Deck/End-of-Round trio.
     return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
         listOf(
-            ScoreLineItem("Greatest Quester", input.questPoints),
+            greatestQuesterLine(input.questPoints),
             ScoreLineItem("Cities Conquered", input.citiesConquered * 10),
             ScoreLineItem("All Cities Conquered", allCitiesBonus),
         ) +
