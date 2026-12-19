@@ -90,7 +90,7 @@
     "expansion": "BASE",
     "sections": [
       { "heading": "When Revealed", "body": "Place a grey enemy token face down on this space. This token is revealed during the Day if a player is adjacent to it." },
-      { "heading": "Unconquered Keep", "body": "Can be assaultedby entering its space. Get Reputation -1. The defending enemies are fortified. If successfully assaulted, mark it with a Shield token. You now own that keep." },
+      { "heading": "Unconquered Keep", "body": "Can be assaulted by entering its space. Get Reputation -1. The defending enemies are fortified. If successfully assaulted, mark it with a Shield token. You now own that keep." },
       { "heading": "Other Players' Keeps", "body": "Can be assaulted by entering its space. Get Reputation -1. If the owner is not present, draw a random grey enemy token as the defenders. They are fortified. If successful, you get half Fame (rounded up) for defeating the defenders and you replace the owner's Shield token with one of your own." },
       { "heading": "Your Keep", "body": "You may recruit Units with the keep icon here. If you end your turn on or adjacent to a keep you own, your Hand limit is 1 higher for each Keep you own." }
     ],

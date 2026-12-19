@@ -445,7 +445,7 @@ internal fun VolkareEvent.describe(scenario: Scenario, turnInRound: Int?): Volka
         // Revealed the Spell counts as blue for direction; after it, every Spell heads for the city
         // whatever its color, so the line reads like the other City Revealed lines instead.
         description = if (cityRevealed) {
-            listOf(VolkareDescriptionSpan.Words("Deck empty: move twice toward the city. $BATTLE_FOR_THE_CITY_REMINDER"))
+            listOf(VolkareDescriptionSpan.Words("Deck empty: move twice toward the city. No dice are rerolled. $BATTLE_FOR_THE_CITY_REMINDER"))
         } else {
             listOf(
                 VolkareDescriptionSpan.Words("Deck empty: move twice in the "),
@@ -471,7 +471,7 @@ internal fun VolkareEvent.describe(scenario: Scenario, turnInRound: Int?): Volka
         meta = roundTurnMeta(round, turnInRound),
         description = listOf(
             VolkareDescriptionSpan.Words(
-                "That was the last card that could still move Volkare toward the portal, so his final move takes him into the Portal. You lost this scenario.",
+                "That was the last card that could still move Volkare toward the portal, so his final move takes him into the portal. You lost this scenario.",
             ),
         ),
     )
