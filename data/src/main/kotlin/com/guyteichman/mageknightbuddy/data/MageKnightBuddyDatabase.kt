@@ -5,7 +5,8 @@ import androidx.room.RoomDatabase
 
 /**
  * The app's single Room database: one physical SQLite file (or in-memory instance in tests,
- * see ADR-0003) holding both the score-calculator and Dummy-Player session tables.
+ * see ADR-0003) holding all of the app's tables: scoring history, the Dummy Player / Volkare /
+ * Proxy Player / Enemy Picker sessions, the Score Calculator draft and favourite sites.
  *
  * This class only declares *what* the database contains - Room generates the actual
  * implementation. Obtain a real instance via [createDatabase]; tests build their own directly
@@ -14,8 +15,9 @@ import androidx.room.RoomDatabase
 // The @Database annotation is Room's entry point: it tells the Room compiler (KSP) which
 // entities (tables) belong to this database and what version the schema is at, so it can
 // generate the actual RoomDatabase implementation (a class named `MageKnightBuddyDatabase_Impl`)
-// behind the scenes. `exportSchema = false` skips writing that schema to a JSON file on disk,
-// since this project isn't tracking schema history for migrations yet.
+// behind the scenes. `exportSchema = false` skips writing that schema to a JSON file on disk, so
+// no schema history is tracked: there is nothing yet to write or test a Migration against (see
+// createDatabase() for why that matters now that releases have shipped).
 @Database(
     entities = [ScoringSessionEntity::class, DummyPlayerSessionEntity::class, VolkareSessionEntity::class, ProxyPlayerSessionEntity::class, EnemyPickerSessionEntity::class, ScoreCalculatorDraftEntity::class, FavoriteSiteEntity::class],
     // Bumped 2 -> 3: ScoringSessionEntity's ~22 wide columns collapsed into a single inputJson
@@ -27,8 +29,10 @@ import androidx.room.RoomDatabase
     // thresholds are read against - see ReputationTrackSpace for position vs. printed modifier
     // (#352). Room's column-level schema didn't change (inputJson is still just a
     // String column), but the JSON *content* inside it did, and kotlinx.serialization fails to
-    // decode old-shaped JSON by default. Any ScoringInputDto shape change needs a version bump for
-    // this same reason, even when no entity/column actually changed. Bumped 5 -> 6: added the new
+    // decode old-shaped JSON by default. At the time, any ScoringInputDto shape change needed a
+    // version bump for this reason; today only a non-additive one does (a renamed, removed or
+    // retyped field) - an added field with a default still decodes, see ScoringInputDto's KDoc
+    // and PersistedJson (issues #377, #392). Bumped 5 -> 6: added the new
     // VolkareSessionEntity table (volkare_sessions), plus an updatedAt column on the existing
     // DummyPlayerSessionEntity table - both needed so the setup screen's "Restore Game" flow can
     // compare recency between a Dummy Player session and a Volkare session (issue #129). No

@@ -11,7 +11,7 @@ Solo and cooperative scenarios use one automated **Dummy Player** to keep the pa
 
 Setup: a random unused Hero is chosen as the Dummy Player's identity. Its Deed deck (16 Basic Action cards) is shuffled; it starts with 3 crystals matching the colors of the dots on its Hero card.
 
-Each Dummy Player turn: flip 3 cards from its Deed deck to its discard pile. If the last card flipped is a color the Dummy has no crystal of, its turn ends. If it does have a crystal of that color, flip that many *additional* cards (color of those extra cards doesn't matter), then its turn ends. When its deck runs empty, it announces End of Round.
+Each Dummy Player turn: flip 3 cards from its Deed deck to its discard pile. If the last card flipped is a color the Dummy has no crystal of, its turn ends. If it does have a crystal of that color, flip that many *additional* cards (color of those extra cards doesn't matter), then its turn ends. On its first turn that starts with an empty deck, it announces End of the Round instead of flipping.
 
 Some scenario scoring (e.g. Solo Conquest, see `solo-conquest.md`) counts how many cards remain unflipped in the Dummy Player's deck at game end — a fuller deck means the player finished with time to spare.
 

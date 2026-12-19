@@ -1106,8 +1106,8 @@ private fun DrawLogRow(
 /**
  * A collapsed Draw Log row for a batch of more than one token (#203): up to
  * [BATCH_ROW_THUMBNAIL_CAP] small art thumbnails (+N for the rest), an "N tokens drawn" title, and a
- * subtitle with the pile name - only when every member shares one, since #192 will eventually allow
- * a batch to span piles, and #192 already decided per-token pile labels aren't needed once art color
+ * subtitle with the pile name - only when every member shares one, since a batch can span piles
+ * (#192), and that issue already decided per-token pile labels aren't needed once art color
  * conveys it - plus on-board/defeated counts. No Defeat control of its own: defeating a batch member
  * only happens through the grid's own checkboxes ([TokenGridDialog]/#197), which [onOpenBatch] reopens
  * (tapping the row or its "View" button both fire it - either the whole card or just the button is a

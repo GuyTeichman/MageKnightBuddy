@@ -199,10 +199,10 @@ it is universal.)
 - `Expansion.APOCALYPSE_DRAGON` gates the possessed pile into the **Token Set**, and a new
   `TokenPileId.POSSESSED` names it.
 
-## Out of scope here
+## Covered in other docs
 
-Faction-token inventory/Spend/scoring (separate work; rulebook p.6), the AD scenarios that *use*
-possessed enemies (all deferred — see `docs/rules/against-the-apocalypse.md`,
-`against-the-dragon.md`, `apocalypse-is-here.md`), Coral the new Hero (`apocalypse-dragon-misc.md`),
-Quest cards (`quests.md`), and the new map features (Oasis/Ziggurat/Pyramid, `sites.md`). Only the possessed-enemy token mechanics needed by the Enemy
-Picker are captured above.
+This doc covers only the possessed-enemy token mechanics the Enemy Picker needs. The rest of the
+expansion has its own docs: faction tokens (rulebook p.6, `faction-reward-tokens.md`), the AD
+scenarios that use possessed enemies (`against-the-apocalypse.md`, `against-the-dragon.md`,
+`apocalypse-is-here.md`), Coral the new Hero (`apocalypse-dragon-misc.md`), Quest cards
+(`quests.md`), and the new map features (Oasis/Ziggurat/Pyramid, `sites.md`).
