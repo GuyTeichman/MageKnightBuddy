@@ -31,6 +31,8 @@ Never merge `assets` into `main` — it's asset storage only, not app code.
 
 Branch protection on `main` requires the `test` and `build` jobs defined in `.github/workflows/ci.yml` to pass before a PR can merge. Both must be added as required status checks in the repo's branch protection settings (GitHub only offers a check for selection after it has run at least once, or it can be typed in manually).
 
+Both jobs (and `publish.yml`) cache `~/.m2/repository/org/robolectric` with `actions/cache`. Robolectric downloads its Android framework jars from Maven Central while the tests run, and that download failing on the runner used to fail unrelated tests at random (issue #407). If a `MavenArtifactFetcher` error still shows up on a run with a cold cache, re-run the failed job.
+
 ## Testing procedures
 
 Most logic here is covered by JVM unit tests (`./gradlew test`), but those tests run *inside* the JVM and never cross the boundaries where the Android framework serializes app state. Bugs that only exist at those boundaries pass every ordinary test and only surface on a real device. Issue #212 was exactly this: the app crashed every time the Dummy Player screen was backgrounded, because `VolkareSetupViewModel` stored a `Scenario` (`data object`, not `Parcelable`/`Serializable`) in its `SavedStateHandle` — and every test used a plain in-memory `SavedStateHandle()` that holds any object without ever parceling it. The following procedures exist to close that class of gap.

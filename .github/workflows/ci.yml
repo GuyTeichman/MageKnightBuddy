@@ -24,6 +24,17 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # Robolectric fetches its "android-all" framework jars from Maven Central at test time, into
+      # ~/.m2 (outside Gradle's own cache, so setup-gradle doesn't keep them). That live download
+      # sometimes fails on the runner and takes unrelated tests down with it (issue #407), so keep
+      # the jars between runs. The key changes when the Robolectric version or the SDK level might.
+      - name: Cache Robolectric Android jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml', 'app/build.gradle.kts') }}
+          restore-keys: robolectric-
+
       - name: Run unit tests
         run: ./gradlew test
 
@@ -40,6 +51,17 @@ jobs:
           java-version: '17'
 
       - uses: gradle/actions/setup-gradle@v6
+
+      # Robolectric fetches its "android-all" framework jars from Maven Central at test time, into
+      # ~/.m2 (outside Gradle's own cache, so setup-gradle doesn't keep them). That live download
+      # sometimes fails on the runner and takes unrelated tests down with it (issue #407), so keep
+      # the jars between runs. The key changes when the Robolectric version or the SDK level might.
+      - name: Cache Robolectric Android jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml', 'app/build.gradle.kts') }}
+          restore-keys: robolectric-
 
       - name: Full build
         run: ./gradlew build
