@@ -43,8 +43,44 @@
     "text": "+15 Fame bonus if you conquered every city in the game — this is also what determines whether you Won or Lost.",
     "source": "Solo Conquest scoring, rulebook p.19"
   },
-  "Rounds Finished Early": {
-    "text": "+30 Fame for each Round you finished before the 6-Round limit — i.e. you beat the clock.",
+  "First Reconnaissance: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 4-Round limit.",
+    "source": "First Reconnaissance scoring, Solo, Apocalypse Dragon rulebook p.23"
+  },
+  "The Hidden Valley: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 4-Round limit.",
+    "source": "The Hidden Valley scoring, Solo, Shades of Tezla Scenario Book p.26"
+  },
+  "The Realm of the Dead: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 4-Round limit.",
+    "source": "The Realm of the Dead scoring, Solo, Shades of Tezla Scenario Book p.25"
+  },
+  "Against the Dragon: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 4-Round limit.",
+    "source": "Against the Dragon scoring, Solo, Apocalypse Dragon rulebook p.34"
+  },
+  "Against the Horsemen: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 4-Round limit.",
+    "source": "Against the Horsemen scoring, Solo, Apocalypse Dragon rulebook p.31"
+  },
+  "Apocalypse is Here: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 6-Round limit.",
+    "source": "Apocalypse is Here scoring, Solo, Apocalypse Dragon rulebook p.38"
+  },
+  "Life and Death: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 6-Round limit.",
+    "source": "Life and Death scoring, Solo, Shades of Tezla Scenario Book p.23"
+  },
+  "Against the Apocalypse: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 3-Round limit.",
+    "source": "Against the Apocalypse scoring, Solo, Apocalypse Dragon rulebook p.28"
+  },
+  "Solo Conquest Challenge: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 6-Round limit.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.41"
+  },
+  "Conquest: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 6-Round limit.",
     "source": "Solo Conquest scoring, rulebook p.19"
   },
   "Solo Blitz: City Conquered": {
@@ -105,11 +141,11 @@
   },
   "Horsemen Defeated": {
     "text": "+4 Fame for each of the Four Horsemen you defeated.",
-    "source": "Against the Horsemen scoring, Solo, Apocalypse Dragon rulebook p.30"
+    "source": "Against the Horsemen scoring, Solo, Apocalypse Dragon rulebook p.31"
   },
   "All Horsemen Defeated": {
     "text": "+15 Fame more if you defeated all four Horsemen — this is also what determines whether you Won or Lost.",
-    "source": "Against the Horsemen scoring, Solo, Apocalypse Dragon rulebook p.30"
+    "source": "Against the Horsemen scoring, Solo, Apocalypse Dragon rulebook p.31"
   },
   "Apocalypse is Here: Horsemen Defeated": {
     "text": "+3 Fame for each of the Four Horsemen you defeated.",

@@ -809,4 +809,24 @@ class ScoreCalculatorViewModelTest {
         assertEquals("31", viewModel.fame)
         assertEquals("0", viewModel.unusedFactionTokens)
     }
+
+    @Test
+    fun `a Rounds-finished-early count above the scenario's Round limit is clamped instead of crashing`() = runTest {
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+        // e.g. typed into the old unbounded box, or left over from a 6-Round scenario before
+        // switching to a shorter one (issue #393).
+        viewModel.roundsFinishedEarly = "5"
+
+        // Hidden Valley lasts 4 Rounds (docs/rules/hidden-valley.md), so at most 3 Rounds early.
+        viewModel.scenarioId = Scenario.HiddenValley.id
+        assertEquals(3, assertIs<HiddenValleyScoringInput>(viewModel.input).roundsFinishedEarly)
+
+        // Against the Apocalypse lasts 3 Rounds (docs/rules/against-the-apocalypse.md): at most 2.
+        viewModel.scenarioId = Scenario.AgainstTheApocalypse.id
+        assertEquals(2, assertIs<AgainstTheApocalypseScoringInput>(viewModel.input).roundsFinishedEarly)
+
+        // Conquest lasts 6 Rounds (docs/rules/solo-conquest.md): 5 is legal and kept as-is.
+        viewModel.scenarioId = Scenario.SoloConquest.id
+        assertEquals(5, assertIs<SoloConquestScoringInput>(viewModel.input).roundsFinishedEarly)
+    }
 }

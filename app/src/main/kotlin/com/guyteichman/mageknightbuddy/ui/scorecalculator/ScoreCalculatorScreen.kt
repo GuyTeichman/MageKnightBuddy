@@ -51,8 +51,8 @@ import com.guyteichman.mageknightbuddy.domain.Knight
 import com.guyteichman.mageknightbuddy.domain.Outcome
 import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
-import com.guyteichman.mageknightbuddy.domain.SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE
 import com.guyteichman.mageknightbuddy.domain.Scenario
+import com.guyteichman.mageknightbuddy.domain.ScoresRoundsFinishedEarly
 import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
 import com.guyteichman.mageknightbuddy.ui.components.CrystalIcon
 import com.guyteichman.mageknightbuddy.ui.components.KnightShieldIcon
@@ -93,16 +93,17 @@ private enum class WizardPage(val title: String, val helpKeys: List<String> = em
     GREATEST_BEATING("Greatest Beating", listOf("Greatest Beating")),
     GREATEST_QUESTER("Greatest Quester", listOf("Greatest Quester")),
     CITIES_CONQUERED("Cities Conquered", listOf("Cities Conquered", "All Cities Conquered")),
-    // Solo Blitz's own versions of CITIES_CONQUERED/ROUNDS_FINISHED_EARLY: same scoring lines, but
-    // one city and a 4-Round limit (docs/rules/solo-blitz.md), so they need their own field
-    // widgets (one checkbox, a bounded 0-3 picker) and help text that doesn't cite Solo Conquest's
-    // two cities and 6 Rounds.
+    // Solo Blitz's own version of CITIES_CONQUERED: same scoring lines, but one city
+    // (docs/rules/solo-blitz.md), so it needs its own widget (one checkbox) and help text that
+    // doesn't cite Solo Conquest's two cities. Its Round limit is handled by the shared
+    // ROUNDS_FINISHED_EARLY page (issue #393).
     BLITZ_CITY_CONQUERED("City Conquered", listOf("Solo Blitz: City Conquered")),
-    BLITZ_ROUNDS_FINISHED_EARLY("Rounds Finished Early", listOf("Solo Blitz: Rounds Finished Early")),
     CITY_REVEALED("City Revealed", listOf("City Revealed")),
     HIGH_PRIESTESS_DEFEATED("High Priestess Defeated", listOf("High Priestess Defeated")),
     GRAVEYARDS_SEALED("Graveyards Sealed", listOf("Graveyards Sealed", "Necromancer Defeated")),
-    ROUNDS_FINISHED_EARLY("Rounds Finished Early", listOf("Rounds Finished Early")),
+    // Help key is per scenario ("<displayName>: Rounds Finished Early"), since each scenario has
+    // its own Round limit and rulebook page - see [helpKeysFor] (issue #393).
+    ROUNDS_FINISHED_EARLY("Rounds Finished Early"),
     DUMMY_PLAYER_STATUS("Dummy Player Status", listOf("Dummy Player's Deck", "End of Round")),
     COUNCIL_QUEST_POINTS("Quest Points", listOf("For the Council: Quest Points")),
     COUNCIL_REPUTATION("Reputation", listOf("For the Council: Reputation")),
@@ -173,12 +174,12 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
             WizardPage.RESULT,
         )
     // Same page sequence as Solo Conquest (same input shape - see SoloBlitzScoringInput), with the
-    // two pages that depend on the city count / Round limit swapped for Solo Blitz's own.
+    // page that depends on the city count swapped for Solo Blitz's own.
     Scenario.SoloBlitz -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
         listOf(
             WizardPage.GREATEST_QUESTER,
             WizardPage.BLITZ_CITY_CONQUERED,
-            WizardPage.BLITZ_ROUNDS_FINISHED_EARLY,
+            WizardPage.ROUNDS_FINISHED_EARLY,
             WizardPage.DUMMY_PLAYER_STATUS,
             WizardPage.RESULT,
         )
@@ -285,6 +286,16 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
             WizardPage.CITY_AND_VOLKARE,
             WizardPage.RESULT,
         )
+}
+
+/**
+ * The [FieldHelp] keys for [page]'s "?" button. Usually just [WizardPage.helpKeys]; the shared
+ * Rounds Finished Early page instead picks [scenario]'s own entry, so the help names that
+ * scenario's Round limit and cites its own rulebook page (issue #393).
+ */
+private fun helpKeysFor(page: WizardPage, scenario: Scenario): List<String> = when (page) {
+    WizardPage.ROUNDS_FINISHED_EARLY -> listOf("${scenario.displayName}: Rounds Finished Early")
+    else -> page.helpKeys
 }
 
 /**
@@ -440,8 +451,9 @@ private fun WizardContent(
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
-                if (currentPage.helpKeys.isNotEmpty()) {
-                    HelpButton(keys = currentPage.helpKeys, fieldHelp = fieldHelp)
+                val helpKeys = helpKeysFor(currentPage, viewModel.scenario)
+                if (helpKeys.isNotEmpty()) {
+                    HelpButton(keys = helpKeys, fieldHelp = fieldHelp)
                 }
             }
             LinearProgressIndicator(
@@ -590,16 +602,6 @@ private fun WizardContent(
                     checked = viewModel.city1Conquered,
                     onCheckedChange = { viewModel.city1Conquered = it },
                 )
-                // Drives the shared String-backed roundsFinishedEarly field through a bounded pill
-                // picker: shown clamped to 0-3 (the same coerceIn the ViewModel's Solo Blitz input
-                // applies), and written back as text so every other scenario's NumberField still
-                // reads it unchanged.
-                WizardPage.BLITZ_ROUNDS_FINISHED_EARLY -> NumberPillPicker(
-                    label = "Rounds finished early",
-                    range = SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE,
-                    selected = viewModel.roundsFinishedEarly.toIntOrNull()?.coerceIn(SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE) ?: 0,
-                    onSelect = { viewModel.roundsFinishedEarly = it.toString() },
-                )
                 WizardPage.CITY_REVEALED -> LabeledSwitch(
                     label = "Capital city revealed",
                     checked = viewModel.cityRevealed,
@@ -632,11 +634,17 @@ private fun WizardContent(
                     selected = ReputationTrackSpace.valueOf(viewModel.reputationTrackSpaceName),
                     onSelect = { viewModel.reputationTrackSpaceName = it.name },
                 )
-                WizardPage.ROUNDS_FINISHED_EARLY -> NumberField(
-                    label = "Rounds finished before the Round 6 limit",
-                    value = viewModel.roundsFinishedEarly,
-                    onValueChange = { viewModel.roundsFinishedEarly = it },
-                )
+                // Bounded to 0..(Round limit - 1) for the selected scenario (issue #393). `as?` is a
+                // safe cast (null instead of a crash if it fails); every scenario that visits this
+                // page implements ScoresRoundsFinishedEarly, so the null branch never renders.
+                WizardPage.ROUNDS_FINISHED_EARLY -> (viewModel.scenario as? ScoresRoundsFinishedEarly)?.let { rules ->
+                    NumberPillPicker(
+                        label = "Rounds finished early",
+                        range = rules.roundsFinishedEarlyRange,
+                        selected = viewModel.roundsFinishedEarlyFor(rules),
+                        onSelect = { viewModel.roundsFinishedEarly = it.toString() },
+                    )
+                }
                 WizardPage.DUMMY_PLAYER_STATUS -> {
                     NumberField(
                         label = "Cards remaining in Dummy Player's deck",

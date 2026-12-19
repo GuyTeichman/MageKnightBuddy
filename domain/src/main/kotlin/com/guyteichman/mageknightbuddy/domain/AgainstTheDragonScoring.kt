@@ -35,6 +35,8 @@ data class AgainstTheDragonScoringInput(
     // init runs on every construction (including copy()), so an out-of-range tally can never
     // reach the scoring math below - it fails fast at the point the bad value was created.
     init {
+        // Bounded by this scenario's own Round limit (issue #393).
+        requireRoundsFinishedEarly(roundsFinishedEarly, Scenario.AgainstTheDragon)
         require(headsDefeated in 0..TOTAL_NON_CONTROL_HEADS) {
             "headsDefeated must be between 0 and $TOTAL_NON_CONTROL_HEADS, was $headsDefeated"
         }
