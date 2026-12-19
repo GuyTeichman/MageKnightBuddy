@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-2018.pdf` (The Lost Legion expansion), pages 15–17.
 
-Playable **solo or cooperative** (1 to 4 players) — Volkare himself replaces the Dummy Player, same as in Volkare's Return (see `volkares-return.md`), but here he's heading for a portal rather than a city. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
+Playable **solo or cooperative** (1 to 4 players) — Volkare himself replaces the Dummy Player, same as in Volkare's Return (see `volkares-return.md`), but here he's heading for a portal rather than a city. In the app: the Dummy Player tab's **Volkare** mode narrates his turns (see "Course of the Game" below), and the Score Calculator scores the scenario (`VolkaresQuestScoring`).
 
 ## Overview
 
@@ -39,7 +39,7 @@ Same two independent axes as Volkare's Return, with this scenario's own values:
 - Core city tiles: 2, 2, 3, or 3 (in addition to Volkare's Camp).
 - Core non-city tiles: 4, 3, 4, or 3.
 - City levels: per the Combat Level table above.
-- Volkare replaces the Dummy Player: he counts toward the player count for Source dice and the Unit offer (one extra die/Unit beyond real players).
+- Volkare replaces the Dummy Player, but unlike the Dummy Player he counts toward the number of players: the Source gets one more die and the Unit offer one more Unit than usual, so the rulebook's totals are **number of real players + 3** for each (the usual count is players + 2).
 - Cards/Skills: remove the four competitive Spells (109–112); use cooperative interactive Skills instead of competitive ones. In solo, one other Hero is chosen at random — add one of that Hero's Skills to the Common Skill offer after each of your Level Ups.
 - Volkare's deck: the 16 Basic Action cards of a Hero not in play, plus the 4 removed competitive Spells, plus Wounds per the Race Level table, shuffled together.
 - Fearful Units: per the Race Level table, that many Unit-offer slots are marked at the start of the game with a crystal of a distinct basic color (colors don't matter, just which slots are marked); the first Units revealed each Round fill the marked slots first. Whenever a Wound is revealed from Volkare's deck, roll Volkare's mana die — if a marked slot of the rolled color still holds a Unit, remove that Unit from the game (scared off; unlike Volkare's Return, no token is added to Volkare's army when this happens). That slot stays empty until the next Round.
@@ -54,7 +54,7 @@ Same as Volkare's Return — see `volkares-return.md`'s "Tactic selection".
 
 ### Volkare's figure
 
-- Volkare's figure moves across the map. The space he stands on is not a safe space: a player who moves onto it ends their move there, and that counts as an attack on Volkare (see "Attack or cooperative attack on Volkare").
+- Volkare's figure moves across the map. The space he stands on is not a safe space: a player who moves onto it ends their move there at once, and that counts as an attack on Volkare (see "Attack or cooperative attack on Volkare").
 - **The portal closes**: the moment Volkare moves to a space 3 spaces from the portal, the Council of the Void closes the portal. Any player standing on the portal space at that moment is out of the game. From then on the portal space works like any other space - only one player may be on it, and Volkare can be attacked there.
 
 Source: Expansion Rule Books p.16 (The Lost Legion, Volkare's Quest, "Volkare's Figure").
@@ -64,7 +64,7 @@ Source: Expansion Rule Books p.16 (The Lost Legion, Volkare's Quest, "Volkare's 
 - Reveal the top card of Volkare's deck; it determines his action this turn.
 - **Wound card**: Volkare makes camp — he does not move. Roll Volkare's mana die. If a Unit-offer slot marked with the rolled color still holds a Unit, remove it from the game (it's scared off; **unlike Volkare's Return, no army token is added**). That slot stays empty until the next Round.
 - **Non-Wound card (Action or Spell), any color — red included**: first look at the Source. If it holds one or more dice of the card's color, reroll one of them. During the day only, if no die of that color is there but a gold die is, reroll the gold die instead. A Spell rerolls only one die, even though it acts twice. This happens on every non-Wound card, whether or not Volkare then moves — a red card still triggers it. Same rule as Volkare's Return (p.13). A Wound card never rerolls a Source die (it rolls Volkare's own mana die instead, above). The rule gives no fallback at night, or when neither a matching die nor (by day) a gold die is in the Source; read literally, nothing is rerolled then.
-- **Green, blue, or white Action card**: move Volkare one space in the direction shown for that color on the Volkare's Quest scenario card (the card is attached to the map at setup so its picture matches the map's orientation — p.15; the exact arrow per color is **Unverified - check the physical component**, the card thumbnail on p.16 is too small to read). He does not pick between directions or steer toward the portal — he just follows the printed direction. While moving:
+- **Green, blue, or white Action card**: move Volkare one space in the direction shown for that color on the Volkare's Quest scenario card (the card is attached to the map at setup so its picture matches the map's orientation — p.15; the arrows as read off the small p.16 picture are in "Scenario card (p.16 picture)" below, still **Unverified - check the physical component**). He does not pick between directions or steer toward the portal — he just follows the printed direction. While moving:
   - He ignores terrain and anything else on the map.
   - He walks over unexplored (face-down) tiles without exploring them.
   - He always moves. If the printed direction would lead off the map shape, he moves one space closer to the portal instead.
@@ -220,14 +220,6 @@ Source: same PDF, p.15. These complete the "Setup" section above.
 - **Shuffle Volkare's deck very well** so Wounds and Spells don't bunch together; put it next to his token.
 - Put Volkare's figure on the Volkare's Camp space.
 - **Unit offer**: Units added during a Round (Norowas' *Bonds of Loyalty* Skill, or the White City's interaction) never go into marked (fearful) slots, so never have a colour. **Volkare's Camp tile does not count as a Core tile for Unit dealing**: no Elite Units go into the offer until another Core tile is revealed.
-
-## Volkare's figure and the portal (p.16)
-
-Source: same PDF, p.16, "Volkare's Figure".
-
-- Volkare's figure moves across the map.
-- **Volkare's space is not safe.** A player who moves onto it ends their move immediately, and that counts as an attack on Volkare (see "Attack or cooperative attack on Volkare").
-- **The portal closes**: when Volkare moves to a **distance of 3 spaces from the portal**, the Council of the Void closes it. Any player standing on the portal space at that moment is **out of the game**. From then on the portal space is an ordinary space: only one player may be on it, and Volkare may be attacked there.
 
 ## Combat edge rules (p.16)
 

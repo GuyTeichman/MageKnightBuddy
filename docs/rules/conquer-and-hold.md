@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf` (base rulebook, Scenario Book), p.22 (text and map diagram).
 
-A **very competitive** territory-control scenario: instead of Fame, players score **Victory points for the keeps and mage towers they own** when the game ends. Full of Player vs. Player fighting. **Competitive only** — no Solo or Cooperative variant. Not a v1 target — captured here as reference. The Walkthrough (p.20, "Next Games") defines the "very competitive" group: no Fame scoring, winner decided by scenario-specific criteria.
+A **very competitive** territory-control scenario: instead of Fame, players score **Victory points for the keeps and mage towers they own** when the game ends. Full of Player vs. Player fighting. **Competitive only** — no Solo or Cooperative variant. Not in the app — captured here as reference. The Walkthrough (p.20, "Next Games") defines the "very competitive" group: no Fame scoring, winner decided by scenario-specific criteria.
 
 Team Rules are in [`team-rules.md`](team-rules.md).
 

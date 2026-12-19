@@ -68,4 +68,4 @@ In a Solo game specifically (not required for multiplayer cooperative games), yo
 
 ## Not extracted here
 
-Standard Achievements Scoring and the general "no Titles in solo play" rule are already covered in `solo-scoring-overview.md` — not repeated here. Team rules for two-team cooperative scenarios (also on the same rulebook spread) are out of scope for this doc since v1 is Solo Conquest only; extract them separately if a team-cooperative scenario is ever implemented.
+Standard Achievements Scoring and the general "no Titles in solo play" rule are already covered in `solo-scoring-overview.md` — not repeated here. Team rules for two-team cooperative scenarios (also on the same rulebook spread) are out of scope for this doc — they are extracted in `team-rules.md`.

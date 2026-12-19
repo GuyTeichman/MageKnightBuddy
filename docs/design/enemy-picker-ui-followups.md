@@ -8,6 +8,9 @@ recorded verbatim first; the **Decisions** section is filled in as each is resol
 > Status: **Decisions resolved & confirmed (2026-07-27).** The PR #186 slice (D1, D2 domain +
 > log grouping, D5, D6 docs) is **implemented**; the net-new UI (D2 Defeat button, D3 grid, D4
 > back-art) is filed as follow-up sub-issues of #178 — see the Scope section.
+> **Update:** those follow-ups (#197 Defeat button + grid, #198 back-art, #191 Summon Draw, …) and
+> #178 itself are all closed and implemented. This doc is kept as the design record; its "follow-up"
+> and "no code now" notes describe the plan as it stood in July 2026.
 
 ## Raw feedback (verbatim, 2026-07-27)
 
@@ -288,7 +291,7 @@ D3's "Draw Log keeps one row per token" line; D3's N=1-vs-N>1 draw-time behavior
 
 - **Batch size 1** → tap opens that token's detail (zoom) directly, exactly as D3/D7 already do at
   draw time - no change to the single-token path.
-- **Batch size > 1** → the whole batch collapses into **one row** ([D20](#d20-batch-row-content));
+- **Batch size > 1** → the whole batch collapses into **one row** ([D20](#d20--batch-row-content));
   tapping it (or its "View" button) reopens the **same grid overview** a fresh N>1 draw opens -
   same `GridState`/`TokenGridDialog`, same D7 nested-zoom, D8 checkboxes, D9 adaptive layout, D10
   dismiss. There is **no separate "read-only history" mode**: reopening a batch from the log later
