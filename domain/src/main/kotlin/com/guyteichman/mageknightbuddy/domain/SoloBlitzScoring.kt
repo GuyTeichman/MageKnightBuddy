@@ -4,13 +4,6 @@ package com.guyteichman.mageknightbuddy.domain
 // conquering it is also "all cities" for the +15 bonus and the win.
 const val TOTAL_CITIES_IN_SOLO_BLITZ = 1
 
-// Solo Blitz lasts 4 Rounds (2 Days, 2 Nights). The earliest the game can end is during Round 1,
-// which is 3 Rounds before the limit, so "Rounds finished early" can only ever be 0-3. Not
-// private: the app layer's wizard page needs the same range for its NumberPillPicker, so this is
-// the one source of truth for it (same pattern as BRAEVALAR_FINAL_SPACE_MOVE_COST_RANGE).
-private const val SOLO_BLITZ_ROUND_LIMIT = 4
-val SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE = 0 until SOLO_BLITZ_ROUND_LIMIT
-
 /**
  * Everything the player enters at the end of a Solo Blitz session (docs/rules/solo-blitz.md,
  * Apocalypse Dragon rulebook p.24). Same fields as [SoloConquestScoringInput] - Solo Blitz scores
@@ -36,9 +29,8 @@ data class SoloBlitzScoringInput(
         require(citiesConquered in 0..TOTAL_CITIES_IN_SOLO_BLITZ) {
             "citiesConquered must be between 0 and $TOTAL_CITIES_IN_SOLO_BLITZ, was $citiesConquered"
         }
-        require(roundsFinishedEarly in SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE) {
-            "roundsFinishedEarly must be in $SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE, was $roundsFinishedEarly"
-        }
+        // 0-3: Solo Blitz's 4-Round limit lives on Scenario.SoloBlitz.roundLimit (issue #393).
+        requireRoundsFinishedEarly(roundsFinishedEarly, Scenario.SoloBlitz)
     }
 }
 

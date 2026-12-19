@@ -113,7 +113,7 @@ class SoloBlitzScoringTest {
     fun `roundsFinishedEarly is bounded to 0-3 by the 4-Round limit`() {
         assertFailsWith<IllegalArgumentException> { minimalInput(citiesConquered = 1, roundsFinishedEarly = 4) }
         assertFailsWith<IllegalArgumentException> { minimalInput(citiesConquered = 1, roundsFinishedEarly = -1) }
-        assertEquals(0..3, SOLO_BLITZ_ROUNDS_FINISHED_EARLY_RANGE)
+        assertEquals(0..3, Scenario.SoloBlitz.roundsFinishedEarlyRange)
     }
 
     private fun minimalInput(citiesConquered: Int, roundsFinishedEarly: Int = 0, fame: Int = 0) =
