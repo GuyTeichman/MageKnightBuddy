@@ -30,10 +30,13 @@ private fun TokenPile.toDto(): TokenPileDto = TokenPileDto(drawPile = drawPile, 
 private fun TokenPileDto.toDomain(): TokenPile = TokenPile(drawPile = drawPile, discardPile = discardPile)
 
 private fun DrawLogEntry.toDto(): DrawLogEntryDto =
-    DrawLogEntryDto(tokenId = tokenId, pile = pile.name, batchId = batchId, defeated = defeated, note = note, parentIndex = parentIndex, ephemeral = ephemeral, possessedTokenId = possessedTokenId)
+    DrawLogEntryDto(tokenId = tokenId, pile = pile.name, batchId = batchId, defeated = defeated, note = note, parentIndex = parentIndex, ephemeral = ephemeral, possessedTokenId = possessedTokenId, discarded = discarded)
 
+// `discarded && !defeated`: the domain DrawLogEntry refuses an entry that is both (issue #379). The
+// app never writes one, but a corrupt or hand-edited row must not crash the whole restore (cf. the
+// #194 crash-loop), so "defeated" wins - the token is in the discard either way.
 private fun DrawLogEntryDto.toDomain(): DrawLogEntry =
-    DrawLogEntry(tokenId = tokenId, pile = TokenPileId.valueOf(pile), batchId = batchId, defeated = defeated, note = note, parentIndex = parentIndex, ephemeral = ephemeral, possessedTokenId = possessedTokenId)
+    DrawLogEntry(tokenId = tokenId, pile = TokenPileId.valueOf(pile), batchId = batchId, defeated = defeated, note = note, parentIndex = parentIndex, ephemeral = ephemeral, possessedTokenId = possessedTokenId, discarded = discarded && !defeated)
 
 // The pile map is keyed by the TokenPileId enum in the domain; JSON needs String keys, so the map
 // is serialized with each key's enum name and re-keyed back on the way in.

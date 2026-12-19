@@ -214,6 +214,79 @@ class EnemyPickerSessionMapperTest {
     }
 
     @Test
+    fun `toEntity then toDomain round-trips a discarded-undefeated entry (issue 379)`() {
+        // Built through the session's own methods: draw both orc_a copies (one batch), discard the
+        // first without defeating it, defeat the second.
+        val session = EnemyPickerSession.start(catalogue, shuffle = noShuffle)
+            .draw(mapOf(TokenPileId.GREEN to 2), batchId = 7L, shuffle = noShuffle)
+            .setDiscarded(index = 0, note = "tomb, failed")
+            .setDefeated(index = 1)
+
+        val entity = session.toEntity()
+        val roundTripped = entity.toDomain()
+
+        assertEquals(session, roundTripped)
+        // Independent ground truth (green = [orc_a, orc_a, orc_b] under identity shuffle): both orc_a
+        // copies left the board, one discarded and one defeated, so both sit in the discard.
+        assertEquals(
+            TokenPile(drawPile = listOf("orc_b"), discardPile = listOf("orc_a", "orc_a")),
+            roundTripped.piles.getValue(TokenPileId.GREEN),
+        )
+        assertEquals(
+            listOf(
+                DrawLogEntry(tokenId = "orc_a", pile = TokenPileId.GREEN, batchId = 7L, note = "tomb, failed", discarded = true),
+                DrawLogEntry(tokenId = "orc_a", pile = TokenPileId.GREEN, batchId = 7L, defeated = true),
+            ),
+            roundTripped.drawLog,
+        )
+        // The flag is really in the stored JSON, not just reconstructed.
+        assertTrue(""""discarded":true""" in entity.drawLogJson)
+    }
+
+    @Test
+    fun `toDomain loads a v1-shaped Draw Log with no discarded field as not discarded`() {
+        // The exact JSON shape a build before issue #379 wrote (v1.0.0 shipped): no "discarded" key.
+        // Built by hand because the current mapper always writes the key. Old rows must load with
+        // no Room migration - the missing field defaults to false, and "defeated" is kept as is.
+        val entity = EnemyPickerSessionEntity(
+            drawWithReplacement = false,
+            tokenSetJson = """["BASE"]""",
+            pilesJson = """{"GREEN":{"drawPile":["orc_b"],"discardPile":["orc_a"]}}""",
+            drawLogJson = """[{"tokenId":"orc_a","pile":"GREEN","batchId":3,"defeated":true,"note":""},""" +
+                """{"tokenId":"orc_a","pile":"GREEN","batchId":3,"defeated":false,"note":"keep"}]""",
+            updatedAt = 1L,
+        )
+
+        val restored = entity.toDomain()
+
+        assertEquals(
+            listOf(
+                DrawLogEntry(tokenId = "orc_a", pile = TokenPileId.GREEN, batchId = 3L, defeated = true, discarded = false),
+                DrawLogEntry(tokenId = "orc_a", pile = TokenPileId.GREEN, batchId = 3L, defeated = false, note = "keep", discarded = false),
+            ),
+            restored.drawLog,
+        )
+        assertEquals(1, restored.onBoardCount(TokenPileId.GREEN))
+    }
+
+    @Test
+    fun `toDomain treats a row flagged both defeated and discarded as defeated instead of crashing`() {
+        // Can't be produced by the session API (DrawLogEntry forbids it); a hand-edited or corrupt
+        // row must still load rather than crash-loop the tab (cf. #194). Defeated wins.
+        val entity = EnemyPickerSessionEntity(
+            drawWithReplacement = false,
+            tokenSetJson = """["BASE"]""",
+            pilesJson = """{"GREEN":{"drawPile":[],"discardPile":["orc_a"]}}""",
+            drawLogJson = """[{"tokenId":"orc_a","pile":"GREEN","batchId":3,"defeated":true,"discarded":true}]""",
+            updatedAt = 1L,
+        )
+
+        val restored = entity.toDomain()
+
+        assertEquals(listOf(DrawLogEntry(tokenId = "orc_a", pile = TokenPileId.GREEN, batchId = 3L, defeated = true)), restored.drawLog)
+    }
+
+    @Test
     fun `toEntity stamps the given updatedAt onto the entity`() {
         val session = EnemyPickerSession.start(catalogue, shuffle = noShuffle)
 

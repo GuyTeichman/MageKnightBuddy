@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.AlertDialog
@@ -27,6 +29,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -75,6 +78,11 @@ import com.guyteichman.mageknightbuddy.ui.components.LabeledSwitch
  * label pair ("Defeat"/"Defeated", "Resolve"/"Resolved", "Spend"/"Spent") and what [onDefeat] flips.
  * Built as a plain centered Row (not AlertDialog's confirmButton/dismissButton slots) because
  * Material3 always end-aligns that row, with no way to center it.
+ *
+ * An optional third, outlined button ([secondaryLabel] / [onSecondary]) joins the same row - the
+ * token zoom's Discard / Return (issue #379). With three buttons the row fills the width and splits
+ * it into equal thirds with tight padding, so the short labels fit side by side on a 360dp phone.
+ * [onSecondary] is responsible for closing the dialog itself if it should.
  */
 @Composable
 internal fun ZoomActionFooter(
@@ -83,16 +91,40 @@ internal fun ZoomActionFooter(
     doneLabel: String,
     onDefeat: () -> Unit,
     onDismiss: () -> Unit,
+    secondaryLabel: String? = null,
+    onSecondary: () -> Unit = {},
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(onClick = onDismiss) { Text("Close") }
-        // Doing the flip and closing together (issue #227) - you almost always want a just-resolved
-        // dialog gone immediately, so folding the Close tap into the action button spares a tap.
-        Button(
-            onClick = { onDefeat(); onDismiss() },
-            enabled = !defeated,
-        ) {
-            Text(if (defeated) doneLabel else activeLabel)
+    if (secondaryLabel == null) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(onClick = onDismiss) { Text("Close") }
+            // Doing the flip and closing together (issue #227) - you almost always want a just-resolved
+            // dialog gone immediately, so folding the Close tap into the action button spares a tap.
+            Button(
+                onClick = { onDefeat(); onDismiss() },
+                enabled = !defeated,
+            ) {
+                Text(if (defeated) doneLabel else activeLabel)
+            }
+        }
+    } else {
+        // Tighter than the default 24dp side padding, so three labels fit in a narrow dialog.
+        val padding = PaddingValues(horizontal = 4.dp)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            // weight(1f) on each button gives all three an equal share of the row's width.
+            TextButton(onClick = onDismiss, modifier = Modifier.weight(1f), contentPadding = padding) {
+                Text("Close", maxLines = 1, softWrap = false)
+            }
+            Button(
+                onClick = { onDefeat(); onDismiss() },
+                enabled = !defeated,
+                modifier = Modifier.weight(1f),
+                contentPadding = padding,
+            ) {
+                Text(if (defeated) doneLabel else activeLabel, maxLines = 1, softWrap = false)
+            }
+            OutlinedButton(onClick = onSecondary, modifier = Modifier.weight(1f), contentPadding = padding) {
+                Text(secondaryLabel, maxLines = 1, softWrap = false)
+            }
         }
     }
 }
@@ -124,6 +156,13 @@ internal fun ZoomNavRow(state: ZoomState, onNavigate: (Int) -> Unit) {
  * whole batch was drawn at once, a Summon/Re-summon button when the token has a Summon attack
  * (issue #191), and a Defeat button (D2/D11) that also closes the window (issue #227).
  *
+ * For an ordinary drawn enemy ([canDiscard], issue #379) a third button joins Close / Defeat in the
+ * same row: "Discard" (discard without defeating - for enemies at a dungeon, tomb or monastery that
+ * you fail to defeat, rulebook p.10, 3b), which [onSetDiscarded]s the entry and closes the window. On
+ * a defeated entry it relabels it as discarded. Once discarded, a "Discarded" line appears above the
+ * row and the button becomes "Return" (back to the board, window stays open); Defeat stays enabled
+ * there, relabelling it as defeated. Tokens that can't be discarded keep the two-button row.
+ *
  * [log] is the whole Draw Log so [state]'s indices can be resolved to entries; that lookup also
  * drives the Defeat button's own state (whether *this* entry is already defeated), since the same
  * dialog instance stays open across [onNavigate] calls as the user flips through a batch.
@@ -139,6 +178,8 @@ internal fun TokenZoomDialog(
     onNavigate: (Int) -> Unit,
     onShowInfo: (EnemyToken) -> Unit,
     onToggleDefeated: (Int, Boolean) -> Unit,
+    canDiscard: (Int) -> Boolean,
+    onSetDiscarded: (Int, Boolean) -> Unit,
     onSummon: (Int) -> Unit,
     onViewSummoned: (List<Int>) -> Unit,
     currentChildrenOf: (Int) -> List<Int>,
@@ -259,7 +300,8 @@ internal fun TokenZoomDialog(
                             modifier = Modifier.clickable { onViewSummoned(currentChildren) },
                         )
                     }
-                    Button(onClick = { onSummon(logIndex) }, enabled = !entry.defeated) {
+                    // No summoning once the token has left the board (defeated or discarded).
+                    Button(onClick = { onSummon(logIndex) }, enabled = !entry.offBoard) {
                         Text(if (currentChildren.isEmpty()) "Summon" else "Re-summon")
                     }
                 }
@@ -270,12 +312,40 @@ internal fun TokenZoomDialog(
                 // (issue #227) - onDismiss here falls back to the grid this zoom was drilled into
                 // from, if any (see onDismiss's own comment at the call site), so the next batch
                 // member is still one tap away.
+                // Issue #379: the "left the board without being defeated" path is the row's third,
+                // outlined button, so Defeat (filled) stays the obvious primary action. null = no
+                // third button (ruins, summoned tokens, rewards... can't be discarded).
+                val discardable = canDiscard(logIndex)
+                if (discardable && entry.discarded) {
+                    // The state line sits above the row, like the disabled "Defeated" button says it
+                    // for a defeated token.
+                    Text(
+                        "Discarded",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 ZoomActionFooter(
                     defeated = entry.defeated,
                     activeLabel = "Defeat",
                     doneLabel = "Defeated",
                     onDefeat = { onToggleDefeated(logIndex, true) },
                     onDismiss = onDismiss,
+                    secondaryLabel = when {
+                        !discardable -> null
+                        entry.discarded -> "Return"
+                        else -> "Discard"
+                    },
+                    onSecondary = {
+                        if (entry.discarded) {
+                            // Back on the board; the window stays open, now offering Discard again.
+                            onSetDiscarded(logIndex, false)
+                        } else {
+                            // Discarding also closes the window, like Defeat (issue #227).
+                            onSetDiscarded(logIndex, true)
+                            onDismiss()
+                        }
+                    },
                 )
             }
         },
@@ -633,6 +703,8 @@ internal fun RewardInfoDialog(token: FactionRewardToken, onDismiss: () -> Unit) 
  * a summoned child is never independently marked Defeated (`CONTEXT.md`'s "Summon Draw") - and a
  * caller-supplied [title], since that case reads "N tokens summoned" rather than "drawn". Left at
  * its default [currentChildOf] for that same call, since a child cell never has children of its own.
+ * [onReturnDiscarded] (issue #379) fires when a discarded cell's bin icon is tapped - it returns
+ * that entry to the board, the mirror of un-defeating via a filled checkmark.
  */
 @Composable
 internal fun TokenGridDialog(
@@ -644,6 +716,7 @@ internal fun TokenGridDialog(
     onToggleDefeated: (Int, Boolean) -> Unit,
     onDismiss: () -> Unit,
     currentChildOf: (Int) -> DrawLogEntry? = { null },
+    onReturnDiscarded: (Int) -> Unit = {},
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -663,6 +736,7 @@ internal fun TokenGridDialog(
                         summonedChild = currentChildOf(logIndex)?.let { TokenCatalogue.byId(it.tokenId) },
                         onOpen = { onOpenDetail(position) },
                         onToggleDefeated = { defeated -> onToggleDefeated(logIndex, defeated) },
+                        onReturnDiscarded = { onReturnDiscarded(logIndex) },
                     )
                 }
             }
@@ -676,7 +750,8 @@ internal fun TokenGridDialog(
  * actually fighting" cue `CONTEXT.md`'s Possessed Enemy pairing uses. The cell's own
  * [Modifier.clickable] opens the detail view; it sits underneath the toggle's own clickable, which
  * intercepts taps on itself first, so tapping the icon toggles Defeat instead of also opening the
- * detail. */
+ * detail. A discarded entry (issue #379) shows a bin icon instead, and tapping it calls
+ * [onReturnDiscarded]. */
 @Composable
 private fun TokenGridCell(
     entry: DrawLogEntry,
@@ -684,6 +759,7 @@ private fun TokenGridCell(
     summonedChild: EnemyToken?,
     onOpen: () -> Unit,
     onToggleDefeated: (Boolean) -> Unit,
+    onReturnDiscarded: () -> Unit,
 ) {
     val token = TokenCatalogue.byId(entry.tokenId)
     Column(
@@ -693,7 +769,8 @@ private fun TokenGridCell(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(
-            modifier = Modifier.alpha(if (entry.defeated) 0.5f else 1f),
+            // Dimmed once off the board - defeated or discarded undefeated (issue #379).
+            modifier = Modifier.alpha(if (entry.offBoard) 0.5f else 1f),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (token != null) {
@@ -714,7 +791,17 @@ private fun TokenGridCell(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        if (showDefeatToggle) {
+        if (showDefeatToggle && entry.discarded) {
+            // A discarded-undefeated member (issue #379) shows the bin icon, not a checkmark. Like the
+            // filled checkmark (which un-defeats), tapping it puts the token back on the board.
+            IconButton(onClick = onReturnDiscarded) {
+                Icon(
+                    imageVector = Icons.Filled.Delete,
+                    contentDescription = "Discarded",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        } else if (showDefeatToggle) {
             IconButton(onClick = { onToggleDefeated(!entry.defeated) }) {
                 Icon(
                     imageVector = if (entry.defeated) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
@@ -998,10 +1085,21 @@ internal fun RuinInfoDialog(ruin: RuinToken, onDismiss: () -> Unit) {
 
 /** The Defeat dialog: a Defeated toggle plus a free-text note (for enemies kept on the board),
  * saved together. This is the per-log-row entry point (note-editing needs the dialog); the zoom
- * and grid views instead use a one-tap Defeat button/checkbox with no note. */
+ * and grid views instead use a one-tap Defeat button/checkbox with no note.
+ *
+ * When [canDiscard] (an ordinary drawn enemy, issue #379) it also shows a "Discarded"
+ * switch, for enemies at a dungeon, tomb or monastery that you fail to defeat (rulebook p.10, 3b).
+ * The two switches are mutually exclusive - turning one on turns the other off - and [onSave]
+ * receives both (defeated, discarded, note); the caller picks the session call. */
 @Composable
-internal fun DefeatDialog(entry: DrawLogEntry, onSave: (Boolean, String) -> Unit, onDismiss: () -> Unit) {
+internal fun DefeatDialog(
+    entry: DrawLogEntry,
+    canDiscard: Boolean,
+    onSave: (Boolean, Boolean, String) -> Unit,
+    onDismiss: () -> Unit,
+) {
     var defeated by remember { mutableStateOf(entry.defeated) }
+    var discarded by remember { mutableStateOf(entry.discarded) }
     var note by remember { mutableStateOf(entry.note) }
     val token = TokenCatalogue.byId(entry.tokenId)
     val reward = if (token == null) FactionRewardTokenCatalogue.byId(entry.tokenId) else null
@@ -1019,12 +1117,20 @@ internal fun DefeatDialog(entry: DrawLogEntry, onSave: (Boolean, String) -> Unit
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = { onSave(defeated, note) }) { Text("Save") } },
+        confirmButton = { TextButton(onClick = { onSave(defeated, discarded, note) }) { Text("Save") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
         title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                LabeledSwitch(label = doneLabel, checked = defeated, onCheckedChange = { defeated = it })
+                // Turning either switch on clears the other: an entry is defeated *or* discarded.
+                LabeledSwitch(label = doneLabel, checked = defeated, onCheckedChange = { defeated = it; if (it) discarded = false })
+                if (canDiscard) {
+                    LabeledSwitch(
+                        label = "Discarded",
+                        checked = discarded,
+                        onCheckedChange = { discarded = it; if (it) defeated = false },
+                    )
+                }
                 // The note is for tracking an enemy still on the board ("keep, NE tile"), so it's
                 // only editable while the enemy is *not* marked defeated.
                 OutlinedTextField(
