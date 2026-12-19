@@ -161,3 +161,15 @@ The expansion's cards carry a small Shades of Tezla mark next to their number; n
 
 There is **no faction die** in the box: the random-faction roll uses an ordinary mana die (above).
 The three location markers are named **Necropolis**, **Hidden Valley** and **Graveyard**.
+
+## Braevalar: card and Skill texts legible in the p.19 photos
+
+Shades of Tezla adds the Hero **Braevalar** (Hero card 372, Basic Action cards 356–371, Skill Description cards 373–374). His cards and Skills are shown on p.19 only as overlapping photos. The entries below were read at high zoom. **Unverified - check the physical component** for every entry.
+
+- **Shapeshift** (Skill; Braevalar's signature Skill in the Solo Conquest Challenge, `solo-conquest-challenge.md`). Once a turn: one Basic Action card that gives a fixed amount of Move, Attack or Block gives the same amount of one of the other two instead. Elements are kept on Attacks and Blocks. (FAQ p.28 above: Tovak's *Cold Toughness* under Shapeshift gives only 5 Move or Ice Attack.)
+- **Secret Ways** (Skill). Once a turn: Move 1. You may also enter mountains for a Move cost of 5 this turn, and mountains count as safe spaces for you. If you pay one blue mana you may also enter lakes for a Move cost of 2 this turn, and lakes count as safe spaces for you at the end of this turn.
+- **Regenerate** (Skill). Once a turn: pay one mana of any colour and throw away one Wound from your hand. If the mana was green, or you have the least Fame (not tied), also draw a card. (The Krang FAQ, `krang.md`, rules that paying the mana without throwing away a Wound draws nothing.)
+- **Nature's Vengeance** (interactive Skill). Once a Round: reduce one attack of an enemy by 1, and that enemy gains Cumbersome this turn. Then put the token in the centre. Until the start of your next turn, any other player may return it to you face down to do the same (reduce one enemy attack by 1 and give that enemy Cumbersome for that turn).
+- **Druidic Paths** (Braevalar's unique Basic Action card, blue). Basic: Move 2; the Move cost of one space is reduced by 1 this turn, to a minimum of 2. Powered: Move 4; the Move cost of one terrain type is reduced by 1 this turn, to a minimum of 2.
+- **One with the Land** (his other unique Basic Action card, green): only partly visible — basic effect starts "Move 2, Heal 1, ..."; powered effect starts "Move 4, Heal 2, or Block ..." and mentions an unmodified Move cost (Mountains 5, Lakes 2) and Ice Block. Not transcribed.
+- Two more Braevalar Skills on the Skill Description card are hidden by the overlapping card.

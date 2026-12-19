@@ -22,7 +22,7 @@ What lives elsewhere, so this doc doesn't repeat it:
 | **Enemy tokens** (p.4) | 8 green, 4 violet, 8 grey, 6 brown, 6 red, 6 white (38 in all), added to the matching piles. |
 | **Ruin tokens** (p.4) | 3 yellow hexagonal ruin tokens (2 "Ruins: Enemies", 1 "Ruins: Altars"). |
 
-p.2 says two of Wolfhawk's Basic Action cards are unique to her. The p.3 picture shows three of her cards by name — **Swift Reflexes**, **Tirelessness** and the standard **Rage** — so the two unique ones are presumably Swift Reflexes and Tirelessness (**Unverified - check the physical component**); the card text in the picture is too small to transcribe reliably. Her Skill Description cards show Skill names including Taunt, Dueling, Motivation and Howl of the Pack; their text is not legible in the scan.
+p.2 says two of Wolfhawk's Basic Action cards are unique to her. The p.3 picture shows three of her cards by name — **Swift Reflexes**, **Tirelessness** and the standard **Rage** — and the TTS mod's Wolfhawk deck confirms the two unique ones are **Swift Reflexes** (white) and **Tirelessness** (blue) — her other 14 cards are standard Basic Actions (issue #383). From the card scans, paraphrased: *Swift Reflexes* — Move 2, Ranged Attack 1, or reduce one enemy attack by 1; powered (white): Move 4, Ranged Attack 3, or reduce one enemy attack by 2. *Tirelessness* — Move 2, and the next card giving Move this turn (sideways included) gives +1 Move; powered (blue): Move 4, and every other card giving Move this turn (sideways included) gives +1 Move. Her Skill Description cards show Skill names including Taunt, Dueling, Motivation and Howl of the Pack; their text is not legible in the scan.
 
 ### Enemy tokens by name (p.4)
 
@@ -36,6 +36,44 @@ Names and copy counts as captioned on p.4; stats are in `enemy-tokens.md`.
 | Brown (Dungeon), 6 | Shadow ×2, Manticore ×2, Hydra ×2 |
 | Red (Draconum), 6 | Storm Dragon ×2, Lava Dragon ×2, Dragon Summoner ×2 |
 | White (City), 6 | Grim Legionnaires ×2, Fire Catapult ×1, Delphana Masters ×2, Ice Catapult ×1 |
+
+### Wolfhawk: what the p.3 picture shows
+
+Read from the component photo on p.3 at zoom 5-9. The scan is 150 dpi, so everything in this
+subsection is **Unverified - check the physical component**; it is recorded because nothing else in
+these PDFs prints it.
+
+- **Storage tip** (text): as with the base Heroes, the book suggests keeping all of Wolfhawk's cards
+  and tokens in a separate bag.
+- **Level tokens** pictured: **3-4 → Armor 3, Hand limit 5**; **7-8 → Armor 4, Hand limit 6**. (The
+  base Rule Book never prints a 7-8 token; see `reference-tables.md`, "Level tokens".)
+- **Tirelessness** (Basic Action, blue): basic effect Move 2, and the **next** card that provides Move
+  this turn (cards played sideways included) gives +1 Move. Powered effect Move 4, and **each other**
+  card that provides Move this turn (sideways included) gives +1 Move.
+- **Swift Reflexes** (Basic Action, white): powered effect a choice of Move 4, Ranged Attack 3, or
+  reduce one enemy attack by 2. The basic effect is partly hidden behind another card; the visible
+  part reads as a choice of Move 2, a Ranged Attack, or reducing one enemy attack (the values are
+  covered - presumably Ranged Attack 1 and reduce by 1, **Unverified**).
+- **Rage** (the standard Basic Action): Attack or Block 2; powered Attack 4.
+- Skill Description card (four of her Skills visible):
+  - **Taunt** (once a turn, Block phase): either reduce one enemy attack by 1, or increase one enemy
+    attack by 2 and reduce that same enemy's Armor by 2 (minimum 1). The Armor reduction does not
+    happen if that enemy is prevented from attacking.
+  - **Dueling** (once a turn, Block phase): Block 1, then Attack 1 against the same enemy in the Attack
+    phase. If you used no Unit ability to block, attack or affect that enemy, and assigned none of its
+    damage to a Unit, you gain 1 extra Fame for defeating it. A second sentence gives a player-vs-player
+    version; it is too blurred to transcribe.
+  - **Motivation** (once a Round, on any player's turn): flip it to draw two cards; if you have the
+    least Fame (not tied), also gain 1 Fame. You cannot use another Motivation Skill until the end of
+    your next turn.
+  - **Howl of the Pack** (once a Round, except during combat; interactive): one card played sideways
+    gives +4 instead of +1, plus another +1 for each of your Command tokens with no Unit assigned.
+    Then the Skill token goes to the centre; the first player who starts a combat with enemies returns
+    it to you face down and reduces the Armor of one enemy by 1 and one attack of the same or another
+    enemy by 1.
+- Where the Tabletop Simulator mod's card scans were checked (issue #383), they agree with the card readings above.
+- Her other Skill names (11 tokens; *Know Your Prey* is one, `solo-conquest-challenge.md`) and the
+  rest of her Basic Action cards are not shown.
 
 ## New map features (p.5)
 
@@ -60,7 +98,7 @@ New **adventure sites**. As with any adventure site, you may ignore them even wh
 - **Reward** — if you win, your reward depends on the Move points paid, as printed on the Site Description card: **2 → two crystals, 4 → a Spell, 6 → an Artifact** (the Labyrinth card also adds an Advanced Action — see `sites.md`). Crystals are **chosen** (any 2 colours), not rolled.
 - **Shield** — mark the space with your Shield, placed on the one of the three numbers (2 / 4 / 6) matching the Move points you paid.
 - **Re-entry** — you cannot enter the same site again for the rest of the game. Other players may, but only by a different path (a different Move amount, hence a different reward). Once all three paths are marked, nobody can enter the site.
-- **Scoring** — at final scoring, **each maze and labyrinth gives 2 Fame toward the Greatest Adventurer title to anyone who has a Shield token on it.** Since one player can hold at most one Shield on a given maze/labyrinth, this is the same as the standard "2 Fame per Shield on an adventure site" (`solo-scoring-overview.md`) as long as maze/labyrinth Shields are counted as adventure-site Shields. (The scoring docs don't currently list Maze/Labyrinth among the adventure sites that count — reported for follow-up.)
+- **Scoring** — at final scoring, **each maze and labyrinth gives 2 Fame toward the Greatest Adventurer title to anyone who has a Shield token on it.** Since one player can hold at most one Shield on a given maze/labyrinth, this is the same as the standard "2 Fame per Shield on an adventure site" (`solo-scoring-overview.md`) as long as maze/labyrinth Shields are counted as adventure-site Shields. `solo-scoring-overview.md` lists them, and the Greatest Adventurer help text names them (issue #378).
 
 The Maze card thumbnail on p.5 prints the three numbers under the reward icons; the third is blurred in the scan (it could be read as 5), but the rulebook text says 6 explicitly.
 
@@ -118,3 +156,45 @@ Some new Units have special marks next to their cost (top-left corner of the car
 - p.6 "Enemies with Multiple Attacks", "New Enemy Token Abilities" and "Reputation as a Reward" — ability definitions, in `enemy-abilities.md`.
 - p.6 "Abilities and Attack Types" is truncated in this edition: it says that some effects (Wolfhawk's *Know Your Prey* Skill, Tovak's *Cold Toughness* card) need a definition of "enemy token ability", and then stops without giving one.
 - Flavour text (pp.2–4) and art.
+
+## Contents of the Expansion Rule Books PDF (p.1)
+
+The PDF bundles three expansions' rules. Its table of contents, with the doc that now holds each part:
+
+| Expansion | Section | Page | Doc |
+|---|---|---|---|
+| The Lost Legion | Expansion Overview | 2 | this doc |
+| | Components (Volkare, Wolfhawk, Deed cards, Units, Map tiles: p.3; Enemy and Ruin tokens: p.4) | 3-4 | this doc; `enemy-tokens.md` |
+| | New Rules (Map Features, Units, Banners: p.5; Enemy Token Abilities, Reputation as a Reward: p.6) | 5-6 | this doc; `enemy-abilities.md` |
+| | General Volkare (Components, Combat versus Volkare: p.7; Combat Situations: p.8; A Few Words about Cooperative Fights: p.9) | 7-9 | `volkare-combat.md` |
+| | Scenario Book - Variant rules (Camp in Place of a City, Adjusting Volkare's Level: p.10; More Players, Control Over the Offers, Slowing Down the Leader: p.11) | 10-11 | `lost-legion-variants.md` |
+| | Scenario Book - Scenario list (Volkare's Return Epic p.12, Blitz p.14; Volkare's Quest p.15) | 12-17 | `volkares-return.md`, `volkares-quest.md` |
+| Krang | Components, New Rule (Flip Back Ability), FAQ | 18 | `krang.md` |
+| Shades of Tezla | Components | 19 | `shades-of-tezla-rules.md` |
+| | New Rules (New Enemy Token Abilities: p.20; New Map Location Tiles, Faction Tokens, Large Faction Leader Tokens: p.21) | 20-21 | `shades-of-tezla-rules.md`, `faction-leaders.md`, `enemy-abilities.md` |
+| | Scenario Book - Life and Death (Overview, Competitive: p.22; Cooperative, Solo: p.23) | 22-23 | `life-and-death.md` |
+| | The Realm of the Dead (Overview, Competitive, Cooperative: p.24; Solo: p.25) | 24-25 | `realm-of-the-dead.md` |
+| | The Hidden Valley (Overview: p.25; Competitive, Cooperative, Solo: p.26) | 25-26 | `hidden-valley.md` |
+| | The Lost Relic (Overview, Competitive, Cooperative: p.27; Solo: p.28) | 27-28 | `lost-relic.md` |
+| | FAQ | 28 | `shades-of-tezla-rules.md` |
+
+(Page numbers are the printed ones, which equal the PDF page index.)
+
+## Credits (p.1)
+
+One credits block on p.1 covers **The Lost Legion expansion, the Krang character expansion and the
+Shades of Tezla expansion** together (for the app's Credits screen; the base-game block is in
+`reference-tables.md`, the Apocalypse Dragon block in `apocalypse-dragon-misc.md`).
+
+- Original game design: Vlaada Chvátil.
+- Development team: Vlaada Chvátil, David Korejtko, Filip Murmak, Phil Pettifer, Paul Grogan.
+- Illustration: J. Lonnee, Shane Madden, Milan Vavroň, Dallas Williams, Donovan Valdes, Jessica Salehi,
+  Tariq Hassan, John Camacho, Laura Sullivan, Octographics.net (Shane Madden is printed twice).
+- Graphic design: Chris Raimo, John Camacho, Filip Murmak, Patricia Verano, Scott Hartman.
+- Rulebook editing: Gaming Rules! - Paul Grogan and Phil Pettifer.
+- Lore consultants: Scott Lewis, Phil Pettifer.
+- Playtesting: a named list of about twenty playtesters plus members of the Brno Boardgame club and
+  people from gaming events and the online community (not reproduced name by name).
+- Special thanks: to the development team, to "Paul and Vicky" for their work on the rulebook, to
+  WizKids, and to the Mage Knight community.
+- Publisher line: © 2018 WizKids/NECA, LLC (WizKids/NECA, LLC, Hillside, NJ, USA).

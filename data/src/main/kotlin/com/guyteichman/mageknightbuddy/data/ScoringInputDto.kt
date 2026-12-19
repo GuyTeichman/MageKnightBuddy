@@ -44,6 +44,7 @@ data class StandardAchievementsDto(
  */
 @Serializable
 sealed interface ScoringInputDto {
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput]. */
     @Serializable
     @SerialName("solo_conquest")
     data class SoloConquest(
@@ -55,15 +56,19 @@ sealed interface ScoringInputDto {
         val endOfRoundAnnounced: Boolean,
         val questPoints: Int,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
-    // Solo Blitz (issue #382): the same fields as SoloConquest above, but its own type tag, so a
-    // stored session decodes back to SoloBlitzScoringInput (scored against 1 city, not 2). Purely
-    // additive: records written before this variant existed never carry this tag, so they decode
-    // exactly as before - no Room migration is needed. The backup format still goes 3 -> 4, so an
-    // older build refuses a Solo Blitz backup cleanly (see BackupCodec.FORMAT_VERSION).
+    /**
+     * Stored form of [com.guyteichman.mageknightbuddy.domain.SoloBlitzScoringInput].
+     *
+     * Solo Blitz (issue #382): the same fields as SoloConquest above, but its own type tag, so a
+     * stored session decodes back to SoloBlitzScoringInput (scored against 1 city, not 2). Purely
+     * additive: records written before this variant existed never carry this tag, so they decode
+     * exactly as before - no Room migration is needed. The backup format still goes 3 -> 4, so an
+     * older build refuses a Solo Blitz backup cleanly (see BackupCodec.FORMAT_VERSION).
+     */
     @Serializable
     @SerialName("solo_blitz")
     data class SoloBlitz(
@@ -80,6 +85,7 @@ sealed interface ScoringInputDto {
         val unusedFactionTokens: Int = 0,
     ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.FirstReconnaissanceScoringInput]. */
     @Serializable
     @SerialName("first_reconnaissance")
     data class FirstReconnaissance(
@@ -90,10 +96,11 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.ForTheCouncilScoringInput]. */
     @Serializable
     @SerialName("for_the_council")
     data class ForTheCouncil(
@@ -103,6 +110,7 @@ sealed interface ScoringInputDto {
         val reputationTrackSpaceName: String,
     ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.HiddenValleyScoringInput]. */
     @Serializable
     @SerialName("hidden_valley")
     data class HiddenValley(
@@ -113,10 +121,11 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.RealmOfTheDeadScoringInput]. */
     @Serializable
     @SerialName("realm_of_the_dead")
     data class RealmOfTheDead(
@@ -128,10 +137,11 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.AgainstTheDragonScoringInput]. */
     @Serializable
     @SerialName("against_the_dragon")
     data class AgainstTheDragon(
@@ -142,10 +152,11 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.AgainstTheHorsemenScoringInput]. */
     @Serializable
     @SerialName("against_the_horsemen")
     data class AgainstTheHorsemen(
@@ -156,10 +167,11 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.ApocalypseIsHereScoringInput]. */
     @Serializable
     @SerialName("apocalypse_is_here")
     data class ApocalypseIsHere(
@@ -171,10 +183,11 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.FracturedLandsScoringInput]. */
     @Serializable
     @SerialName("the_fractured_lands")
     data class FracturedLands(
@@ -182,10 +195,11 @@ sealed interface ScoringInputDto {
         val standardAchievements: StandardAchievementsDto,
         val questPoints: Int,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.LifeAndDeathScoringInput]. */
     @Serializable
     @SerialName("life_and_death")
     data class LifeAndDeath(
@@ -197,10 +211,11 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.LostRelicScoringInput]. */
     @Serializable
     @SerialName("lost_relic")
     data class LostRelic(
@@ -210,10 +225,11 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.AgainstTheApocalypseScoringInput]. */
     @Serializable
     @SerialName("against_the_apocalypse")
     data class AgainstTheApocalypse(
@@ -226,10 +242,13 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /**
+     * Stored form of [com.guyteichman.mageknightbuddy.domain.SoloConquestChallengeScoringInput].
+     */
     @Serializable
     @SerialName("solo_conquest_challenge")
     data class SoloConquestChallenge(
@@ -252,10 +271,11 @@ sealed interface ScoringInputDto {
         val distinctAdvancedActionColorsInDeck: Int,
         val finalSpaceMoveCostAtNight: Int,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.VolkaresQuestScoringInput]. */
     @Serializable
     @SerialName("volkares_quest")
     data class VolkaresQuest(
@@ -269,10 +289,11 @@ sealed interface ScoringInputDto {
         val volkareDefeated: Boolean,
         val cardsRemainingInVolkaresDeck: Int,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 
+    /** Stored form of [com.guyteichman.mageknightbuddy.domain.VolkaresReturnScoringInput]. */
     @Serializable
     @SerialName("volkares_return")
     data class VolkaresReturn(
@@ -284,7 +305,7 @@ sealed interface ScoringInputDto {
         val raceLevelName: String,
         val cardsRemainingInVolkareDeck: Int,
         // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
-    // backup written before it existed (no such key) decodes as "no unused faction tokens".
-    val unusedFactionTokens: Int = 0,
-) : ScoringInputDto
+        // backup written before it existed (no such key) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
 }

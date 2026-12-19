@@ -64,6 +64,8 @@ class SettingsViewModel(
     // the read-only [uiState]. update {} applies a copy() atomically, avoiding lost updates if two
     // coroutines touch it at once.
     private val _uiState = MutableStateFlow(SettingsUiState())
+
+    /** The Settings screen's current state, observed read-only by the screen. */
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 
     // Sessions + favorite-site ids decoded by prepareRestoreFrom, held until the user confirms (or
