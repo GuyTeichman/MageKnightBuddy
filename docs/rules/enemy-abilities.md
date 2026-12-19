@@ -61,6 +61,13 @@ Only **one combat per turn**, but it can include enemies from several spaces (Ru
 - You can **never** fight enemy tokens and another player in the same combat — they are separate
   actions.
 
+### Small combat rules not tied to an ability (Rule Book pp.8-9)
+
+- Keep each phase's played effects in **separate columns**, and in the Ranged and Attack phases one column per declared attack (p.8, 4; p.9, Ranged 7).
+- **Failed attack:** if an attack's total is below the targets' combined Armor it does nothing, and its points don't carry over to later phases or turns. Before that becomes final you may add more attacks, choose different targets, or take the played cards back and cancel the attack (p.9, Ranged 6-6a; reverting rules in `round-and-turn-structure.md`).
+- **Block side effects:** if a card played as a Block has effects besides its Block value, they apply **whether or not** the block succeeds, unless the card says otherwise (p.9, Block 8a).
+- **Fame timing:** Fame for a defeated enemy is gained at once (move the Shield along the Fame track), but crossing a row's end does not level you up until the end of the turn (p.9, Ranged 5b; `round-and-turn-structure.md`, "Level up").
+
 ---
 
 ## Attack elements and block efficiency
@@ -412,6 +419,13 @@ Hero still gives Wounds. **By owner ruling:** Poison's extra Wounds go straight 
 not the hand, so they do not count toward knock-out; Wounds that were added to the hand still count
 even if they are later discarded from it.
 
+### Walkthrough clarifications (pp.10-11, 16)
+
+- **"Attack or Block X"** on a card or Unit means you use it as **either** Attack X **or** Block X in the combat - never both (Walkthrough p.10).
+- A plain "**Attack X**" is always a regular (melee) **physical** Attack; a card played sideways is physical Attack 1, never Ranged or Siege (Walkthrough p.10).
+- **Order of assigning damage** (Walkthrough p.11): you may first assign the damage to one of your unwounded Units (it is Wounded, then the damage drops by its Armor), then to another Unit if damage remains, and so on; whatever is left after you stop choosing Units goes to the **Hero**, one Wound per Armor's worth. Units come **before** the Hero - you can't send part of the damage to the Hero first and leave the rest for a Unit (the Guardian Golems example, above).
+- A Unit already **activated** earlier in the combat (e.g. for a Ranged Attack or a Block) can still be assigned damage; and a Ready Unit that takes damage without being Wounded (thanks to a resistance) can still be activated in the Attack phase (Walkthrough p.16).
+
 ---
 
 ## Ambush and Pursuit (Shades of Tezla)
@@ -488,6 +502,36 @@ section ends there; the next heading is "New Enemy Token Abilities"). The AD rep
 note entirely. **Unverified - check the physical component** (or an official FAQ) for the intended
 definition; nothing in this repo should claim a book-sourced answer to "is Summon / Multiple Attacks /
 an element an ability?" until then.
+
+## Icon legend (QRS p.2)
+
+The Quick Reference Sheet prints one icon per ability next to its definition; the same icons are on the tokens (`enemy-tokens.md`, "Token face layout"). Described from the sheet at high zoom:
+
+| Ability | Icon |
+|---|---|
+| Fortified | grey stone tower |
+| Unfortified | the same tower crossed by a red X |
+| Physical resistance | dark grey pentagon with a fist |
+| Fire resistance | red pentagon with a flame |
+| Ice resistance | blue pentagon with an icy shape |
+| Fire **and** Ice resistance | the red and blue pentagons side by side |
+| Elusive | a pale silver Armor shield with a number (the higher Armor value) |
+| Arcane Immunity | purple spiked disc with a pentagram |
+| Defend ("Defense" on the QRS) | plain grey heater shield |
+| Fire Attack | red, burning attack badge |
+| Ice Attack | pale blue, frosted attack badge with icicles |
+| Cold Fire Attack | badge split between the fire and the ice look |
+| Summon | tan token-shaped badge (a brown-pile token) |
+| Swift | winged arrow |
+| Brutal | flaming red skull |
+| Poison | green drop with a skull |
+| Paralyze | grey statue/bust |
+| Assassination | bloody dagger |
+| Cumbersome | grey boulder |
+| Vampiric | pale fang with a red streak |
+| Multiple Attacks | two attack badges stacked (e.g. a physical 4 over a Fire 2) |
+
+**Unit resistances** use the same four pentagon icons (Physical / Fire / Ice / both), printed under the Unit's Armor (Walkthrough p.10). Physical attacks are drawn in a grey fist badge (Walkthrough pp.10, 14).
 
 ---
 

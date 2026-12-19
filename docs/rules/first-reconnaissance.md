@@ -55,6 +55,18 @@ Sources: `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf` 
 - **The player with the most Fame wins**; if tied, the tied players **share the victory** (base p.18).
 - Separately, the mission counts as successful iff the city was revealed (Walkthrough p.1) — this doesn't change who wins.
 
+### Teaching notes (Walkthrough pp.1-2, 4, 10-11, 14, 19)
+
+Advice, not rules - recorded because the Walkthrough is the only place it lives:
+
+- **Setting:** the Heroes are Mage Knights sent by the Council of the Void into the Atlantean Empire; this mission is to map an unknown region and find its capital. Anything they collect on the way is theirs (Walkthrough p.1).
+- **Teaching order** (Walkthrough p.2): one person reads the Walkthrough, then teaches while playing - story and goal; how Day and Night Rounds alternate; the components and each player's area; how a Round runs; how a turn works, using a starting deck for examples, the terrain costs and the sites already on the map (showing their Site Description cards). Then start playing and explain the rest as it comes up: newly revealed tiles, Level ups, the End of the Round, PvP if allowed. Explain final scoring some time during the second Round.
+- **Play loosely:** don't play the first game too competitively; solving tricky situations (especially combats) together, open-handed, helps everyone learn what is allowed (Walkthrough p.2).
+- **Site Description cards:** at setup, pull the cards for the four sites in the starting area - Village, Magical Glade, Crystal Mines, Marauding Orcs. Each time a new site appears for the first time, read its card aloud and leave it on the table (Walkthrough p.4).
+- **Combat manager** (Walkthrough p.10): in early games, when combat starts, the player who played just before the active player (or whoever knows the game best) watches the fight. They make no decisions for the enemies - they only check that the rules and every enemy ability are applied. Also useful in big late-game fights with many enemies.
+- **Show the dangerous tokens early:** when an Orc Summoner first appears, show a few brown tokens, warn about Paralyze, and explain Knock-out using the Minotaur (let players work out what it does to a starting Hero, Armor 2 / Hand limit 5, if unblocked) (Walkthrough pp.11-12). When the first mage tower appears, show a few violet tokens before shuffling one face down as its garrison (Walkthrough p.14).
+- **Achievement Scoring card:** available to everyone all game, but best explained after the first Round (Walkthrough pp.4, 19).
+
 ## Overview
 
 - Purpose: training scenario — reveal the map's capital city.

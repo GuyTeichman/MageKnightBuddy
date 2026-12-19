@@ -29,6 +29,7 @@ This was the Score Calculator's first scenario (`SoloConquestScoring`) and is st
 
 - "You may adjust the city levels to set up the right challenge for you" — the Level 5 / Level 8 split above is the default, not a fixed rule; scoring itself (+10/city, +15 for all cities) is unaffected by which levels are actually in play.
 - You may also use a Megapolis (see `megapolis.md`).
+- The Lost Legion's **Volkare's Camp in Place of a City** variant can replace one city (Expansion Rule Books p.10; `lost-legion-variants.md`). The camp scores as a city: count it in "Cities Conquered", and add 1 Fame per pursuit Shield to your Fame total (see `solo-scoring-overview.md`).
 
 ## Scenario end
 
