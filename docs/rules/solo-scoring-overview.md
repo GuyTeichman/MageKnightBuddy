@@ -17,7 +17,7 @@ Some scenario scoring (e.g. Solo Conquest, see `solo-conquest.md`) counts how ma
 
 ## Achievements Scoring
 
-A Scoring Session's full set of scoring categories is its **Achievements Scoring**: the fixed **Standard Achievements Scoring** six, plus whichever optional variant categories are enabled (currently just Greatest Quester — see below). Which variants are enabled will eventually be a Settings choice; see `docs/context-scoring.md`.
+A Scoring Session's full set of scoring categories is its **Achievements Scoring**: the fixed **Standard Achievements Scoring** six, plus the optional variant categories (currently just Greatest Quester, offered in every scenario except For the Council and left at 0 when unused — see below). See `docs/context-scoring.md`.
 
 ### Standard Achievements Scoring
 
@@ -31,6 +31,8 @@ The fixed six scoring categories used by virtually every scenario (source: p.15)
 | **Greatest Loot** | 2 Fame per Artifact (in deck or on Units) + 1 Fame per 2 crystals in Inventory |
 | **Greatest Conqueror** | 2 Fame per Shield token on a keep, mage tower, or monastery |
 | **Greatest Beating** | −2 Fame per Wound card in deck (Wounds on Units don't count) |
+
+**"In deck" means all your Deed cards.** At the end of the game each player gathers **every** Deed card they own - hand, discard pile and Deed deck - and sorts them by type before scoring; "Spells in deck", "Artifacts in deck" and "Wounds in deck" count all of them (Walkthrough p.19). Artifacts on Units (Banners) also count for Greatest Loot; Wounds lying on Units do not count for Greatest Beating. Achievement Fame is added on the Fame track, but Level ups are ignored at this point (Walkthrough p.19).
 
 In **multiplayer**, whoever scores highest in a category also gets a **Title** bonus: +3 extra Fame ("Greatest X"), or +1 each if tied. **Greatest Beating** is the inverse — the player who lost the most Fame to Wounds loses an extra 3 Fame, or -1 each if tied. The rulebook (p.15) spells out the tie exception for two categories only: a Greatest Knowledge tie pays nothing if the tied players scored no Fame in that category, and a Greatest Beating tie costs nothing if the tied players have no Wounds; the other four categories just say "(1 if tied)". Titles require comparing against other players.
 
@@ -58,7 +60,9 @@ The Apocalypse Dragon expansion introduces **Quest cards** — optional objectiv
 |---|---|
 | **Greatest Quester** | 1 Fame per quest point scored (from completed Quest card steps) |
 
-Like the other six categories, Greatest Quester's Title (+3 Fame to whoever scored the most quest points, +1 if tied) only applies in multiplayer. Per the rulebook it's an optional category, gated on whether the scenario/session is using Quest cards — unlike the base six, which are always in play. The app doesn't have a Settings screen to gate it yet, though: until that exists, the Score Calculator scores it unconditionally (see `docs/context-scoring.md`'s Achievements Scoring and Settings entries).
+Like the other six categories, Greatest Quester's Title (+3 Fame to whoever scored the most quest points, +1 if tied) only applies in multiplayer. Per the rulebook it's an optional category, gated on whether the scenario/session is using Quest cards — unlike the base six, which are always in play.
+
+**Which scenarios.** Some scenarios require Quest cards, most don't, but Quest cards may be added to **any** scenario; whoever adds them decides before the game whether Greatest Quester is scored (Apocalypse Dragon rulebook p.12). So the Score Calculator offers the Greatest Quester input (quest points, default 0) in every scenario with a Fame-based score — all of them except For the Council (issue #420). For the Council is excluded because its score already *is* quest points (`for-the-council.md`): a Greatest Quester line there would count every quest point twice. A game played without Quest cards just leaves the input at 0. There's no expansion toggle in Settings to hide it; if one is ever added, it would gate this input (see `docs/context-scoring.md`'s Achievements Scoring and Settings entries).
 
 ## Solo play: no Titles
 

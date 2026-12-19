@@ -39,7 +39,7 @@ object FracturedLandsScoring {
     fun breakdown(input: FracturedLandsScoringInput): List<ScoreLineItem> =
         // `+` appends this scenario's one extra line onto the shared Fame/Achievements block.
         standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
-            listOf(ScoreLineItem("Greatest Quester", input.questPoints))
+            greatestQuesterLine(input.questPoints)
 
     /**
      * The Fractured Lands has no lose condition (docs/rules/the-fractured-lands.md, "Outcome"

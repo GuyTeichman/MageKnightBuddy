@@ -48,10 +48,34 @@ The Skill tokens pictured on p.18 show these as icons only: Battle Frenzy "+2 At
 Attack", rest icon → flip back; Shamanic Ritual flip → mana token of any colour, action icon → flip
 back; Arcane Disguise "+2 Influence / flip: Reputation crossed out", green mana → flip back.
 
-Krang's other Skills, his Hero card and his unique Basic Action cards appear on p.18 only as
-overlapping photos, partly hidden. Readable names: Skills *Puppet Master*, *Master of Chaos*,
-*Curse*, *Mana Enhancement*; cards *Savage Harvesting*, *Ruthless Coercion*. Their texts are not
-transcribed here (**Unverified - check the physical component**).
+Krang's other Skills and his unique Basic Action cards appear on p.18 only as overlapping photos,
+partly hidden. Their texts below are paraphrased from the Skill Description card and Basic Action card
+scans in the TTS mod (issue #383), which also confirm the three Flip Back Skills above as printed.
+
+Other Skills (Krang's Skill Description card lists Spirit Guides, Battle Hardened, Battle Frenzy,
+Shamanic Ritual, Regenerate and Arcane Disguise on one card and the rest on a second; the mod has
+two versions of that second card, identical except that the last Skill is Mana Enhancement on one and
+Mana Suppression on the other — which version goes with which game mode isn't stated on the cards):
+
+| Skill | Effect |
+|---|---|
+| Spirit Guides | Once a turn: Move 1, and you may add +1 to one Block of any type in the Block phase. |
+| Battle Hardened | Once a turn: ignore the next 2 damage to your Hero from one physical attack, or 1 damage from a non-physical attack. |
+| Regenerate | Once a turn: pay a mana of any colour and throw away a Wound from your hand; if the mana was red, or you have the least Fame (not tied), also draw a card. |
+| Puppet Master | Once a turn: keep one enemy token you defeated this turn, or discard one you kept earlier. When you discard one, gain Attack equal to half its Attack (of the same element) or Block equal to half its Armor (opposite element(s) to any Fire / Ice resistance), rounded up. |
+| Master of Chaos | When gained, roll a mana die and mark that colour with a Shield. Once a turn, move the Shield one colour clockwise and gain: blue Block 3, green Move 1, black Cold Fire Ranged Attack 1, white Influence 2, red Attack 2, gold your choice. If unused on your turn, you may move it before your next turn anyway. |
+| Curse | Once a turn: reduce one enemy attack by 1, or one enemy's Armor by 1 (minimum 1). Not usable on a fortified enemy in the Ranged and Siege Attack phase. |
+| Mana Enhancement | Once a Round, when you spend a basic-colour mana: put this Skill in the centre marked with a mana token of that colour and gain a crystal of that colour. Until your next turn, any player may return the Skill to you face down to use that mana token. |
+| Mana Suppression | Once a Round: put this Skill in the centre. Until your next turn, the first time each player uses basic mana on their turn they pay one extra mana of that colour, placing a mana token of it on the Skill. On your next turn, gain a crystal of one of those colours (your choice of colour if none). |
+
+Unique Basic Action cards:
+
+- **Savage Harvesting** (green) — Move 2; once this turn, when you move a space, you may discard a
+  card to gain a crystal of its colour (an Artifact: any colour). Powered: Move 4, and each time you
+  move a space this turn you may do that.
+- **Ruthless Coercion** (red) — Influence 2; you may take a 2-Influence discount on recruiting one
+  Unit, and if you recruit it this turn, Reputation -1. Powered: Influence 6, Reputation -1, and you
+  may ready level I and II Units you control for 2 Influence per Unit level.
 
 ## Krang FAQ (p.18)
 

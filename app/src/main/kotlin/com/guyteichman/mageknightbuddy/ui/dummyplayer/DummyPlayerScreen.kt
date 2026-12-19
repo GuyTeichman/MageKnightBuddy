@@ -1169,8 +1169,13 @@ internal data class LogEntryText(val icon: String, val title: String, val meta: 
  * color denotes the crystal it grants, not a card, so it renders as [CrystalDot]).
  */
 internal sealed interface DescriptionSpan {
+    /** Plain text. */
     data class Words(val text: String) : DescriptionSpan
+
+    /** A card-color marker, for a card of [color]. */
     data class ColorDot(val color: CardColor) : DescriptionSpan
+
+    /** A crystal icon, for a crystal of [color]. */
     data class CrystalDot(val color: CardColor) : DescriptionSpan
 }
 
@@ -1187,7 +1192,16 @@ internal fun MutableList<DescriptionSpan>.addCardDots(colors: List<CardColor>) {
     }
 }
 
+/**
+ * The inline-content id a [DescriptionSpan.ColorDot] of [color] is rendered under (see
+ * [colorDotInlineContent]).
+ */
 internal fun colorDotInlineContentId(color: CardColor) = "color_dot_${color.name}"
+
+/**
+ * The inline-content id a [DescriptionSpan.CrystalDot] of [color] is rendered under (see
+ * [crystalDotInlineContent]).
+ */
 internal fun crystalDotInlineContentId(color: CardColor) = "crystal_dot_${color.name}"
 
 /**
@@ -1203,6 +1217,10 @@ internal val colorDotInlineContent: Map<String, InlineTextContent> = CardColor.e
     }
 }
 
+/**
+ * The [DescriptionSpan.CrystalDot] counterpart of [colorDotInlineContent]: one [CrystalIcon] per
+ * [CardColor].
+ */
 internal val crystalDotInlineContent: Map<String, InlineTextContent> = CardColor.entries.associate { color ->
     crystalDotInlineContentId(color) to InlineTextContent(
         placeholder = Placeholder(width = 12.sp, height = 12.sp, placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter),

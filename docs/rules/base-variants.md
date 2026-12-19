@@ -17,7 +17,7 @@ Optional rules from the base Rule Book. Expansion variants (Lost Legion, Krang, 
 
 For groups that aren't very competitive, or mixed-experience groups. Use any of these:
 
-- **No Interactive Spells** - remove the four Spells that hinder other players: **Mana Meltdown, Mana Claim, Mind Read, Energy Flow**, cards **#109-112**. (The book lists the four names and the number range together, not which number belongs to which name - **Unverified - check the physical cards** for the one-to-one mapping.) These are the same "four competitive Spells" that the solo and cooperative scenario docs remove at setup.
+- **No Interactive Spells** - remove the four Spells that hinder other players: **Mana Meltdown, Mana Claim, Mind Read, Energy Flow**, cards **#109-112**: Mana Meltdown #109, Mana Claim #110, Mind Read #111, Energy Flow #112 (the book lists only the names and the range together; the one-to-one mapping is read off the Spell card scans in the TTS mod, issue #383). These are the same "four competitive Spells" that the solo and cooperative scenario docs remove at setup.
 - **No Interactive Skills** - remove the Skills that affect other players: those marked with the interactive icon (their description on the Skill Description card also has a darker background).
 - **No Player vs. Player Combat** - players may not attack each other. A player who ends their movement on another player's space (except a city or the portal) is subject to **Forced Withdrawal** (`round-and-turn-structure.md`).
 - **Friendly Mana** - during the **Day**:
@@ -77,6 +77,7 @@ Another player oversees your fight and makes a small hidden choice. Recommended 
   - In each of those three cases the enemy is worth **+1 Fame** when defeated.
   - **Black** (or green or gold, by mistake): no bonus and no extra Fame.
 - Revealing: at the start of the Ranged and Siege Attack phase, reveal the die if it is white, otherwise say "It is not white". At the start of the Block phase, reveal it if red, otherwise say "It is not red". At the start of the Attack phase, reveal it if not yet revealed, whatever its colour.
+- Designer note (p.17): watch the fighting player's style. White can stop them shooting the enemy down at range, red can make a nasty special attack worse, and the +1 Armor can even let a (resistant) enemy survive - but if the player would have used a big enough Attack or Block anyway, the bonus just hands them +1 Fame.
 
 ## More Deckbuilding (Rule Book p.17)
 

@@ -284,7 +284,7 @@ class EnemyPickerSessionTest {
     @Test
     fun `a freshly drawn enemy is on the board, not defeated`() {
         val drawn = EnemyPickerSession.start(catalogue, shuffle = noShuffle).draw(mapOf(TokenPileId.GREEN to 1), shuffle = noShuffle)
-        // Default lifecycle: revealed onto the board, awaiting a Defeat tap (D2), and not ephemeral.
+        // Default lifecycle: revealed onto the board, awaiting a Defeat tap (#178), and not ephemeral.
         assertFalse(drawn.drawLog.single().defeated)
         assertFalse(drawn.drawLog.single().ephemeral)
     }

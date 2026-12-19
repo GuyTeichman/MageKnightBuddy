@@ -32,7 +32,7 @@ class LifeAndDeathScoringTest {
     }
 
     @Test
-    fun `breakdown lists all 13 scoring rules and sums to the same total as score`() {
+    fun `breakdown lists all 14 scoring rules and sums to the same total as score`() {
         val input = minimalInput(
             fame = 50,
             standardAchievements = StandardAchievements(
@@ -54,7 +54,9 @@ class LifeAndDeathScoringTest {
 
         val breakdown = LifeAndDeathScoring.breakdown(input)
 
-        assertEquals(13, breakdown.size)
+        assertEquals(14, breakdown.size)
+        // Issue #420: the Greatest Quester line is always present (0 when no quest points).
+        assertEquals(0, breakdown.single { it.label == "Greatest Quester" }.value)
         // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
         assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(129, breakdown.sumOf { it.value })
