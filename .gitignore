@@ -19,3 +19,6 @@ captures/
 # Python (dev tooling under tools/)
 __pycache__/
 *.pyc
+
+# Editor workspace files (machine-specific)
+*.code-workspace
