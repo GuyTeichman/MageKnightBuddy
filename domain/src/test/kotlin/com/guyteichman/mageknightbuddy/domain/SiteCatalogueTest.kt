@@ -271,6 +271,17 @@ class SiteCatalogueTest {
     }
 
     @Test
+    fun `Refugee Camp spells out the cost increase per site type`() {
+        // The Refugee Camp Site Description card shows this as an icon table (scan in the TTS mod);
+        // Expansion Rule Books p.5 states the same numbers: a village Unit costs its normal price,
+        // a keep / mage tower / monastery Unit 1 Influence more, a city Unit 3 more.
+        val cost = bodyOf("refugee_camp", "Cost Increase")
+        listOf("Village: +0", "Keep, mage tower, monastery: +1", "City: +3").forEach {
+            assertTrue(cost.contains(it), "Refugee Camp cost line '$it'")
+        }
+    }
+
+    @Test
     fun `Ziggurat and Pyramid list every trap by die color, Pyramid traps one stronger`() {
         // Hand-read from the Ziggurat and Pyramid Site Description cards (scans in the TTS mod;
         // the mod's own trap script agrees): each Pyramid trap is the Ziggurat trap + 1.
