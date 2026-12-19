@@ -38,6 +38,14 @@ jobs:
       - name: Run unit tests
         run: ./gradlew test
 
+      # Compiling writes Room's schema JSON for the current database version into data/schemas/
+      # (issue #417). If that file is new or changed here, someone bumped or changed the schema
+      # without committing it, and the next Migration would have nothing to be tested against.
+      - name: Check Room schema files are committed
+        run: |
+          git status --porcelain -- data/schemas
+          test -z "$(git status --porcelain -- data/schemas)"
+
   build:
     name: build
     needs: test

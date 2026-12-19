@@ -43,6 +43,17 @@ Any value put into a `SavedStateHandle` (`saveable(...)`) or a `rememberSaveable
 
 When you add or change a `saveable`-backed field on any ViewModel, add (or extend) a Robolectric round-trip test next to it — see the `*SavedStateTest.kt` files and the shared `testsupport/parcelRoundTrip(handle)` helper, which pushes the handle's saved state through an actual `Parcel` exactly the way `onSaveInstanceState` does. A plain-JVM `SavedStateHandle()` assertion will *not* catch a non-parcelable value; only the real Parcel round-trip will. (The Room persistence boundary is already covered analogously — DAO tests run against a real SQLite database via `BundledSQLiteDriver`, see ADR-0003 — so serialization there is genuinely exercised, not faked.)
 
+### Room schema changes: always a Migration, never a wipe
+
+Releases have shipped, so users have saved sessions and scoring history on their phones. From schema version 15 onward (issue #417) a schema change must keep that data: Room's destructive fallback now only applies to the pre-15 versions that never had migrations, and to downgrades. To change the schema (add a column, a table, ...):
+
+1. Change the entity and bump `DATABASE_VERSION` in `data/.../Database.kt` by one.
+2. Write a `Migration` from the old version to the new one and add it to `ALL_MIGRATIONS` in the same file.
+3. Build once and commit the new `data/schemas/<database class>/<version>.json` that Room writes next to the older ones. Never edit or delete an older schema file: it is the record of what shipped devices have.
+4. In `DatabaseMigrationsTest`, add a test that builds the old version with `MigrationTestHelper`, inserts rows with plain SQL, runs the Migration and checks the rows survived.
+
+Forgetting step 2 fails `DatabaseMigrationsTest` (and the app would throw on upgrade instead of wiping); forgetting step 3 fails CI's "Check Room schema files are committed" step. A change only to the JSON stored inside a column (e.g. `ScoringInputDto`) needs none of this when it is additive (a new field with a default); a renamed, removed or retyped field needs a version bump and a Migration that rewrites the stored JSON.
+
 ### Manual pre-release lifecycle smoke test
 
 Before publishing a build (tagging `v*.*.*`), run one manual pass that forces Android's process-death/restore path, since that's where saved-state bugs hide. On the device or emulator, enable **Settings → Developer options → "Don't keep activities"** (or `adb shell settings put global always_finish_activities 1`) — this destroys and recreates the top activity on every background, turning intermittent process-death bugs into deterministic ones. Then, for **each tab and any screen with entered state**: put some state in, press Home, and return to the app. A crash or lost/garbled state on return is a saved-state bug. Turn the setting back off when done (`... always_finish_activities 0`). If a crash reproduces, `adb logcat` will show the fatal stack trace to pin the offending state.
