@@ -440,11 +440,19 @@ internal fun VolkareEvent.describe(scenario: Scenario, turnInRound: Int?): Volka
         icon = "⚡",
         title = "Frenzy",
         meta = roundTurnMeta(round, turnInRound),
-        description = listOf(
-            VolkareDescriptionSpan.Words(
-                "Volkare's deck is empty. He moves/attacks twice as if a blue Spell were revealed, with no Source die reroll.",
-            ),
-        ),
+        // Frenzy plays as a Spell (two moves; he attacks a Knight whose space he enters, like any
+        // move) but never rerolls a die (docs/rules/volkares-return.md's "Frenzy"). Before City
+        // Revealed the Spell counts as blue for direction; after it, every Spell heads for the city
+        // whatever its color, so the line reads like the other City Revealed lines instead.
+        description = if (cityRevealed) {
+            listOf(VolkareDescriptionSpan.Words("Deck empty: move 2 toward the city; no reroll. $BATTLE_FOR_THE_CITY_REMINDER"))
+        } else {
+            listOf(
+                VolkareDescriptionSpan.Words("Deck empty: move 2 as "),
+                VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
+                VolkareDescriptionSpan.Words(" ${CardColor.BLUE.label} Spell; no reroll."),
+            )
+        },
     )
     is VolkareEvent.RoundEnded -> VolkareLogEntryText(
         icon = "⚑",
@@ -523,48 +531,94 @@ private fun movementClause(color: CardColor, isSpell: Boolean, scenario: Scenari
     // into this one flag (see CONTEXT.md's "City Revealed" entry) - once set, every color (red
     // included) advances him toward the city instead of red triggering an attack.
     if (scenario == Scenario.VolkaresReturn && cityRevealed) {
-        return advanceTowardCityClause(isSpell)
+        return advanceTowardCityClause(color, isSpell)
     }
     if (color == CardColor.RED) {
         val text = if (isSpell) {
             // A red Spell widens the search to two spaces only when no one is adjacent, and he steps
             // back to his own space after the fight - identical in both scenarios (Expansion Rule
             // Books p.13 for Return, p.16 for Quest; docs/rules/volkares-return.md/volkares-quest.md).
-            "no move; attack top-Fame Knight adjacent, else 2 away, then return."
+            "no move; attack top-Fame Knight adjacent, else 2 away, then return; "
         } else {
-            "no move; attack top-Fame adjacent Knight."
+            "no move; attack top-Fame adjacent Knight; "
         }
-        return listOf(VolkareDescriptionSpan.Words(text))
+        // Not moving doesn't skip the reroll: both scenarios reroll a Source die on *every*
+        // non-Wound card, red included (Expansion Rule Books p.13 / p.16; issue #380).
+        // listOf(...) + list concatenates the two span lists into one.
+        return listOf(VolkareDescriptionSpan.Words(text)) + sourceDieReroll(color) + VolkareDescriptionSpan.Words(".")
     }
-    return if (scenario == Scenario.VolkaresReturn) exploringClause(isSpell) else questClause(isSpell)
-}
-
-private fun advanceTowardCityClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
-    val move = if (isSpell) {
-        "Volkare advances twice toward the city (one Source die reroll)."
-    } else {
-        "Volkare advances one space toward the city and rerolls a matching Source die."
-    }
-    return listOf(VolkareDescriptionSpan.Words("$move If this brings him into the city, resolve the Battle for the City."))
-}
-
-private fun exploringClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
-    val text = if (isSpell) {
-        "Volkare moves twice in this direction (one Source die reroll)."
-    } else {
-        "Volkare moves one space in this direction and rerolls a matching Source die (gold, if none)."
-    }
-    return listOf(VolkareDescriptionSpan.Words(text))
+    return if (scenario == Scenario.VolkaresReturn) exploringClause(color, isSpell) else questClause(color, isSpell)
 }
 
 /**
- * Volkare's Quest narration for a green/blue/white card. He follows the direction printed on the
- * scenario card for this color - not "toward the portal" (docs/rules/volkares-quest.md's "Volkare's
- * turn", Expansion Rule Books p.16). A Spell is two such moves. The off-map/next-to-the-portal
- * exceptions are deliberately left out of every line (owner feedback: terse narration) - the Volkare
- * tutorial in tutorials.json states them once instead.
+ * Volkare's Return narration once City Revealed: the [sourceDieReroll] for the card's [color] (red
+ * included - it now moves him too), then one move (two for a Spell) toward the city. If he's already
+ * next to the city, the move becomes the Battle for the City (docs/rules/volkares-return.md's "Race
+ * for the City" / "Battle for the City"); the app shows that nowhere else, so the line keeps a
+ * short reminder.
  */
-private fun questClause(isSpell: Boolean): List<VolkareDescriptionSpan> {
-    val text = if (isSpell) "move 2 this way, reroll 1 die." else "move 1 this way."
-    return listOf(VolkareDescriptionSpan.Words(text))
+private fun advanceTowardCityClause(color: CardColor, isSpell: Boolean): List<VolkareDescriptionSpan> {
+    val moves = if (isSpell) 2 else 1
+    return sourceDieReroll(color) +
+        VolkareDescriptionSpan.Words("; move $moves toward the city. $BATTLE_FOR_THE_CITY_REMINDER")
+}
+
+/**
+ * Volkare's Return Exploring-phase narration for a green/blue/white card: the [sourceDieReroll],
+ * then one move (two for a Spell) in this color's direction (docs/rules/volkares-return.md's
+ * "Movement - Exploring phase"). Same shape as [questClause].
+ */
+private fun exploringClause(color: CardColor, isSpell: Boolean): List<VolkareDescriptionSpan> {
+    val moves = if (isSpell) 2 else 1
+    return sourceDieReroll(color) + VolkareDescriptionSpan.Words("; move $moves this way.")
+}
+
+/**
+ * The Source-die reroll every non-Wound card triggers, read as "reroll [die] Blue/[die] Gold die":
+ * one die of the card's [color], or the gold die if no die of that color is in the Source (the
+ * rule says gold only by day; owner decision keeps the line short and leaves that to the rules
+ * doc). Uses the *die* marker ([VolkareDescriptionSpan.ManaDot]), not the card marker, since it's a
+ * die being rerolled. A Spell rerolls only one die even though it acts twice, so Action and Spell
+ * share this text (Expansion Rule Books p.13 / p.16, docs/rules/volkares-return.md/
+ * volkares-quest.md's "Volkare's turn").
+ */
+private fun sourceDieReroll(color: CardColor): List<VolkareDescriptionSpan> {
+    val die = color.manaDie()
+    // "\u00A0" is a non-breaking space: it keeps each die marker on the same line as its color
+    // word, so a wrap can't strand "[gold marker]" at a line end with "Gold die" on the next line.
+    return listOf(
+        VolkareDescriptionSpan.Words("reroll "),
+        VolkareDescriptionSpan.ManaDot(die),
+        VolkareDescriptionSpan.Words("\u00A0${die.label}/"),
+        VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+        VolkareDescriptionSpan.Words("\u00A0${ManaColor.GOLD.label} die"),
+    )
+}
+
+/** The mana die face matching a card [CardColor] - the four card colors are all basic mana colors. */
+private fun CardColor.manaDie(): ManaColor = when (this) {
+    CardColor.RED -> ManaColor.RED
+    CardColor.GREEN -> ManaColor.GREEN
+    CardColor.BLUE -> ManaColor.BLUE
+    CardColor.WHITE -> ManaColor.WHITE
+}
+
+/**
+ * Appended to every City Revealed move line (card reveals and Frenzy): the app can't see whether he's
+ * already next to the city, so this reminds the player that the move then becomes the Battle for the
+ * City (docs/rules/volkares-return.md's "Race for the City" / "Battle for the City").
+ */
+private const val BATTLE_FOR_THE_CITY_REMINDER = "Next to it: Battle for the City."
+
+/**
+ * Volkare's Quest narration for a green/blue/white card: the [sourceDieReroll], then one move (two
+ * for a Spell) in the direction printed on the scenario card for this color - not "toward the
+ * portal" (docs/rules/volkares-quest.md's "Volkare's turn", Expansion Rule Books p.16). The
+ * off-map and portal edge cases are deliberately left out of every line (owner feedback: terse
+ * narration): the Volkare tutorial in tutorials.json states the off-map rule once, and the rules
+ * doc covers the rest.
+ */
+private fun questClause(color: CardColor, isSpell: Boolean): List<VolkareDescriptionSpan> {
+    val moves = if (isSpell) 2 else 1
+    return sourceDieReroll(color) + VolkareDescriptionSpan.Words("; move $moves this way.")
 }

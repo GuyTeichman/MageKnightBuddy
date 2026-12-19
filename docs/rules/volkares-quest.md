@@ -52,11 +52,18 @@ Source: same PDF, p.16. Extracted for the Dummy Player tab's Volkare mode — se
 
 Same as Volkare's Return — see `volkares-return.md`'s "Tactic selection".
 
+### Volkare's figure
+
+- Volkare's figure moves across the map. The space he stands on is not a safe space: a player who moves onto it ends their move there, and that counts as an attack on Volkare (see "Attack or cooperative attack on Volkare").
+- **The portal closes**: the moment Volkare moves to a space 3 spaces from the portal, the Council of the Void closes the portal. Any player standing on the portal space at that moment is out of the game. From then on the portal space works like any other space - only one player may be on it, and Volkare can be attacked there.
+
+Source: Expansion Rule Books p.16 (The Lost Legion, Volkare's Quest, "Volkare's Figure").
+
 ### Volkare's turn
 
 - Reveal the top card of Volkare's deck; it determines his action this turn.
 - **Wound card**: Volkare makes camp — he does not move. Roll Volkare's mana die. If a Unit-offer slot marked with the rolled color still holds a Unit, remove it from the game (it's scared off; **unlike Volkare's Return, no army token is added**). That slot stays empty until the next Round.
-- **Non-Wound card (Action or Spell), any color**: reroll a matching-color Source die (or the gold die by day, if none of that color exists) — same rule as Volkare's Return.
+- **Non-Wound card (Action or Spell), any color — red included**: first look at the Source. If it holds one or more dice of the card's color, reroll one of them. During the day only, if no die of that color is there but a gold die is, reroll the gold die instead. A Spell rerolls only one die, even though it acts twice. This happens on every non-Wound card, whether or not Volkare then moves — a red card still triggers it. Same rule as Volkare's Return (p.13). A Wound card never rerolls a Source die (it rolls Volkare's own mana die instead, above). The rule gives no fallback at night, or when neither a matching die nor (by day) a gold die is in the Source; read literally, nothing is rerolled then.
 - **Green, blue, or white Action card**: move Volkare one space in the direction shown for that color on the Volkare's Quest scenario card (the card is attached to the map at setup so its picture matches the map's orientation — p.15; the exact arrow per color is **Unverified - check the physical component**, the card thumbnail on p.16 is too small to read). He does not pick between directions or steer toward the portal — he just follows the printed direction. While moving:
   - He ignores terrain and anything else on the map.
   - He walks over unexplored (face-down) tiles without exploring them.
@@ -68,8 +75,8 @@ Same as Volkare's Return — see `volkares-return.md`'s "Tactic selection".
   - If Volkare starts next to the portal, a Spell wins it for him: the first move takes him onto the portal and the second move wins.
   - A double move can cause combat with two Heroes, if both are in his way.
   - **Exception**: if the first move causes combat and Volkare then moves on, the attacked Hero does not withdraw.
-- **Red Action card**: Volkare does not move. He looks for a Mage Knight to fight on the neighboring spaces and attacks the one with the most Fame (ties broken by whoever is earlier in the Round Order) — same targeting rule as Volkare's Return. Unlike combat caused by movement, he doesn't move onto the attacked player's space and that player never withdraws afterward.
-- **Red Spell card**: same as a red Action card, but if no one is on an adjacent space, Volkare looks two spaces away. Even if he attacks a player two spaces away, he returns to his own space once the combat is over (so a red Spell never moves him either) — same as Volkare's Return.
+- **Red Action card**: Volkare does not move (he still rerolls a Source die, as for every non-Wound card above). He looks for a Mage Knight to fight on the neighboring spaces and attacks the one with the most Fame (ties broken by whoever is earlier in the Round Order) — same targeting rule as Volkare's Return. Unlike combat caused by movement, he doesn't move onto the attacked player's space and that player never withdraws afterward.
+- **Red Spell card**: same as a red Action card (one Source die reroll), but if no one is on an adjacent space, Volkare looks two spaces away. Even if he attacks a player two spaces away, he returns to his own space once the combat is over (so a red Spell never moves him either) — same as Volkare's Return.
 - **Unlike Volkare's Return, there is no later phase where red cards start moving him** — this rule holds for the entire scenario (red Action and red Spell alike).
 
 Source: Expansion Rule Books p.16 (The Lost Legion, Volkare's Quest, "Volkare's Turn"). Note that the "closer of two directions" choice and "distance is measured directly, even through unrevealed tiles" belong to Volkare's Return's Race-for-the-City phase (p.13, see `volkares-return.md`) — they are **not** part of this scenario's movement.
@@ -98,6 +105,8 @@ Same as Volkare's Return, with one addition: after such an assault, players retu
 ## Not modeled by this app
 
 Same boundary as Volkare's Return — see that doc's equivalent section. This app narrates card-triggered implications only; it never simulates the map, Volkare's literal position, or combat resolution.
+
+That includes the portal win. The app cannot know whether Volkare is next to or on the portal space, so it cannot declare the "enters the portal, then moves again" loss itself. The turn log stays short and does not repeat this on every card; the Volkare tutorial's last step carries the reminder instead (issue #380). The board check is the player's to make: an Action wins for him if he is already on the portal; a Spell wins if he is already on it or next to it. When that happens at the table, the game is over — stop playing Volkare's turns and score the game in the Score Calculator with Volkare not defeated (Outcome: Lost). The app's own automatic loss (see "Frenzy (deck exhausted)") only covers the case where his deck has no movement card left. The rulebook's tip for this situation (p.17, "A Few Tips"): once Volkare has reached the portal, the players must keep attacking him so his Round Order token stays face down — if he gets to play a turn and reveals a green, white or blue card, they lose.
 
 ## Scenario end (either)
 

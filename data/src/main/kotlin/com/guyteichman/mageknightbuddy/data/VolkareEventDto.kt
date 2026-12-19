@@ -31,10 +31,14 @@ sealed interface VolkareEventDto {
     @SerialName("card_revealed")
     data class CardRevealed(val round: Int, val card: VolkareCardDto, val cityRevealed: Boolean, val manaRoll: String? = null) : VolkareEventDto
 
-    /** Mirrors [com.guyteichman.mageknightbuddy.domain.VolkareEvent.Frenzy]. */
+    /**
+     * Mirrors [com.guyteichman.mageknightbuddy.domain.VolkareEvent.Frenzy]. [cityRevealed] defaults
+     * to `false` so a row or backup saved before the field existed still decodes (same approach as
+     * [CardRevealed.manaRoll]'s `null` default).
+     */
     @Serializable
     @SerialName("frenzy")
-    data class Frenzy(val round: Int) : VolkareEventDto
+    data class Frenzy(val round: Int, val cityRevealed: Boolean = false) : VolkareEventDto
 
     /** Mirrors [com.guyteichman.mageknightbuddy.domain.VolkareEvent.RoundEnded]. */
     @Serializable
