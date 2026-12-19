@@ -37,6 +37,10 @@ class VolkareAiViewModel(repository: VolkareSessionRepository) :
     suspend fun pickDummyTactic(random: Random = Random) = mutate(recordUndo = false) { it.pickDummyTactic(random) }
 
     companion object {
+        /**
+         * Builds the [ViewModelProvider.Factory] that creates this ViewModel with [repository].
+         * Needed because Compose's default `viewModel()` can only build no-argument ViewModels.
+         */
         fun factory(repository: VolkareSessionRepository): ViewModelProvider.Factory = viewModelFactory {
             initializer { VolkareAiViewModel(repository) }
         }

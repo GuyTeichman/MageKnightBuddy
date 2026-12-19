@@ -393,8 +393,13 @@ internal data class VolkareLogEntryText(val icon: String, val title: String, val
 
 /** One chunk of a [VolkareLogEntryText.description] - words, a [CardColor] dot, or a [ManaColor] dot (a Wound reveal's mana roll - see `VolkareSession.playTurn`). */
 internal sealed interface VolkareDescriptionSpan {
+    /** Plain text. */
     data class Words(val text: String) : VolkareDescriptionSpan
+
+    /** A card-color marker, for a card of [color]. */
     data class ColorDot(val color: CardColor) : VolkareDescriptionSpan
+
+    /** A mana-die color dot, for a mana roll of [color]. */
     data class ManaDot(val color: ManaColor) : VolkareDescriptionSpan
 }
 
@@ -433,7 +438,7 @@ internal fun VolkareEvent.describe(scenario: Scenario, turnInRound: Int?): Volka
         icon = "◆",
         title = "Round started",
         meta = roundTurnMeta(round, turnInRound),
-        description = listOf(VolkareDescriptionSpan.Words("Volkare's deck is set - drawn once, never reshuffled.")),
+        description = listOf(VolkareDescriptionSpan.Words("Volkare's deck is drawn once and never reshuffled.")),
     )
     is VolkareEvent.CardRevealed -> describeCardRevealed(this, scenario, turnInRound)
     is VolkareEvent.Frenzy -> VolkareLogEntryText(
@@ -445,12 +450,12 @@ internal fun VolkareEvent.describe(scenario: Scenario, turnInRound: Int?): Volka
         // Revealed the Spell counts as blue for direction; after it, every Spell heads for the city
         // whatever its color, so the line reads like the other City Revealed lines instead.
         description = if (cityRevealed) {
-            listOf(VolkareDescriptionSpan.Words("Deck empty: move 2 toward the city; no reroll. $BATTLE_FOR_THE_CITY_REMINDER"))
+            listOf(VolkareDescriptionSpan.Words("Deck empty: move twice toward the city. No dice are rerolled. $BATTLE_FOR_THE_CITY_REMINDER"))
         } else {
             listOf(
-                VolkareDescriptionSpan.Words("Deck empty: move 2 as "),
+                VolkareDescriptionSpan.Words("Deck empty: move twice in the "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
-                VolkareDescriptionSpan.Words(" ${CardColor.BLUE.label} Spell; no reroll."),
+                VolkareDescriptionSpan.Words(" ${CardColor.BLUE.label} direction. No dice are rerolled."),
             )
         },
     )
@@ -471,7 +476,7 @@ internal fun VolkareEvent.describe(scenario: Scenario, turnInRound: Int?): Volka
         meta = roundTurnMeta(round, turnInRound),
         description = listOf(
             VolkareDescriptionSpan.Words(
-                "That was the last card that could still move him toward the portal - his final move takes him into it. You lost this scenario.",
+                "That was the last card that could still move Volkare toward the portal, so his final move takes him into the portal. You lost this scenario.",
             ),
         ),
     )
