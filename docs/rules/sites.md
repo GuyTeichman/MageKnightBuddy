@@ -484,6 +484,17 @@ Pyramid entry).
 - **Final Scoring:** During final scoring, each ziggurat provides 2 Fame (toward the Greatest
   Adventurer title) for anyone who has a Shield token on it.
 
+**Worked example (AD Rulebook p.9).** Coral enters a ziggurat as her action. Floor 1: she rolls three
+mana dice (green, green, red), picks red and chooses **not** to block its Fire 2 trap, so she takes a
+Wound into her hand (allowed: a trap is blocked *or* its damage is assigned, as in combat). Arythea
+has already claimed floor 2 of this ziggurat, so Coral may not leave on floor 2. Her choices are
+therefore: fight an apocalypse possessed **green** enemy on floor 1 and leave, or ascend **through**
+floor 2 to floor 3 — meeting the floor-2 trap *and* the floor-3 trap on the way — and then fight an
+apocalypse possessed **brown** enemy and leave. She stays on floor 1; winning would pay that floor's
+reward, two random mana crystals (each rolled on a mana die, `quests.md` "Gaining a random mana
+crystal"). What the example settles: a floor someone else has already marked can still be passed
+through, and you still face its trap on the way up; you just can't stop and fight there.
+
 ### Pyramid
 `id: pyramid` · `category: ADVENTURE_SITE` · `expansion: APOCALYPSE_DRAGON` · AD Rulebook p.5, p.8
 

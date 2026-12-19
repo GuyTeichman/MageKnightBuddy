@@ -72,6 +72,35 @@ Movement rules (for the physical resolution, not app-tracked):
 - Ties in "closest" are the resolving player's choice, except: never choose a path that forces a later fight/conquest if an alternative avoids it entirely; if forced regardless of path, move as far as possible before the forced fight/conquest.
 - Whenever a choice must be made during the Proxy Player's turn (destination ties, resolution details), the player with the lowest Fame decides (ties broken by later Round order).
 
+### Movement: further details (p.17)
+
+Two points the bullets above only imply:
+
+- **Destination needs a legal path.** A site (or explore-from space) can be chosen as the destination
+  only if some path reaches it **without entering** a space with another Hero, a lake or a mountain.
+  "Closest" is measured along such paths, not as the crow flies.
+- **Choosing between forced fights.** If every equally direct path forces a fight, and one way means
+  fighting **one** rampaging enemy while another way means fighting **several**, the resolving player
+  may pick either — provided the chosen way still moves the Proxy Hero **as far as possible** before the
+  forced fight (or forced conquest) happens.
+
+### Worked example: movement points (p.19)
+
+Arythea is the Proxy Player. Her objective card is her own unique card *Battle Versatility*, which is
+red, so her objective is the closest unconquered fortified site or non-destroyed monastery. One Shield
+token is already on the card. It is Day, and the Source holds a red die and a gold die.
+
+| Part of the formula | Points |
+|---|---|
+| Objective is one of her Hero's unique Basic Action cards | +2 |
+| One Shield token on the objective card | +1 |
+| A matching die in the Source (red, and also gold because it is Day) | +1 |
+| **Total** | **4 spaces** |
+
+What the example settles: two matching dice still give only **+1** (the bonus is "at least one matching
+die"), and it is the **basic-colour** red die, not the gold one, that is taken into account and
+immediately rerolled back into the Source.
+
 ## Resolution
 
 Whatever the objective card's color, the turn ends in exactly one of three outcomes:
