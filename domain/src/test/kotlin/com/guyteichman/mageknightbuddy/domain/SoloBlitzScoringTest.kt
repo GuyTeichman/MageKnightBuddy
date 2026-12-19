@@ -29,7 +29,7 @@ class SoloBlitzScoringTest {
     }
 
     @Test
-    fun `breakdown has the same 13 lines as Solo Conquest and sums to score`() {
+    fun `breakdown has the same 14 lines as Solo Conquest and sums to score`() {
         val input = SoloBlitzScoringInput(
             fame = 40,
             standardAchievements = achievements(spellsInDeck = 1, advancedActionsInDeck = 2, woundsInDeck = 1),
@@ -38,6 +38,7 @@ class SoloBlitzScoringTest {
             cardsRemainingInDummyDeck = 3,
             endOfRoundAnnounced = false,
             questPoints = 2,
+            unusedFactionTokens = 2,
         )
 
         val breakdown = SoloBlitzScoring.breakdown(input)
@@ -45,6 +46,8 @@ class SoloBlitzScoringTest {
         assertEquals(
             listOf(
                 ScoreLineItem("Fame", 40),
+                // 2 unused faction tokens x 1 Fame each (docs/rules/faction-reward-tokens.md).
+                ScoreLineItem("Unused Faction Tokens", 2),
                 ScoreLineItem("Greatest Knowledge", 4),
                 ScoreLineItem("Greatest Leader", 0),
                 ScoreLineItem("Greatest Adventurer", 0),
@@ -61,6 +64,15 @@ class SoloBlitzScoringTest {
             breakdown,
         )
         assertEquals(SoloBlitzScoring.score(input), breakdown.sumOf { it.value })
+        // Same tallies as the 107-point test above, plus the 2 faction tokens.
+        assertEquals(109, SoloBlitzScoring.score(input))
+    }
+
+    @Test
+    fun `unused faction tokens default to 0 so a pre-#377 input scores as before`() {
+        val input = minimalInput(citiesConquered = 1)
+        assertEquals(0, input.unusedFactionTokens)
+        assertEquals(ScoreLineItem("Unused Faction Tokens", 0), SoloBlitzScoring.breakdown(input)[1])
     }
 
     @Test

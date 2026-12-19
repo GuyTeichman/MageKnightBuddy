@@ -11,11 +11,30 @@ Unlike Volkare's Quest/Return, this scenario has a **purpose-built Solo variant*
 
 ### Special rules (apply to all variants)
 
-- **Enemy tokens**: green, brown, and red enemy tokens are sorted by faction. Rampaging enemies are drawn from the Dark Crusader pile on northern map tiles, the Elementalist pile on southern map tiles, or a random faction on tiles in between (per a north/south tile-position diagram on p.22).
+- **Enemy tokens**: green, brown, and red enemy tokens are sorted by faction (sorting rules: `shades-of-tezla-rules.md`). Rampaging enemies are drawn from the Dark Crusader pile on northern map tiles, the Elementalist pile on southern map tiles, or from a random faction on tiles in between (roll a mana die: gold/green/white = Elementalist, black/red/blue = Dark Crusader — `shades-of-tezla-rules.md`, "Placing an enemy token from a random faction", EXP p.20). Which tiles are northern, southern or in between is shown by the diagrams on p.22, transcribed under "North / south map halves" below.
 - **Magical Glades**: revealed on a southern Countryside tile → a green + brown Elementalist enemy token face up on it. Revealed on a northern Countryside tile → a Graveyard tile placed over it, then a green + brown Dark Crusader enemy token face up on the Graveyard tile. Revealed on a tile in between → an enemy token from a random faction (either an Elementalist token, or a Graveyard tile + Dark Crusader token).
 - **Liberate Location**: entering a Magical Glade/Graveyard's space is an Action; fight both enemies there. Defeating only one leaves the rest on the space, attackable later. Defeating both liberates the location — gain an Artifact (Magical Glade) or a Spell (Graveyard), mark it with your Shield token, +1 Reputation. Night rules apply in a Graveyard/Necropolis, but none of the other Magical Glade/Hidden Valley/Graveyard/Necropolis effects work until liberated.
-- **Cities**: the Green City tile can't be placed as a northern map tile; the Red City tile can't be placed as a southern map tile (redraw the next core tile instead and reshuffle the city tile back in). Placing the Green City tile also places the Hidden Valley location tile over its city space; placing the Red City tile also places the Necropolis location tile over its city space.
-- **Faction Leader Locations**: the Elementalist faction leader is in the Hidden Valley; the Dark Crusader faction leader is in the Necropolis. Placing either location also places that faction's enemy tokens, face up, per the leader's level. Both locations must be entered (they aren't safe spaces) to attack the leader and followers there.
+- **Cities**: the Green City tile can't be placed as a northern map tile; the Red City tile can't be placed as a southern map tile (redraw the next core tile instead and reshuffle the city tile back in). If that city tile is the **last** core tile left, you may only explore somewhere its placement would be allowed. All other map tile placement rules apply as normal. Placing the Green City tile also places the Hidden Valley location tile over its city space; placing the Red City tile also places the Necropolis location tile over its city space.
+- **Faction Leader Locations**: the Elementalist faction leader is in the Hidden Valley; the Dark Crusader faction leader is in the Necropolis. Placing either location also places that faction's enemy tokens, face up, per the leader's level. Both locations must be entered (they aren't safe spaces) to attack the leader and followers there. Leader rules (levels, attacking, Fame, cooperative assaults): `faction-leaders.md`.
+
+### North / south map halves (p.22 diagrams)
+
+Page 22 shows one diagram per map shape (Wedge, Fully Open, Open Limited to 4 Columns). Each tile position is labelled **N** (northern), **S** (southern) or left blank (in between). A red line runs from the portal on the starting tile out along the map's central axis, up and to the right. Tiles on its upper-left side are northern, tiles on its lower-right side are southern, and tiles the line runs **through** are in between.
+
+Below, tile positions are listed in rings by distance from the starting tile (ring 1 = the tiles touching the starting tile, ring 2 = one tile further, ...). Each ring is read from its upper-left end (north side) to its lower-right end (south side). Ring 1 is the setup tiles shown faded in the diagrams.
+
+| Map shape | Ring 1 | Ring 2 | Ring 3 | Ring 4 |
+|---|---|---|---|---|
+| Wedge | N, S | N, *between*, S | N, N, S, S | — |
+| Fully Open | N, *between*, S | N, N, *between*, S, S | N, N, *between*, S, S | N, N, S, S |
+| Open Limited to 4 Columns | N, *between*, S | N, N, S, S | N, N, S, S | N, N, S, S |
+
+- **Wedge**: the line passes **between** the two ring-1 tiles and **between** the two middle tiles of ring 3, so the only in-between tile is the middle of ring 2.
+- **Fully Open**: three in-between tiles, one per ring in rings 1–3, all on the axis. Ring 4 shows only 4 positions (2 N, 2 S); the diagram has no axis tile there.
+- **Open Limited to 4 Columns**: from ring 2 on, every ring is 4 tiles, all labelled (2 N then 2 S). The line runs close to the boundary and through the lower edge of ring 2's second N tile, but that tile is still labelled N.
+- In the Fully Open and 4-column diagrams, the ring-1 in-between position is a faint, unlabelled shape directly beyond the portal, crossed by the line. **Unverified - check the physical component**: it was read from a faded part of a 150 dpi scan.
+
+The ring transcription is a reading of the picture, not printed text; the diagram labels were clearly legible, but the ring grouping is this doc's own. The rulebook itself presents the diagrams as "a guide" to which tiles are northern, southern or in between.
 
 ## Competitive
 

@@ -23,8 +23,11 @@ import com.guyteichman.mageknightbuddy.domain.StandardAchievements
 import com.guyteichman.mageknightbuddy.domain.UnitTally
 import com.guyteichman.mageknightbuddy.domain.VolkaresQuestScoringInput
 import com.guyteichman.mageknightbuddy.domain.VolkaresReturnScoringInput
+import com.guyteichman.mageknightbuddy.domain.breakdown
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -77,6 +80,7 @@ class ScoringInputMapperTest {
             cardsRemainingInDummyDeck = 5,
             endOfRoundAnnounced = false,
             questPoints = 3,
+            unusedFactionTokens = 2,
         )
 
         // Independently derived expected values (not read off the mapper's output): Solo Blitz must
@@ -109,11 +113,14 @@ class ScoringInputMapperTest {
                 cardsRemainingInDummyDeck = 5,
                 endOfRoundAnnounced = false,
                 questPoints = 3,
+                unusedFactionTokens = 2,
             ),
             dto,
         )
         val json = Json.encodeToString<ScoringInputDto>(dto)
         assertEquals(true, json.startsWith("""{"type":"solo_blitz","fame":41,"""), json)
+        // Declared last in the DTO (issue #377), so it is the final key.
+        assertEquals(true, json.endsWith(""""questPoints":3,"unusedFactionTokens":2}"""), json)
 
         assertRoundTrips(input)
     }
@@ -326,6 +333,58 @@ class ScoringInputMapperTest {
         )
 
         assertRoundTrips(input)
+    }
+
+    // Issue #377 backward compatibility: every Fame-bearing DTO, written exactly as v1.0.0 wrote it
+    // (no unusedFactionTokens key - the DTO shape on the v1.0.0 tag is identical to this one minus
+    // that field). Hand-written JSON, not produced by this build's encoder.
+    private val oldAchievementsJson = """{"spellsInDeck":1,"advancedActionsInDeck":0,"units":[],""" +
+        """"shieldsOnAdventureSites":0,"artifacts":0,"crystalsInInventory":0,"shieldsOnConquerSites":0,"woundsInDeck":0}"""
+    private val oldShapePayloads = listOf(
+        """{"type":"solo_conquest","fame":10,"standardAchievements":$oldAchievementsJson,"citiesConquered":0,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true,"questPoints":0}""",
+        // Solo Blitz (issue #382) never shipped without the field, but a record from a pre-merge build
+        // of that branch has this shape, and it must load the same way as every other scenario.
+        """{"type":"solo_blitz","fame":10,"standardAchievements":$oldAchievementsJson,"citiesConquered":0,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true,"questPoints":0}""",
+        """{"type":"first_reconnaissance","fame":10,"standardAchievements":$oldAchievementsJson,"cityRevealed":false,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
+        """{"type":"hidden_valley","fame":10,"standardAchievements":$oldAchievementsJson,"highPriestessDefeated":false,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
+        """{"type":"realm_of_the_dead","fame":10,"standardAchievements":$oldAchievementsJson,"graveyardsSealed":0,"necromancerDefeated":false,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
+        """{"type":"against_the_dragon","fame":10,"standardAchievements":$oldAchievementsJson,"headsDefeated":0,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
+        """{"type":"against_the_horsemen","fame":10,"standardAchievements":$oldAchievementsJson,"horsemenDefeated":0,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
+        """{"type":"apocalypse_is_here","fame":10,"standardAchievements":$oldAchievementsJson,"horsemenDefeated":0,"headsDefeated":0,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
+        """{"type":"the_fractured_lands","fame":10,"standardAchievements":$oldAchievementsJson,"questPoints":0}""",
+        """{"type":"life_and_death","fame":10,"standardAchievements":$oldAchievementsJson,"tezlaSpiritDefeated":false,"darkTezlaDefeated":false,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
+        """{"type":"lost_relic","fame":10,"standardAchievements":$oldAchievementsJson,"relicPiecesFound":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
+        """{"type":"against_the_apocalypse","fame":10,"standardAchievements":$oldAchievementsJson,"destroyedSiteTokens":0,"zigguratFloorsConquered":0,"pyramidFloorsConquered":0,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
+        """{"type":"solo_conquest_challenge","knightName":"TOVAK","fame":10,"standardAchievements":$oldAchievementsJson,"citiesConquered":0,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true,"questPoints":0,"woundCardsOnUnits":0,"distinctCrystalColorsInInventory":0,"puppetMasterHighestFameValue":0,"puppetMasterDistinctFameValues":0,"allBasicActionsInDeck":false,"distinctAdvancedActionColorsInDeck":0,"finalSpaceMoveCostAtNight":2}""",
+        """{"type":"volkares_quest","fame":10,"standardAchievements":$oldAchievementsJson,"citiesConquered":0,"combatLevelName":"${CombatLevel.entries.first().name}","raceLevelName":"${RaceLevel.entries.first().name}","volkareDefeated":false,"cardsRemainingInVolkaresDeck":0}""",
+        """{"type":"volkares_return","fame":10,"standardAchievements":$oldAchievementsJson,"cityConquered":false,"volkareDefeated":false,"combatLevelName":"${CombatLevel.entries.first().name}","raceLevelName":"${RaceLevel.entries.first().name}","cardsRemainingInVolkareDeck":0}""",
+    )
+
+    @Test
+    fun `a pre-issue-377 payload with no unusedFactionTokens key loads as 0 for every Fame-bearing scenario`() {
+        assertEquals(15, oldShapePayloads.size)
+        oldShapePayloads.forEach { json ->
+            val input = Json.decodeFromString<ScoringInputDto>(json).toDomain()
+
+            assertEquals(0, input.breakdown().single { it.label == "Unused Faction Tokens" }.value, json)
+            // Writing it back with 0 tokens omits the key again (encodeDefaults is off), so a session
+            // that never used faction tokens keeps exactly the shape v1.0.0 can read.
+            assertFalse(Json.encodeToString(input.toDto()).contains("unusedFactionTokens"), json)
+        }
+    }
+
+    @Test
+    fun `a non-zero unusedFactionTokens count is written and read back for every Fame-bearing scenario`() {
+        oldShapePayloads.forEach { oldJson ->
+            // Same payload as above, with 4 unused faction tokens added - hand-built, not encoder output.
+            val json = oldJson.removeSuffix("}") + ""","unusedFactionTokens":4}"""
+            val input = Json.decodeFromString<ScoringInputDto>(json).toDomain()
+
+            assertEquals(4, input.breakdown().single { it.label == "Unused Faction Tokens" }.value, json)
+            val reEncoded = Json.encodeToString(input.toDto())
+            assertTrue(reEncoded.contains(""""unusedFactionTokens":4"""), reEncoded)
+            assertEquals(input, Json.decodeFromString<ScoringInputDto>(reEncoded).toDomain())
+        }
     }
 
     /** Round-trips [input] through [ScoringInput.toDto]/[ScoringInputDto.toDomain] and a JSON string, in both directions. */

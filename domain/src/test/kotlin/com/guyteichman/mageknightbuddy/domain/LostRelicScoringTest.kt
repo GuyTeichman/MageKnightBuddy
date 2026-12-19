@@ -32,7 +32,7 @@ class LostRelicScoringTest {
     }
 
     @Test
-    fun `breakdown lists all 11 scoring rules and sums to the same total as score`() {
+    fun `breakdown lists all 12 scoring rules and sums to the same total as score`() {
         val input = minimalInput(
             fame = 40,
             standardAchievements = StandardAchievements(
@@ -52,7 +52,9 @@ class LostRelicScoringTest {
 
         val breakdown = LostRelicScoring.breakdown(input)
 
-        assertEquals(11, breakdown.size)
+        assertEquals(12, breakdown.size)
+        // Issue #377: the Unused Faction Tokens line is always present (0 when none are held).
+        assertEquals(0, breakdown.single { it.label == "Unused Faction Tokens" }.value)
         assertEquals(72, breakdown.sumOf { it.value })
         assertEquals(40, breakdown.single { it.label == "Fame" }.value)
         assertEquals(4, breakdown.single { it.label == "Greatest Knowledge" }.value)

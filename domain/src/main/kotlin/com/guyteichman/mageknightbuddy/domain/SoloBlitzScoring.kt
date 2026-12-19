@@ -26,6 +26,9 @@ data class SoloBlitzScoringInput(
     override val cardsRemainingInDummyDeck: Int,
     override val endOfRoundAnnounced: Boolean,
     override val questPoints: Int,
+    // Faction tokens still held, unused, at game end - 1 Fame each (issue #377). Defaults to 0,
+    // like every other Fame-bearing scenario's input.
+    override val unusedFactionTokens: Int = 0,
 ) : ScoringInput, ConquestScoringTallies {
     // init runs on every construction (including copy()), so an impossible tally fails fast at
     // the point it was created instead of producing a silently-wrong score.
@@ -41,7 +44,7 @@ data class SoloBlitzScoringInput(
 
 /**
  * Scoring engine for Solo Blitz (docs/rules/solo-blitz.md, "Scoring" and "Outcome"): Fame +
- * Standard Achievements (no Titles) + Greatest Quester + 10 per city + 15 for all cities + 30 per
+ * unused faction tokens + Standard Achievements (no Titles) + Greatest Quester + 10 per city + 15 for all cities + 30 per
  * Round finished early + 1 per unflipped Dummy deck card + 5 if End of the Round wasn't announced.
  * Delegates to the Conquest-family helpers shared with [SoloConquestScoring], with one city.
  */

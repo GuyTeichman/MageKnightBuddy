@@ -36,6 +36,11 @@ data class StandardAchievementsDto(
  * columns this replaced. Each `@SerialName` value is stored in the database, so it must stay
  * stable once released - it is independent from [com.guyteichman.mageknightbuddy.domain.Scenario.id]
  * even though the two happen to use the same names today.
+ *
+ * Adding a field to a released variant: give it a default and declare it last (see
+ * `unusedFactionTokens`, issue #377). The default lets a payload written before the field existed
+ * still decode, so no Room migration is needed; and since this module's Json leaves default-valued
+ * fields out when encoding, an untouched field doesn't change what gets written either.
  */
 @Serializable
 sealed interface ScoringInputDto {
@@ -49,12 +54,16 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         val questPoints: Int,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     // Solo Blitz (issue #382): the same fields as SoloConquest above, but its own type tag, so a
     // stored session decodes back to SoloBlitzScoringInput (scored against 1 city, not 2). Purely
     // additive: records written before this variant existed never carry this tag, so they decode
-    // exactly as before - no Room migration or backup formatVersion bump is needed.
+    // exactly as before - no Room migration is needed. The backup format still goes 3 -> 4, so an
+    // older build refuses a Solo Blitz backup cleanly (see BackupCodec.FORMAT_VERSION).
     @Serializable
     @SerialName("solo_blitz")
     data class SoloBlitz(
@@ -65,6 +74,10 @@ sealed interface ScoringInputDto {
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
         val questPoints: Int,
+        // Issue #377 - declared last and defaulting to 0 like every other Fame-bearing variant, so
+        // a record without the key (e.g. one saved by a build of this scenario before the merge
+        // with #377) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
     ) : ScoringInputDto
 
     @Serializable
@@ -76,7 +89,10 @@ sealed interface ScoringInputDto {
         val roundsFinishedEarly: Int,
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("for_the_council")
@@ -96,7 +112,10 @@ sealed interface ScoringInputDto {
         val roundsFinishedEarly: Int,
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("realm_of_the_dead")
@@ -108,7 +127,10 @@ sealed interface ScoringInputDto {
         val roundsFinishedEarly: Int,
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("against_the_dragon")
@@ -119,7 +141,10 @@ sealed interface ScoringInputDto {
         val roundsFinishedEarly: Int,
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("against_the_horsemen")
@@ -130,7 +155,10 @@ sealed interface ScoringInputDto {
         val roundsFinishedEarly: Int,
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("apocalypse_is_here")
@@ -142,7 +170,10 @@ sealed interface ScoringInputDto {
         val roundsFinishedEarly: Int,
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("the_fractured_lands")
@@ -150,7 +181,10 @@ sealed interface ScoringInputDto {
         val fame: Int,
         val standardAchievements: StandardAchievementsDto,
         val questPoints: Int,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("life_and_death")
@@ -162,7 +196,10 @@ sealed interface ScoringInputDto {
         val roundsFinishedEarly: Int,
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("lost_relic")
@@ -172,7 +209,10 @@ sealed interface ScoringInputDto {
         val relicPiecesFound: Int,
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("against_the_apocalypse")
@@ -185,7 +225,10 @@ sealed interface ScoringInputDto {
         val roundsFinishedEarly: Int,
         val cardsRemainingInDummyDeck: Int,
         val endOfRoundAnnounced: Boolean,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("solo_conquest_challenge")
@@ -208,7 +251,10 @@ sealed interface ScoringInputDto {
         val allBasicActionsInDeck: Boolean,
         val distinctAdvancedActionColorsInDeck: Int,
         val finalSpaceMoveCostAtNight: Int,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("volkares_quest")
@@ -222,7 +268,10 @@ sealed interface ScoringInputDto {
         val raceLevelName: String,
         val volkareDefeated: Boolean,
         val cardsRemainingInVolkaresDeck: Int,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 
     @Serializable
     @SerialName("volkares_return")
@@ -234,5 +283,8 @@ sealed interface ScoringInputDto {
         val combatLevelName: String,
         val raceLevelName: String,
         val cardsRemainingInVolkareDeck: Int,
-    ) : ScoringInputDto
+        // Issue #377 - added after v1.0.0 shipped, so it is declared last and defaults to 0: a row or
+    // backup written before it existed (no such key) decodes as "no unused faction tokens".
+    val unusedFactionTokens: Int = 0,
+) : ScoringInputDto
 }

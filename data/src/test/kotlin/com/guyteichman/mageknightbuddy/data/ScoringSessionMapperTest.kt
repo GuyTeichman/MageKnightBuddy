@@ -2,6 +2,7 @@ package com.guyteichman.mageknightbuddy.data
 
 import com.guyteichman.mageknightbuddy.domain.ForTheCouncilScoringInput
 import com.guyteichman.mageknightbuddy.domain.Knight
+import com.guyteichman.mageknightbuddy.domain.LifeAndDeathScoringInput
 import com.guyteichman.mageknightbuddy.domain.Outcome
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.Scenario
@@ -9,9 +10,11 @@ import com.guyteichman.mageknightbuddy.domain.ScoringSession
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.StandardAchievements
 import com.guyteichman.mageknightbuddy.domain.UnitTally
+import com.guyteichman.mageknightbuddy.domain.score
 import java.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 
 class ScoringSessionMapperTest {
 
@@ -75,5 +78,35 @@ class ScoringSessionMapperTest {
         val roundTripped = session.toEntity().toDomain()
 
         assertEquals(session, roundTripped)
+    }
+
+    @Test
+    fun `a Room row saved before issue 377 loads with 0 unused faction tokens and keeps its stored score`() {
+        // A Life and Death row exactly as v1.0.0 wrote it: no unusedFactionTokens key in inputJson.
+        // No Room migration is involved - the column is the same JSON string, and the DTO field's
+        // default fills the gap on read.
+        val oldRow = ScoringSessionEntity(
+            id = 7,
+            scenario = Scenario.LifeAndDeath.id,
+            knight = Knight.GOLDYX.name,
+            playerName = null,
+            inputJson = """{"type":"life_and_death","fame":40,"standardAchievements":{"spellsInDeck":0,""" +
+                """"advancedActionsInDeck":0,"units":[],"shieldsOnAdventureSites":0,"artifacts":0,""" +
+                """"crystalsInInventory":0,"shieldsOnConquerSites":0,"woundsInDeck":0},""" +
+                """"tezlaSpiritDefeated":true,"darkTezlaDefeated":true,"roundsFinishedEarly":0,""" +
+                """"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
+            score = 75,
+            outcome = Outcome.WON.name,
+            playedAtEpochMillis = 0,
+        )
+
+        val session = oldRow.toDomain()
+
+        val input = assertIs<LifeAndDeathScoringInput>(session.input)
+        assertEquals(0, input.unusedFactionTokens)
+        assertEquals(40, input.fame)
+        // Hand-derived: 40 Fame + 2 Avatars x 10 + 15 both-Avatars bonus = 75, unchanged by the new field.
+        assertEquals(75, session.score)
+        assertEquals(75, input.score())
     }
 }

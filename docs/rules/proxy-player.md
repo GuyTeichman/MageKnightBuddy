@@ -86,9 +86,21 @@ Reveal one new map tile (player's choice of placement if there's a choice, decid
 
 ### Completed
 
-However the objective was actually resolved at the table — conquering an adventure site (ruins: discard its lowest-Fame enemy token, or all tokens for other adventure sites; mark conquered with a Shield token), conquering a fortified site (discard the lowest-Fame enemy token in a city, or all enemy tokens for a non-city; mark conquered), burning a monastery (mark it destroyed), fighting a rampaging enemy that blocked the path (discard the enemy token), or interacting (recruit the lowest-Influence-cost Unit/Advanced Action/Spell available, preferring a Unit over either — see "Interacting" below) — the app treats all of these identically: discard the objective card and its Shield tokens. **Interacting never changes the Proxy Player's own deck or crystals** — see below.
+However the objective was actually resolved at the table — conquering an adventure site (ruins: discard its lowest-Fame enemy token, conquered only once none remain; other adventure sites: discard all tokens and mark conquered with a Shield token), conquering a fortified site (city: discard the lowest-Fame defender and add a Proxy Shield, conquered only once none remain; non-city: discard all enemy tokens and mark conquered), — full details in "Conquering, fighting and exploring, in detail" below — burning a monastery (mark it destroyed), fighting a rampaging enemy that blocked the path (discard the enemy token), or interacting (recruit the lowest-Influence-cost Unit/Advanced Action/Spell available, preferring a Unit over either — see "Interacting" below) — the app treats all of these identically: discard the objective card and its Shield tokens. **Interacting never changes the Proxy Player's own deck or crystals** — see below.
 
 **App note**: since Explored and Completed have the identical tracked-state effect (discard the objective card and its Shields, nothing else), the app's single "Resolve Objective" action doesn't ask the player which one happened — it's the same button and the same log entry either way. This is a UI simplification only; the table-level distinction above is unchanged.
+
+### Conquering, fighting and exploring, in detail (reference only — not app-tracked)
+
+Rulebook pp.16 and 18. The Proxy Player's turn is movement, usually followed by an action, set by the objective card. Like a human player, **the Proxy Player reveals garrisons** (e.g. moving next to a fortified site reveals its defenders as usual) (p.16). In **every** case below — including the partial ruins/city cases where the site is not yet conquered — the objective card ends: remove its Shield tokens and put it on the discard pile (p.18). That is why a partial conquest is still reported to the app as Completed (and exploring as Explored), both going through the single "Resolve Objective" action.
+
+- **Exploring:** reveal one new map tile; if there's a choice of where to place it, choose before seeing it.
+- **Fighting a rampaging enemy** (one that blocked the path): discard its enemy token.
+- **Conquering ruins that have enemies on them:** discard **only the lowest-Fame** enemy token (tie: choose). The ruins are conquered only when **no enemy tokens remain** — then discard the ruins token and mark the space with a Proxy Shield token. So ruins with several enemies take one Proxy turn per enemy.
+- **Conquering any other adventure site:** discard all its enemy tokens (if any); it's conquered — mark the space with a Shield token. If it's an **altar** (a ruins that asks you to pay mana), also discard the ruins token. If it's a site that can be conquered **several times** (e.g. a ziggurat or pyramid), put the Shield on the **lowest-numbered unconquered section** (floor).
+- **Conquering a city:** each visit discards the **lowest-Fame** defender (tie: choose) and **places one Proxy Shield token on the city**. If defenders remain, move the Proxy Hero **back to the last safe space it was on**; the city is conquered only when no defenders remain.
+- **Conquering a non-city fortified site:** discard all its enemy tokens (if any); it's conquered — mark it with a Shield token. If it was **another player's keep**, remove that player's Shield token from it.
+- **Burning a monastery:** the monastery is destroyed; mark the space with a Shield token.
 
 ### Interacting, in detail (reference only — not app-tracked)
 
