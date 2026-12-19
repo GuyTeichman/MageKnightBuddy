@@ -42,6 +42,7 @@ interface FavoriteSiteDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addAll(entities: List<FavoriteSiteEntity>)
 
+    /** Deletes every favorite; only called by [replaceAll], as the wipe half of a restore. */
     @Query("DELETE FROM favorite_sites")
     suspend fun deleteAll()
 

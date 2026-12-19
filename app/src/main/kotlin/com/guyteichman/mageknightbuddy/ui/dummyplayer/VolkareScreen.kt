@@ -393,8 +393,13 @@ internal data class VolkareLogEntryText(val icon: String, val title: String, val
 
 /** One chunk of a [VolkareLogEntryText.description] - words, a [CardColor] dot, or a [ManaColor] dot (a Wound reveal's mana roll - see `VolkareSession.playTurn`). */
 internal sealed interface VolkareDescriptionSpan {
+    /** Plain text. */
     data class Words(val text: String) : VolkareDescriptionSpan
+
+    /** A card-color marker, for a card of [color]. */
     data class ColorDot(val color: CardColor) : VolkareDescriptionSpan
+
+    /** A mana-die color dot, for a mana roll of [color]. */
     data class ManaDot(val color: ManaColor) : VolkareDescriptionSpan
 }
 
