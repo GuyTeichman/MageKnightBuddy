@@ -19,3 +19,8 @@ captures/
 # Python (dev tooling under tools/)
 __pycache__/
 *.pyc
+
+# Signing key and its passwords - never commit these (see docs/design/workflow.md, "Signing key")
+keystore.properties
+*.jks
+*.keystore
