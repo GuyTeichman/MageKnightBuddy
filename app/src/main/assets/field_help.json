@@ -32,7 +32,7 @@
     "source": "Standard Achievements Scoring, rulebook p.15"
   },
   "Greatest Quester": {
-    "text": "1 Fame per quest point from completed Quest card steps. 0 if no Quest cards.",
+    "text": "1 Fame per quest point from completed Quest card steps. 0 if playing without Quests.",
     "source": "Apocalypse Dragon Variant Rules, rulebook p.43"
   },
   "Cities Conquered": {
