@@ -12,7 +12,23 @@ A short scenario centered on possessed enemies and destroyed/restorable sites. T
 
 ## Setup (all variants)
 
-**The scenario card is not reproduced in the rulebook.** The rules below refer to it for the row order (which mana colour starts on which row, which site type each row names, where the Rampaging Enemies row is), each site type's restore requirement, and the restore rewards; none of that is printed in the rulebook text, and the card appears only as an illegible thumbnail in the component list (p.6). That data has to be taken from the physical Against the Apocalypse Scenario card.
+**The scenario card is not reproduced in the rulebook** (only an illegible thumbnail in the component list, p.6). The rules below refer to it for the row order, each site type's restore requirement and the restore rewards. Its contents, as read off the card scan in the TTS mod (issue #383), paraphrased:
+
+- Header: whenever you restore a destroyed site, put its Destroyed Site token into your Inventory.
+
+| Row | Mana symbol | Row names | To restore | Reward |
+|---|---|---|---|---|
+| 1 | White | Village | pay 2 Influence, on the site's space or an adjacent one | Reputation +1 |
+| 2 | — | Oasis | same as Village | Reputation +1 |
+| 3 | — | Refugee Camp | same as Village | Reputation +1 |
+| 4 | Red | Keep | pay 4 Block | mark the keep with your Shield (you own it); Fame +1 |
+| 5 | Blue | Mage Tower | pay 2 Block and 1 mana of the same colour as a Spell in the Spell offer | mark the tower with your Shield; Fame +1 |
+| 6 | Green | Magical Glade | pay 1 basic mana | a crystal of that colour |
+| 7 | Black | Rampaging Enemies (orcs / draconum) | defeat the Apocalypse possessed rampaging enemy | 1 (green enemy) or 2 (red enemy) Destroyed Site tokens into your Inventory |
+| 8 | — | Crystal Mine | pay 2 Attack and 2 Influence | a crystal of the mine's colour |
+| 9 | Gold | Monastery | pay 2 Block and 2 Influence | add an Advanced Action to the Unit offer, then gain an Advanced Action from the Unit offer |
+
+Only six rows carry a mana symbol (one per die colour), so the rolled die always starts the neutral Shield on a symbol row; the Shield then moves down through every row, including the three without a symbol.
 
 Place the Against the Apocalypse scenario card nearby. Roll a mana die and place a neutral Shield token on the card, covering the mana symbol of the color rolled.
 

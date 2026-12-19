@@ -73,20 +73,24 @@ Scenario overrides are common - who picks first, whether used Tactics are remove
 
 #### Tactic cards visible in the PDFs
 
-The PDFs don't reproduce the Tactic cards as such; the list below is what can be read off the Rule Book p.2 setup picture (read at high zoom; text partly hidden by overlapping cards) plus mentions in the text. The Day card numbers and names are clear in the picture and three of them are confirmed by name-and-number in the Apocalypse Dragon rulebook p.45 worked example ("Tactic card 5 Great Start", "4 Planning", "3 Mana Steal").
+The PDFs don't reproduce the Tactic cards as such; the Day names and numbers can be read off the Rule Book p.2 setup picture (text partly hidden), and three are confirmed by name-and-number in the Apocalypse Dragon rulebook p.45 worked example ("Tactic card 5 Great Start", "4 Planning", "3 Mana Steal"). All twelve cards below — names, numbers and effects — are verified against the Tactic card scans in the TTS mod (issue #383). Effects are paraphrased.
 
-| Set | # | Name | Effect | Confidence |
-|---|---|---|---|---|
-| Day | 1 | Early Bird | No effect text visible (the card art shows only name and number - consistent with "lower number = less advantage"). | **Unverified - check the physical component** |
-| Day | 2 | Rethink | When you take it: discard up to 3 cards from your hand (Wounds allowed), then draw that many cards; then shuffle your discard pile back into your Deed deck. | **Unverified - check the physical component** (text partly hidden) |
-| Day | 3 | Mana Steal | When you take it: take one mana die showing a **basic** colour from the Source and put it on this card. You may use that mana on any one of your turns this Day; if you do, reroll the die at the end of that turn and return it to the Source. | **Unverified - check the physical component** (text partly hidden) |
-| Day | 4 | Planning | At the end of each of your turns, if you have at least two cards in hand before you draw, draw as if your Hand limit were 1 higher. (Rule Book p.11, 7b also names "the Day Tactic card Planning" as a Hand-limit source.) | **Unverified - check the physical component** (text partly hidden) |
-| Day | 5 | Great Start | When you take it: immediately draw 2 cards. | **Unverified - check the physical component** |
-| Day | 6 | The Right Moment | Once this Day, during your turn, you may announce that you'll take another turn immediately after this one; if you do, flip the card face down. (Walkthrough p.17 refers to "Right Moment" giving two turns in a row.) | **Unverified - check the physical component** (text partly hidden) |
-| Night | 1 | From the Dusk | Only the name and number are visible (top card of the "Unused Night Tactics" pile, Rule Book p.2). | **Unverified - check the physical component** |
-| Night | ? | Long Night | Lets you shuffle your discard pile into your Deed deck when it runs out; usable even in the middle of end-of-turn drawing - once the deck is empty, follow the card, then keep drawing (Rule Book p.11, 7d; AD rulebook p.7 calls it an effect that shuffles cards into the Deed deck). Number and exact wording not shown. | **Unverified - check the physical component** |
+| Set | # | Name | Effect |
+|---|---|---|---|
+| Day | 1 | Early Bird | No effect text (consistent with "lower number = less advantage"). |
+| Day | 2 | Rethink | When you take it: discard up to 3 cards from your hand (Wounds allowed), then draw that many cards; then shuffle your discard pile back into your Deed deck. |
+| Day | 3 | Mana Steal | When you take it: take one mana die showing a **basic** colour from the Source and put it on this card. You may use that mana on any one of your turns this Day; if you do, reroll the die at the end of that turn and return it to the Source. |
+| Day | 4 | Planning | At the end of each of your turns, if you have at least two cards in hand before you draw, draw as if your Hand limit were 1 higher. (Rule Book p.11, 7b also names "the Day Tactic card Planning" as a Hand-limit source.) |
+| Day | 5 | Great Start | When you take it: immediately draw 2 cards. |
+| Day | 6 | The Right Moment | Once this Day, during your turn, you may announce that you'll take another turn immediately after this one; if you do, flip the card face down. (Walkthrough p.17 refers to "Right Moment" giving two turns in a row.) |
+| Night | 1 | From the Dusk | No effect text. |
+| Night | 2 | Long Night | Once this Night, if your Deed deck is empty: shuffle your discard pile and put **3 random cards** from it back into your Deed deck (not the whole pile); then flip this card face down. Usable even in the middle of end-of-turn drawing — once the deck is empty, follow the card, then keep drawing (Rule Book p.11, 7d). |
+| Night | 3 | Mana Search | Once per turn, before you use mana from the Source: reroll up to two Source dice; if any gold (depleted at Night) dice are there, you must pick those first. |
+| Night | 4 | Midnight Meditation | Once this Night, before any of your turns: shuffle up to 5 cards from your hand (Wounds allowed) into your Deed deck, then draw that many; then flip this card face down. |
+| Night | 5 | Preparation | When you take it: search your Deed deck for any one card, put it into your hand, then shuffle the deck. |
+| Night | 6 | Sparing Power | Once before the start of each of your turns, choose one: put the top card of your Deed deck face down under this card, **or** flip this card face down and put every card under it into your hand. |
 
-The other Night Tactics (names, numbers 2-6, effects) are **not** in any of the PDFs. The app models each pile as cards 1-6 (`docs/context-dummy-player.md`, **Tactic Card**); the PDFs show the full Day set and the existence of several stacked Night cards, but not their count, so the Night pile's 1-6 rests on the physical card set, not on any rulebook.
+An earlier draft described Long Night as shuffling the whole discard pile into the deck; the card puts back only 3 random cards. The app models each pile as cards 1-6 (`docs/context-dummy-player.md`, **Tactic Card**), which matches the six Night cards above.
 
 ### 3. Play turns (Rule Book p.4, 4)
 
@@ -183,7 +187,7 @@ Announce that your turn is over, then:
    - First you may discard any number of **non-Wound** cards from your hand (at least one if you played no card this turn - summary p.23).
    - Draw up to your **Hand limit** (right-hand number on your top Level token), raised by: on or adjacent to a keep you own (+ the number of keeps you own); on or adjacent to a conquered city where you have a Shield (+1, or +2 as its leader); **only the higher** of those two; plus the Day Tactic **Planning**.
    - Over your Hand limit already? You don't discard down - you just draw nothing.
-   - Deck runs out while drawing: **stop**. Don't reshuffle the discard pile unless you hold the Night Tactic **Long Night** (which may be used mid-draw).
+   - Deck runs out while drawing: **stop**. Don't reshuffle the discard pile unless you hold the Night Tactic **Long Night** (which may be used mid-draw, and puts only 3 random discard-pile cards back into the deck).
 
 ### Safe space and Forced Withdrawal (Rule Book p.7, 7d; p.11, 2)
 
@@ -220,4 +224,4 @@ Unless the group agrees otherwise (not recommended), a player may take back acti
 
 ## Status
 
-Text rules transcribed from the Rule Book and Walkthrough. Every Tactic-card effect is read from the p.2 picture and marked unverified; Night Tactics 2-6 are not available in any PDF.
+Text rules transcribed from the Rule Book and Walkthrough. Tactic-card names and effects are verified against the Tactic card scans in the TTS mod (issue #383); Night Tactics 2-6 are not in any PDF.

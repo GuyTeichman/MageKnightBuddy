@@ -77,18 +77,18 @@ Coral's Skill list and card texts are **not** printed in the rulebook (only smal
 
 Setup note (p.5): add the new Countryside and Core tiles to your existing map-tile piles.
 
-The **Against the Apocalypse Scenario card** appears only as an illegible thumbnail on p.6; its contents (row order, restore requirements, rewards) are not in the rulebook — see `against-the-apocalypse.md`. The **Campaign book** is a separate book; only its first page is sampled on p.6 (campaigns chain scenarios along a storyline, let you keep certain cards between scenarios, can be played competitively, cooperatively or solo with slightly different scoring, and are tracked on a campaign sheet). Its contents are not in this PDF.
+The **Against the Apocalypse Scenario card** appears only as an illegible thumbnail on p.6; its contents (row order, restore requirements, rewards) are not in the rulebook; they are transcribed from the card scan in the TTS mod in `against-the-apocalypse.md`. The **Campaign book** is a separate book; only its first page is sampled on p.6 (campaigns chain scenarios along a storyline, let you keep certain cards between scenarios, can be played competitively, cooperatively or solo with slightly different scoring, and are tracked on a campaign sheet). Its contents are not in this PDF.
 
 ## New map tiles (p.5 picture)
 
-The five new tiles are shown in one small picture, unlabelled individually. The tile numbers below assume the picture's order matches the caption's order (15, 16, 17 left to right on the top row; \*11\*, \*12\* left to right below). Each tile is a centre space plus six surrounding ones. **Unverified - check the physical component** (tile numbers, and every site/terrain reading below).
+The five new tiles are shown in one small picture on p.5, unlabelled individually. Each tile is a centre space plus six surrounding ones. Every tile number and site/terrain reading below is verified against the tile scans in the TTS mod (each scan has its number printed on the tile edge; issue #383).
 
 | Tile | Centre | Top-left | Top-right | Right | Bottom-right | Bottom-left | Left |
 |---|---|---|---|---|---|---|---|
 | 15 (Countryside) | desert, oasis | hills | hills, mage tower | plains | desert | desert, marauding orcs | wasteland, crystal mine (red and green crystals pictured) |
 | 16 (Countryside) | mountain | plains, village | lake | hills, ziggurat | plains, marauding orcs | forest | forest, magical glade |
 | 17 (Countryside) | hills, crystal mine (blue and white crystals pictured) | lake | swamp | plains, keep | wasteland | desert, ziggurat | desert, oasis |
-| \*11\* (Core non-city) | lake | forest | wasteland, pyramid | desert | wasteland | plains, village | swamp, an adventure site (a bone/skull-ring icon — not identified) |
+| \*11\* (Core non-city) | lake | forest | wasteland, pyramid | desert | wasteland | plains, village | swamp, ancient ruins |
 | \*12\* (Core non-city) | wasteland, draconum | hills | desert, oasis | desert, pyramid | mountain | forest | swamp, monastery |
 
 Cross-checks: the two ziggurat tiles are Countryside and the two pyramid tiles are Core, matching Against the Apocalypse's setup and `solo-conquest-challenge.md`'s Coral row (the Ziggurat tiles are 16 and 17). The tile shown in the p.14 "Child Seer" quest example has the same layout as \*12\* above.
