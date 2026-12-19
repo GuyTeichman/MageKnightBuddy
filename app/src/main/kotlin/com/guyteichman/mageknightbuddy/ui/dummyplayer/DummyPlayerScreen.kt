@@ -19,29 +19,29 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.UnfoldLess
 import androidx.compose.material.icons.filled.UnfoldMore
+import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedButton
@@ -79,20 +79,34 @@ import androidx.navigation.compose.rememberNavController
 import com.guyteichman.mageknightbuddy.R
 import com.guyteichman.mageknightbuddy.data.DummyPlayerSessionRepository
 import com.guyteichman.mageknightbuddy.data.ProxyPlayerSessionRepository
+import com.guyteichman.mageknightbuddy.data.TutorialProgressRepository
 import com.guyteichman.mageknightbuddy.data.VolkareSessionRepository
 import com.guyteichman.mageknightbuddy.domain.CardColor
 import com.guyteichman.mageknightbuddy.domain.CardIdentity
 import com.guyteichman.mageknightbuddy.domain.DummyPlayerEvent
 import com.guyteichman.mageknightbuddy.domain.DummyPlayerSession
 import com.guyteichman.mageknightbuddy.domain.Knight
-import com.guyteichman.mageknightbuddy.ui.components.CardColorDot
+import com.guyteichman.mageknightbuddy.domain.Scenario
+import com.guyteichman.mageknightbuddy.domain.TurnEstimate
+import com.guyteichman.mageknightbuddy.domain.coopTacticScenarios
+import com.guyteichman.mageknightbuddy.domain.turnsRemaining
+import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
+import com.guyteichman.mageknightbuddy.ui.components.CardMarkerInlinePlaceholder
 import com.guyteichman.mageknightbuddy.ui.components.CrystalIcon
 import com.guyteichman.mageknightbuddy.ui.components.KnightShieldIcon
 import com.guyteichman.mageknightbuddy.ui.components.LabeledCheckbox
+import com.guyteichman.mageknightbuddy.ui.components.LabeledSwitch
 import com.guyteichman.mageknightbuddy.ui.components.label
 import com.guyteichman.mageknightbuddy.ui.components.swatch
+import com.guyteichman.mageknightbuddy.ui.scenarioart.ScenarioPickerField
+import com.guyteichman.mageknightbuddy.ui.settings.SettingsAction
 import com.guyteichman.mageknightbuddy.ui.help.FieldHelp
 import com.guyteichman.mageknightbuddy.ui.help.HelpButton
+import com.guyteichman.mageknightbuddy.ui.tutorial.Tutorial
+import com.guyteichman.mageknightbuddy.ui.tutorial.TutorialAction
+import com.guyteichman.mageknightbuddy.ui.tutorial.TutorialDialog
+import com.guyteichman.mageknightbuddy.ui.tutorial.TutorialKeys
+import com.guyteichman.mageknightbuddy.ui.tutorial.rememberScreenTutorialState
 import kotlinx.coroutines.launch
 
 private const val DUMMY_PLAYER_SETUP_ROUTE = "dummy_player_setup"
@@ -124,6 +138,9 @@ fun DummyPlayerTab(
     volkareRepository: VolkareSessionRepository,
     proxyPlayerRepository: ProxyPlayerSessionRepository,
     fieldHelp: Map<String, FieldHelp>,
+    tutorials: Map<String, Tutorial>,
+    tutorialProgress: TutorialProgressRepository,
+    onOpenSettings: () -> Unit,
 ) {
     val nestedNavController = rememberNavController()
 
@@ -133,6 +150,9 @@ fun DummyPlayerTab(
                 repository = repository,
                 volkareRepository = volkareRepository,
                 proxyPlayerRepository = proxyPlayerRepository,
+                tutorials = tutorials,
+                tutorialProgress = tutorialProgress,
+                onOpenSettings = onOpenSettings,
                 // Both Start and Restore Game land on the same AI-screen route - once a session
                 // exists (freshly started or restored), the AI screen just loads whatever's saved.
                 onStart = { nestedNavController.navigate(DUMMY_PLAYER_AI_ROUTE) },
@@ -146,13 +166,30 @@ fun DummyPlayerTab(
         composable(DUMMY_PLAYER_AI_ROUTE) {
             // Back is a plain pop with no confirmation - autosave means nothing is ever unsaved
             // (per #27).
-            DummyPlayerAiScreen(repository = repository, fieldHelp = fieldHelp, onBack = { nestedNavController.popBackStack() })
+            DummyPlayerAiScreen(
+                repository = repository,
+                fieldHelp = fieldHelp,
+                tutorials = tutorials,
+                tutorialProgress = tutorialProgress,
+                onBack = { nestedNavController.popBackStack() },
+            )
         }
         composable(VOLKARE_AI_ROUTE) {
-            VolkareAiScreen(repository = volkareRepository, onBack = { nestedNavController.popBackStack() })
+            VolkareAiScreen(
+                repository = volkareRepository,
+                tutorials = tutorials,
+                tutorialProgress = tutorialProgress,
+                onBack = { nestedNavController.popBackStack() },
+            )
         }
         composable(PROXY_PLAYER_AI_ROUTE) {
-            ProxyPlayerAiScreen(repository = proxyPlayerRepository, fieldHelp = fieldHelp, onBack = { nestedNavController.popBackStack() })
+            ProxyPlayerAiScreen(
+                repository = proxyPlayerRepository,
+                fieldHelp = fieldHelp,
+                tutorials = tutorials,
+                tutorialProgress = tutorialProgress,
+                onBack = { nestedNavController.popBackStack() },
+            )
         }
     }
 }
@@ -172,18 +209,25 @@ fun DummyPlayerTab(
  * [onRandomSelected] below), so toggling Standard/Proxy Player afterward keeps showing the same
  * Knight instead of jumping to whichever ViewModel wasn't just edited.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DummyPlayerSetupScreen(
     repository: DummyPlayerSessionRepository,
     volkareRepository: VolkareSessionRepository,
     proxyPlayerRepository: ProxyPlayerSessionRepository,
+    tutorials: Map<String, Tutorial>,
+    tutorialProgress: TutorialProgressRepository,
     onStart: () -> Unit,
     onRestore: () -> Unit,
     onStartVolkare: () -> Unit,
     onRestoreVolkare: () -> Unit,
     onStartProxyPlayer: () -> Unit,
     onRestoreProxyPlayer: () -> Unit,
+    onOpenSettings: () -> Unit,
 ) {
+    // The setup/selection screen's own mini-tutorial (issue #161): auto-shows on first visit, and
+    // re-openable via the graduation-cap action in the top bar below.
+    val tutorial = rememberScreenTutorialState(TutorialKeys.SETUP, tutorials, tutorialProgress)
     val viewModel: DummyPlayerSetupViewModel = viewModel(factory = DummyPlayerSetupViewModel.factory(repository))
     val volkareViewModel: VolkareSetupViewModel = viewModel(factory = VolkareSetupViewModel.factory(volkareRepository))
     val proxyPlayerViewModel: ProxyPlayerSetupViewModel = viewModel(factory = ProxyPlayerSetupViewModel.factory(proxyPlayerRepository))
@@ -206,11 +250,32 @@ private fun DummyPlayerSetupScreen(
         restorePreview = loadRestoreGamePreview(repository, volkareRepository, proxyPlayerRepository)
     }
 
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Dummy Player") },
+                // The tutorial (graduation-cap) action sits before the shared settings gear, which is
+                // present on every tab's top bar so Settings is reachable from anywhere (SettingsAction).
+                actions = {
+                    TutorialAction(onClick = tutorial::show)
+                    SettingsAction(onClick = onOpenSettings)
+                },
+            )
+        },
+    ) { padding ->
+    // Render the tutorial pop-up over the setup content when open (auto on first visit, or on demand).
+    if (tutorial.isVisible) tutorial.tutorial?.let { TutorialDialog(it, onDismiss = tutorial::dismiss) }
     Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
+        // verticalScroll so the setup controls stay reachable on shorter screens - the added top bar
+        // eats vertical space the un-scrolling Column used to have, which could otherwise clip the
+        // bottom Start/Restore buttons.
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(padding)
+            .padding(16.dp)
+            .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Dummy Player")
 
         // Top-level choice: Volkare has no Knight at all, so it's a peer of "a Knight" as a whole,
         // not of Standard/Proxy Player individually (those are 2 depths of the same Knight-backed
@@ -255,6 +320,39 @@ private fun DummyPlayerSetupScreen(
             // Only offered once a Knight is already selected (i.e. Volkare wasn't) - see this
             // function's doc comment.
             StandardOrProxyPlayerSelector(mode = mode, onModeSelected = { mode = it })
+        }
+
+        // Shown regardless of which mode is selected above (issue #220/#179) - every mode's Tactic
+        // Card removal rule depends on solo vs. coop (see TacticRules.kt's tacticRemovalRule).
+        // Reads viewModel.isSolo (Standard's) as the single display source and writes to all 3
+        // ViewModels together, the same "one physical control, keep every ViewModel in sync" idiom
+        // onKnightSelected/onRandomSelected above already use for Knight - so switching modes never
+        // shows a stale value from whichever ViewModel wasn't just edited.
+        LabeledSwitch(
+            label = "Cooperative play?",
+            checked = viewModel.isSolo.not(),
+            onCheckedChange = { checked ->
+                viewModel.isSolo = !checked
+                proxyPlayerViewModel.isSolo = !checked
+                volkareViewModel.isSolo = !checked
+            },
+        )
+
+        // Coop-only Scenario picker (issue #220): Volkare has its own, unrelated Return/Quest
+        // Scenario field (see VolkareSetupFields above), so this only applies to Standard/Proxy
+        // Player. Synced across both the same way the Knight picker above is, for the same reason.
+        if (mode != DummyPlayerMode.VOLKARE && !viewModel.isSolo) {
+            // Art-forward Scenario picker (issue #287) - the same widget the Score Calculator Setup
+            // page uses, fed the coop-only option subset. onSelected still writes both ViewModels in
+            // sync, exactly as the old LabeledDropdown did.
+            ScenarioPickerField(
+                selected = viewModel.scenario,
+                onSelected = { selected ->
+                    viewModel.scenario = selected
+                    proxyPlayerViewModel.scenario = selected
+                },
+                options = COOP_TACTIC_SCENARIO_OPTIONS,
+            )
         }
 
         // Shown regardless of which mode is selected above - most Mage Knight scenarios start at
@@ -311,7 +409,17 @@ private fun DummyPlayerSetupScreen(
             Text("Restore Game")
         }
     }
+    }
 }
+
+/**
+ * Options for the coop-only Tactic Scenario picker (issue #220): [coopTacticScenarios] - every
+ * [Scenario] with a real coop Tactic-removal rule, per `TacticRules.kt`'s exhaustive `when` (so
+ * this list can never drift out of sync with a hand-maintained exclusion set - see that val's doc
+ * comment). Sorted alphabetically by displayName, matching the Score Calculator's own Scenario
+ * picker convention (issue #110).
+ */
+private val COOP_TACTIC_SCENARIO_OPTIONS: List<Scenario> = coopTacticScenarios.sortedBy { it.displayName }
 
 /** Human-readable label for a [DummyPlayerMode] - matches the setup screen's own selector chip text. */
 private val DummyPlayerMode.label: String
@@ -324,8 +432,8 @@ private val DummyPlayerMode.label: String
 /**
  * A compact preview of what "Restore Game" would resume right now (issue #125's 2nd item): the
  * Knight's shield icon (or [VolkareShieldIcon] for Volkare mode, which has no Knight), its name,
- * which of the 3 modes it is, and its round/turn (mirrors the AI screen's own "ROUND N · TURN M"
- * header - issue #125's 1st item). Shown just above the "Restore Game" button so the player can
+ * which of the 3 modes it is, and its round/day-night/turn (mirrors the AI screen's own
+ * "ROUND N · ☀ DAY · TURN M" header - issue #125's 1st item, plus issue #180's day/night). Shown just above the "Restore Game" button so the player can
  * see what they're about to resume before tapping it, rather than only finding out after.
  */
 @Composable
@@ -334,6 +442,7 @@ private fun RestoreGamePreviewRow(preview: RestoreGamePreview) {
     // Kotlin can't smart-cast a nullable property read from a different module across two
     // statements (same cross-module limitation ProxyPlayerScreen.kt's objectiveCard hits).
     val knight = preview.knight
+    val dayOrNight = if (preview.isDay) "Day" else "Night"
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         if (knight != null) KnightShieldIcon(knight = knight, size = 28.dp) else VolkareShieldIcon(size = 28.dp)
         Column {
@@ -346,12 +455,14 @@ private fun RestoreGamePreviewRow(preview: RestoreGamePreview) {
             )
             Text(
                 // Volkare's title line above already says "Volkare", so its subtitle only needs
-                // Round/Turn - Standard/Proxy Player's subtitle also states the mode, since their
-                // title line is the Knight's name instead.
+                // Round/day-night/Turn - Standard/Proxy Player's subtitle also states the mode,
+                // since their title line is the Knight's name instead. Day/night mirrors the AI
+                // screen's own RoundChip (issue #180); spelled out as a word rather than an icon
+                // here, since this is a plain text line with no icon slot.
                 if (preview.mode == DummyPlayerMode.VOLKARE) {
-                    "Round ${preview.round} · Turn ${preview.turn}"
+                    "Round ${preview.round} · $dayOrNight · Turn ${preview.turn}"
                 } else {
-                    "${preview.mode.label} · Round ${preview.round} · Turn ${preview.turn}"
+                    "${preview.mode.label} · Round ${preview.round} · $dayOrNight · Turn ${preview.turn}"
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -430,10 +541,10 @@ private fun KnightOnlyPicker(
                     expanded = false
                 },
             )
-            // Sorted alphabetically by displayName for the picker only (matches the Score
-            // Calculator's Setup page Knight picker, issue #110) - Knight.entries itself stays
-            // in rulebook/release order, since other code has no reason to care about it.
-            Knight.entries.sortedBy { it.displayName }.forEach { option ->
+            // Knight.pickerOrder is the shared alphabetical order (issue #110) also used by the
+            // Score Calculator's Knight picker, whose first entry is the pre-selected default
+            // (issue #122) - Knight.entries itself stays in rulebook/release order.
+            Knight.pickerOrder.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option.displayName) },
                     leadingIcon = { KnightShieldIcon(knight = option) },
@@ -485,95 +596,122 @@ internal fun VolkareShieldIcon(size: Dp = 24.dp) {
  * `docs/rules/dummy-player.md`. Follows the same repository-backed ViewModel pattern as the setup
  * screen, autosaving after every mutation (issue #35).
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DummyPlayerAiScreen(repository: DummyPlayerSessionRepository, fieldHelp: Map<String, FieldHelp>, onBack: () -> Unit) {
+private fun DummyPlayerAiScreen(
+    repository: DummyPlayerSessionRepository,
+    fieldHelp: Map<String, FieldHelp>,
+    tutorials: Map<String, Tutorial>,
+    tutorialProgress: TutorialProgressRepository,
+    onBack: () -> Unit,
+) {
     val viewModel: DummyPlayerAiViewModel = viewModel(factory = DummyPlayerAiViewModel.factory(repository))
     val scope = rememberCoroutineScope()
     val session = viewModel.session
 
+    // The Dummy Player AI screen's tutorial (issue #161): auto-shows first visit, re-openable via the
+    // top-bar graduation-cap action.
+    val tutorial = rememberScreenTutorialState(TutorialKeys.DUMMY, tutorials, tutorialProgress)
+    if (tutorial.isVisible) tutorial.tutorial?.let { TutorialDialog(it, onDismiss = tutorial::dismiss) }
+
     var showSummary by remember { mutableStateOf(false) }
     var showEndRoundDialog by remember { mutableStateOf(false) }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Dummy Player") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },
-                actions = {
-                    if (session != null) {
-                        RoundChip(round = session.round, turn = session.turnInRound)
-                        Spacer(modifier = Modifier.width(8.dp))
-                    }
-                },
-            )
-        },
-        bottomBar = {
-            // Bottom action row instead of a Scaffold-managed bottomBar surface, since only the
-            // two buttons need it and Row + padding is simpler than a full BottomAppBar here.
-            if (session != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Button(
-                        onClick = { scope.launch { viewModel.playTurn() } },
-                        enabled = !session.roundEnded && !viewModel.isBusy,
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Text("Play Turn")
-                    }
-                    OutlinedButton(
-                        onClick = { showEndRoundDialog = true },
-                        enabled = !viewModel.isBusy,
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Text("End Round")
-                    }
-                }
-            }
-        },
-    ) { padding ->
-        if (session == null) {
-            // Restoring from Room is asynchronous (see DummyPlayerAiViewModel's init block); this
-            // only shows for the brief window before that first restore completes.
-            Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
-            }
+    // Whether this Round's Tactic draft still needs a pick from either side - drives both the
+    // auto-pick effect below and the Play Turn/End Round gating (issue #221/#179: a Round can't
+    // proceed until both picks are in).
+    val tacticState = session?.tacticState
+    val needsTacticPick = tacticState != null && (tacticState.playerPick == null || tacticState.dummyPick == null)
+
+    // isVolkare = false: this screen only ever runs Standard Dummy Player sessions - Volkare has
+    // its own screen/pick order (issue #222). See AiTurnScaffold.kt's AutoPickDummyTactic doc
+    // comment for what this effect actually does.
+    if (session != null) {
+        AutoPickDummyTactic(
+            tacticState = session.tacticState,
+            isVolkare = false,
+            isSolo = session.isSolo,
+            onPick = { scope.launch { viewModel.pickDummyTactic() } },
+        )
+    }
+
+    // Log rows most-recent-first (issue #35): the domain log is append-only/chronological, so this
+    // screen reverses it for display. Turn numbers (issue #270) are computed over the chronological
+    // log, then zipped onto it so each row keeps its own turn through the reverse. remember(session.log)
+    // keeps this off every recomposition (e.g. toggling the deck summary) - it only re-runs when the
+    // log itself changes. Computed here rather than inside AiTurnScaffold's trailing content lambda:
+    // that lambda's type is LazyListScope.() -> Unit, which is *not* a @Composable context (only the
+    // item {...}/items {...} blocks inside it are), so `remember` can't be called there directly.
+    val rows = session?.let { s -> remember(s.log) { s.log.zip(dummyTurnNumbers(s.log)).asReversed() } } ?: emptyList()
+
+    // AiTurnScaffold (issue #319) is the shared Scaffold shell all 3 AI screens use - see its own
+    // doc comment in AiTurnScaffold.kt. Only what's genuinely Dummy Player-specific lives here: the
+    // title, the enabled predicates, End Round opening a dialog (rather than applying immediately,
+    // like Volkare's), and this screen's own log/deck content.
+    AiTurnScaffold(
+        title = "Dummy Player",
+        onBack = onBack,
+        roundChip = if (session != null) {
+            { RoundChip(round = session.round, turn = session.turnInRound, isDay = session.isDay) }
         } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                item { HeroRow(session = session) }
-                // The toggle button now lives inside DeckPanel's own header instead of the top
-                // app bar, so it reads as attached to the panel it controls; the panel's body
-                // still swaps mutually exclusively rather than showing both at once.
-                item {
-                    DeckPanel(showSummary = showSummary, onToggleSummary = { showSummary = !showSummary }) {
-                        if (showSummary) StatGridBody(session = session) else TableauBody(session = session)
+            null
+        },
+        tutorial = tutorial,
+        isLoading = session == null,
+        canUndo = viewModel.canUndo,
+        isBusy = viewModel.isBusy,
+        onUndo = { scope.launch { viewModel.undo() } },
+        playTurnEnabled = session != null && !session.roundEnded && !needsTacticPick,
+        onPlayTurn = { scope.launch { viewModel.playTurn() } },
+        endRoundEnabled = !needsTacticPick,
+        onEndRound = { showEndRoundDialog = true },
+        // No visibility toggle like showEndRoundDialog - this dialog's visibility is entirely
+        // derived from needsTacticPick, so it appears/disappears with the session state itself.
+        // Held back while the tutorial is open (issue #161) so a first-time player can actually
+        // read it before being made to pick a Tactic - otherwise the picker stacks on top and
+        // blocks the tutorial.
+        tacticPicker = {
+            if (session != null && needsTacticPick && !tutorial.isVisible) {
+                TacticPickerDialog(
+                    isDay = session.isDay,
+                    tacticState = session.tacticState,
+                    aiLabel = "Dummy",
+                    enabled = !viewModel.isBusy && session.tacticState.playerPick == null,
+                    onPickPlayer = { card -> scope.launch { viewModel.pickPlayerTactic(card) } },
+                )
+            }
+        },
+    ) {
+        // This lambda body only ever runs while isLoading is false above (i.e. session != null),
+        // but Kotlin can't infer that across the two separate composable calls - the explicit
+        // null check keeps the compiler happy without an unsafe !! anywhere.
+        if (session != null) {
+            item { HeroRow(knight = session.knight, wasRandom = session.wasRandom) }
+            // The toggle button now lives inside DeckPanel's own header instead of the top
+            // app bar, so it reads as attached to the panel it controls; the panel's body
+            // still swaps mutually exclusively rather than showing both at once.
+            item {
+                DeckPanel(showSummary = showSummary, onToggleSummary = { showSummary = !showSummary }) {
+                    if (showSummary) {
+                        StatGridBody(remainingByColor = session.remainingByColor, crystals = session.crystals)
+                    } else {
+                        TableauBody(session = session, fieldHelp = fieldHelp)
                     }
                 }
-                item {
-                    Text("Log", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                // Most-recent-first, per issue #35's layout spec - the domain log itself is
-                // append-only/chronological, so this screen is what reverses it for display.
-                items(session.log.asReversed()) { event ->
-                    LogRow(entry = event.describe())
-                }
+            }
+            item {
+                Text("Log", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            items(rows) { (event, turnInRound) ->
+                LogRow(entry = event.describe(turnInRound))
             }
         }
     }
 
-    if (showEndRoundDialog) {
+    if (showEndRoundDialog && session != null) {
         EndRoundDialog(
             fieldHelp = fieldHelp,
+            // Dual-color cards already in the deck are singletons - drop them from the picker.
+            usedDualColorCards = session.usedDualColorCards,
             onDismiss = { showEndRoundDialog = false },
             onConfirm = { advancedActionOfferColor, spellColor ->
                 scope.launch { viewModel.endRound(advancedActionOfferColor, spellColor) }
@@ -584,34 +722,61 @@ private fun DummyPlayerAiScreen(repository: DummyPlayerSessionRepository, fieldH
 }
 
 /**
- * The pill-shaped "ROUND N · TURN M" indicator in the top bar - [turn] is
+ * The pill-shaped "ROUND N · ☀ DAY · TURN M" indicator in the top bar - [turn] is
  * [DummyPlayerSession.turnInRound]/`ProxyPlayerSession.turnInRound` (issue #125), how many turns
  * have already been played in the current [round], so a player picking the app back up mid-game
- * can immediately see where they left off (e.g. "ROUND 2 · TURN 4").
+ * can immediately see where they left off (e.g. "ROUND 2 · ☀ DAY · TURN 4").
  *
- * `internal`, not `private`: `ProxyPlayerScreen.kt`'s `ProxyPlayerAiScreen` reuses this directly.
+ * [isDay] is the session's own `isDay` (issue #180) - day/night alternates every Round and several
+ * game effects read it, so the chip states it rather than making the player recompute the parity.
+ * The sun/moon icon is decorative (`contentDescription = null`): the adjacent "DAY"/"NIGHT" text
+ * already carries the meaning for a screen reader, so describing the icon too would just read it
+ * out twice.
+ *
+ * `internal`, not `private`: `ProxyPlayerScreen.kt`'s `ProxyPlayerAiScreen` and
+ * `VolkareScreen.kt`'s `VolkareAiScreen` reuse this directly.
  */
 @Composable
-internal fun RoundChip(round: Int, turn: Int) {
+internal fun RoundChip(round: Int, turn: Int, isDay: Boolean) {
     Surface(
         shape = RoundedCornerShape(percent = 50),
         color = MaterialTheme.colorScheme.secondaryContainer,
     ) {
-        Text(
-            "ROUND $round · TURN $turn",
+        Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.labelMedium,
-        )
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text("ROUND $round ·", style = MaterialTheme.typography.labelMedium)
+            Icon(
+                // Sun by day, moon by night - `if` is an expression in Kotlin, so it yields the
+                // icon to use rather than needing a temporary variable.
+                imageVector = if (isDay) Icons.Filled.WbSunny else Icons.Filled.DarkMode,
+                contentDescription = null,
+                modifier = Modifier.size(14.dp),
+            )
+            Text(
+                "${if (isDay) "DAY" else "NIGHT"} · TURN $turn",
+                style = MaterialTheme.typography.labelMedium,
+            )
+        }
     }
 }
 
-/** Knight shield icon, name, and a "Random" badge if the Knight was randomly rolled at setup. */
+/**
+ * Knight shield icon, name, and a "Random" badge if the Knight was randomly rolled at setup.
+ *
+ * `internal`, not `private`, and taking the plain [knight]/[wasRandom] values rather than a whole
+ * `DummyPlayerSession`: `ProxyPlayerScreen.kt`'s `ProxyPlayerAiScreen` reuses this directly (its
+ * `ProxyPlayerSession` carries the same 2 fields under the same names, so there's nothing
+ * Dummy-specific left to abstract over).
+ */
 @Composable
-private fun HeroRow(session: DummyPlayerSession) {
+internal fun HeroRow(knight: Knight, wasRandom: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        KnightShieldIcon(knight = session.knight, size = 32.dp, tint = MaterialTheme.colorScheme.primary)
-        Text(session.knight.displayName, style = MaterialTheme.typography.titleMedium)
-        if (session.wasRandom) {
+        KnightShieldIcon(knight = knight, size = 32.dp, tint = MaterialTheme.colorScheme.primary)
+        Text(knight.displayName, style = MaterialTheme.typography.titleMedium)
+        if (wasRandom) {
             Surface(shape = RoundedCornerShape(percent = 50), color = MaterialTheme.colorScheme.primaryContainer) {
                 Text(
                     "RANDOM",
@@ -627,12 +792,13 @@ private fun HeroRow(session: DummyPlayerSession) {
  * The deck panel's shared shell: a title, the Summary/Full View toggle button (styled and placed
  * so it reads as part of this panel rather than a stray top-bar label - issue feedback was that
  * the old top-app-bar TextButton looked detached from the thing it controlled), and [content]
- * (either [TableauBody] or [StatGridBody]) below. `internal`, not `private`: `ProxyPlayerScreen.kt`
- * has its own copy ([ProxyPlayerDeckPanel]) rather than sharing this one, matching this file's
- * existing duplication rationale for [MiniCard]/[TableauCard]-shaped composables.
+ * (either [TableauBody] or [StatGridBody] here, or `ProxyPlayerScreen.kt`'s own tableau/stat-grid
+ * bodies there) below. `internal`, not `private`: `ProxyPlayerScreen.kt`'s `ProxyPlayerAiScreen`
+ * reuses this directly rather than keeping its own copy, since this shell has no Dummy-specific
+ * state or params to begin with (issue #318).
  */
 @Composable
-private fun DeckPanel(showSummary: Boolean, onToggleSummary: () -> Unit, content: @Composable () -> Unit) {
+internal fun DeckPanel(showSummary: Boolean, onToggleSummary: () -> Unit, content: @Composable () -> Unit) {
     // fillMaxWidth on the Card itself - without it, a Card sizes to wrap its widest child, which
     // used to be the full-width mini-card row when the deck was full. As the deck (and that row)
     // shrinks, nothing else here forces full width, so the whole card would visibly narrow too.
@@ -672,15 +838,27 @@ private fun DeckPanel(showSummary: Boolean, onToggleSummary: () -> Unit, content
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TableauBody(session: DummyPlayerSession) {
+private fun TableauBody(session: DummyPlayerSession, fieldHelp: Map<String, FieldHelp>) {
     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(session.deckOrder.size.toString(), style = MaterialTheme.typography.headlineMedium)
         Text(
-            "left in deck",
+            "cards left in deck",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+
+    // Estimated turns left in the Round (issue #283). remember keyed on the deck+crystals so the
+    // (small) optimization only reruns when those actually change, not on every recomposition (e.g.
+    // toggling the deck summary).
+    val estimate = remember(session.deckOrder, session.crystals) { session.turnsRemaining }
+    TurnsRemainingLine(
+        estimate = estimate,
+        deckEmpty = session.deckOrder.isEmpty(),
+        roundEnded = session.roundEnded,
+        aiLabel = "Dummy",
+        fieldHelp = fieldHelp,
+    )
 
     // heightIn(min) reserves 2 rows' worth of space always, so the panel shrinks/grows by at most
     // a few dp as the pile empties instead of visibly collapsing row-by-row (a 16-card starting
@@ -710,7 +888,7 @@ private fun TableauBody(session: DummyPlayerSession) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        CardColorDot(color = color)
+                        CardColorMarker(color = color)
                         Text(
                             session.remainingByColor.getValue(color).toString(),
                             style = MaterialTheme.typography.bodySmall,
@@ -736,13 +914,61 @@ private fun TableauBody(session: DummyPlayerSession) {
 }
 
 /**
+ * The "~N-M turns left this round" caption shown under the deck count (issue #283), with a "?" help
+ * button explaining the estimate. [estimate] is
+ * [com.guyteichman.mageknightbuddy.domain.turnsRemaining] for the current session. Two states get
+ * special treatment:
+ * - [roundEnded]: End of Round has already been announced, so the count is meaningless - render
+ *   nothing at all.
+ * - [deckEmpty] (but the Round still live): the automated player's very next turn is purely the End
+ *   of Round declaration, so say that directly with [aiLabel] ("Dummy"/"Proxy") instead of a number.
+ *
+ * `internal`, not `private`: reused by both this screen's [TableauBody] and `ProxyPlayerScreen.kt`'s
+ * deck tableau, matching [RoundChip]/[MiniCard]'s shared-helper pattern across the two screens.
+ */
+@Composable
+internal fun TurnsRemainingLine(
+    estimate: TurnEstimate,
+    deckEmpty: Boolean,
+    roundEnded: Boolean,
+    aiLabel: String,
+    fieldHelp: Map<String, FieldHelp>,
+) {
+    // Nothing to show once the Round's been declared over - `return` from a @Composable simply emits
+    // no UI for this call.
+    if (roundEnded) return
+
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        val label = when {
+            deckEmpty -> "Round ends next $aiLabel turn"
+            // isExact means every possible draw order gives the same turn count (e.g. no crystals
+            // match anything), so show one number instead of a "N-M" range.
+            estimate.isExact -> "~${estimate.min} turns left this round"
+            // – is an en dash, the conventional range separator ("~4-6").
+            else -> "~${estimate.min}–${estimate.max} turns left this round"
+        }
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // The numeric estimate is the only part that needs a rules explanation; the plain "round ends
+        // next turn" message speaks for itself, so skip the help button there.
+        if (!deckEmpty) {
+            HelpButton(keys = listOf("Turns Remaining"), fieldHelp = fieldHelp)
+        }
+    }
+}
+
+/**
  * The alternate, denser per-color tile grid (Variant A of the prototype) body, replacing
  * [TableauBody] when "Summary" is toggled on. Rendered inside [DeckPanel]'s Column - no Card or
  * padding of its own.
+ *
+ * `internal`, not `private`, and taking the plain [remainingByColor]/[crystals] maps rather than a
+ * whole `DummyPlayerSession`: `ProxyPlayerScreen.kt`'s `ProxyPlayerAiScreen` reuses this directly
+ * (its `ProxyPlayerSession` carries the same 2 maps under the same names, so there's nothing
+ * Dummy-specific left to abstract over).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StatGridBody(session: DummyPlayerSession) {
+internal fun StatGridBody(remainingByColor: Map<CardColor, Int>, crystals: Map<CardColor, Int>) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
         CardColor.entries.forEach { color ->
             Column(
@@ -750,8 +976,8 @@ private fun StatGridBody(session: DummyPlayerSession) {
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier.widthIn(max = 56.dp),
             ) {
-                CardColorDot(color = color)
-                Text(session.remainingByColor.getValue(color).toString(), style = MaterialTheme.typography.titleMedium)
+                CardColorMarker(color = color)
+                Text(remainingByColor.getValue(color).toString(), style = MaterialTheme.typography.titleMedium)
                 // Crystal icons instead of a "N crystal(s)" caption - matches how TableauBody
                 // shows crystals, so the count is read the same way in both views.
                 FlowRow(
@@ -759,7 +985,7 @@ private fun StatGridBody(session: DummyPlayerSession) {
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                     modifier = Modifier.widthIn(max = 56.dp),
                 ) {
-                    repeat(session.crystals.getValue(color)) { CrystalIcon(color = color) }
+                    repeat(crystals.getValue(color)) { CrystalIcon(color = color) }
                 }
             }
         }
@@ -885,7 +1111,7 @@ private fun CardIdentity.sortKey(): Int = colors().minOf { it.ordinal }
 internal val CardIdentity.displayLabel: String
     get() = colors().joinToString("/") { it.label }
 
-// CardColorDot, CrystalIcon, DiamondShape, and the CardColor.swatch/label mappings moved to
+// CardColorMarker, CrystalIcon, DiamondShape, and the CardColor.swatch/label mappings moved to
 // ui/components/CardColorIcons.kt - the Score Calculator's Solo Conquest Challenge pages need the
 // same color icons for its Knight-specific color checkboxes, so this is no longer single-use.
 
@@ -913,7 +1139,7 @@ internal fun LogRow(entry: LogEntryText) {
                 Text(title, style = MaterialTheme.typography.labelLarge)
                 Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            // buildAnnotatedString + inlineContent renders the CardColorDot spans inline with the
+            // buildAnnotatedString + inlineContent renders the CardColorMarker spans inline with the
             // surrounding text, wrapping naturally as part of the paragraph rather than as a
             // separate row - the same "color indicators inside the sentence" the prototype used.
             Text(
@@ -937,14 +1163,19 @@ internal fun LogRow(entry: LogEntryText) {
 internal data class LogEntryText(val icon: String, val title: String, val meta: String, val description: List<DescriptionSpan>)
 
 /**
- * One chunk of a [LogEntryText.description]: plain words, an inline [CardColorDot] for a card of
+ * One chunk of a [LogEntryText.description]: plain words, an inline [CardColorMarker] for a card of
  * that color, or an inline [CrystalIcon] for a crystal of that color - kept distinct so the log
  * always draws the right glyph for what's actually being described (e.g. a Spell offer discard's
  * color denotes the crystal it grants, not a card, so it renders as [CrystalDot]).
  */
 internal sealed interface DescriptionSpan {
+    /** Plain text. */
     data class Words(val text: String) : DescriptionSpan
+
+    /** A card-color marker, for a card of [color]. */
     data class ColorDot(val color: CardColor) : DescriptionSpan
+
+    /** A crystal icon, for a crystal of [color]. */
     data class CrystalDot(val color: CardColor) : DescriptionSpan
 }
 
@@ -961,7 +1192,16 @@ internal fun MutableList<DescriptionSpan>.addCardDots(colors: List<CardColor>) {
     }
 }
 
+/**
+ * The inline-content id a [DescriptionSpan.ColorDot] of [color] is rendered under (see
+ * [colorDotInlineContent]).
+ */
 internal fun colorDotInlineContentId(color: CardColor) = "color_dot_${color.name}"
+
+/**
+ * The inline-content id a [DescriptionSpan.CrystalDot] of [color] is rendered under (see
+ * [crystalDotInlineContent]).
+ */
 internal fun crystalDotInlineContentId(color: CardColor) = "crystal_dot_${color.name}"
 
 /**
@@ -971,12 +1211,16 @@ internal fun crystalDotInlineContentId(color: CardColor) = "crystal_dot_${color.
  */
 internal val colorDotInlineContent: Map<String, InlineTextContent> = CardColor.entries.associate { color ->
     colorDotInlineContentId(color) to InlineTextContent(
-        placeholder = Placeholder(width = 12.sp, height = 12.sp, placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter),
+        placeholder = CardMarkerInlinePlaceholder,
     ) {
-        CardColorDot(color = color)
+        CardColorMarker(color = color, size = 12.dp)
     }
 }
 
+/**
+ * The [DescriptionSpan.CrystalDot] counterpart of [colorDotInlineContent]: one [CrystalIcon] per
+ * [CardColor].
+ */
 internal val crystalDotInlineContent: Map<String, InlineTextContent> = CardColor.entries.associate { color ->
     crystalDotInlineContentId(color) to InlineTextContent(
         placeholder = Placeholder(width = 12.sp, height = 12.sp, placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter),
@@ -985,32 +1229,43 @@ internal val crystalDotInlineContent: Map<String, InlineTextContent> = CardColor
     }
 }
 
-private fun DummyPlayerEvent.describe(): LogEntryText = when (this) {
+/**
+ * Turns one [DummyPlayerEvent] into the icon/title/meta/description a [LogRow] renders. `internal`
+ * (not file-private) so `DummyPlayerEventDescribeTest` can pin its exact wording directly, the way
+ * [VolkareEvent.describe] is tested - this is hand-written prose keyed off several branches, so it's
+ * worth asserting rather than only exercising through the emulator.
+ *
+ * [turnInRound] is this entry's value from [dummyTurnNumbers] (non-null only on a [TurnPlayed], the
+ * one turn-start), passed straight to [roundTurnMeta] so a turn row reads "Round N · Turn M" and
+ * everything else reads "Round N" (issue #270).
+ */
+internal fun DummyPlayerEvent.describe(turnInRound: Int?): LogEntryText = when (this) {
     is DummyPlayerEvent.RoundStarted -> LogEntryText(
         icon = "◆",
         title = "Round started",
-        meta = "Round $round",
+        meta = roundTurnMeta(round, turnInRound),
         description = listOf(DescriptionSpan.Words("The Dummy Player's deck is shuffled and ready.")),
     )
     is DummyPlayerEvent.TurnPlayed -> {
-        val allRevealed = initialReveal + additionalReveal
         // The 3rd initial-reveal card decides the chain (see DummyPlayerSession.playTurn) - may be
         // a CardIdentity.DualColor card, in which case both its colors' crystals contributed.
         val lastCard = initialReveal.last()
         val description = buildList {
-            add(DescriptionSpan.Words("Revealed "))
-            allRevealed.forEachIndexed { index, card ->
+            // Only the mandatory initial 3 go in the top list - any chained (additional) cards are
+            // named once below in the "+N revealed" clause, so they aren't listed twice (issue #271).
+            add(DescriptionSpan.Words("Revealed: "))
+            initialReveal.forEachIndexed { index, card ->
                 if (index > 0) add(DescriptionSpan.Words(" "))
                 addCardDots(card.colors())
             }
-            add(DescriptionSpan.Words(" — "))
+            add(DescriptionSpan.Words(". "))
             if (additionalReveal.isEmpty()) {
-                add(DescriptionSpan.Words("no crystal match, turn ended."))
+                add(DescriptionSpan.Words("No crystal match, turn ended."))
             } else {
                 // The dot(s) here stand for the matching crystal(s) held in Inventory, not a card,
                 // so they're CrystalDots even though lastCard is also a revealed card.
                 lastCard.colors().forEach { color -> add(DescriptionSpan.CrystalDot(color)) }
-                add(DescriptionSpan.Words(" ${lastCard.displayLabel} crystal matched, +${additionalReveal.size} revealed: "))
+                add(DescriptionSpan.Words(" ${lastCard.displayLabel} crystal matched → +${additionalReveal.size} revealed: "))
                 additionalReveal.forEachIndexed { index, card ->
                     if (index > 0) add(DescriptionSpan.Words(", "))
                     addCardDots(card.colors())
@@ -1019,18 +1274,18 @@ private fun DummyPlayerEvent.describe(): LogEntryText = when (this) {
                 add(DescriptionSpan.Words("."))
             }
         }
-        LogEntryText(icon = "▶", title = "Turn played", meta = "Round $round", description = description)
+        LogEntryText(icon = "▶", title = "Turn played", meta = roundTurnMeta(round, turnInRound), description = description)
     }
     is DummyPlayerEvent.EndOfRoundAnnounced -> LogEntryText(
         icon = "⚑",
         title = "End of Round announced",
-        meta = "Round $round",
+        meta = roundTurnMeta(round, turnInRound),
         description = listOf(DescriptionSpan.Words("The deck ran out - other players get one more turn each, then the Round ends.")),
     )
     is DummyPlayerEvent.RoundEnded -> LogEntryText(
         icon = "⚑",
         title = "Round ended",
-        meta = "Round $round",
+        meta = roundTurnMeta(round, turnInRound),
         // Describes only the round-prep offer swap, which happens every Round regardless of why
         // it ended (per docs/rules/dummy-player.md) - accurate whether or not the deck actually
         // ran out first, so it never claims "the deck ran out" itself.
@@ -1044,6 +1299,19 @@ private fun DummyPlayerEvent.describe(): LogEntryText = when (this) {
             add(DescriptionSpan.Words(" ${spellOfferColor.label}) granted +1 crystal."))
         },
     )
+    is DummyPlayerEvent.TacticPicked -> LogEntryText(
+        icon = "◇",
+        title = "Tactic picked",
+        meta = roundTurnMeta(round, turnInRound),
+        // Both the player's and the Dummy Player's picks get their own log entry (see
+        // DummyPlayerEvent.TacticPicked's doc comment), so the log's own ordering shows which one
+        // picked first that Round - not just what each pick was.
+        description = listOf(
+            DescriptionSpan.Words(
+                "${if (pickedByPlayer) "You" else "The Dummy Player"} picked ${if (isDay) "Day" else "Night"} Tactic $card.",
+            ),
+        ),
+    )
 }
 
 /**
@@ -1056,10 +1324,16 @@ private fun DummyPlayerEvent.describe(): LogEntryText = when (this) {
  * dialog instead of the raw `docs/rules/dummy-player.md` filename this used to print - that file
  * ships with the repo, not the installed app, so referencing it directly was a dead end for a
  * real player mid-game.
+ *
+ * `internal`, not `private`: `ProxyPlayerScreen.kt`'s `ProxyPlayerAiScreen` reuses this same
+ * dialog directly - `ProxyPlayerAiViewModel.endRound` takes the identical
+ * `(CardIdentity, CardColor)` shape as `DummyPlayerAiViewModel.endRound`, so both the standard
+ * Dummy Player and Proxy Player AI screens share one End Round prompt (issue #318).
  */
 @Composable
-private fun EndRoundDialog(
+internal fun EndRoundDialog(
     fieldHelp: Map<String, FieldHelp>,
+    usedDualColorCards: Set<CardIdentity>,
     onDismiss: () -> Unit,
     onConfirm: (advancedActionOfferColor: CardIdentity, spellColor: CardColor) -> Unit,
 ) {
@@ -1082,13 +1356,14 @@ private fun EndRoundDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(
-                    "Pick the color removed from each offer during round-prep.",
+                    "Pick the card color removed from each offer during round-prep.",
                     style = MaterialTheme.typography.bodySmall,
                 )
                 IdentityPickerRow(
                     label = "Advanced Action offer",
                     selected = advancedActionIdentity,
                     onSelect = { advancedActionIdentity = it },
+                    unavailableCards = usedDualColorCards,
                 )
                 ColorPickerRow(
                     label = "Spell offer",
@@ -1150,12 +1425,23 @@ internal fun ColorPickerRow(
  * of a "Dual-color card" checkbox plus a free second-color picker) means there's no way to select
  * a color pair that doesn't correspond to an actual printed card.
  *
+ * [unavailableCards] are Advanced Action cards that can no longer be picked - the dual-color cards
+ * already added to this session's deck (see [DummyPlayerSession.usedDualColorCards]). Each is a
+ * physical singleton, so once added it's gone from the game; its chip is removed entirely rather
+ * than shown disabled (issue #213). Only dual-color cards ever appear here - single colors aren't
+ * singletons - so the 4 single-color chips are always offered.
+ *
  * `internal`, not `private`: `ProxyPlayerScreen.kt`'s `ProxyPlayerEndRoundDialog` reuses this
  * directly, for the same reason it reuses [ColorPickerRow].
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-internal fun IdentityPickerRow(label: String, selected: CardIdentity, onSelect: (CardIdentity) -> Unit) {
+internal fun IdentityPickerRow(
+    label: String,
+    selected: CardIdentity,
+    onSelect: (CardIdentity) -> Unit,
+    unavailableCards: Set<CardIdentity> = emptySet(),
+) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(label, style = MaterialTheme.typography.labelMedium)
         // Centered (not left-packed): the 4 single-color chips usually fill their row edge-to-edge,
@@ -1166,17 +1452,20 @@ internal fun IdentityPickerRow(label: String, selected: CardIdentity, onSelect: 
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            ADVANCED_ACTION_OFFER_OPTIONS.forEach { identity ->
+            // filterNot drops any already-used singleton (a dual-color card in the deck); the
+            // default selection is always a single color, which is never removed, so the current
+            // selection can't vanish out from under the dialog.
+            ADVANCED_ACTION_OFFER_OPTIONS.filterNot { it in unavailableCards }.forEach { identity ->
                 FilterChip(
                     selected = identity == selected,
                     onClick = { onSelect(identity) },
                     label = { Text(identity.displayLabel) },
-                    // A card of this/these color(s) is what's added to the deck - CardColorDot
-                    // fits, one dot per color the card counts as (1 for a single-color chip, 2 for
+                    // A card of this/these color(s) is what's added to the deck - CardColorMarker
+                    // fits, one marker per color the card counts as (1 for a single-color chip, 2 for
                     // a dual-color one).
                     leadingIcon = {
                         Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                            identity.colors().forEach { color -> CardColorDot(color = color, size = 12.dp) }
+                            identity.colors().forEach { color -> CardColorMarker(color = color, size = 12.dp) }
                         }
                     },
                 )

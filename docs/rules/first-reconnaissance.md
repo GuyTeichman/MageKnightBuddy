@@ -2,7 +2,58 @@
 
 Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 22–23.
 
-A training scenario: locate and reveal the map's capital city before running out of Rounds. The competitive version of this scenario is in the base game rulebook (not extracted here); this expansion adds Cooperative and Solo variants for introducing new players to the game.
+A training scenario: locate and reveal the map's capital city before running out of Rounds. The original, competitive version is in the base game (see "Competitive (base game)" right below); the Apocalypse Dragon expansion adds the Cooperative and Solo variants described from "Overview" onward, for introducing new players to the game.
+
+## Competitive (base game)
+
+Sources: `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf` (base rulebook, Scenario Book) p.18, which gives only a summary and defers to the Walkthrough; the setup details are spread through `Mage-Knight-Board-Game-Ultimate-Edition-Walkthrough.pdf` pp.1–4, 6, 9, 13, 14, 16, 17, 19–20 (page cited per bullet).
+
+### Overview
+
+- Players: 2 to 4. Type: **Slightly competitive**. Length: **three rounds — Day, Night, Day** (base p.18; Walkthrough p.2).
+- Purpose: the training scenario — strongly recommended whenever anyone is playing for the first time; it teaches the rules in the order you meet them (base p.18; Walkthrough p.1).
+- Goal: locate the capital city of an unknown part of the kingdom. The **mission** succeeds as long as **any** player finds the city, but it is not cooperative: each Hero explores for themselves, and **whoever has the most Fame wins** (Walkthrough p.1).
+
+### Setup
+
+- **Map Shape**: Wedge **with no limitations** (base p.18 — i.e. without the Wedge's usual coastline restriction on Core tiles; see [`map-shapes.md`](map-shapes.md)).
+- **Starting tile**: side **A**. Countryside tiles **1** and **2** are revealed at the start and added next to it: tile 1 touching the starting tile's upper-left side, tile 2 its upper-right side (they also touch each other). Every tile is oriented with its number pointing the same way as the "A" on the starting tile. The starting tile's coastline is imagined to extend indefinitely on both sides; no tile may be placed beyond it (Walkthrough pp.2–3).
+- **Countryside tiles**: 8 / 9 / 11 for 2 / 3 / 4 players, **not random**: sort all 11 by the number printed in their corner into a face-down pile with **tile 1 on top**, then remove the **bottom 3** tiles (2 players), the **bottom 2** (3 players) or **none** (4 players) and return them to the box. So tiles 1–8, 1–9 or 1–11 are used; tiles 1 and 2 are the two revealed at the start (base p.18; Walkthrough p.2).
+- **Core tiles**: shuffle the city and non-city Core tiles separately; take **1 random city tile** and **2 random non-city tiles**, shuffle those three together, and put the Countryside pile on top of them — so the city is always somewhere among the **last three** tiles of the pile (base p.18; Walkthrough p.2).
+- **City**: the city can be neither conquered nor entered (base p.18). The City cards are not used — return them to the box. When the city tile is revealed you may put its city figure on its space as a marker, but ignore its level dial and treat the space as **inaccessible** (Walkthrough pp.4, 16).
+- **Units**: only **Regular (silver)** Units; the Elite (gold) deck stays in the box (base p.18 "Elite Units are not used"; Walkthrough p.4). Unit offer = **players + 2** Regular Units (e.g. 6 with 4 players). For the first game, at least one Unit in the offer should have the **village** recruit icon; if none does, shuffle and deal again until one does (base p.18; Walkthrough p.4).
+- **Advanced Actions**: use only cards **#65–80**; cards **#81–92** go back in the box for this scenario (all 28 are used in other scenarios) (Walkthrough p.4).
+- **Spell and Advanced Action offers are not revealed at setup** (base p.18: don't reveal Spells and Advanced Actions until they are first needed):
+  - the **Spell offer** (top 3 Spells, in a column) is revealed when the **first mage tower** is revealed (Walkthrough p.14);
+  - the **Advanced Action offer** (top 3 Advanced Actions, in a column) is revealed when **the first player gains a level** (Walkthrough p.17).
+  - In every later scenario both offers are revealed at the start of the game.
+- **Mana dice**: **players + 2** dice in the Source (e.g. 6 with 4 players), rolled so that at least half show a basic colour — reroll all black and gold dice together until that holds (Walkthrough p.6).
+- **Day/Night board**: Day side up for Round 1 (Walkthrough p.6).
+- **Rampaging enemies**: the starting area shows two Orc symbols; draw two tokens from the matching (green, Marauding Orcs) pile and place them face up on those spaces (Walkthrough p.4).
+- **Tactics**: no Dummy Player. The Round Order tokens are sorted randomly at setup. In Round 1, the player whose Round Order token is **last** picks a Tactic first; in later Rounds the player with the **lowest Fame** picks first, with Round Order tokens only breaking ties (Walkthrough p.13). Tactics are picked after everything else is set up (Units, map enemies, Source rolled, starting hands drawn).
+- **Player vs. Player combat**: not allowed unless the players agree otherwise (base p.18); the Walkthrough strongly recommends leaving it out of the first game (Walkthrough p.2).
+
+### Special rules
+
+- **+1 Fame per tile**: whenever a player reveals a new map tile, of any type, they immediately gain **1 Fame** (move the Shield token one step up the Fame track). If that crosses the end of a Fame-track row, the Hero levels up at the end of the turn as usual (base p.18; Walkthrough p.9). This rule exists **only** in First Reconnaissance (Walkthrough p.20).
+
+### Scenario end
+
+- When a player reveals the city tile, **every player — including that player — gets one more turn**, then the game ends. If the Round ends during this last lap, the game ends immediately (base p.18; Walkthrough pp.2, 19).
+- **No Player vs. Player combat** is allowed during those final turns (Walkthrough p.19).
+- If the city has not been revealed by the end of Round 3, the game ends there and the mission has failed (Walkthrough p.2: the goal must be met "before the end of the third Round").
+
+### Scoring
+
+- Each player's score is their **Fame** plus **standard Achievements scoring, with Titles** — the six categories and their Title bonuses (see `solo-scoring-overview.md`) (base p.18; Walkthrough p.19).
+- Achievement Fame is moved up the Fame track, but **level-ups are ignored** during final scoring (Walkthrough p.19).
+- Only the Achievements side of the Scoring card is used; the other side (city scoring) is not used in this scenario (Walkthrough p.19).
+- No mission bonuses (no +10 for the city, no early-finish points — those belong to the Apocalypse Dragon Cooperative/Solo variants below).
+
+### Outcome
+
+- **The player with the most Fame wins**; if tied, the tied players **share the victory** (base p.18).
+- Separately, the mission counts as successful iff the city was revealed (Walkthrough p.1) — this doesn't change who wins.
 
 ## Overview
 
@@ -66,6 +117,8 @@ Base = your Fame. Apply standard Achievements scoring, except no Titles are awar
 - +30 points per Round finished before the Round limit.
 - +1 point per card remaining in the Dummy Player's Deed deck (not yet flipped this Round).
 - +5 points if "End of the Round" was not announced in the last Round.
+
+**Which book these bonuses come from.** The Solo setup and the +10 / +30 / +1 / +5 bonuses above are the Apocalypse Dragon rulebook's Solo version (p.23). The base Ultimate Edition Rule Book has its own, older "Solo Variant" of First Reconnaissance (p.18): 8 Countryside tiles, four Rounds, a Dummy Player with Solo Conquest's Tactic-selection rules, and standard Achievements scoring with no Titles — but **no** city/time/Dummy-deck bonuses at all. It also says a first-time solo player may skip the Dummy Player entirely and play with no time pressure.
 
 ## Outcome (Won/Lost)
 

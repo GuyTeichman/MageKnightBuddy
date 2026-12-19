@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 40–41.
 
-An open-ended exploration/quest scenario with no definitive combat goal — teleportation via "folding corridors" is the signature mechanic. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
+An open-ended exploration/quest scenario with no definitive combat goal — teleportation via "folding corridors" is the signature mechanic. The Score Calculator scores this scenario's Solo variant (`FracturedLandsScoring`).
 
 ## Overview
 
@@ -15,6 +15,7 @@ An open-ended exploration/quest scenario with no definitive combat goal — tele
 ### Special rules (all variants)
 
 - **Teleporting**: during your movement, you may teleport to any *safe* space with no site and the same terrain as your current space, spending 1 Move per revealed space of distance. Doesn't provoke rampaging enemies. Counts as "no site" for this purpose: the portal space, a space with a defeated rampaging enemy, and a space with a burned monastery. You may freely alternate between normal movement, teleporting, and revealing new tiles within one turn's movement.
+- **FAQ (page 47)**: teleporting is not moving, so it doesn't trigger movement-keyed effects (e.g. Krang's Savage Harvesting).
 - Revealing a new Map tile scores 1 Fame, and you may orient the tile in any direction before placing it.
 - Optional Blitz variant: start with 1 Fame and 2(+1) Reputation, +1 Fame per level gained, one extra Source die and one extra Unit in the offer.
 

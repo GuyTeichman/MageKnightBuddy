@@ -16,7 +16,17 @@ data class HiddenValleyScoringInput(
     val roundsFinishedEarly: Int,
     val cardsRemainingInDummyDeck: Int,
     val endOfRoundAnnounced: Boolean,
-) : ScoringInput
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    val unusedFactionTokens: Int = 0,
+) : ScoringInput {
+    // init runs on every construction (including copy()), so a Rounds-finished-early count this
+    // scenario's Round limit can't produce fails fast instead of scoring silently wrong (issue #393).
+    init {
+        requireRoundsFinishedEarly(roundsFinishedEarly, Scenario.HiddenValley)
+    }
+}
 
 /**
  * Scoring engine for the solo variant of The Hidden Valley (docs/rules/hidden-valley.md,
@@ -37,24 +47,13 @@ object HiddenValleyScoring {
      * Round bonus.
      */
     fun breakdown(input: HiddenValleyScoringInput): List<ScoreLineItem> {
-        val achievements = input.standardAchievements
         // if/else as an expression, assigned straight to the val.
         val defeatedBonus = if (input.highPriestessDefeated) HIGH_PRIESTESS_DEFEATED_BONUS else 0
-        // +5 if "End of the Round" was not yet announced in the last Round.
-        val endOfRoundBonus = if (!input.endOfRoundAnnounced) 5 else 0
-        return listOf(
-            ScoreLineItem("Fame", input.fame),
-            ScoreLineItem("Greatest Knowledge", achievements.greatestKnowledge()),
-            ScoreLineItem("Greatest Leader", achievements.greatestLeader()),
-            ScoreLineItem("Greatest Adventurer", achievements.greatestAdventurer()),
-            ScoreLineItem("Greatest Loot", achievements.greatestLoot()),
-            ScoreLineItem("Greatest Conqueror", achievements.greatestConqueror()),
-            ScoreLineItem("Greatest Beating", achievements.greatestBeating()),
-            ScoreLineItem("High Priestess Defeated", defeatedBonus),
-            ScoreLineItem("Rounds Finished Early", input.roundsFinishedEarly * 30),
-            ScoreLineItem("Dummy Player's Deck", input.cardsRemainingInDummyDeck),
-            ScoreLineItem("End of Round", endOfRoundBonus),
-        )
+        // `+` concatenates lists here: the shared Fame/Achievements block, this scenario's own
+        // bonus line, then the shared Rounds-Finished-Early/Dummy-Deck/End-of-Round trio.
+        return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
+            listOf(ScoreLineItem("High Priestess Defeated", defeatedBonus)) +
+            dummyEndgameLines(input.roundsFinishedEarly, input.cardsRemainingInDummyDeck, input.endOfRoundAnnounced)
     }
 
     /**

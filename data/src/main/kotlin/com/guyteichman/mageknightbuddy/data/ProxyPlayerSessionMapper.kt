@@ -7,28 +7,16 @@
 package com.guyteichman.mageknightbuddy.data
 
 import com.guyteichman.mageknightbuddy.domain.CardColor
-import com.guyteichman.mageknightbuddy.domain.CardIdentity
 import com.guyteichman.mageknightbuddy.domain.Knight
 import com.guyteichman.mageknightbuddy.domain.ProxyPlayerCard
 import com.guyteichman.mageknightbuddy.domain.ProxyPlayerEvent
 import com.guyteichman.mageknightbuddy.domain.ProxyPlayerSession
+import com.guyteichman.mageknightbuddy.domain.Scenario
 import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 
 // Maps each domain ProxyPlayerCard variant to its DTO counterpart. The AdvancedAction case reuses
-// CardIdentity's own toDto()/toDomain() shape (declared privately in DummyPlayerSessionMapper.kt
-// for that file's own use) - re-declared here as a local helper since Kotlin `private` top-level
-// functions aren't visible across files.
-private fun CardIdentity.toDto(): CardIdentityDto = when (this) {
-    is CardIdentity.SingleColor -> CardIdentityDto.SingleColor(color.name)
-    is CardIdentity.DualColor -> CardIdentityDto.DualColor(colorA.name, colorB.name)
-}
-
-private fun CardIdentityDto.toDomain(): CardIdentity = when (this) {
-    is CardIdentityDto.SingleColor -> CardIdentity.SingleColor(CardColor.valueOf(color))
-    is CardIdentityDto.DualColor -> CardIdentity.DualColor(CardColor.valueOf(colorA), CardColor.valueOf(colorB))
-}
-
+// CardIdentity's toDto()/toDomain() (declared `internal` in CardIdentityDto.kt, shared with
+// DummyPlayerSessionMapper).
 private fun ProxyPlayerCard.toDto(): ProxyPlayerCardDto = when (this) {
     is ProxyPlayerCard.BasicAction -> ProxyPlayerCardDto.BasicAction(color.name)
     is ProxyPlayerCard.UniqueAction -> ProxyPlayerCardDto.UniqueAction(color.name)
@@ -41,13 +29,13 @@ private fun ProxyPlayerCardDto.toDomain(): ProxyPlayerCard = when (this) {
     is ProxyPlayerCardDto.AdvancedAction -> ProxyPlayerCard.AdvancedAction(identity.toDomain())
 }
 
-private fun List<ProxyPlayerCard>.toJson(): String = Json.encodeToString(map { it.toDto() })
-private fun String.toProxyPlayerCardList(): List<ProxyPlayerCard> = Json.decodeFromString<List<ProxyPlayerCardDto>>(this).map { it.toDomain() }
+private fun List<ProxyPlayerCard>.toJson(): String = PersistedJson.encodeToString(map { it.toDto() })
+private fun String.toProxyPlayerCardList(): List<ProxyPlayerCard> = PersistedJson.decodeFromString<List<ProxyPlayerCardDto>>(this).map { it.toDomain() }
 
 // Nullable Objective Card: null <-> null, otherwise a single-element JSON round-trip via the same
 // DTO conversion as the deck/discard lists.
-private fun ProxyPlayerCard?.toJsonOrNull(): String? = this?.let { Json.encodeToString(it.toDto()) }
-private fun String?.toProxyPlayerCardOrNull(): ProxyPlayerCard? = this?.let { Json.decodeFromString<ProxyPlayerCardDto>(it).toDomain() }
+private fun ProxyPlayerCard?.toJsonOrNull(): String? = this?.let { PersistedJson.encodeToString(it.toDto()) }
+private fun String?.toProxyPlayerCardOrNull(): ProxyPlayerCard? = this?.let { PersistedJson.decodeFromString<ProxyPlayerCardDto>(it).toDomain() }
 
 private fun ProxyPlayerEvent.toDto(): ProxyPlayerEventDto = when (this) {
     is ProxyPlayerEvent.RoundStarted -> ProxyPlayerEventDto.RoundStarted(round)
@@ -56,6 +44,7 @@ private fun ProxyPlayerEvent.toDto(): ProxyPlayerEventDto = when (this) {
     is ProxyPlayerEvent.EndOfRoundAnnounced -> ProxyPlayerEventDto.EndOfRoundAnnounced(round)
     is ProxyPlayerEvent.ObjectiveResolved -> ProxyPlayerEventDto.ObjectiveResolved(round, objectiveCard.toDto())
     is ProxyPlayerEvent.RoundEnded -> ProxyPlayerEventDto.RoundEnded(round, advancedActionOfferColor.toDto(), spellOfferColor.name, discardedObjective?.toDto())
+    is ProxyPlayerEvent.TacticPicked -> ProxyPlayerEventDto.TacticPicked(round, isDay, card, pickedByPlayer)
 }
 
 private fun ProxyPlayerEventDto.toDomain(): ProxyPlayerEvent = when (this) {
@@ -65,6 +54,7 @@ private fun ProxyPlayerEventDto.toDomain(): ProxyPlayerEvent = when (this) {
     is ProxyPlayerEventDto.EndOfRoundAnnounced -> ProxyPlayerEvent.EndOfRoundAnnounced(round)
     is ProxyPlayerEventDto.ObjectiveResolved -> ProxyPlayerEvent.ObjectiveResolved(round, objectiveCard.toDomain())
     is ProxyPlayerEventDto.RoundEnded -> ProxyPlayerEvent.RoundEnded(round, advancedActionOfferColor.toDomain(), CardColor.valueOf(spellOfferColor), discardedObjective?.toDomain())
+    is ProxyPlayerEventDto.TacticPicked -> ProxyPlayerEvent.TacticPicked(round, isDay, card, pickedByPlayer)
 }
 
 /**
@@ -85,9 +75,12 @@ fun ProxyPlayerSession.toEntity(updatedAt: Long = System.currentTimeMillis()): P
     roundEnded = roundEnded,
     objectiveCardJson = objectiveCard.toJsonOrNull(),
     objectiveShields = objectiveShields,
-    logJson = Json.encodeToString(log.map { it.toDto() }),
+    logJson = PersistedJson.encodeToString(log.map { it.toDto() }),
     updatedAt = updatedAt,
     startsAtNight = startsAtNight,
+    tacticStateJson = PersistedJson.encodeToString(tacticState.toDto()),
+    isSolo = isSolo,
+    scenario = scenario.id,
 )
 
 /** Converts a persisted Room row back into a domain session, via [ProxyPlayerSession.restore] (the reverse of [toEntity] above). */
@@ -106,6 +99,9 @@ fun ProxyPlayerSessionEntity.toDomain(): ProxyPlayerSession = ProxyPlayerSession
     roundEnded = roundEnded,
     objectiveCard = objectiveCardJson.toProxyPlayerCardOrNull(),
     objectiveShields = objectiveShields,
-    log = Json.decodeFromString<List<ProxyPlayerEventDto>>(logJson).map { it.toDomain() },
+    log = PersistedJson.decodeFromString<List<ProxyPlayerEventDto>>(logJson).map { it.toDomain() },
     startsAtNight = startsAtNight,
+    tacticState = PersistedJson.decodeFromString<TacticStateDto>(tacticStateJson).toDomain(),
+    isSolo = isSolo,
+    scenario = Scenario.fromId(scenario),
 )

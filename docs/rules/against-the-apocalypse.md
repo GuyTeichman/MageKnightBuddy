@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 26–28.
 
-A short scenario centered on possessed enemies and destroyed/restorable sites. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
+A short scenario centered on possessed enemies and destroyed/restorable sites. The Score Calculator scores this scenario's Solo variant (`AgainstTheApocalypseScoring`).
 
 ## Overview
 
@@ -12,12 +12,14 @@ A short scenario centered on possessed enemies and destroyed/restorable sites. N
 
 ## Setup (all variants)
 
+**The scenario card is not reproduced in the rulebook.** The rules below refer to it for the row order (which mana colour starts on which row, which site type each row names, where the Rampaging Enemies row is), each site type's restore requirement, and the restore rewards; none of that is printed in the rulebook text, and the card appears only as an illegible thumbnail in the component list (p.6). That data has to be taken from the physical Against the Apocalypse Scenario card.
+
 Place the Against the Apocalypse scenario card nearby. Roll a mana die and place a neutral Shield token on the card, covering the mana symbol of the color rolled.
 
 ### Special rules
 
 - Whenever a new Map tile is revealed, check the neutral Shield token's row on the scenario card:
-  - If it's in a row matching a site type present on the new tile, that site is destroyed (place a Destroyed Site token on it). Restoring a destroyed monastery does not add an Advanced Action to the Unit offer.
+  - If it's in a row matching a site type present on the new tile, that site is destroyed (place a Destroyed Site token on it). A destroyed monastery does not get an Advanced Action added to the Unit offer — i.e. it is skipped by the usual new-Round step that adds one Advanced Action per non-burned monastery (Ultimate Edition Rule Book p.4) (Apocalypse Dragon rulebook p.26).
   - If it's in the Rampaging Enemies row and a rampaging enemy is on the new tile, that enemy (the leftmost, if several) becomes an **Apocalypse possessed enemy** — reveal a possessed-enemy token underneath its normal token.
   - Either way, move the neutral Shield token down one row (wrapping to the top row after the bottom).
   - If the indicated site/enemy type isn't actually present, keep re-checking at the new row until a match is found — every newly revealed tile ends up with exactly one destroyed site or one possessed rampaging enemy, except tiles revealed after the Map Tile deck has run out (filler tiles are exempt).

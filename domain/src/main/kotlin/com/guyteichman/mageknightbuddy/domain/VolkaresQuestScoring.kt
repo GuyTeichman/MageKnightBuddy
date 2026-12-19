@@ -26,6 +26,10 @@ data class VolkaresQuestScoringInput(
     val raceLevel: RaceLevel,
     val volkareDefeated: Boolean,
     val cardsRemainingInVolkaresDeck: Int,
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    val unusedFactionTokens: Int = 0,
 ) : ScoringInput {
     // init runs on every construction (including copy()), so an out-of-range tally can never
     // reach the scoring math below - it fails fast at the point the bad value was created.
@@ -54,20 +58,13 @@ object VolkaresQuestScoring {
      * docs/rules/volkares-quest.md's "Scoring" section: Fame, the six Standard Achievements,
      * cities conquered, and the Volkare combat bonus (zero if Volkare was not defeated).
      */
-    fun breakdown(input: VolkaresQuestScoringInput): List<ScoreLineItem> {
-        val achievements = input.standardAchievements
-        return listOf(
-            ScoreLineItem("Fame", input.fame),
-            ScoreLineItem("Greatest Knowledge", achievements.greatestKnowledge()),
-            ScoreLineItem("Greatest Leader", achievements.greatestLeader()),
-            ScoreLineItem("Greatest Adventurer", achievements.greatestAdventurer()),
-            ScoreLineItem("Greatest Loot", achievements.greatestLoot()),
-            ScoreLineItem("Greatest Conqueror", achievements.greatestConqueror()),
-            ScoreLineItem("Greatest Beating", achievements.greatestBeating()),
-            ScoreLineItem("Cities Conquered", input.citiesConquered * FAME_PER_CONQUERED_CITY),
-            ScoreLineItem("Volkare Combat Bonus", volkareCombatBonus(input)),
-        )
-    }
+    fun breakdown(input: VolkaresQuestScoringInput): List<ScoreLineItem> =
+        // `+` appends this scenario's own bonus lines onto the shared Fame/Achievements block.
+        standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
+            listOf(
+                ScoreLineItem("Cities Conquered", input.citiesConquered * FAME_PER_CONQUERED_CITY),
+                ScoreLineItem("Volkare Combat Bonus", volkareCombatBonus(input)),
+            )
 
     /**
      * Win/Loss check (docs/rules/volkares-quest.md, "Outcome" section): Won iff Volkare's entire

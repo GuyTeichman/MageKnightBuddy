@@ -1,5 +1,6 @@
 package com.guyteichman.mageknightbuddy.domain
 
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -166,9 +167,24 @@ class VolkareSessionTest {
 
         val next = session.playTurn()
 
-        assertEquals(VolkareEvent.Frenzy(round = 1), next.log.last())
+        assertEquals(VolkareEvent.Frenzy(round = 1, cityRevealed = false), next.log.last())
         assertEquals(emptyList(), next.deckOrder)
         assertEquals(false, next.lost)
+    }
+
+    @Test
+    fun `Frenzy records City Revealed as it was at that turn, like a card reveal`() {
+        val session = VolkareSession.start(Scenario.VolkaresReturn, RaceLevel.FAIR, woundCount = 0, deckOrder = emptyList())
+
+        val beforeAndAfter = session.playTurn().toggleCityRevealed().playTurn()
+
+        assertEquals(
+            listOf(VolkareEvent.Frenzy(round = 1, cityRevealed = false), VolkareEvent.Frenzy(round = 1, cityRevealed = true)),
+            beforeAndAfter.log.drop(1), // Drop the initial RoundStarted entry.
+        )
+        assertEquals(true, beforeAndAfter.cityRevealed)
+        assertEquals(emptyList(), beforeAndAfter.deckOrder)
+        assertEquals(false, beforeAndAfter.lost)
     }
 
     @Test
@@ -178,7 +194,7 @@ class VolkareSessionTest {
         val afterMany = session.playTurn().playTurn().playTurn()
 
         assertEquals(
-            listOf(VolkareEvent.Frenzy(round = 1), VolkareEvent.Frenzy(round = 1), VolkareEvent.Frenzy(round = 1)),
+            listOf(VolkareEvent.Frenzy(round = 1, cityRevealed = false), VolkareEvent.Frenzy(round = 1, cityRevealed = false), VolkareEvent.Frenzy(round = 1, cityRevealed = false)),
             afterMany.log.drop(1), // Drop the initial RoundStarted entry.
         )
         assertEquals(emptyList(), afterMany.deckOrder)
@@ -496,5 +512,68 @@ class VolkareSessionTest {
             startsAtNight = true,
         )
         assertEquals(isDayRound(round = 2, startsAtNight = true), nightStartSession.isDay)
+    }
+
+    @Test
+    fun `pickPlayerTactic records the player's pick for the active Day-Night pile and logs it`() {
+        val session = VolkareSession.start(Scenario.VolkaresReturn, RaceLevel.FAIR)
+
+        val next = session.pickPlayerTactic(card = 3)
+
+        assertEquals(3, next.tacticState.playerPick)
+        assertEquals(null, next.tacticState.dummyPick)
+        assertEquals(
+            VolkareEvent.TacticPicked(round = 1, isDay = true, card = 3, pickedByPlayer = true),
+            next.log.last(),
+        )
+    }
+
+    @Test
+    fun `pickDummyTactic records a random pick for the active Day-Night pile and logs it`() {
+        val session = VolkareSession.start(Scenario.VolkaresReturn, RaceLevel.FAIR)
+
+        val next = session.pickDummyTactic(random = Random(0))
+        val dummyPick = next.tacticState.dummyPick
+
+        assertEquals(true, dummyPick in 1..6)
+        assertEquals(null, next.tacticState.playerPick)
+        assertEquals(
+            VolkareEvent.TacticPicked(round = 1, isDay = true, card = requireNotNull(dummyPick), pickedByPlayer = false),
+            next.log.last(),
+        )
+    }
+
+    @Test
+    fun `endRound removes only the player's Tactic pick in solo, never Volkare's own`() {
+        val session = VolkareSession.start(Scenario.VolkaresReturn, RaceLevel.FAIR, woundCount = 0, deckOrder = emptyList())
+            .pickPlayerTactic(card = 2)
+            .pickDummyTactic(random = Random(0))
+
+        val next = session.endRound()
+
+        assertEquals(setOf(2), next.tacticState.removedDayCards)
+        assertEquals(null, next.tacticState.playerPick)
+        assertEquals(null, next.tacticState.dummyPick)
+    }
+
+    @Test
+    fun `endRound never removes a Tactic card in coop, only clears the picks`() {
+        val session = VolkareSession.restore(
+            scenario = Scenario.VolkaresQuest,
+            raceLevel = RaceLevel.FAIR,
+            deckOrder = emptyList(),
+            discardPile = emptyList(),
+            round = 1,
+            cityRevealed = false,
+            lost = false,
+            log = emptyList(),
+            isSolo = false,
+        ).pickPlayerTactic(card = 2).pickDummyTactic(random = Random(0))
+
+        val next = session.endRound()
+
+        assertEquals(emptySet(), next.tacticState.removedDayCards)
+        assertEquals(null, next.tacticState.playerPick)
+        assertEquals(null, next.tacticState.dummyPick)
     }
 }

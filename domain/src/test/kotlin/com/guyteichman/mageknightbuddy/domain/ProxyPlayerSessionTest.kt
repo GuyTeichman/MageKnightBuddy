@@ -389,6 +389,70 @@ class ProxyPlayerSessionTest {
     }
 
     @Test
+    fun `usedDualColorCards is empty for a fresh session with no Advanced Action cards added`() {
+        val session = ProxyPlayerSession.start(Knight.CORAL)
+
+        assertEquals(emptySet(), session.usedDualColorCards)
+    }
+
+    @Test
+    fun `usedDualColorCards contains a Dual-Color card added via endRound`() {
+        val dual = CardIdentity.DualColor(CardColor.GREEN, CardColor.BLUE)
+        val session = ProxyPlayerSession.start(Knight.CORAL, deckOrder = emptyList())
+
+        val next = session.endRound(advancedActionOfferColor = dual, spellOfferColor = CardColor.WHITE)
+
+        assertEquals(setOf(dual), next.usedDualColorCards)
+    }
+
+    @Test
+    fun `usedDualColorCards ignores single-color Advanced Action, Basic, and Unique cards - only dual-color ones are singletons`() {
+        // A fresh deck already holds Basic/Unique cards; add a single-color Advanced Action on top.
+        val session = ProxyPlayerSession.start(Knight.CORAL)
+
+        val next = session.endRound(
+            advancedActionOfferColor = CardIdentity.SingleColor(CardColor.RED),
+            spellOfferColor = CardColor.WHITE,
+        )
+
+        assertEquals(emptySet(), next.usedDualColorCards)
+    }
+
+    @Test
+    fun `usedDualColorCards counts a Dual-Color card that became the current objective card`() {
+        val dual = CardIdentity.DualColor(CardColor.RED, CardColor.WHITE)
+        // A controlled deck so the first playTurn (no objective yet) draws the dual-color card as
+        // the new objective card - exercising the objectiveCard path, not just deck/discard.
+        val session = ProxyPlayerSession.start(
+            Knight.CORAL,
+            deckOrder = listOf(
+                ProxyPlayerCard.AdvancedAction(dual),
+                ProxyPlayerCard.BasicAction(CardColor.GREEN),
+                ProxyPlayerCard.BasicAction(CardColor.GREEN),
+            ),
+        )
+
+        val next = session.playTurn()
+
+        // sanity: the dual card is the objective now, not in the deck or discard pile
+        assertEquals(ProxyPlayerCard.AdvancedAction(dual), next.objectiveCard)
+        assertEquals(setOf(dual), next.usedDualColorCards)
+    }
+
+    @Test
+    fun `usedDualColorCards accumulates every distinct Dual-Color card added across multiple rounds`() {
+        val first = CardIdentity.DualColor(CardColor.GREEN, CardColor.BLUE)
+        val second = CardIdentity.DualColor(CardColor.RED, CardColor.WHITE)
+        val session = ProxyPlayerSession.start(Knight.CORAL, deckOrder = emptyList())
+
+        val next = session
+            .endRound(advancedActionOfferColor = first, spellOfferColor = CardColor.WHITE)
+            .endRound(advancedActionOfferColor = second, spellOfferColor = CardColor.WHITE)
+
+        assertEquals(setOf(first, second), next.usedDualColorCards)
+    }
+
+    @Test
     fun `endRound appends the Advanced Action offer card to the deck and grants a Spell-color crystal`() {
         val session = ProxyPlayerSession.start(Knight.CORAL, deckOrder = emptyList())
 
@@ -475,6 +539,63 @@ class ProxyPlayerSessionTest {
     }
 
     @Test
+    fun `endRound folds a discard pile built via playTurn (plus a lingering objective) back into the reshuffled deck, and empties it`() {
+        // Regression test for issue #148, mirroring DummyPlayerSessionTest's equivalent: build the
+        // discard pile via real playTurn() calls instead of a restore(...) shortcut, so the merge
+        // is exercised against state this class's own methods actually produce.
+        // Coral's starting crystals are White x2, Red x1, Green/Blue x0 (see docs/rules/dummy-player.md).
+        val session = ProxyPlayerSession.start(
+            Knight.CORAL,
+            deckOrder = listOf(
+                CardColor.RED, CardColor.GREEN, CardColor.BLUE,
+                CardColor.WHITE, CardColor.RED, CardColor.GREEN,
+            ).map { ProxyPlayerCard.BasicAction(it) },
+        )
+            // Turn 1 (no objective yet): flips Red, Green, Blue - 3rd card Blue has 0 matching
+            // crystals, no chain. Red becomes the new objective; Green, Blue go to discard.
+            // deckOrder becomes [White, Red, Green].
+            .playTurn()
+            // Turn 2 (objective already set): flips White, Red, Green onto the discard pile - 3rd
+            // card Green has 0 matching crystals, no chain. deckOrder becomes empty; the objective
+            // (Red) is still lingering, with 1 Shield now.
+            .playTurn()
+
+        val next = session.endRound(
+            advancedActionOfferColor = CardIdentity.SingleColor(CardColor.BLUE),
+            spellOfferColor = CardColor.WHITE,
+        )
+
+        // The discard pile must be empty right after reshuffling - its cards (plus the lingering
+        // objective, discarded first) move into deckOrder.
+        assertEquals(emptyList(), next.discardPile)
+        assertEquals(null, next.objectiveCard)
+        assertEquals(0, next.objectiveShields)
+        // Reshuffled deck = discard pile (Green, Blue, White, Red, Green = Red x1, Green x2, Blue
+        // x1, White x1) + the discarded objective (Red) + the new Advanced Action offer (Blue) -
+        // Red x2, Green x2, Blue x2, White x1 - not just the offer card alone, which is the exact
+        // count the original #148 bug (deckOrder + offer only) would get wrong.
+        assertEquals(
+            mapOf(CardColor.RED to 2, CardColor.GREEN to 2, CardColor.BLUE to 2, CardColor.WHITE to 1),
+            next.remainingByColor,
+        )
+        assertEquals(7, next.deckOrder.size)
+        // The rest of the fields endRound()'s doc comment says it changes, asserted alongside
+        // discardPile rather than trusting a differently-scoped test to cover them.
+        assertEquals(startingCrystals(Knight.CORAL).getValue(CardColor.WHITE) + 1, next.crystals.getValue(CardColor.WHITE))
+        assertEquals(2, next.round)
+        assertEquals(false, next.roundEnded)
+        assertEquals(
+            ProxyPlayerEvent.RoundEnded(
+                round = 1,
+                advancedActionOfferColor = CardIdentity.SingleColor(CardColor.BLUE),
+                spellOfferColor = CardColor.WHITE,
+                discardedObjective = ProxyPlayerCard.BasicAction(CardColor.RED),
+            ),
+            next.log.last(),
+        )
+    }
+
+    @Test
     fun `endRound with no lingering objective logs a null discardedObjective`() {
         val session = ProxyPlayerSession.start(Knight.CORAL, deckOrder = emptyList())
 
@@ -500,5 +621,80 @@ class ProxyPlayerSessionTest {
 
         assertEquals(2, next.round)
         assertEquals(false, next.roundEnded)
+    }
+
+    @Test
+    fun `pickPlayerTactic records the player's pick for the active Day-Night pile and logs it`() {
+        val session = ProxyPlayerSession.start(Knight.CORAL)
+
+        val next = session.pickPlayerTactic(card = 3)
+
+        assertEquals(3, next.tacticState.playerPick)
+        assertNull(next.tacticState.dummyPick)
+        assertEquals(
+            ProxyPlayerEvent.TacticPicked(round = 1, isDay = true, card = 3, pickedByPlayer = true),
+            next.log.last(),
+        )
+    }
+
+    @Test
+    fun `pickDummyTactic records a random pick for the active Day-Night pile and logs it`() {
+        val session = ProxyPlayerSession.start(Knight.CORAL)
+
+        val next = session.pickDummyTactic(random = Random(0))
+        val dummyPick = next.tacticState.dummyPick
+
+        assertEquals(true, dummyPick in 1..6)
+        assertNull(next.tacticState.playerPick)
+        assertEquals(
+            ProxyPlayerEvent.TacticPicked(round = 1, isDay = true, card = requireNotNull(dummyPick), pickedByPlayer = false),
+            next.log.last(),
+        )
+    }
+
+    @Test
+    fun `endRound applies solo's EveryRound BOTH removal to tacticState by default`() {
+        val session = ProxyPlayerSession.start(Knight.CORAL, deckOrder = emptyList())
+            .pickPlayerTactic(card = 2)
+            .pickDummyTactic(random = Random(0))
+        val dummyPick = session.tacticState.dummyPick
+
+        val next = session.endRound(
+            advancedActionOfferColor = CardIdentity.SingleColor(CardColor.WHITE),
+            spellOfferColor = CardColor.BLUE,
+        )
+
+        assertEquals(setOf(2, dummyPick), next.tacticState.removedDayCards)
+        assertNull(next.tacticState.playerPick)
+        assertNull(next.tacticState.dummyPick)
+    }
+
+    @Test
+    fun `endRound applies a coop scenario's removal rule to tacticState, keyed by isSolo and scenario`() {
+        // Realm of the Dead never removes a Tactic card (TacticRules.kt's Never row), so only the
+        // picks themselves should clear - removedDayCards must stay empty.
+        val session = ProxyPlayerSession.restore(
+            knight = Knight.CORAL,
+            wasRandom = false,
+            deckOrder = emptyList(),
+            discardPile = emptyList(),
+            crystals = startingCrystals(Knight.CORAL),
+            round = 1,
+            roundEnded = false,
+            objectiveCard = null,
+            objectiveShields = 0,
+            log = emptyList(),
+            isSolo = false,
+            scenario = Scenario.RealmOfTheDead,
+        ).pickPlayerTactic(card = 2).pickDummyTactic(random = Random(0))
+
+        val next = session.endRound(
+            advancedActionOfferColor = CardIdentity.SingleColor(CardColor.WHITE),
+            spellOfferColor = CardColor.BLUE,
+        )
+
+        assertEquals(emptySet(), next.tacticState.removedDayCards)
+        assertNull(next.tacticState.playerPick)
+        assertNull(next.tacticState.dummyPick)
     }
 }

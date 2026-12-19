@@ -13,8 +13,8 @@ android {
         applicationId = "com.guyteichman.mageknightbuddy"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 4
+        versionName = "1.2.0-beta"
     }
 
     buildTypes {
@@ -34,6 +34,13 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    testOptions {
+        // Robolectric loads Android framework resources (AndroidManifest, etc.) for tests that run
+        // real Android types like Parcel/Bundle on the JVM - needed by the saved-state round-trip
+        // regression tests (see VolkareSetupViewModelSavedStateTest).
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -57,4 +64,5 @@ dependencies {
 
     testImplementation(kotlin("test"))
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
 }

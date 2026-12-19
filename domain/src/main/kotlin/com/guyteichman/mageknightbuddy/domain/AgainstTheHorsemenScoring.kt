@@ -17,10 +17,16 @@ data class AgainstTheHorsemenScoringInput(
     val roundsFinishedEarly: Int,
     val cardsRemainingInDummyDeck: Int,
     val endOfRoundAnnounced: Boolean,
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    val unusedFactionTokens: Int = 0,
 ) : ScoringInput {
     // init runs on every construction (including copy()), so an out-of-range tally can never
     // reach the scoring math below - it fails fast at the point the bad value was created.
     init {
+        // Bounded by this scenario's own Round limit (issue #393).
+        requireRoundsFinishedEarly(roundsFinishedEarly, Scenario.AgainstTheHorsemen)
         require(horsemenDefeated in 0..TOTAL_HORSEMEN) {
             "horsemenDefeated must be between 0 and $TOTAL_HORSEMEN, was $horsemenDefeated"
         }
@@ -46,28 +52,17 @@ object AgainstTheHorsemenScoring {
      * the End of Round bonus.
      */
     fun breakdown(input: AgainstTheHorsemenScoringInput): List<ScoreLineItem> {
-        val achievements = input.standardAchievements
         // if/else used as an expression (Kotlin has no separate ternary operator) - the result
         // is assigned straight to the val. +15 for defeating *all four* Horsemen.
         val allHorsemenBonus = if (input.horsemenDefeated == TOTAL_HORSEMEN) 15 else 0
-        // +5 if "End of the Round" had not yet been announced in the final Round.
-        val endOfRoundBonus = if (!input.endOfRoundAnnounced) 5 else 0
-        // listOf builds an immutable, ordered list in one expression; each entry below is a
-        // rulebook-mandated scoring category or bonus, in the order the rulebook lists them.
-        return listOf(
-            ScoreLineItem("Fame", input.fame),
-            ScoreLineItem("Greatest Knowledge", achievements.greatestKnowledge()),
-            ScoreLineItem("Greatest Leader", achievements.greatestLeader()),
-            ScoreLineItem("Greatest Adventurer", achievements.greatestAdventurer()),
-            ScoreLineItem("Greatest Loot", achievements.greatestLoot()),
-            ScoreLineItem("Greatest Conqueror", achievements.greatestConqueror()),
-            ScoreLineItem("Greatest Beating", achievements.greatestBeating()),
-            ScoreLineItem("Horsemen Defeated", input.horsemenDefeated * 4),
-            ScoreLineItem("All Horsemen Defeated", allHorsemenBonus),
-            ScoreLineItem("Rounds Finished Early", input.roundsFinishedEarly * 30),
-            ScoreLineItem("Dummy Player's Deck", input.cardsRemainingInDummyDeck),
-            ScoreLineItem("End of Round", endOfRoundBonus),
-        )
+        // `+` concatenates lists here: the shared Fame/Achievements block, this scenario's own
+        // bonus lines, then the shared Rounds-Finished-Early/Dummy-Deck/End-of-Round trio.
+        return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
+            listOf(
+                ScoreLineItem("Horsemen Defeated", input.horsemenDefeated * 4),
+                ScoreLineItem("All Horsemen Defeated", allHorsemenBonus),
+            ) +
+            dummyEndgameLines(input.roundsFinishedEarly, input.cardsRemainingInDummyDeck, input.endOfRoundAnnounced)
     }
 
     /**

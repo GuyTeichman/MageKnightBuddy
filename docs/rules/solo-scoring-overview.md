@@ -1,8 +1,9 @@
 # Solo Scoring — General Overview
 
 Sources:
-- `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf`, "Cooperative and Solo Scenarios" (p.14) and "Standard Achievements Scoring" (p.15).
-- `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, "Ziggurat / Pyramid" (p.9) and the "Greatest Quester" variant rule (p.43).
+- `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf`, "Cooperative and Solo Scenarios" (p.15) and "Standard Achievements Scoring" (p.15).
+- `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, "Ziggurat / Pyramid" (p.8), "Faction Tokens" (p.6) and the "Greatest Quester" variant rule (p.43).
+- `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-2018.pdf`, "Maze/Labyrinth" (p.5, The Lost Legion), "Volkare's Camp in Place of a City" (p.10, The Lost Legion) and "Faction Tokens" (p.21, Shades of Tezla).
 
 ## The Dummy Player
 
@@ -16,7 +17,7 @@ Some scenario scoring (e.g. Solo Conquest, see `solo-conquest.md`) counts how ma
 
 ## Achievements Scoring
 
-A Scoring Session's full set of scoring categories is its **Achievements Scoring**: the fixed **Standard Achievements Scoring** six, plus whichever optional variant categories are enabled (currently just Greatest Quester — see below). Which variants are enabled will eventually be a Settings choice; see `CONTEXT.md`.
+A Scoring Session's full set of scoring categories is its **Achievements Scoring**: the fixed **Standard Achievements Scoring** six, plus whichever optional variant categories are enabled (currently just Greatest Quester — see below). Which variants are enabled will eventually be a Settings choice; see `docs/context-scoring.md`.
 
 ### Standard Achievements Scoring
 
@@ -31,13 +32,21 @@ The fixed six scoring categories used by virtually every scenario (source: p.15)
 | **Greatest Conqueror** | 2 Fame per Shield token on a keep, mage tower, or monastery |
 | **Greatest Beating** | −2 Fame per Wound card in deck (Wounds on Units don't count) |
 
-In **multiplayer**, whoever scores highest in a category also gets a **Title** bonus (usually +3 Fame, "Greatest X"; +1/-1 if tied). Titles require comparing against other players.
+In **multiplayer**, whoever scores highest in a category also gets a **Title** bonus: +3 extra Fame ("Greatest X"), or +1 each if tied. **Greatest Beating** is the inverse — the player who lost the most Fame to Wounds loses an extra 3 Fame, or -1 each if tied. The rulebook (p.15) spells out the tie exception for two categories only: a Greatest Knowledge tie pays nothing if the tied players scored no Fame in that category, and a Greatest Beating tie costs nothing if the tied players have no Wounds; the other four categories just say "(1 if tied)". Titles require comparing against other players.
 
 #### New sites from the Apocalypse Dragon expansion
 
-The Apocalypse Dragon expansion adds two new **adventure sites**: **Ziggurat** and **Pyramid**. Per the rulebook (p.9), a Shield token on a ziggurat/pyramid floor provides 2 Fame "towards the Greatest Adventurer title" during final scoring — the same formula as any other adventure site, just a new site type that counts towards it.
+The Apocalypse Dragon expansion adds two new **adventure sites**: **Ziggurat** and **Pyramid**. Per the rulebook (p.8), a Shield token on a ziggurat/pyramid floor provides 2 Fame "towards the Greatest Adventurer title" during final scoring — the same formula as any other adventure site, just a new site type that counts towards it.
 
 Note this is **Greatest Adventurer**, not Greatest Conqueror: ziggurats/pyramids are adventure sites you can optionally enter (like a dungeon or tomb), not fortified sites you conquer. The expansion does not add any new site types to Greatest Conqueror's keep/mage tower/monastery list.
+
+#### New sites from the Lost Legion expansion: Maze and Labyrinth
+
+The Lost Legion adds two more **adventure sites**, the **Maze** and the **Labyrinth** (Expansion Rule Books p.5, "Maze/Labyrinth"). When you win one, you mark the space with your Shield token, placed on one of the site's three numbers (2, 4 or 6 — the Move points you paid to enter). In final scoring each Maze and Labyrinth gives **2 Fame towards Greatest Adventurer to every player who has a Shield token on it**. Several players can have a Shield on the same Maze/Labyrinth (each must take a different path), and each of them gets the 2 Fame. In solo play this just means: count your Shield on a Maze or Labyrinth as one more Shield on an adventure site — 2 Fame, the same as any other. The Greatest Adventurer formula above needs no change; the Score Calculator's "Shields on adventure sites" count simply includes them, and the Greatest Adventurer help text names them.
+
+#### Volkare's Camp in Place of a City (Lost Legion variant)
+
+This variant (Expansion Rule Books p.10; full rules in `lost-legion-variants.md`) swaps one city for Volkare's Camp. For scoring, the camp is a city: its leader is a city leader and a Shield on Volkare's token is a Shield on a City card. On top of that, each Shield you placed on the camp or a space next to it by **pursuing** its leftover orcs/Draconum adds **1 Fame** to Greatest Conqueror. By owner decision (issue #378) the Score Calculator has no special input for it: count the conquered camp as a conquered city, and add 1 per pursuit Shield to the Fame total (same total, since solo play awards no Titles). Don't enter pursuit Shields as Greatest Conqueror Shields — that field pays 2 each.
 
 ### Greatest Quester (Apocalypse Dragon variant, optional)
 
@@ -49,10 +58,14 @@ The Apocalypse Dragon expansion introduces **Quest cards** — optional objectiv
 |---|---|
 | **Greatest Quester** | 1 Fame per quest point scored (from completed Quest card steps) |
 
-Like the other six categories, Greatest Quester's Title (+3 Fame to whoever scored the most quest points, +1 if tied) only applies in multiplayer. Per the rulebook it's an optional category, gated on whether the scenario/session is using Quest cards — unlike the base six, which are always in play. The app doesn't have a Settings screen to gate it yet, though: until that exists, the Score Calculator scores it unconditionally (see `CONTEXT.md`'s Achievements Scoring and Settings entries).
+Like the other six categories, Greatest Quester's Title (+3 Fame to whoever scored the most quest points, +1 if tied) only applies in multiplayer. Per the rulebook it's an optional category, gated on whether the scenario/session is using Quest cards — unlike the base six, which are always in play. The app doesn't have a Settings screen to gate it yet, though: until that exists, the Score Calculator scores it unconditionally (see `docs/context-scoring.md`'s Achievements Scoring and Settings entries).
 
 ## Solo play: no Titles
 
 In solo scenarios there is only one player, so there's nothing to compare against — **no Titles are awarded**. The rulebook states this explicitly for Solo Conquest ("apply standard Achievements scoring, except no titles are awarded"), and it applies to solo play generally: each category — the base six, plus Greatest Quester if Quest cards are in use — is simply summed and added to the score, with no highest-scorer bonus logic.
 
 This means the Score Calculator's solo scoring engine never needs cross-player comparison — it's a straight sum of category formulas plus whatever scenario-specific bonuses apply (see e.g. `solo-conquest.md`).
+
+## Unused faction tokens (Shades of Tezla / Apocalypse Dragon)
+
+Each faction token still held, unused, at the end of the game is worth **1 Fame** in final scoring (Expansion Rule Books p.21; Apocalypse Dragon rulebook p.6). It applies in any scenario where faction tokens were in play, not only the ones built around the factions, so the Score Calculator asks for the count in every scenario that has a Fame input (default 0) and shows it as its own "Unused Faction Tokens" line. Don't also add those tokens to the Fame total. Edge cases (tokens already cashed in for Fame, the "Just Fame" option, faction leaders) are in `faction-reward-tokens.md`'s "End-of-game scoring".

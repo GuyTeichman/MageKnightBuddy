@@ -21,7 +21,17 @@ data class LifeAndDeathScoringInput(
     val roundsFinishedEarly: Int,
     val cardsRemainingInDummyDeck: Int,
     val endOfRoundAnnounced: Boolean,
-) : ScoringInput
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    val unusedFactionTokens: Int = 0,
+) : ScoringInput {
+    // init runs on every construction (including copy()), so a Rounds-finished-early count this
+    // scenario's Round limit can't produce fails fast instead of scoring silently wrong (issue #393).
+    init {
+        requireRoundsFinishedEarly(roundsFinishedEarly, Scenario.LifeAndDeath)
+    }
+}
 
 /**
  * Scoring engine for the solo variant of Life and Death (docs/rules/life-and-death.md,
@@ -42,29 +52,20 @@ object LifeAndDeathScoring {
      * cards remaining, and the End of Round bonus.
      */
     fun breakdown(input: LifeAndDeathScoringInput): List<ScoreLineItem> {
-        val achievements = input.standardAchievements
         // listOf(...).count { it } counts how many of the two Booleans are true, i.e. how many
         // Avatars were defeated (0, 1, or 2) - used to scale the flat per-Avatar bonus below.
         val avatarsDefeatedCount = listOf(input.tezlaSpiritDefeated, input.darkTezlaDefeated).count { it }
         // if/else as an expression, assigned straight to the val (Kotlin has no ternary operator).
         val bothAvatarsBonus =
             if (input.tezlaSpiritDefeated && input.darkTezlaDefeated) BOTH_AVATARS_DEFEATED_BONUS else 0
-        // +5 if "End of the Round" was not yet announced in the final Round.
-        val endOfRoundBonus = if (!input.endOfRoundAnnounced) 5 else 0
-        return listOf(
-            ScoreLineItem("Fame", input.fame),
-            ScoreLineItem("Greatest Knowledge", achievements.greatestKnowledge()),
-            ScoreLineItem("Greatest Leader", achievements.greatestLeader()),
-            ScoreLineItem("Greatest Adventurer", achievements.greatestAdventurer()),
-            ScoreLineItem("Greatest Loot", achievements.greatestLoot()),
-            ScoreLineItem("Greatest Conqueror", achievements.greatestConqueror()),
-            ScoreLineItem("Greatest Beating", achievements.greatestBeating()),
-            ScoreLineItem("Avatars Defeated", avatarsDefeatedCount * AVATAR_DEFEATED_BONUS),
-            ScoreLineItem("Both Avatars Defeated", bothAvatarsBonus),
-            ScoreLineItem("Rounds Finished Early", input.roundsFinishedEarly * 30),
-            ScoreLineItem("Dummy Player's Deck", input.cardsRemainingInDummyDeck),
-            ScoreLineItem("End of Round", endOfRoundBonus),
-        )
+        // `+` concatenates lists here: the shared Fame/Achievements block, this scenario's own
+        // bonus lines, then the shared Rounds-Finished-Early/Dummy-Deck/End-of-Round trio.
+        return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
+            listOf(
+                ScoreLineItem("Avatars Defeated", avatarsDefeatedCount * AVATAR_DEFEATED_BONUS),
+                ScoreLineItem("Both Avatars Defeated", bothAvatarsBonus),
+            ) +
+            dummyEndgameLines(input.roundsFinishedEarly, input.cardsRemainingInDummyDeck, input.endOfRoundAnnounced)
     }
 
     /**

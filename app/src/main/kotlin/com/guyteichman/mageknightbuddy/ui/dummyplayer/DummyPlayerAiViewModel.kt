@@ -7,6 +7,7 @@ import com.guyteichman.mageknightbuddy.data.DummyPlayerSessionRepository
 import com.guyteichman.mageknightbuddy.domain.CardColor
 import com.guyteichman.mageknightbuddy.domain.CardIdentity
 import com.guyteichman.mageknightbuddy.domain.DummyPlayerSession
+import kotlin.random.Random
 
 /**
  * Backs the Dummy Player tab's AI (turn/round) screen: restores the saved [DummyPlayerSession] on
@@ -39,7 +40,22 @@ class DummyPlayerAiViewModel(repository: DummyPlayerSessionRepository) :
     suspend fun endRound(advancedActionOfferColor: CardIdentity, spellOfferColor: CardColor) =
         mutate { it.endRound(advancedActionOfferColor, spellOfferColor) }
 
+    /** Records the real player's Tactic pick for this round and autosaves - see [DummyPlayerSession.pickPlayerTactic]. */
+    suspend fun pickPlayerTactic(card: Int) = mutate { it.pickPlayerTactic(card) }
+
+    /**
+     * Draws the Dummy Player's Tactic pick for this round and autosaves - see [DummyPlayerSession.pickDummyTactic].
+     * Records no undo entry of its own: it is always fired automatically right after the action
+     * that triggered it, so Undo reverts the two together (issue #340 - see
+     * [AutosaveSessionViewModel.mutate]).
+     */
+    suspend fun pickDummyTactic(random: Random = Random) = mutate(recordUndo = false) { it.pickDummyTactic(random) }
+
     companion object {
+        /**
+         * Builds the [ViewModelProvider.Factory] that creates this ViewModel with [repository].
+         * Needed because Compose's default `viewModel()` can only build no-argument ViewModels.
+         */
         fun factory(repository: DummyPlayerSessionRepository): ViewModelProvider.Factory = viewModelFactory {
             initializer { DummyPlayerAiViewModel(repository) }
         }
