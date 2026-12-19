@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, p.24 ("Solo Blitz", left column, with its last two scoring bullets continuing at the top of the right column — they belong to Solo Blitz, not to "For the Council", which starts below them).
 
-A shorter, solo-only face of the Conquest family: one city instead of two, four Rounds instead of six, and the standard "Blitz" starting bonuses. It is a sibling of `solo-conquest.md` (base rulebook p.19) — same Dummy Player, same Tactic rule, same scoring shape, just smaller. Not yet represented anywhere in the app: ADR-0008 (`docs/adr/0008-reuse-scenario-for-tactic-rule-lookup.md`) deliberately left it out of the Conquest-family `Scenario` reuse and said it should get its own `Scenario` entry and rules doc in a later PR. This file is that rules doc; no code change goes with it.
+A shorter, solo-only face of the Conquest family: one city instead of two, four Rounds instead of six, and the standard "Blitz" starting bonuses. It is a sibling of `solo-conquest.md` (base rulebook p.19) — same Dummy Player, same Tactic rule, same scoring shape, just smaller. ADR-0008 (`docs/adr/0008-reuse-scenario-for-tactic-rule-lookup.md`) left it out of the Conquest-family `Scenario` reuse; issue #382 added it to the Score Calculator as its own `Scenario.SoloBlitz` (see that ADR's update). Like every scenario with Fame, the calculator also asks for unused faction tokens (1 Fame each, its own line after Fame) - see `faction-reward-tokens.md`.
 
 ## Overview
 
