@@ -56,7 +56,7 @@ Picker has its back art (see `docs/rules/enemy-tokens.md`).
 
 Cropped from the Tabletop Simulator Workshop mod "Mage Knight Plus (Highly Scripted)" (Workshop ID
 `1721301081`) — the same mod the Knight card/shield art came from (see
-`app/src/main/assets/knight-cards/README.md`), specifically the individual token faces in each
+`art-sources/knight-cards/README.md` and the shield section of `app/src/main/assets/knight-faces/README.md`), specifically the individual token faces in each
 pile's own bag (e.g. "Keep Garrisons" for grey, "Mage Tower Garrisons" for violet, "Draconum" for
 red, "Dungeon Monsters" for brown, "City Garrisons" for white). Each token's identity was
 cross-checked against the mod's "Enemy Tokens List" reference sheet before cropping, the same
