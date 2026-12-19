@@ -118,6 +118,8 @@ Base = your Fame. Apply standard Achievements scoring, except no Titles are awar
 - +1 point per card remaining in the Dummy Player's Deed deck (not yet flipped this Round).
 - +5 points if "End of the Round" was not announced in the last Round.
 
+**Greatest Quester (optional).** If Quest cards were added to this game, also add 1 point per quest point (Apocalypse Dragon rulebook pp.12 and 43; no Title in solo). Quest cards may be used in any scenario, so the Score Calculator always offers this input, default 0 — see `solo-scoring-overview.md`.
+
 **Which book these bonuses come from.** The Solo setup and the +10 / +30 / +1 / +5 bonuses above are the Apocalypse Dragon rulebook's Solo version (p.23). The base Ultimate Edition Rule Book has its own, older "Solo Variant" of First Reconnaissance (p.18): 8 Countryside tiles, four Rounds, a Dummy Player with Solo Conquest's Tactic-selection rules, and standard Achievements scoring with no Titles — but **no** city/time/Dummy-deck bonuses at all. It also says a first-time solo player may skip the Dummy Player entirely and play with no time pressure.
 
 ## Outcome (Won/Lost)

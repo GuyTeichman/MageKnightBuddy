@@ -20,6 +20,10 @@ data class HiddenValleyScoringInput(
     // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
     // (and a game played without faction tokens) scores exactly as before.
     val unusedFactionTokens: Int = 0,
+    // Quest points for the optional Greatest Quester variant - 1 Fame each (issue #420; see
+    // greatestQuesterLine). Defaults to 0 so a session saved before this field existed (and a
+    // game played without Quest cards) scores exactly as before.
+    val questPoints: Int = 0,
 ) : ScoringInput {
     // init runs on every construction (including copy()), so a Rounds-finished-early count this
     // scenario's Round limit can't produce fails fast instead of scoring silently wrong (issue #393).
@@ -42,7 +46,7 @@ object HiddenValleyScoring {
 
     /**
      * Itemized score breakdown, one line per rule in docs/rules/hidden-valley.md's
-     * "Solo" > "Scoring" section: Fame, the six Standard Achievements, the High-Priestess-
+     * "Solo" > "Scoring" section: Fame, the six Standard Achievements, Greatest Quester, the High-Priestess-
      * defeated bonus, Rounds finished early, Dummy Player deck cards remaining, and the End of
      * Round bonus.
      */
@@ -52,6 +56,7 @@ object HiddenValleyScoring {
         // `+` concatenates lists here: the shared Fame/Achievements block, this scenario's own
         // bonus line, then the shared Rounds-Finished-Early/Dummy-Deck/End-of-Round trio.
         return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
+            greatestQuesterLine(input.questPoints) +
             listOf(ScoreLineItem("High Priestess Defeated", defeatedBonus)) +
             dummyEndgameLines(input.roundsFinishedEarly, input.cardsRemainingInDummyDeck, input.endOfRoundAnnounced)
     }

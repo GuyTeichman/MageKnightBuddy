@@ -32,8 +32,13 @@ object BackupCodec {
      * and scenario id (issue #382). Same reasoning again: this build reads v1-v3 files unchanged,
      * and an older build that meets a Solo Blitz record (unknown type tag) reports UnsupportedVersion
      * ("update the app") rather than Malformed. A new scenario gets a bump like a new field does.
+     *
+     * Bumped 4 -> 5: added `questPoints` (Greatest Quester) to the 11 Fame-bearing
+     * [ScoringInputDto] variants that lacked it (issue #420). Same reasoning as 2 -> 3: it defaults
+     * to 0, so this build reads v1-v4 files fine, and an older build reports a v5 file as
+     * UnsupportedVersion instead of Malformed.
      */
-    const val FORMAT_VERSION = 4
+    const val FORMAT_VERSION = 5
 
     // Compact (not pretty-printed) so the on-disk format is stable and byte-exactly testable;
     // kotlinx.serialization emits object keys in declaration order deterministically. The bare
