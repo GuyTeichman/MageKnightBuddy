@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-2018.pdf` (Shades of Tezla expansion, Scenario Book), pages 22–23.
 
-Unlike Volkare's Quest/Return, this scenario has a **purpose-built Solo variant** in the rulebook itself (not "any scenario can be played solo" via Solo Conquest's generic modifications). Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
+Unlike Volkare's Quest/Return, this scenario has a **purpose-built Solo variant** in the rulebook itself (not "any scenario can be played solo" via Solo Conquest's generic modifications). The Score Calculator scores this scenario's Solo variant (`LifeAndDeathScoring`).
 
 ## Overview
 

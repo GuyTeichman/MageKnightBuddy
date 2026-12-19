@@ -86,7 +86,7 @@ The PDFs don't reproduce the Tactic cards as such; the list below is what can be
 | Night | 1 | From the Dusk | Only the name and number are visible (top card of the "Unused Night Tactics" pile, Rule Book p.2). | **Unverified - check the physical component** |
 | Night | ? | Long Night | Lets you shuffle your discard pile into your Deed deck when it runs out; usable even in the middle of end-of-turn drawing - once the deck is empty, follow the card, then keep drawing (Rule Book p.11, 7d; AD rulebook p.7 calls it an effect that shuffles cards into the Deed deck). Number and exact wording not shown. | **Unverified - check the physical component** |
 
-The other Night Tactics (names, numbers 2-6, effects) are **not** in any of the PDFs. `docs/context-dummy-player.md` records 6 Day + 6 Night cards numbered 1-6; the PDFs show the full Day set and the existence of several stacked Night cards, but not their count.
+The other Night Tactics (names, numbers 2-6, effects) are **not** in any of the PDFs. The app models each pile as cards 1-6 (`docs/context-dummy-player.md`, **Tactic Card**); the PDFs show the full Day set and the existence of several stacked Night cards, but not their count, so the Night pile's 1-6 rests on the physical card set, not on any rulebook.
 
 ### 3. Play turns (Rule Book p.4, 4)
 
