@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf` (base rulebook, Scenario Book), p.19.
 
-The base game's standard **competitive** scenario (Full Conquest) and its shorter variant (Blitz Conquest). Same goal as Solo Conquest (`solo-conquest.md`) and Full Cooperation (`full-cooperation.md`) — conquer all cities — but every player plays for themselves and the winner is whoever ends with the most Fame. **Competitive only**: the rulebook prints no Solo variant for either (Solo Conquest is the solo counterpart, Full/Blitz Cooperation the cooperative one). Not a v1 target (v1 is Solo Conquest only) — captured here as reference.
+The base game's standard **competitive** scenario (Full Conquest) and its shorter variant (Blitz Conquest). Same goal as Solo Conquest (`solo-conquest.md`) and Full Cooperation (`full-cooperation.md`) — conquer all cities — but every player plays for themselves and the winner is whoever ends with the most Fame. **Competitive only**: the rulebook prints no Solo variant for either (Solo Conquest is the solo counterpart, Full/Blitz Cooperation the cooperative one). Not in the app (the Score Calculator scores solo play only) — captured here as reference.
 
 Map Shape names (Wedge, Fully Open, Open limited to N columns) are defined in [`map-shapes.md`](map-shapes.md); Team Rules in [`team-rules.md`](team-rules.md); Megapolis in [`megapolis.md`](megapolis.md).
 

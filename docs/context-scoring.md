@@ -7,7 +7,7 @@ A named game setup, with its own map/tile configuration, end condition, and scor
 _Avoid_: Mission, mode
 
 **Knight**:
-The Hero character a player plays as (e.g. Tovak, Arythea, Wolfhawk). Recorded on every Scoring Session for history/statistics, and consumed directly by some scenarios' scoring rules (e.g. a knight-specific variant of Solo Conquest introduced in the Apocalypse Dragon expansion).
+The Hero character a player plays as (e.g. Tovak, Arythea, Wolfhawk). Recorded on every Scoring Session for history/statistics, and consumed directly by some scenarios' scoring rules (e.g. Solo Conquest Challenge, the Apocalypse Dragon expansion's knight-specific variant of Solo Conquest - see `docs/rules/solo-conquest-challenge.md`).
 _Avoid_: Hero, character, player
 
 **Scoring Session**:

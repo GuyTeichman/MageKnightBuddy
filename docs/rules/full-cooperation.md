@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf`, Scenario List, p.20.
 
-The base game's cooperative counterpart to Solo Conquest (`solo-conquest.md`) — same "conquer all cities" goal, played as a team with a standard Dummy Player instead of solo. Not a v1 target (v1 is Solo Conquest only) — captured here because issue #179's Tactic-selection work needs it as ground truth: this app's `Scenario.SoloConquest` entry (displayName "Conquest") identifies this scenario family regardless of player mode — see [ADR-0008](adr/0008-reuse-scenario-for-tactic-rule-lookup.md).
+The base game's cooperative counterpart to Solo Conquest (`solo-conquest.md`) — same "conquer all cities" goal, played as a team with a standard Dummy Player instead of solo. The Score Calculator does not score it (it scores solo play only); captured here because issue #179's Tactic-selection work needs it as ground truth: this app's `Scenario.SoloConquest` entry (displayName "Conquest") identifies this scenario family regardless of player mode — see [ADR-0008](../adr/0008-reuse-scenario-for-tactic-rule-lookup.md).
 
 ## Overview
 

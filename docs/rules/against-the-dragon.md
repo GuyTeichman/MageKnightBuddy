@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 31–34.
 
-A scenario where the Apocalypse Dragon actively destroys sites and attacks players each Round while you race to reach and defeat it in its lair. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
+A scenario where the Apocalypse Dragon actively destroys sites and attacks players each Round while you race to reach and defeat it in its lair. The Score Calculator scores this scenario's Solo variant (`AgainstTheDragonScoring`).
 
 ## Overview
 

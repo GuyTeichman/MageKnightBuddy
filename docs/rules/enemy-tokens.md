@@ -333,7 +333,7 @@ piles (which is why those totals rise: GREEN 20→36, BROWN 16→24, RED 14→22
 **Two selectable token sets, not one.** Unlike the Lost Legion, these enemies belong to two factions
 that scenarios use differently: some use one faction, some use both (split by map geography), some
 use neither. The full "faction-only, separate pile per faction" setup needs per-faction piles the
-Enemy Picker's Token Set can't express yet (deferred to the possessed-enemy/faction work, #189/#190).
+Enemy Picker's Token Set can't express - still deferred (the possessed-enemy and faction-token work, #189/#252, did not add it, and #190 was closed).
 What the app *does* model is the rulebook's explicitly-sanctioned looser mode — *"faction enemy
 tokens can be mixed in with the regular enemy tokens … In some scenarios only one faction is used. In
 this case you can mix the other faction's enemy tokens in with the regular enemy tokens if you wish"*
@@ -551,7 +551,8 @@ next to the round enemy discs. The data itself (base
 
 ## Follow-up work (issue #178)
 
-Tracked as GitHub sub-issues of #178:
+Tracked as GitHub sub-issues of #178. #178 and every issue below are now closed; the only piece still
+not built is noted inline (Shades of Tezla's separate faction piles).
 
 - Wire the RUIN pile into the Enemy Picker's draw flow, UI, and art (#201)
 - Lost Legion and Shades of Tezla enemy tokens — done (#188); Lost Legion ruin tokens done with the
@@ -561,7 +562,8 @@ Tracked as GitHub sub-issues of #178:
   — see "Token pile lifecycle" above
 - Apocalypse Dragon — possessed enemies & AD enemy tokens (#189, narrowed: its faction-token half
   moved to #252); wiring faction tokens into the Score Calculator (#190) was **closed** — faction
-  reward tokens are drawn in the Enemy Picker, not scored
+  reward tokens are drawn in the Enemy Picker, not scored there; the Score Calculator instead asks
+  for the count of unused faction tokens at game end (#377)
 - Explicit Summon Draw action (#191) — incl. summoned tokens applying their own offensive abilities
 - Multi-pile simultaneous draw & large-batch display (#192)
 - Defeat action (detail button) + multi-draw grid overview (#197)

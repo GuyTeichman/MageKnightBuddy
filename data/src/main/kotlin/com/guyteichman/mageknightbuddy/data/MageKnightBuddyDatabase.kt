@@ -21,10 +21,11 @@ import androidx.room.RoomDatabase
     // Bumped 2 -> 3: ScoringSessionEntity's ~22 wide columns collapsed into a single inputJson
     // column (see ScoringInputDto). Bumped 3 -> 4: ScoringInputDto.ForTheCouncil's own shape
     // changed (reputationModifier/shieldOnXSpace/reputation -> one reputationTrackPosition).
-    // Bumped 4 -> 5: reputationTrackPosition (an invented index the physical board never prints)
-    // replaced with reputationTrackSpaceName (the enum name), since the Outcome check was wrongly
-    // keyed off that invented index instead of the modifier the board actually shows - see
-    // ReputationTrackSpace. Room's column-level schema didn't change (inputJson is still just a
+    // Bumped 4 -> 5: reputationTrackPosition (a numeric index into the track) replaced with
+    // reputationTrackSpaceName (the enum name), since the Outcome check was keyed off that index
+    // instead of the modifier printed on the space, which is what For the Council's win
+    // thresholds are read against - see ReputationTrackSpace for position vs. printed modifier
+    // (#352). Room's column-level schema didn't change (inputJson is still just a
     // String column), but the JSON *content* inside it did, and kotlinx.serialization fails to
     // decode old-shaped JSON by default. Any ScoringInputDto shape change needs a version bump for
     // this same reason, even when no entity/column actually changed. Bumped 5 -> 6: added the new

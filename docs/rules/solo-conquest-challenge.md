@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf` (Apocalypse Dragon rulebook), pages 41–42.
 
-This is the scenario referenced in `docs/context-scoring.md`'s **Knight** entry: the Apocalypse Dragon expansion's knight-specific variant of Solo Conquest, where the Knight you play changes both the victory condition and several Achievements Scoring formulas. Not a v1 target — captured here as reference for when this scenario gets implemented.
+This is the scenario referenced in `docs/context-scoring.md`'s **Knight** entry: the Apocalypse Dragon expansion's knight-specific variant of Solo Conquest, where the Knight you play changes both the victory condition and several Achievements Scoring formulas. The Score Calculator scores it (`SoloConquestChallengeScoring`), including the Knight-specific Challenge pages for the Knights whose objective needs an extra field (see `docs/design/architecture.md`).
 
 ## Overview
 
