@@ -35,12 +35,26 @@ class ScoringSessionRepository(private val dao: ScoringSessionDao) {
     suspend fun delete(id: Long) = dao.deleteById(id)
 
     /**
-     * One-shot snapshot of the whole history, for writing a backup file (see BackupCodec). Skips
-     * unreadable rows the same way getAll() does (issue #392): a backup can only hold games this
-     * build understands, since each record is re-encoded through the domain type.
+     * One-shot snapshot of the whole history (the restore prompt's local-game count uses it). Skips
+     * unreadable rows the same way getAll() does (issue #392). To write a backup file use
+     * [exportForBackup], which also says how many rows were skipped.
      */
-    suspend fun exportAll(): List<ScoringSession> =
-        dao.getAllOnce().mapNotNull { entity -> entity.toStoredOrNull()?.session }
+    suspend fun exportAll(): List<ScoringSession> = exportForBackup().sessions
+
+    /**
+     * One-shot snapshot of the whole history for writing a backup file (see BackupCodec), newest
+     * first, plus how many rows had to be left out (issue #422). A backup can only hold games this
+     * build understands, since each record is re-encoded through the domain type; the count lets
+     * the Settings screen say so instead of dropping them silently. The rows themselves stay in the
+     * table.
+     */
+    suspend fun exportForBackup(): ScoringSessionExport {
+        val entities = dao.getAllOnce()
+        // mapNotNull keeps only the rows toStoredOrNull() could decode (it returns null for the rest).
+        val sessions = entities.mapNotNull { entity -> entity.toStoredOrNull()?.session }
+        // Every row is either decoded or skipped, so the difference is the skipped count.
+        return ScoringSessionExport(sessions = sessions, unreadableCount = entities.size - sessions.size)
+    }
 
     /**
      * Replaces the entire saved history with [sessions] - the "restore from backup" operation.
@@ -50,3 +64,10 @@ class ScoringSessionRepository(private val dao: ScoringSessionDao) {
     suspend fun replaceAll(sessions: List<ScoringSession>) =
         dao.replaceAll(sessions.map { it.toEntity() })
 }
+
+/**
+ * What [ScoringSessionRepository.exportForBackup] returns: the readable [sessions] that go into the
+ * backup file, and [unreadableCount], the number of saved rows this build could not read (e.g.
+ * written by a newer build) and so left out of it.
+ */
+data class ScoringSessionExport(val sessions: List<ScoringSession>, val unreadableCount: Int)

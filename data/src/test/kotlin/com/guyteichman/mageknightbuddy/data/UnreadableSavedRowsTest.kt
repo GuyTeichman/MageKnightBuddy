@@ -159,6 +159,50 @@ class UnreadableSavedRowsTest {
         assertEquals(42, (loaded.input as SoloConquestScoringInput).fame)
     }
 
+    // --- Backup export (issue #422) ---
+
+    @Test
+    fun `exportForBackup counts the games it had to leave out`() = runTest {
+        val dao = database.scoringSessionDao()
+        val repository = ScoringSessionRepository(dao)
+        val older = soloConquestGame(fame = 10, playedAt = "2026-07-18T10:00:00Z")
+        val newer = soloConquestGame(fame = 20, playedAt = "2026-07-20T10:00:00Z")
+        repository.save(older)
+        repository.save(newer)
+        // Three rows this build can't read, each broken a different way.
+        dao.insert(older.toEntity().copy(scenario = "scenario-from-a-newer-build"))
+        dao.insert(older.toEntity().copy(knight = "KNIGHT_FROM_A_NEWER_BUILD"))
+        dao.insert(older.toEntity().copy(inputJson = "not json at all"))
+
+        val export = repository.exportForBackup()
+
+        // Counted by hand from the five inserts above: 2 readable, 3 not.
+        assertEquals(listOf(newer, older), export.sessions)
+        assertEquals(3, export.unreadableCount)
+        // Exporting only reads: all five rows are still in the table.
+        assertEquals(5, dao.getAllOnce().size)
+    }
+
+    @Test
+    fun `exportForBackup reports nothing left out when every game is readable`() = runTest {
+        val repository = ScoringSessionRepository(database.scoringSessionDao())
+        val game = soloConquestGame(fame = 10, playedAt = "2026-07-18T10:00:00Z")
+        repository.save(game)
+
+        val export = repository.exportForBackup()
+
+        assertEquals(listOf(game), export.sessions)
+        assertEquals(0, export.unreadableCount)
+    }
+
+    @Test
+    fun `exportForBackup on an empty history is empty with nothing left out`() = runTest {
+        val export = ScoringSessionRepository(database.scoringSessionDao()).exportForBackup()
+
+        assertEquals(emptyList(), export.sessions)
+        assertEquals(0, export.unreadableCount)
+    }
+
     // --- Volkare (single slot) ---
 
     @Test
