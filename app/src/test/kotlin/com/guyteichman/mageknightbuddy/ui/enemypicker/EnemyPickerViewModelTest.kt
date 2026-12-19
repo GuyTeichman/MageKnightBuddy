@@ -1,6 +1,5 @@
 package com.guyteichman.mageknightbuddy.ui.enemypicker
 
-import com.guyteichman.mageknightbuddy.data.EnemyPickerSessionDao
 import com.guyteichman.mageknightbuddy.data.EnemyPickerSessionEntity
 import com.guyteichman.mageknightbuddy.data.EnemyPickerSessionRepository
 import com.guyteichman.mageknightbuddy.domain.EnemyAttack
@@ -19,17 +18,6 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-
-/** In-memory single-row stand-in for the Room DAO, so the ViewModel can be tested on the plain JVM. */
-private class FakeEnemyPickerSessionDao(var row: EnemyPickerSessionEntity? = null) : EnemyPickerSessionDao {
-    override suspend fun upsert(entity: EnemyPickerSessionEntity) {
-        row = entity
-    }
-
-    override suspend fun get(): EnemyPickerSessionEntity? = row
-
-    override suspend fun getUpdatedAt(): Long? = row?.updatedAt
-}
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class EnemyPickerViewModelTest {
