@@ -20,11 +20,11 @@ three Apocalypse Dragon sites `oasis` / `ziggurat` / `pyramid` (issue #261).
 ## Source & provenance
 
 Each image is the **site's reference icon, extracted from the official Mage Knight _Quick Reference
-Sheet_** (`Mage-Knight-Board-Game-Quick-Reference-Sheet.pdf` at the repo root, © 2015 WizKids/NECA —
+Sheet_** (`Mage-Knight-Board-Game-Quick-Reference-Sheet.pdf`, not kept in this repo; © 2015 WizKids/NECA —
 the publisher's own player aid, the same document `docs/rules/sites.md`'s wording tracks). That PDF is
 an Adobe InDesign export in which every placed graphic is an embedded 300 ppi JPEG, so each site's
 icon comes out as its own image — no page-rasterizing or hand-cropping. Pipeline (reproducible from
-the tracked PDF):
+the publisher's PDF):
 
 1. `pdfimages -png` pulls every embedded image (with proper CMYK→RGB conversion). The site icons are
    the ~100–151 px vignettes, one beside each site heading across the sheet's two pages.
