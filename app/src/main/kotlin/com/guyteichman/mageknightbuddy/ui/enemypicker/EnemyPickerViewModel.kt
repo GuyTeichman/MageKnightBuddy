@@ -46,9 +46,15 @@ class EnemyPickerViewModel(
     private val factionRewardCatalogue: List<FactionRewardToken> = FactionRewardTokenCatalogue.tokens,
 ) : ViewModel() {
 
+    /**
+     * The current session; null only until the restore (or first-launch start) in `init` finishes.
+     */
     var session: EnemyPickerSession? by mutableStateOf(null)
         private set
 
+    /**
+     * True while a [mutate] is running, so the screen can disable its buttons against a double tap.
+     */
     var isBusy: Boolean by mutableStateOf(false)
         private set
 
@@ -155,6 +161,10 @@ class EnemyPickerViewModel(
     }
 
     companion object {
+        /**
+         * Builds the [ViewModelProvider.Factory] that creates this ViewModel with [repository].
+         * Needed because Compose's default `viewModel()` can only build no-argument ViewModels.
+         */
         fun factory(repository: EnemyPickerSessionRepository): ViewModelProvider.Factory = viewModelFactory {
             initializer { EnemyPickerViewModel(repository) }
         }

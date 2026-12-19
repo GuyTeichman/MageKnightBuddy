@@ -27,10 +27,19 @@ data class Tutorial(val title: String, val steps: List<TutorialStep>)
  * Kept as constants so a screen and its `tutorials.json` entry can't silently drift apart via a typo.
  */
 object TutorialKeys {
+    /** The Dummy Player tab's setup screen. */
     const val SETUP = "setup"
+
+    /** The standard Dummy Player turn screen. */
     const val DUMMY = "dummy"
+
+    /** The Proxy Player turn screen. */
     const val PROXY = "proxy"
+
+    /** The Volkare turn screen. */
     const val VOLKARE = "volkare"
+
+    /** The Enemy Picker tab. */
     const val ENEMIES = "enemies"
 }
 

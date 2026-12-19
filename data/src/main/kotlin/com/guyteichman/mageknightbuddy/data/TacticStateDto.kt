@@ -20,12 +20,14 @@ data class TacticStateDto(
     val playerPick: Int? = null,
 )
 
-// Maps the domain TacticState to its flat DTO mirror, field-for-field (both shapes are identical -
-// TacticStateDto exists purely so kotlinx.serialization has an @Serializable type to encode).
-// `internal` (rather than `private`) makes this visible to all three mapper files above, which
-// live in the same Gradle module but different source files - a single shared copy instead of one
-// private copy per mapper.
+/**
+ * Maps the domain TacticState to its flat DTO mirror, field-for-field (both shapes are identical -
+ * TacticStateDto exists purely so kotlinx.serialization has an @Serializable type to encode).
+ * `internal` (rather than `private`) makes this visible to all three mapper files above, which
+ * live in the same Gradle module but different source files - a single shared copy instead of one
+ * private copy per mapper.
+ */
 internal fun TacticState.toDto(): TacticStateDto = TacticStateDto(removedDayCards, removedNightCards, dummyPick, playerPick)
 
-// The reverse of toDto() above.
+/** The reverse of [toDto]: maps the stored DTO back to a domain [TacticState]. */
 internal fun TacticStateDto.toDomain(): TacticState = TacticState(removedDayCards, removedNightCards, dummyPick, playerPick)

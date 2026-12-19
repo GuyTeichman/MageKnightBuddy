@@ -19,8 +19,11 @@ import kotlinx.coroutines.launch
  * ViewModel-backed wizard state.
  */
 class ScoreboardViewModel(private val repository: ScoringSessionRepository) : ViewModel() {
-    // repository.getAll() already returns a Flow that emits a fresh list on every change to
-    // the underlying storage, so there's nothing more to wire up here - just expose it as-is.
+    /**
+     * Every saved game, newest first, as a live stream. repository.getAll() already returns a Flow
+     * that emits a fresh list on every change to the underlying storage, so there's nothing more to
+     * wire up here - just expose it as-is.
+     */
     val sessions: Flow<List<StoredScoringSession>> = repository.getAll()
 
     /**
