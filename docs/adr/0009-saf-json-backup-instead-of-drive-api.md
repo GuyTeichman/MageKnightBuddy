@@ -14,7 +14,7 @@ We chose **SAF**. The issue's "e.g. Google Drive" is illustrative, not a hard re
 
 ## What the file contains
 
-- **A raw copy of the SQLite database file.** Trivial to write. But `createDatabase` uses `fallbackToDestructiveMigration` and the schema version bumps often (see `MageKnightBuddyDatabase`); restoring an older `.db` into a newer app would be wiped by that destructive migration. In practice restore would only work within one exact app version.
+- **A raw copy of the SQLite database file.** Trivial to write. But `createDatabase` uses `fallbackToDestructiveMigration` and the schema version bumps often (see `MageKnightBuddyDatabase`); restoring an older `.db` into a newer app would be wiped by that destructive migration. In practice restore would only work within one exact app version. (Since issue #417 the destructive fallback covers only pre-15 schemas and downgrades, so an older v15+ `.db` would now be migrated rather than wiped; restoring a *newer* file into an older app would still be wiped.)
 - **A portable JSON export** with an explicit `formatVersion`, reusing the kotlinx-serialization DTOs already in `data/`.
 
 We chose **JSON**. It survives schema changes (the codec can detect and refuse an incompatible file instead of silently losing data), it's human-inspectable, and it lets the export include only the durable records. Only finished `ScoringSession`s are exported — the single-slot in-progress autosaves (Dummy/Volkare/Proxy/Enemy/draft) are excluded, since those DTOs churn the most and a mid-game snapshot has little cross-device value.
