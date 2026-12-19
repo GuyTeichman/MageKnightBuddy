@@ -31,8 +31,12 @@ data class TokenPileDto(
  * [com.guyteichman.mageknightbuddy.domain.DrawLogEntry.possessedTokenId] (the possessed token paired
  * with a possessed enemy's circular token), and [discarded] mirrors
  * [com.guyteichman.mageknightbuddy.domain.DrawLogEntry.discarded] (discarded without being defeated,
- * issue #379) - all defaulted so older persisted rows without them (v1.0.0 has no `discarded`) still
- * decode, which is what keeps this an additive JSON change with no Room migration (cf. #194).
+ * issue #379), and [possessedPaired] mirrors
+ * [com.guyteichman.mageknightbuddy.domain.DrawLogEntry.possessedPaired] (the possessed token follows
+ * the enemy off the board, issue #419) - all defaulted so older persisted rows without them (v1.0.0
+ * has no `discarded`) still decode, which is what keeps this an additive JSON change with no Room
+ * migration (cf. #194). A row with no `possessedPaired` decodes as `false`: a pre-#419 entry whose
+ * possessed token is already in the discard.
  */
 @Serializable
 data class DrawLogEntryDto(
@@ -45,4 +49,5 @@ data class DrawLogEntryDto(
     val ephemeral: Boolean = false,
     val possessedTokenId: String? = null,
     val discarded: Boolean = false,
+    val possessedPaired: Boolean = false,
 )

@@ -20,6 +20,12 @@ package com.guyteichman.mageknightbuddy.domain
  * **discarded without being defeated** ([setDiscarded], issue #379 - undefeated enemies at a dungeon,
  * tomb or monastery, rulebook p.10 step 3b). The Draw Log records which one happened.
  *
+ * A possessed enemy's **possessed token** stays paired with its circular enemy (issue #419): it stands
+ * on the board while the enemy does, goes to the POSSESSED discard when the enemy is defeated or
+ * discarded, and comes back when that is undone. Entries saved before #419 had their possessed token
+ * discarded at draw time; they carry [DrawLogEntry.possessedPaired] = false and their possessed token
+ * is never moved again (see [possessedFollows]).
+ *
  * Follows the same shape as [VolkareSession]/[DummyPlayerSession]: a private constructor with a
  * companion-object [start]/[restore] pair, and every mutating method ([draw], [setDefeated],
  * [setDiscarded], [reset]) returns a **new** session rather than mutating this one. Randomness is always injected
@@ -59,9 +65,13 @@ data class EnemyPickerSession private constructor(
      * drawn is paired with one token pulled from the [TokenPileId.POSSESSED] pile (recorded on the
      * entry's [DrawLogEntry.possessedTokenId]), so each drawn enemy is a composite possessed enemy.
      * [draws] may then only name colour piles - never [TokenPileId.RUIN] or [TokenPileId.POSSESSED].
-     * The circular enemy is held **on the board** like any draw (issue #251, tracked by its entry);
-     * the possessed companion, which has no independent on-board/defeat tracking, is cycled straight
-     * to the POSSESSED discard. See docs/rules/apocalypse-dragon.md.
+     * The circular enemy is held **on the board** like any draw (issue #251, tracked by its entry),
+     * and so is its possessed token (issue #419): it leaves the POSSESSED draw pile but enters no
+     * discard until the enemy is defeated or discarded, and the entry is marked
+     * [DrawLogEntry.possessedPaired]. The POSSESSED pile replenishes like any other. If every possessed
+     * token is on the board (draw pile and discard both empty), the enemy is drawn without one -
+     * `possessedTokenId = null` - per the rulebook's "if all possessed enemy tokens are in use, do not
+     * place a possessed enemy token" (Apocalypse Dragon rulebook p.7). See docs/rules/apocalypse-dragon.md.
      */
     fun draw(
         draws: Map<TokenPileId, Int>,
@@ -97,18 +107,14 @@ data class EnemyPickerSession private constructor(
                 // pair renders as one composite. POSSESSED is a different map key than the colour
                 // pile we write back after the loop, so updating it here in-place is safe.
                 //
-                // discardImmediately = true: unlike the circular enemy above (held on the board),
-                // the possessed companion has no independent on-board/defeat tracking - the
-                // composite's #251 lifecycle runs through the *circular* token in its colour pile via
-                // [setDefeated], which never touches the POSSESSED pile. So the companion is cycled
-                // straight to the POSSESSED discard here (draw -> discard -> replenish), the same as
-                // before #251; holding it on the board instead would strand it in neither pile and
-                // eventually empty the POSSESSED pile.
-                val possessedTokenId = if (possessed) {
-                    val (pid, possessedNext) = drawOneFrom(
-                        TokenPileId.POSSESSED, updatedPiles.getValue(TokenPileId.POSSESSED), shuffle,
-                        discardImmediately = true,
-                    )
+                // discardImmediately = false: the possessed token stands on the board with its enemy
+                // (issue #419) and follows it off the board in [setDefeated] / [setDiscarded].
+                val possessedPile = if (possessed) updatedPiles.getValue(TokenPileId.POSSESSED) else null
+                // All possessed tokens on the board -> nothing to pair (rulebook p.7, see KDoc above).
+                val allInUse = possessedPile != null && !drawWithReplacement &&
+                    possessedPile.drawPile.isEmpty() && possessedPile.discardPile.isEmpty()
+                val possessedTokenId = if (possessedPile != null && !allInUse) {
+                    val (pid, possessedNext) = drawOneFrom(TokenPileId.POSSESSED, possessedPile, shuffle, discardImmediately = false)
                     updatedPiles = updatedPiles + (TokenPileId.POSSESSED to possessedNext)
                     pid
                 } else {
@@ -116,6 +122,7 @@ data class EnemyPickerSession private constructor(
                 }
                 newEntries += DrawLogEntry(
                     tokenId = drawnId, pile = pileId, batchId = batchId, possessedTokenId = possessedTokenId,
+                    possessedPaired = possessedTokenId != null,
                 )
             }
 
@@ -279,10 +286,16 @@ data class EnemyPickerSession private constructor(
      * (superseded) batch's child never touches the ruin. The ruin keeps its own note. Under
      * [drawWithReplacement] the cascade still flips the ruin's flag but, as above, moves no pile.
      *
+     * A **possessed enemy** whose possessed token is paired with it ([possessedFollows], issue #419)
+     * moves that token in step: a fresh defeat also puts it in the POSSESSED discard, and an
+     * un-defeat pulls it back out of the POSSESSED discard or draw pile. The un-defeat is refused
+     * (no-op) if *either* copy was reshuffled and re-drawn - see [canUndefeat].
+     *
      * Fields touched: the entry's [DrawLogEntry.defeated], [DrawLogEntry.discarded] and
      * [DrawLogEntry.note]; that entry's pile in [piles] (discard and, for an un-defeat of a
-     * reshuffled token, the draw pile); and, via the ruin cascade above, the parent ruin's
-     * [DrawLogEntry.defeated] and RUIN pile. Nothing else.
+     * reshuffled token, the draw pile); for a paired possessed enemy, the POSSESSED pile the same
+     * way; and, via the ruin cascade above, the parent ruin's [DrawLogEntry.defeated] and RUIN pile.
+     * Nothing else.
      */
     fun setDefeated(index: Int, defeated: Boolean = true, note: String = drawLog[index].note): EnemyPickerSession {
         val entry = drawLog[index]
@@ -333,31 +346,66 @@ data class EnemyPickerSession private constructor(
         // No pile effect for a replacement game or an ephemeral child - see the doc comment above.
         if (drawWithReplacement || entry.ephemeral) return copy(drawLog = updatedLog)
 
-        val pile = piles[entry.pile] ?: return copy(drawLog = updatedLog)
-        val updatedPile = when {
-            // On the board -> discard (a fresh defeat). Not for a discarded entry - already there.
-            defeated && !entry.defeated && !entry.discarded -> pile.copy(discardPile = pile.discardPile + entry.tokenId)
-            // Discard/draw -> on the board (un-defeat): pull one copy out of the discard if present,
-            // else the draw pile (reshuffled back). The no-op guard above guarantees a copy is there.
-            !defeated && entry.defeated ->
-                if (entry.tokenId in pile.discardPile) {
-                    pile.copy(discardPile = pile.discardPile.toMutableList().also { it.removeAt(it.indexOf(entry.tokenId)) })
-                } else {
-                    pile.copy(drawPile = pile.drawPile.toMutableList().also { it.removeAt(it.indexOf(entry.tokenId)) })
-                }
-            // No lifecycle transition (e.g. a note-only edit): leave the pile alone.
-            else -> pile
-        }
-        return copy(piles = piles + (entry.pile to updatedPile), drawLog = updatedLog)
+        // Which way (if any) the token crosses the board edge. A discarded entry being defeated is
+        // a relabel only - its token is already in the discard - so it is neither.
+        val leavesBoard = defeated && !entry.defeated && !entry.discarded
+        val returnsToBoard = !defeated && entry.defeated
+        // No lifecycle transition (e.g. a note-only edit): leave the piles alone.
+        if (!leavesBoard && !returnsToBoard) return copy(drawLog = updatedLog)
+        // The no-op guard above guarantees each copy being returned is still in its pile.
+        return copy(piles = movePairedTokens(entry, leavesBoard), drawLog = updatedLog)
     }
+
+    /**
+     * Moves the token(s) of the [drawLog] entry [entry] across the board edge, returning the new
+     * [piles]: when [leavesBoard], into the discard; otherwise back onto the board, out of the discard
+     * if the copy is still there, else out of the draw pile (a Replenish reshuffled it back). Moves the
+     * circular token in its own pile and, when [possessedFollows], the possessed token in the
+     * POSSESSED pile - the one place [setDefeated] and [setDiscarded] share their pile moves. The
+     * caller has already checked a returned copy is there ([holdsPileCopy]).
+     */
+    private fun movePairedTokens(entry: DrawLogEntry, leavesBoard: Boolean): Map<TokenPileId, TokenPile> {
+        var updated = piles
+        // `?.let` runs the block only when the pile exists, so an absent pile is simply skipped.
+        piles[entry.pile]?.let { updated = updated + (entry.pile to it.moveAcrossBoardEdge(entry.tokenId, leavesBoard)) }
+        if (possessedFollows(entry)) {
+            // `!!` is safe: possessedFollows only holds for an entry with a possessedTokenId.
+            piles[TokenPileId.POSSESSED]?.let {
+                updated = updated + (TokenPileId.POSSESSED to it.moveAcrossBoardEdge(entry.possessedTokenId!!, leavesBoard))
+            }
+        }
+        return updated
+    }
+
+    /**
+     * One token crossing the board edge in this pile: [leavesBoard] appends [tokenId] to the discard;
+     * otherwise one copy is removed from the discard if present, else from the draw pile.
+     */
+    private fun TokenPile.moveAcrossBoardEdge(tokenId: String, leavesBoard: Boolean): TokenPile = when {
+        leavesBoard -> copy(discardPile = discardPile + tokenId)
+        // removeAt(indexOf(...)) drops exactly one copy, leaving any other copies of the token.
+        tokenId in discardPile -> copy(discardPile = discardPile.toMutableList().also { it.removeAt(it.indexOf(tokenId)) })
+        else -> copy(drawPile = drawPile.toMutableList().also { it.removeAt(it.indexOf(tokenId)) })
+    }
+
+    /**
+     * Whether the possessed token of [entry] shares its pile moves (issue #419): only for a possessed
+     * enemy drawn since #419 ([DrawLogEntry.possessedPaired]), and never under [drawWithReplacement]
+     * (no pile is ever moved there). A **legacy** possessed entry - saved before #419, its possessed
+     * token already put in the POSSESSED discard at draw time - returns false, so its possessed token
+     * is never moved a second time; only its circular token follows the defeat/discard.
+     */
+    private fun possessedFollows(entry: DrawLogEntry): Boolean =
+        entry.possessedTokenId != null && entry.possessedPaired && !drawWithReplacement
 
     /**
      * Whether the [drawLog] entry at [index] can be **un-defeated** - returned to the board (issue
      * #251). True for anything that isn't a blocked un-defeat: a non-defeated entry (nothing to undo),
      * a [drawWithReplacement] game or ephemeral child (the flag is pure memory there), or a defeated
      * entry whose copy is still in its pile ([holdsPileCopy]). **False** when that copy was reshuffled
-     * out and re-drawn - un-defeating would count one physical token twice. The UI uses this to
-     * disable / warn on the un-defeat control instead of no-opping silently.
+     * out and re-drawn - un-defeating would count one physical token twice. For a paired possessed
+     * enemy (issue #419) its possessed token's copy must still be in the POSSESSED pile too. The UI
+     * uses this to disable / warn on the un-defeat control instead of no-opping silently.
      */
     fun canUndefeat(index: Int): Boolean {
         val entry = drawLog[index]
@@ -368,7 +416,9 @@ data class EnemyPickerSession private constructor(
     /**
      * Whether the off-board (defeated or discarded) [drawLog] entry at [index] still has **its own**
      * copy of its token in its pile's draw or discard pile - the shared test behind [canUndefeat] and
-     * [canUndiscard] (issue #345).
+     * [canUndiscard] (issue #345). For a possessed enemy whose possessed token follows it
+     * ([possessedFollows], issue #419) the same count test must also pass for that token in the
+     * POSSESSED pile.
      *
      * Copies of one token id are interchangeable, so this is count-based rather than tracking which
      * physical copy is which: if `n` copies of the id are in the pile, the `n` **newest** off-board
@@ -389,18 +439,37 @@ data class EnemyPickerSession private constructor(
         val newerClaims = drawLog.drop(index + 1).count {
             it.pile == entry.pile && it.tokenId == entry.tokenId && it.offBoard && !it.ephemeral
         }
-        return newerClaims < copiesInPile
+        if (newerClaims >= copiesInPile) return false
+        if (!possessedFollows(entry)) return true
+
+        // The same count rule for the possessed token. Only paired entries hold a claim: a legacy
+        // entry's token is older than any paired one (it was drawn before #419), so it never counts
+        // as a newer claim.
+        val possessedId = entry.possessedTokenId
+        val possessedPile = piles[TokenPileId.POSSESSED] ?: return false
+        val possessedCopies = possessedPile.drawPile.count { it == possessedId } + possessedPile.discardPile.count { it == possessedId }
+        val newerPossessedClaims = drawLog.drop(index + 1).count {
+            it.possessedTokenId == possessedId && possessedFollows(it) && it.offBoard
+        }
+        return newerPossessedClaims < possessedCopies
     }
 
     /**
      * How many tokens drawn from [pileId] are currently **on the board** - undefeated, non-ephemeral
      * [drawLog] entries for that pile (issue #251). Derived from the log rather than stored, since the
      * log is the sole record of what is still standing (ADR-0006); the UI shows this alongside a
-     * pile's remaining-to-draw count.
+     * pile's remaining-to-draw count. For [TokenPileId.POSSESSED] it counts the paired possessed tokens
+     * standing under on-board possessed enemies (issue #419); legacy pre-#419 entries' tokens are
+     * already in the discard, so they don't count.
      */
     fun onBoardCount(pileId: TokenPileId): Int =
-        // offBoard = defeated or discarded-undefeated (issue #379); either way it no longer stands.
-        drawLog.count { it.pile == pileId && !it.offBoard && !it.ephemeral }
+        if (pileId == TokenPileId.POSSESSED) {
+            // No entry is drawn *from* POSSESSED; its tokens stand under their paired enemies (#419).
+            drawLog.count { it.possessedTokenId != null && it.possessedPaired && !it.offBoard }
+        } else {
+            // offBoard = defeated or discarded-undefeated (issue #379); either way it no longer stands.
+            drawLog.count { it.pile == pileId && !it.offBoard && !it.ephemeral }
+        }
 
     /**
      * Whether the [drawLog] entry at [index] is the kind of token that can be **discarded without
@@ -443,12 +512,15 @@ data class EnemyPickerSession private constructor(
      * the note.
      *
      * Under [drawWithReplacement] no pile is ever touched - only the flag and note change, just as
-     * for [setDefeated]. A possessed enemy moves only its circular token; the possessed companion
-     * was already cycled to the POSSESSED discard when drawn.
+     * for [setDefeated]. A possessed enemy's paired possessed token moves with it (issue #419): into
+     * the POSSESSED discard on a discard, back out on an un-discard (refused if either copy was
+     * re-drawn, see [canUndiscard]). A legacy pre-#419 entry moves only its circular token
+     * ([possessedFollows]).
      *
      * Fields touched: the entry's [DrawLogEntry.discarded], [DrawLogEntry.defeated] (cleared on the
-     * relabel only) and [DrawLogEntry.note]; that entry's pile in [piles]. Nothing else - no other
-     * entry, and no ruin cascade (ruins and their enemies can't be discarded).
+     * relabel only) and [DrawLogEntry.note]; that entry's pile in [piles], and the POSSESSED pile for
+     * a paired possessed enemy. Nothing else - no other entry, and no ruin cascade (ruins and their
+     * enemies can't be discarded).
      */
     fun setDiscarded(index: Int, discarded: Boolean = true, note: String = drawLog[index].note): EnemyPickerSession {
         val entry = drawLog[index]
@@ -470,25 +542,16 @@ data class EnemyPickerSession private constructor(
         val returnsToBoard = !discarded && entry.discarded
         if (drawWithReplacement || !(leavesBoard || returnsToBoard)) return copy(drawLog = updatedLog)
 
-        val pile = piles[entry.pile] ?: return copy(drawLog = updatedLog)
-        val updatedPile = if (leavesBoard) {
-            pile.copy(discardPile = pile.discardPile + entry.tokenId)
-        } else if (entry.tokenId in pile.discardPile) {
-            // removeAt(indexOf(...)) drops exactly one copy, leaving any other copies of the token.
-            pile.copy(discardPile = pile.discardPile.toMutableList().also { it.removeAt(it.indexOf(entry.tokenId)) })
-        } else {
-            // Not in the discard, so a Replenish reshuffled it back (the canUndiscard guard above
-            // guarantees a copy is in one of the two).
-            pile.copy(drawPile = pile.drawPile.toMutableList().also { it.removeAt(it.indexOf(entry.tokenId)) })
-        }
-        return copy(piles = piles + (entry.pile to updatedPile), drawLog = updatedLog)
+        // The canUndiscard guard above guarantees each returned copy is still in its pile.
+        return copy(piles = movePairedTokens(entry, leavesBoard), drawLog = updatedLog)
     }
 
     /**
      * Whether the [drawLog] entry at [index] can be **un-discarded** - returned to the board (issue
      * #379). The [canUndefeat] rule for a discarded entry: true for anything that isn't discarded, or
-     * under [drawWithReplacement]; for a discarded token, true only while its own copy is still in its
-     * pile ([holdsPileCopy]). False means that copy was reshuffled out and re-drawn, so returning it
+     * under [drawWithReplacement]; for a discarded token, true only while its own copy - and, for a
+     * paired possessed enemy (issue #419), its possessed token's copy - is still in its pile
+     * ([holdsPileCopy]). False means that copy was reshuffled out and re-drawn, so returning it
      * would count one physical token twice; the UI warns instead.
      */
     fun canUndiscard(index: Int): Boolean {

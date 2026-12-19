@@ -207,21 +207,20 @@ class EnemyPickerSessionDiscardTest {
     }
 
     @Test
-    fun `a possessed enemy is discarded through its circular token only`() {
+    fun `a possessed enemy is discarded together with its possessed token (issue 419)`() {
         val session = EnemyPickerSession.start(
             catalogue, tokenSet = setOf(Expansion.BASE, Expansion.APOCALYPSE_DRAGON), shuffle = noShuffle,
             possessedCatalogue = listOf(poss1, poss2),
         ).draw(mapOf(TokenPileId.GREEN to 1), batchId = 1L, possessed = true, shuffle = noShuffle)
-        // The possessed companion went straight to the POSSESSED discard on draw.
-        val possessedBefore = session.piles.getValue(TokenPileId.POSSESSED)
-        assertEquals(TokenPile(drawPile = listOf("poss_2"), discardPile = listOf("poss_1")), possessedBefore)
+        // The possessed token stands with its enemy: out of the draw pile, not yet in the discard.
+        assertEquals(TokenPile(drawPile = listOf("poss_2"), discardPile = emptyList()), session.piles.getValue(TokenPileId.POSSESSED))
 
         val after = session.setDiscarded(index = 0)
 
         assertTrue(after.drawLog[0].discarded)
         assertEquals("poss_1", after.drawLog[0].possessedTokenId)
         assertEquals(TokenPile(drawPile = listOf("orc_a", "orc_b"), discardPile = listOf("orc_a")), after.piles.getValue(TokenPileId.GREEN))
-        assertEquals(possessedBefore, after.piles.getValue(TokenPileId.POSSESSED))
+        assertEquals(TokenPile(drawPile = listOf("poss_2"), discardPile = listOf("poss_1")), after.piles.getValue(TokenPileId.POSSESSED))
     }
 
     @Test

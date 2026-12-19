@@ -7,6 +7,17 @@ Sources:
 
 This is the base-game skeleton that every scenario doc and the Dummy Player / Volkare / Proxy Player docs lean on ("End of the Round", "Round Order", "Tactic selection", "Forced Withdrawal", "the lowest card of the Advanced Action offer"...). Scenario docs override parts of it - the scenario always wins.
 
+## Where each kind of rule lives (Rule Book p.1)
+
+The Rule Book p.1 explains how the printed rules are split, which also tells you which source wins when two seem to overlap:
+
+- **Rulebook** (pp.1-13): the complete general rules. Rules that don't belong to one phase of the game are under "Basic Game Concepts" (pp.4-5); a site's effect on a phase (e.g. a mage tower and movement) is described in that phase's section.
+- **Site Description cards**: everything about one map site (now in `sites.md`). Sites also share rules by **type**: fortified sites, adventure sites, rampaging enemies.
+- **Scenario Book** (pp.14-22): scenario setup, special rules, end conditions and scoring, plus the shared scenario rules (Dummy Player, Team Rules, map shapes, Achievements scoring) at its start. The scenario always overrides the general rules.
+- **Summary** p.23 and **Icon Reference / Turn Sequence Overview** p.24: quick reference only (this doc and `enemy-abilities.md` cover them).
+- **Walkthrough**: a teaching text in a "natural" order. The book says not to look rules up there; use it only to understand a rule found in the Rulebook or on a site card.
+- For unclear effects or card interactions, the book points to the publisher's online FAQ (Rule Book p.5, "Effects" 2) - not reproduced in any of the PDFs.
+
 ## Game flow (Rule Book p.1)
 
 1. **Choose a scenario** and any variants (all players must agree - see `base-variants.md`).
@@ -16,6 +27,42 @@ This is the base-game skeleton that every scenario doc and the Dummy Player / Vo
 5. **Score** per the scenario.
 
 Rounds are **Day** or **Night**, alternating Day, Night, Day, Night... (the first Round is Day unless a variant says otherwise - `base-variants.md`, "Daytime Variability").
+
+### Scenario types (Walkthrough p.20)
+
+- **Competitive** - the standard kind (like First Reconnaissance): a goal and a Round limit; whether or not the goal is reached, the player with the most Fame after final scoring wins. Usually played with Player vs. Player combat (`player-vs-player.md`).
+- **Very competitive** - no Fame scoring; the winner is decided by the scenario's own criteria (e.g. `one-to-return.md`, `conquer-and-hold.md`).
+- **Cooperative** - everyone works toward a common goal (usually conquering the cities) and wins or fails together; the group still gets **one shared score**, so the scenario can be replayed for a better one. City levels can be adjusted for difficulty. **Solo** missions are a special kind of cooperative scenario for one player.
+- Variants (`base-variants.md`) can be added to any of them.
+
+## Full-game setup (Rule Book p.3; table layout p.2)
+
+Scenario docs list only what they change; everything else is set up like this. Numbers that live elsewhere are linked rather than repeated.
+
+Shared area:
+- **Fame and Reputation board:** each player puts one Shield token on the **0** space of the Fame track and one on the **central 0** space of the Reputation track (track layout: `docs/context-scoring.md`, "Reputation Track Space").
+- **Enemy and ruin tokens:** sorted by back into **7** face-down piles, each with a discard space next to it; a pile that runs out is rebuilt from its own discards (`enemy-tokens.md`).
+- **Artifact deck:** shuffled, face down. Artifacts never have an offer.
+- **Wound pile:** face up (all Wound cards are identical).
+- **Spell deck and Spell offer:** shuffle; reveal the top **3** cards as the offer.
+- **Advanced Action deck and offer:** the same - **3** cards face up.
+- **Common Skill offer:** starts **empty**; it collects Skill tokens not chosen at Level ups.
+- **Unit decks and Unit offer:** shuffle the Regular (silver) and Elite (gold) decks separately; reveal **actual players + 2** cards from the **Regular** deck as the offer. Advanced Action cards are added to the Unit offer later, one per monastery on the map.
+- **Round Order tokens:** in a column, first Hero picker on top (see Game flow above).
+- **Day/Night board:** Day side up. Roll **actual players + 2** mana dice into the Source (at least half must show a basic colour - `reference-tables.md`, "The Source").
+- **Tactics:** display the **Day** Tactic cards face up; put the **Night** Tactics aside, no need to shuffle.
+- **Tile deck and map:** built and placed per the scenario (`map-shapes.md`); resolve the "when revealed" text of every site on the tiles revealed at setup (`sites.md`).
+- **Site Description cards and the Scoring card** within reach; **City cards and figures** can stay out of reach until a city tile appears (`cities.md`).
+- **Bank:** the mana tokens, plus the mana dice not in the Source (for effects that roll a die).
+
+Each player's area:
+- **Hero card** (its lower part is the Inventory for crystals; players start with **no** crystals - only a Dummy Player starts with some, `dummy-player.md`).
+- **Level tokens:** the five numbered tokens in a face-up pile, **1-2 on top**, 9-10 at the bottom; the top token shows Armor **2** and Hand limit **5**. The sixth, blank token goes shield side up into the Unit area as the first **Command token** (so one Unit to start; more at odd levels - `reference-tables.md`).
+- **Deed deck:** the Hero's **16 Basic Action cards** (identified by the Hero symbol in the upper-right corner), shuffled. **Draw 5** (the Hand limit on the top Level token) as the starting hand.
+- **Skill tokens:** 11 per Hero; remove the interactive Skill that doesn't match the game type, shuffle the other **10** face down (`reference-tables.md`, "Skills").
+- **Shield tokens:** one on each track; the rest mark conquests on the map. Treat the supply as unlimited (use substitutes if they run out).
+- **Hero figure:** stays off the map at first; it enters the map (at the portal) during that player's first turn.
+- Space for a discard pile, gained Skills, the Skill Description card and a Play area.
 
 ## One Round (Rule Book p.4)
 
@@ -137,6 +184,10 @@ Either way, any of **your cooperative or interactive Skill tokens** still in eff
 
 If you forfeit your turn (to announce the End of the Round, or because you must), the turn ends at once - not even the benefits of your space apply.
 
+### Entering the map (Walkthrough pp.5, 7-8)
+
+At the start of the game every Hero figure stands **off the map**, in front of its player. On your **first turn** put your figure on the **portal** space; from there it moves and acts normally. The same happens on any later turn that starts with your figure off the map after ending a turn on the portal (see "Safe space and Forced Withdrawal" below). Heroes off the map can't be attacked.
+
 ### Regular turn or Rest
 
 If you don't forfeit, choose **Regular turn** or **Rest**. Either way you must **play or discard at least one card** during or at the end of the turn - unless your hand was empty at the start of the turn while your deck still had cards.
@@ -158,6 +209,12 @@ Any time between the start of your turn and announcing its end - even before cho
    - or do nothing.
 - Only **one** action per turn (mandatory or voluntary), and only **one combat** per turn. No moving or exploring after the action.
 - **Unspent Move and Influence points vanish** the moment the action phase starts.
+
+Special movement effects (Rule Book p.7, 7-7c):
+
+- **Movement-changing effects** (Rule Book p.7, 7): an effect that changes movement rules applies to **all** movement after it is played, until the end of the turn.
+- **Entering inaccessible terrain** (p.7, 7b): some cards let you enter normally inaccessible spaces at a cost. You must still end the turn on a **safe space** or Forced Withdrawal applies (`round-and-turn-structure.md`).
+- **Effects that move you directly** (p.7, 7c): you pay only what the effect states (no terrain cost), and unless the card says otherwise you may move over inaccessible spaces - including spaces with rampaging enemies or fortified sites. Some of these effects require the move to end on a safe space.
 
 #### Resting (Rule Book p.6, 7; Walkthrough p.12)
 
