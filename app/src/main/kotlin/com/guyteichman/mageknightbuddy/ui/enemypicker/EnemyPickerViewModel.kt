@@ -55,13 +55,16 @@ class EnemyPickerViewModel(
     init {
         viewModelScope.launch {
             // Restore the saved game, or create + persist a fresh default one on first ever launch.
+            // If a save exists but this build can't read it (saved by a newer version - issue
+            // #392), the fresh session is shown but NOT persisted yet, so just opening the tab
+            // doesn't overwrite that save; it's only replaced once the player actually draws.
             session = repository.restore()
                 ?: EnemyPickerSession.start(
                     catalogue,
                     ruinCatalogue = ruinCatalogue,
                     possessedCatalogue = possessedCatalogue,
                     factionRewardCatalogue = factionRewardCatalogue,
-                ).also { repository.save(it) }
+                ).also { if (!repository.hasUnreadableSave()) repository.save(it) }
         }
     }
 

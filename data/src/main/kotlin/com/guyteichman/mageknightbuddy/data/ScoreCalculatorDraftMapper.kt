@@ -6,7 +6,6 @@
 package com.guyteichman.mageknightbuddy.data
 
 import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 
 /**
  * Converts a wizard draft into the Room row that persists it, ready for
@@ -14,7 +13,7 @@ import kotlinx.serialization.json.Json
  * tests can pin it, same convention as [EnemyPickerSession.toEntity][com.guyteichman.mageknightbuddy.domain.EnemyPickerSession].
  */
 fun Map<String, String>.toEntity(updatedAt: Long = System.currentTimeMillis()): ScoreCalculatorDraftEntity =
-    ScoreCalculatorDraftEntity(fieldsJson = Json.encodeToString(this), updatedAt = updatedAt)
+    ScoreCalculatorDraftEntity(fieldsJson = PersistedJson.encodeToString(this), updatedAt = updatedAt)
 
 /** Converts a persisted Room row back into a wizard draft (the reverse of [toEntity] above). */
-fun ScoreCalculatorDraftEntity.toDomain(): Map<String, String> = Json.decodeFromString<Map<String, String>>(fieldsJson)
+fun ScoreCalculatorDraftEntity.toDomain(): Map<String, String> = PersistedJson.decodeFromString<Map<String, String>>(fieldsJson)

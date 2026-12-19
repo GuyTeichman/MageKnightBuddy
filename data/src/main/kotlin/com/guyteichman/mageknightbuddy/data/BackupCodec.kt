@@ -39,6 +39,12 @@ object BackupCodec {
     // kotlinx.serialization emits object keys in declaration order deterministically. The bare
     // default Json is also strict (unknown keys fail), which is what routes a foreign file to
     // Malformed below rather than being silently accepted.
+    //
+    // Deliberately NOT PersistedJson's ignoreUnknownKeys (issue #392): restore *replaces* all local
+    // history, so silently dropping a newer file's extra fields would be quiet data loss. A backup
+    // carries a formatVersion stamp for exactly this - an additive change bumps FORMAT_VERSION and
+    // an older build reports UnsupportedVersion; anything else unknown refuses the whole file
+    // (Malformed) and leaves local data untouched. Either way, decode never throws.
     private val json = Json
 
     // A lenient reader used only to sniff the formatVersion out of an otherwise-unknown document
