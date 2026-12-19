@@ -16,3 +16,7 @@ We chose the third. `field_help.json` is the obvious precedent but a poor analog
 - The trade-off accepted is a **runtime parse-failure mode for data the compiler could have checked for free** — a typo in an ability name yields a blank info window on the phone rather than a build error.
 - The mitigation is mandatory, not optional: a `domain` test loads and validates the *entire* catalogue on every `make test`, asserting it parses, that every ability name resolves, that ids and image filenames are unique, and that each pile's token count matches the physical component count. This converts the runtime failure into a CI failure, which is the only reason this option is acceptable.
 - Token art is *not* stored alongside the catalogue: images are Android assets in `app/src/main/assets/enemy-tokens/`, referenced by the catalogue's id. `domain` stays free of anything it cannot test.
+
+## Update (2026-12-19): actual catalogue sizes
+
+The "roughly 130 tokens" estimate above held up. The finished catalogues are four JSON files in `domain/src/main/resources/`: `enemy-tokens.json` (73 enemy types, 130 physical tokens), `ruin-tokens.json` (15), `possessed-tokens.json` (9 types, 12 physical tokens) and `faction-reward-tokens.json` (24 types, 48 physical tokens). The Sites tab's `sites.json` later reused the same pattern.
