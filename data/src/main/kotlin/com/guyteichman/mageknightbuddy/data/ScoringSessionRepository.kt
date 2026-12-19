@@ -11,27 +11,34 @@ import kotlinx.coroutines.flow.map
  * need to know [ScoringSessionEntity] exists.
  */
 class ScoringSessionRepository(private val dao: ScoringSessionDao) {
-    // toEntity() (see ScoringSessionMapper.kt) does the domain -> Room conversion before handing
-    // off to the DAO's generated insert.
+    /**
+     * Saves a finished game to the history. toEntity() (see ScoringSessionMapper.kt) does the
+     * domain -> Room conversion before handing off to the DAO's generated insert.
+     */
     suspend fun save(session: ScoringSession) {
         dao.insert(session.toEntity())
     }
 
-    // Flow.map here transforms each emitted List<ScoringSessionEntity> into a
-    // List<StoredScoringSession> via toStored(), without subscribing/collecting the flow itself -
-    // callers still get a live, auto-updating stream. Each item carries its Room id (unlike the pure
-    // domain ScoringSession), so the Scoreboard can delete an individual game by id (issue #304).
-    // mapNotNull + toStoredOrNull skips a row this build can't read (e.g. a scenario added by a newer
-    // version - issue #392) instead of crashing; the row stays in the table for a later build.
+    /**
+     * Live stream of the saved history, newest first. Flow.map here transforms each emitted
+     * List<ScoringSessionEntity> into a List<StoredScoringSession> via toStoredOrNull(), without
+     * subscribing/collecting the flow itself - callers still get a live, auto-updating stream. Each
+     * item carries its Room id (unlike the pure domain ScoringSession), so the Scoreboard can
+     * delete an individual game by id (issue #304). mapNotNull + toStoredOrNull skips a row this
+     * build can't read (e.g. a scenario added by a newer version - issue #392) instead of crashing;
+     * the row stays in the table for a later build.
+     */
     fun getAll(): Flow<List<StoredScoringSession>> =
         dao.getAll().map { entities -> entities.mapNotNull { it.toStoredOrNull() } }
 
     /** Deletes the single saved game with this Room [id] (see [StoredScoringSession.id]); a no-op if it's already gone. */
     suspend fun delete(id: Long) = dao.deleteById(id)
 
-    // One-shot snapshot of the whole history, for writing a backup file (see BackupCodec). Skips
-    // unreadable rows the same way getAll() does (issue #392): a backup can only hold games this
-    // build understands, since each record is re-encoded through the domain type.
+    /**
+     * One-shot snapshot of the whole history, for writing a backup file (see BackupCodec). Skips
+     * unreadable rows the same way getAll() does (issue #392): a backup can only hold games this
+     * build understands, since each record is re-encoded through the domain type.
+     */
     suspend fun exportAll(): List<ScoringSession> =
         dao.getAllOnce().mapNotNull { entity -> entity.toStoredOrNull()?.session }
 

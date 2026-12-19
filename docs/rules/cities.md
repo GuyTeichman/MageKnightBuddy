@@ -4,7 +4,7 @@ Sources:
 - `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf` (abbreviated **Rule Book**): "Movement" p.7 (move cost 3a, assault 4a, revealing a city 5g, figures in a city 8d), "Combat with Enemies" p.8 (assault 1a), "Interacting with Locals" p.8 (3a, 4e), "Combat Outcomes" and "City Assaults" p.10, "End of the Turn" p.11 (7b hand limit), "Player versus Player Combat" p.12 (1b), "Cooperative City Assault" p.13, "Scenario List - City Levels" p.18.
 - `Mage-Knight-Board-Game-Ultimate-Edition-Walkthrough.pdf` (abbreviated **Walkthrough**): p.4 (City cards), p.6 (move cost), p.18 (cities at Night), p.19 (no PvP in a city), p.20 (where the city rules live).
 
-The Quick Reference Sheet has no City box, which is why `sites.md` has no City entry. The Walkthrough (p.20) says the physical game summarises all of this on a City **Site Description card** (one of the 14); that card is not reproduced in any of the PDFs, so this doc rebuilds it from the Rule Book paragraphs it summarises.
+The Quick Reference Sheet has no City box, which is why `sites.md` has no City entry. The Walkthrough (p.20) says the physical game summarises all of this on a City **Site Description card** (one of the 14); that card is not reproduced in any of the PDFs, so this doc rebuilds it from the Rule Book paragraphs it summarises. The card is scanned in the TTS mod, and its text agrees with this doc (When Revealed, While Unconquered — including the first-Shield tie-break for leader — While Conquered, and the Hand-limit Bonus).
 
 Related docs: `megapolis.md` (two cities joined into one), `map-shapes.md` (how city tiles get into the Tile deck), `round-and-turn-structure.md` (Forced Withdrawal, end of turn), `base-variants.md` (Random Cities), `enemy-tokens.md` (the white City Garrison pile).
 
@@ -12,7 +12,23 @@ Related docs: `megapolis.md` (two cities joined into one), `map-shapes.md` (how 
 
 - **Four cities**, one per colour: **White, Blue, Red, Green**. Each has a **City card** and a **City figure** (Walkthrough p.4; Rule Book p.2-3).
 - Each city sits in the centre space of one of the 4 Core **city tiles**; normally each tile's city has a fixed colour (the White city by a lake next to a keep, the Red city in desert surrounded by dragons, etc. - Rule Book p.16). The **Random Cities** variant breaks that link (`base-variants.md`).
-- The City figure's base is a **dial**: rotating it shows the city's **level** in a window, and the base then shows a set of **coloured circles** - the garrison for that level. **The level-to-garrison table is printed only on the physical figure bases; none of the PDFs reproduce it. Unverified - check the physical component** before relying on any specific garrison.
+- The City figure's base is a **dial**: rotating it shows the city's **level** in a window, and the base then shows a set of **coloured circles** - the garrison for that level. None of the PDFs reproduce the level-to-garrison table. The TTS mod's four City card scans each print it as a table for levels 1–11 (issue #383; read twice, once by eye and once with a pixel check of each circle's colour). The City Site Description card names the figure base as the source of the garrison, and the base itself is not scanned in the mod, so the table below is the City cards' copy.
+
+  Garrison per level (one letter per enemy token: **G** = grey, **B** = brown, **P** = purple, **W** = white City Garrison):
+
+  | Level | White | Green | Red | Blue |
+  |---|---|---|---|---|
+  | 1 | W | GB | W | GP |
+  | 2 | GW | BB | BP | PP |
+  | 3 | WW | GGB | BW | PW |
+  | 4 | GGW | GBW | BPP | GPW |
+  | 5 | GWW | BBW | BPW | PPW |
+  | 6 | GGGW | GGBW | BBPP | PWW |
+  | 7 | GGWW | GBBW | BPPW | GPPW |
+  | 8 | GWWW | BBWW | BPWW | PPWW |
+  | 9 | GGGWW | GBBBW | BBPPW | PWWW |
+  | 10 | GGWWW | GBBWW | BBPWW | GPPWW |
+  | 11 | GWWWW | BBWWW | BPWWW | PPWWW |
 
 ## City level
 
@@ -85,7 +101,7 @@ If you don't defeat **all** the defenders, you **withdraw to the space you attac
     | **White** | **Recruit Units of all types** (any recruit-site icon). Also: pay **2 Influence** to add **one Elite (gold-back) Unit card** to the Unit offer. |
     | **Green** | Pay **6 Influence** to gain **either** a card from the **Advanced Action offer** (replenish the offer after) **or** a random card from the **top of the Advanced Action deck**. Goes on top of your Deed deck. |
 
-    The Rule Book's icon strip for the White city shows a row of five recruit-site silhouettes (read from the picture as village, keep, mage tower, monastery and city); the Red, Blue and Green rows show no recruit icons at all, and the text gives those three cities only the purchase listed above. Whether a Red / Blue / Green city also lets you recruit Units of some type is therefore not stated anywhere in the PDFs. **Unverified - check the physical City cards.**
+    The Rule Book's icon strip for the White city shows a row of five recruit-site silhouettes (read from the picture as village, keep, mage tower, monastery and city); the Red, Blue and Green rows show no recruit icons at all, and the text gives those three cities only the purchase listed above. The PDFs don't say whether a Red / Blue / Green city also lets you recruit. The City Site Description card (scan in the TTS mod, issue #383) settles it: in **any** conquered city, **Units with the city icon can be recruited**. The White City card's five icons widen that to every recruit icon; the TTS scans of the other three City cards show only their purchase (Red: 12 Influence → Artifact; Blue: 7 Influence + mana → Spell; Green: 6 Influence → Advanced Action), matching the table above.
 - **Hand limit bonus** (Rule Book p.11, 7b; also Round preparation, p.4, 2g): if at the end of your turn (or when drawing at the start of a Round) you are **on or adjacent to a conquered city where you have at least one Shield**, your Hand limit is **+1**, or **+2 if you are that city's leader**. If both a keep bonus and a city bonus apply, use **only the higher** one.
 
 ## Cooperative City Assault (Rule Book p.13)

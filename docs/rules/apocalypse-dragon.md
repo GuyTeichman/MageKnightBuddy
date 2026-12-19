@@ -34,9 +34,12 @@ The Lua fields map to the printed icons as verified on the faces:
   modelled.
 
 **Correction to an earlier assumption:** issue #189 and the `tts_mod_asset_extraction` memory note
-both state "Apocalypse Dragon is NOT in this mod." That is wrong — the mod contains a "Possessed
-Tokens" bag (+ discards) and both faction reward-token sets ("Apocalypse Cult" / "Council of the
-Void", which the memory note mislabels as homebrew). AD content extracts by the established method.
+both state "Apocalypse Dragon is NOT in this mod." That is wrong — the current mod contains **all**
+of the Apocalypse Dragon content: the "Possessed Tokens" bag (+ discards), both faction reward-token
+sets ("Apocalypse Cult" / "Council of the Void", which the memory note mislabels as homebrew), the
+Dragon head and Horseman tokens and cards, Coral, the new map tiles, the Oasis / Ziggurat / Pyramid
+Site Description cards, the scenario and Quest cards (issue #383 verified the rules docs against
+them). AD content extracts by the established method.
 
 **Confirmed against the rulebook:** the Quick Reference page (p.48) prints all 12 possessed tokens
 with their copy counts, and every row of the table below matches it (types and counts; checked for

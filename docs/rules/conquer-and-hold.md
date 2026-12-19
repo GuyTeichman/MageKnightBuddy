@@ -102,7 +102,7 @@ So the Core cluster can only be reached through G1, G2 or (for K3) B. **Unverifi
 - The game is played until the **Round limit** ends, or until one side concedes that the other has won.
 - Victory points: each **owned keep = 3 VP**, each **owned mage tower = 2 VP**.
 - The player (2-player game) or team (4-player game) with the most VP **wins**.
-- **If tied, no one wins.** The rulebook notes ties are possible because sites can remain unconquered; it states **25 VP** are available in total. **Unverified - check the physical components:** 25 VP implies a specific count of keeps and mage towers across the 5 Countryside + 3 Core non-city tiles used, which could not be checked from the rulebook alone.
+- **If tied, no one wins.** The rulebook notes ties are possible because sites can remain unconquered; it states **25 VP** are available in total. **Unverified - check the physical components:** 25 VP implies a specific count of keeps and mage towers across the 5 Countryside + 3 Core non-city tiles used. A count from the tile scans in the TTS mod (issue #383) does **not** reproduce it: among the base tiles, the Countryside tiles with a keep or mage tower are exactly five (3, 4, 9, 10, 11 — 3 keeps and 4 mage towers, tile 9 having one of each) and the Core non-city ones exactly three (\*2\*, \*3\* mage towers, \*4\* keep), i.e. 4 keeps and 5 mage towers = 12 + 10 = **22 VP**. (Including The Lost Legion's tiles would add more than five Countryside tiles, so the "5 + 3" setup points to the base tiles.) Whether the rulebook's 25 is a misprint or counts something else is open.
 - No Fame scoring, no Achievements.
 
 ## Outcome (Won/Lost)

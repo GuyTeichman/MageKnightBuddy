@@ -20,8 +20,11 @@ captures/
 __pycache__/
 *.pyc
 
-# Release artifacts and signing keys (never commit these)
+# Release artifacts (never commit these)
 *.apk
 *.aab
+
+# Signing key and its passwords - never commit these (see docs/design/workflow.md, "Signing key")
+keystore.properties
 *.jks
 *.keystore

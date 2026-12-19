@@ -33,6 +33,11 @@ class ProxyPlayerSetupViewModel(
     },
 ) {
     companion object {
+        /**
+         * Builds the [ViewModelProvider.Factory] that creates this ViewModel with [repository] and
+         * a [SavedStateHandle]. Needed because Compose's default `viewModel()` can only build
+         * no-argument ViewModels.
+         */
         fun factory(repository: ProxyPlayerSessionRepository): ViewModelProvider.Factory = viewModelFactory {
             // Registers the recipe for building this ViewModel; runs once per ViewModel instance -
             // the same indirection DummyPlayerSetupViewModel/VolkareSetupViewModel use to pass a
