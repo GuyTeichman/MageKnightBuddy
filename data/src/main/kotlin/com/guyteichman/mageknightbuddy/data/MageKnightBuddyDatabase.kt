@@ -15,11 +15,26 @@ import androidx.room.RoomDatabase
 // The @Database annotation is Room's entry point: it tells the Room compiler (KSP) which
 // entities (tables) belong to this database and what version the schema is at, so it can
 // generate the actual RoomDatabase implementation (a class named `MageKnightBuddyDatabase_Impl`)
-// behind the scenes. `exportSchema = false` skips writing that schema to a JSON file on disk, so
-// no schema history is tracked: there is nothing yet to write or test a Migration against (see
-// createDatabase() for why that matters now that releases have shipped).
+// behind the scenes. `exportSchema = true` also makes it write that schema to
+// data/schemas/<this class>/<version>.json, which is committed as the record of each version.
+//
+// Changing the schema (from version 15 onward, issue #417). Releases have shipped, so a schema
+// change must keep users' saved data; wiping it is no longer allowed:
+// 1. Change the entity, then bump DATABASE_VERSION (in Database.kt) by one.
+// 2. Write a Migration from the old version to the new one (e.g. `ALTER TABLE ... ADD COLUMN ...`)
+//    and add it to ALL_MIGRATIONS.
+// 3. Build once, then commit the new data/schemas/.../<new version>.json next to the old ones.
+// 4. Add a test in DatabaseMigrationsTest that builds the old version with MigrationTestHelper,
+//    inserts a row, runs the Migration and checks the row survived.
+// DatabaseMigrationsTest fails if step 2 or 3 is missing. A change only to the JSON stored inside
+// a column (e.g. ScoringInputDto) needs none of this if it is additive (a new field with a default
+// still decodes, see PersistedJson); a renamed, removed or retyped field needs a version bump and a
+// Migration that rewrites the stored JSON, not a wipe.
 @Database(
     entities = [ScoringSessionEntity::class, DummyPlayerSessionEntity::class, VolkareSessionEntity::class, ProxyPlayerSessionEntity::class, EnemyPickerSessionEntity::class, ScoreCalculatorDraftEntity::class, FavoriteSiteEntity::class],
+    // Version history. Versions 1-14 had no Migrations and no exported schema: every bump below
+    // relied on Room wiping and recreating all tables, and a device still on one of them gets that
+    // same wipe on upgrade (VERSIONS_WITHOUT_MIGRATIONS in Database.kt).
     // Bumped 2 -> 3: ScoringSessionEntity's ~22 wide columns collapsed into a single inputJson
     // column (see ScoringInputDto). Bumped 3 -> 4: ScoringInputDto.ForTheCouncil's own shape
     // changed (reputationModifier/shieldOnXSpace/reputation -> one reputationTrackPosition).
@@ -75,12 +90,13 @@ import androidx.room.RoomDatabase
     // fallbackToDestructiveMigration is fine pre-release as always. Bumped 14 -> 15: added the new
     // FavoriteSiteEntity table (favorite_sites) for the Sites tab's persisted favorites (issue #236).
     // A purely additive table, so a hand-written CREATE-TABLE migration would preserve existing data -
-    // but per the issue's explicit decision we keep relying on fallbackToDestructiveMigration here,
-    // accepting that installing this build wipes any on-device scoring history/sessions. (Note: unlike
-    // the older bump comments above, the app *has* had a debug-signed release, so that wipe is a real
-    // data loss the author signed off on, not the "no user data yet" situation those comments assume.)
-    version = 15,
-    exportSchema = false,
+    // but per the issue's explicit decision this bump relied on fallbackToDestructiveMigration,
+    // accepting that installing this build wipes any on-device scoring history/sessions. (Unlike the
+    // older bumps above, the app had already had a debug-signed release, so that wipe was a real
+    // data loss the author signed off on.) Version 15 is the first exported schema (issue #417):
+    // every bump from here on follows the steps above the annotation.
+    version = DATABASE_VERSION,
+    exportSchema = true,
 )
 abstract class MageKnightBuddyDatabase : RoomDatabase() {
     // Room generates the DAO implementation for each abstract accessor below and wires it
