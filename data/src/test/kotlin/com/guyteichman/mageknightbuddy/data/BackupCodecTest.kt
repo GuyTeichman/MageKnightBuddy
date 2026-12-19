@@ -6,6 +6,7 @@ import com.guyteichman.mageknightbuddy.domain.Outcome
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.Scenario
 import com.guyteichman.mageknightbuddy.domain.ScoringSession
+import com.guyteichman.mageknightbuddy.domain.SoloBlitzScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.StandardAchievements
 import com.guyteichman.mageknightbuddy.domain.UnitTally
@@ -76,7 +77,7 @@ class BackupCodecTest {
         // format is what makes the round-trip test below meaningful rather than self-referential.
         // No favoriteSiteIds key: the codec's Json omits default-valued fields (encodeDefaults=false),
         // so an empty favorites list is absent rather than an empty array (see the favorites test below).
-        val expected = """{"formatVersion":3,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
+        val expected = """{"formatVersion":4,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
             """"records":[{"scenario":"for_the_council","knight":"NOROWAS","playerName":null,""" +
             """"input":{"type":"for_the_council","questPoints":12,""" +
             """"reputationTrackSpaceName":"NEGATIVE_X"},"score":2,"outcome":"LOST",""" +
@@ -93,7 +94,7 @@ class BackupCodecTest {
         // Independently hand-derived (per CLAUDE.md's round-trip warning) so the complex shape - Solo
         // Conquest's fame + nested StandardAchievements + per-level unit list - is pinned by an
         // explicit expected value, not left resting only on the encode-then-decode equality below.
-        val expected = """{"formatVersion":3,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
+        val expected = """{"formatVersion":4,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
             """"records":[{"scenario":"solo_conquest","knight":"ARYTHEA","playerName":"Guy",""" +
             """"input":{"type":"solo_conquest","fame":72,"standardAchievements":{""" +
             """"spellsInDeck":3,"advancedActionsInDeck":2,"units":[""" +
@@ -105,6 +106,74 @@ class BackupCodecTest {
             """"questPoints":9},"score":216,"outcome":"WON",""" +
             """"playedAtEpochMillis":${soloConquestSession.playedAt.toEpochMilli()}}]}"""
         assertEquals(expected, json)
+    }
+
+    // A Solo Blitz session (issue #382), whose input has the same fields as Solo Conquest's but its
+    // own "solo_blitz" type tag. Score hand-derived from docs/rules/solo-blitz.md: 30 Fame + Greatest
+    // Knowledge 2*1 + 0 = 2 + 0 quest points + 10 (city) + 15 (all cities) + 2*30 (finished in
+    // Round 2 of 4) + 4 Dummy cards + 0 (End of Round announced) + 3 unused faction tokens (1 Fame
+    // each, issue #377) = 124.
+    private val soloBlitzSession = ScoringSession(
+        scenario = Scenario.SoloBlitz,
+        knight = Knight.TOVAK,
+        playerName = null,
+        input = SoloBlitzScoringInput(
+            fame = 30,
+            standardAchievements = StandardAchievements(
+                spellsInDeck = 1,
+                advancedActionsInDeck = 0,
+                units = emptyList(),
+                shieldsOnAdventureSites = 0,
+                artifacts = 0,
+                crystalsInInventory = 0,
+                shieldsOnConquerSites = 0,
+                woundsInDeck = 0,
+            ),
+            citiesConquered = 1,
+            roundsFinishedEarly = 2,
+            cardsRemainingInDummyDeck = 4,
+            endOfRoundAnnounced = true,
+            questPoints = 0,
+            unusedFactionTokens = 3,
+        ),
+        score = 124,
+        outcome = Outcome.WON,
+        playedAt = Instant.parse("2026-12-18T10:00:00Z"),
+    )
+
+    @Test
+    fun `a backup containing a Solo Blitz session has the documented wire format and round-trips`() {
+        val exportedAt = Instant.parse("2026-12-18T12:00:00Z")
+
+        // The hand-derived score above must agree with the real scoring engine, or this fixture
+        // would be pinning a wrong number.
+        assertEquals(soloBlitzSession.score, ScoringSession.create(
+            scenario = soloBlitzSession.scenario,
+            knight = soloBlitzSession.knight,
+            playerName = soloBlitzSession.playerName,
+            input = soloBlitzSession.input,
+            playedAt = soloBlitzSession.playedAt,
+        ).score)
+
+        val json = BackupCodec.encode(listOf(soloBlitzSession), favoriteSiteIds = emptyList(), exportedAt)
+
+        val expected = """{"formatVersion":4,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
+            """"records":[{"scenario":"solo_blitz","knight":"TOVAK","playerName":null,""" +
+            """"input":{"type":"solo_blitz","fame":30,"standardAchievements":{""" +
+            """"spellsInDeck":1,"advancedActionsInDeck":0,"units":[],""" +
+            """"shieldsOnAdventureSites":0,"artifacts":0,"crystalsInInventory":0,""" +
+            """"shieldsOnConquerSites":0,"woundsInDeck":0},"citiesConquered":1,""" +
+            """"roundsFinishedEarly":2,"cardsRemainingInDummyDeck":4,"endOfRoundAnnounced":true,""" +
+            """"questPoints":0,"unusedFactionTokens":3},"score":124,"outcome":"WON",""" +
+            """"playedAtEpochMillis":${soloBlitzSession.playedAt.toEpochMilli()}}]}"""
+        assertEquals(expected, json)
+
+        // Mixed with pre-existing scenarios, so an older-shaped record next to it is unaffected.
+        val sessions = listOf(soloConquestSession, soloBlitzSession, forTheCouncilSession)
+        val decoded = BackupCodec.decode(BackupCodec.encode(sessions, favoriteSiteIds = emptyList(), exportedAt))
+        assertIs<BackupDecodeResult.Success>(decoded)
+        assertEquals(sessions, decoded.sessions)
+        assertIs<SoloBlitzScoringInput>(decoded.sessions[1].input)
     }
 
     @Test
@@ -155,7 +224,7 @@ class BackupCodecTest {
         // the unknown fields first and returning Malformed - otherwise the version stamp would be
         // useless for exactly the situation it exists for. (The records:[] test above can't catch
         // this, since with no records there are no new fields for the strict parse to trip over.)
-        val futureWithNewFields = """{"formatVersion":4,"exportedAtEpochMillis":0,"newTopLevelField":true,"records":[""" +
+        val futureWithNewFields = """{"formatVersion":5,"exportedAtEpochMillis":0,"newTopLevelField":true,"records":[""" +
             """{"scenario":"for_the_council","knight":"NOROWAS","playerName":null,""" +
             """"input":{"type":"for_the_council","questPoints":1,"reputationTrackSpaceName":"NEGATIVE_X"},""" +
             """"score":0,"outcome":"LOST","playedAtEpochMillis":0,"newRecordField":42}]}"""
@@ -163,7 +232,7 @@ class BackupCodecTest {
         val result = BackupCodec.decode(futureWithNewFields)
 
         assertIs<BackupDecodeResult.UnsupportedVersion>(result)
-        assertEquals(4, result.version)
+        assertEquals(5, result.version)
     }
 
     @Test
@@ -191,6 +260,19 @@ class BackupCodecTest {
         assertIs<BackupDecodeResult.Malformed>(BackupCodec.decode(badScenario))
     }
 
+    @Test
+    fun `decode returns Malformed when a record's input is an unknown scoring-input type`() {
+        // Issue #392: a same-version file whose record uses a scoring-input subtype this build
+        // doesn't have (e.g. a scenario a newer build added) is refused as a whole - never a crash,
+        // and never a partial restore that would drop that game while wiping local history.
+        val badInput = """{"formatVersion":1,"exportedAtEpochMillis":0,"records":[""" +
+            """{"scenario":"for_the_council","knight":"NOROWAS","playerName":null,""" +
+            """"input":{"type":"input_from_a_newer_build","questPoints":1},""" +
+            """"score":0,"outcome":"LOST","playedAtEpochMillis":0}]}"""
+
+        assertIs<BackupDecodeResult.Malformed>(BackupCodec.decode(badInput))
+    }
+
     // --- Favorites in the backup (issue #236, format version 2) ---
 
     @Test
@@ -206,7 +288,7 @@ class BackupCodecTest {
         // Independently hand-derived: same envelope as the version-2 test above, with favoriteSiteIds
         // appended as the last top-level field (its declaration order in BackupDocument), preserving
         // the given id order. Pins the format so the round-trip below isn't self-referential.
-        val expected = """{"formatVersion":3,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
+        val expected = """{"formatVersion":4,"exportedAtEpochMillis":${exportedAt.toEpochMilli()},""" +
             """"records":[{"scenario":"for_the_council","knight":"NOROWAS","playerName":null,""" +
             """"input":{"type":"for_the_council","questPoints":12,""" +
             """"reputationTrackSpaceName":"NEGATIVE_X"},"score":2,"outcome":"LOST",""" +
@@ -268,6 +350,21 @@ class BackupCodecTest {
         // soloConquestSession was built without naming unusedFactionTokens, i.e. with 0.
         assertEquals(listOf(soloConquestSession), result.sessions)
         assertEquals(0, assertIs<SoloConquestScoringInput>(result.sessions.single().input).unusedFactionTokens)
+    }
+
+    @Test
+    fun `decode of a version-3 file written before Solo Blitz existed still loads`() {
+        // A pre-#382 backup: format version 3 (faction tokens, no Solo Blitz). 3 <= this build's
+        // version, so it strict-parses unchanged.
+        val v3File = """{"formatVersion":3,"exportedAtEpochMillis":0,"records":[""" +
+            """{"scenario":"for_the_council","knight":"NOROWAS","playerName":null,""" +
+            """"input":{"type":"for_the_council","questPoints":1,"reputationTrackSpaceName":"NEGATIVE_X"},""" +
+            """"score":0,"outcome":"LOST","playedAtEpochMillis":0}]}"""
+
+        val result = BackupCodec.decode(v3File)
+
+        assertIs<BackupDecodeResult.Success>(result)
+        assertEquals(1, result.sessions.size)
     }
 
     @Test

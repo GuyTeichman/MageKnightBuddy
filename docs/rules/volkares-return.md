@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-2018.pdf` (The Lost Legion expansion), pages 12–14.
 
-Two variants: **Epic** (p.12) and **Blitz** (p.14, shorter). Both are playable **solo or cooperative** (1 to 4 players) — Volkare himself replaces the Dummy Player in this scenario. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
+Two variants: **Epic** (p.12) and **Blitz** (p.14, shorter). Both are playable **solo or cooperative** (1 to 4 players) — Volkare himself replaces the Dummy Player in this scenario. In the app: the Dummy Player tab's **Volkare** mode narrates his turns (see "Course of the Game" below), and the Score Calculator scores it (`VolkaresReturnScoring`; Epic and Blitz score the same way).
 
 ## Scenario difficulty (chosen before setup)
 
@@ -31,7 +31,7 @@ Difficulty here is two independent axes, chosen before setup, that scale everyth
 
 - Time limit: two days and two nights (4 rounds) instead of six.
 - Fewer Countryside tiles; same map shape.
-- All Blitz Conquest rules apply: one extra die/Unit, start with 2 Reputation and 1 Fame, +1 Fame per level gained.
+- All Blitz Conquest rules apply: one more die in the Source and one more Unit in the offer, start with 2 Reputation and 1 Fame, +1 Fame per level gained. **Open question:** p.14 does not say whether Blitz's extra die/Unit stacks with the one Volkare already adds by counting as a player (which would make real players + 4 of each); the Epic setup's printed total (real players + 3) is the only total the rulebook gives.
 - Its own (lower) difficulty table:
 
 | Combat level | City level (solo) | Volkare's level (solo) |
@@ -49,7 +49,7 @@ Difficulty here is two independent axes, chosen before setup, that scale everyth
 ## Setup (Epic; Blitz is the same shape with fewer tiles)
 
 - Map: Open, limited to 4 columns; Volkare's Camp is the leftmost starting tile.
-- Volkare replaces the Dummy Player: he counts toward the player count for Source dice and the Unit offer (one extra die/Unit beyond real players).
+- Volkare replaces the Dummy Player, but unlike the Dummy Player he counts toward the number of players: the Source gets one more die and the Unit offer one more Unit than usual, so the rulebook's totals are **number of real players + 3** for each (the usual count is players + 2).
 - Cards/Skills: remove the four competitive Spells (109–112); use cooperative interactive Skills instead of competitive ones. In solo, one other Hero is chosen at random — add one of that Hero's Skills to the Common Skill offer after each of your level-ups.
 - Volkare's deck: the 16 Basic Action cards of a Hero not in play, plus the 4 removed competitive Spells, plus Wounds per the Race Level table, shuffled together.
 - Some Units in the Unit offer are "indecisive" (count per the Race Level table) and may join Volkare instead of the player.
@@ -198,7 +198,7 @@ Source: same PDF, p.12 (Epic) and p.14 (Blitz).
 
 The p.12 picture shows the starting position: the portal starting tile at the left edge, Volkare's Camp tile on its upper-left side (the leftmost starting tile), two face-up countryside tiles to its right, and the scenario card laid beside the portal at the left edge of the map. Pale tile outlines extending up and to the right mark where the open, 4-column map may grow. (Read from the picture; the exact placement of the camp relative to the portal is **Unverified - check the physical component**.)
 
-Blitz also brings in all the Blitz Conquest rules (one extra die and one extra Unit, start with 2 Reputation and 1 Fame, +1 Fame per level gained) and a four-Round limit — see "Blitz" above.
+Blitz also brings in all the Blitz Conquest rules (one more die and one more Unit than usual, start with 2 Reputation and 1 Fame, +1 Fame per level gained) and a four-Round limit — see "Blitz" above, including the open question of whether that extra die/Unit stacks with Volkare's own.
 
 ### Volkare (p.12)
 

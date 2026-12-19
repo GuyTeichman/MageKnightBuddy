@@ -20,7 +20,13 @@ data class FirstReconnaissanceScoringInput(
     // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
     // (and a game played without faction tokens) scores exactly as before.
     val unusedFactionTokens: Int = 0,
-) : ScoringInput
+) : ScoringInput {
+    // init runs on every construction (including copy()), so a Rounds-finished-early count this
+    // scenario's Round limit can't produce fails fast instead of scoring silently wrong (issue #393).
+    init {
+        requireRoundsFinishedEarly(roundsFinishedEarly, Scenario.FirstReconnaissance)
+    }
+}
 
 /**
  * Scoring engine for the solo variant of First Reconnaissance

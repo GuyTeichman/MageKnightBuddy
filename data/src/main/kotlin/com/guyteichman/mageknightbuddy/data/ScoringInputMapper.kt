@@ -15,7 +15,10 @@ import com.guyteichman.mageknightbuddy.domain.LostRelicScoringInput
 import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.RealmOfTheDeadScoringInput
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
+import com.guyteichman.mageknightbuddy.domain.Scenario
+import com.guyteichman.mageknightbuddy.domain.ScoresRoundsFinishedEarly
 import com.guyteichman.mageknightbuddy.domain.ScoringInput
+import com.guyteichman.mageknightbuddy.domain.SoloBlitzScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestChallengeScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.StandardAchievements
@@ -52,6 +55,16 @@ private fun StandardAchievementsDto.toDomain(): StandardAchievements = StandardA
  */
 fun ScoringInput.toDto(): ScoringInputDto = when (this) {
     is SoloConquestScoringInput -> ScoringInputDto.SoloConquest(
+        fame = fame,
+        standardAchievements = standardAchievements.toDto(),
+        citiesConquered = citiesConquered,
+        roundsFinishedEarly = roundsFinishedEarly,
+        cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
+        endOfRoundAnnounced = endOfRoundAnnounced,
+        questPoints = questPoints,
+        unusedFactionTokens = unusedFactionTokens,
+    )
+    is SoloBlitzScoringInput -> ScoringInputDto.SoloBlitz(
         fame = fame,
         standardAchievements = standardAchievements.toDto(),
         citiesConquered = citiesConquered,
@@ -196,13 +209,34 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
     )
 }
 
+/**
+ * A stored "Rounds finished early" count, forced into [scenario]'s legal range (issue #393).
+ * v1.0.0 asked for it in an unbounded number box, so an old session or backup can hold a count the
+ * scenario's Round limit can't produce - which the domain `*ScoringInput` now rejects. Clamping
+ * here keeps every such record loading instead of crashing. Only the re-derived breakdown changes:
+ * the session's total was saved in its own column when it was recorded.
+ */
+private fun Int.clampedTo(scenario: ScoresRoundsFinishedEarly): Int =
+    // coerceIn returns the value unchanged if it's inside the range, else the nearest end of it.
+    coerceIn(scenario.roundsFinishedEarlyRange)
+
 /** Converts any [ScoringInputDto] variant back to its domain [ScoringInput]; the inverse of [ScoringInput.toDto]. */
 fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
     is ScoringInputDto.SoloConquest -> SoloConquestScoringInput(
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         citiesConquered = citiesConquered,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.SoloConquest),
+        cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
+        endOfRoundAnnounced = endOfRoundAnnounced,
+        questPoints = questPoints,
+        unusedFactionTokens = unusedFactionTokens,
+    )
+    is ScoringInputDto.SoloBlitz -> SoloBlitzScoringInput(
+        fame = fame,
+        standardAchievements = standardAchievements.toDomain(),
+        citiesConquered = citiesConquered,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.SoloBlitz),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         questPoints = questPoints,
@@ -212,7 +246,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         cityRevealed = cityRevealed,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.FirstReconnaissance),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         unusedFactionTokens = unusedFactionTokens,
@@ -225,7 +259,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         highPriestessDefeated = highPriestessDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.HiddenValley),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         unusedFactionTokens = unusedFactionTokens,
@@ -235,7 +269,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         standardAchievements = standardAchievements.toDomain(),
         graveyardsSealed = graveyardsSealed,
         necromancerDefeated = necromancerDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.RealmOfTheDead),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         unusedFactionTokens = unusedFactionTokens,
@@ -244,7 +278,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         headsDefeated = headsDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.AgainstTheDragon),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         unusedFactionTokens = unusedFactionTokens,
@@ -253,7 +287,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         horsemenDefeated = horsemenDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.AgainstTheHorsemen),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         unusedFactionTokens = unusedFactionTokens,
@@ -263,7 +297,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         standardAchievements = standardAchievements.toDomain(),
         horsemenDefeated = horsemenDefeated,
         headsDefeated = headsDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.ApocalypseIsHere),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         unusedFactionTokens = unusedFactionTokens,
@@ -279,7 +313,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         standardAchievements = standardAchievements.toDomain(),
         tezlaSpiritDefeated = tezlaSpiritDefeated,
         darkTezlaDefeated = darkTezlaDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.LifeAndDeath),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         unusedFactionTokens = unusedFactionTokens,
@@ -298,7 +332,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         destroyedSiteTokens = destroyedSiteTokens,
         zigguratFloorsConquered = zigguratFloorsConquered,
         pyramidFloorsConquered = pyramidFloorsConquered,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.AgainstTheApocalypse),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         unusedFactionTokens = unusedFactionTokens,
@@ -308,7 +342,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         citiesConquered = citiesConquered,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.SoloConquestChallenge),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         questPoints = questPoints,

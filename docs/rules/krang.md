@@ -6,7 +6,7 @@ Source: `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-
 Krang is a single-Hero expansion: a new Mage Knight with his own cards and Skills, plus one new rule
 (the **Flip Back** ability) for three of his Skills. It adds no scenarios. In this project Krang
 matters mostly for the Dummy Player/Proxy Player hero decks and for rulings that other docs cite
-(e.g. *Puppet Master* against faction leaders, `faction-leaders.md`).
+(e.g. *Puppet Master* against faction leaders, `faction-leaders.md`), and for his Solo Conquest Challenge objective and bonuses, which the Score Calculator scores (`solo-conquest-challenge.md`).
 
 ## Components (p.18)
 

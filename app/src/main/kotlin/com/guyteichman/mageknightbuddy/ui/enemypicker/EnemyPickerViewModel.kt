@@ -55,13 +55,16 @@ class EnemyPickerViewModel(
     init {
         viewModelScope.launch {
             // Restore the saved game, or create + persist a fresh default one on first ever launch.
+            // If a save exists but this build can't read it (saved by a newer version - issue
+            // #392), the fresh session is shown but NOT persisted yet, so just opening the tab
+            // doesn't overwrite that save; it's only replaced once the player actually draws.
             session = repository.restore()
                 ?: EnemyPickerSession.start(
                     catalogue,
                     ruinCatalogue = ruinCatalogue,
                     possessedCatalogue = possessedCatalogue,
                     factionRewardCatalogue = factionRewardCatalogue,
-                ).also { repository.save(it) }
+                ).also { if (!repository.hasUnreadableSave()) repository.save(it) }
         }
     }
 
@@ -76,10 +79,13 @@ class EnemyPickerViewModel(
     /**
      * Sets the defeated flag / [note] on the Draw Log entry at [index] and autosaves. If that entry
      * is a ruin's enemy, this may also resolve or un-resolve its parent ruin (issue #342) - see
-     * [EnemyPickerSession.setDefeated].
+     * [EnemyPickerSession.setDefeated]. A null [note] keeps the entry's current note (issue #399):
+     * the zoom view's Defeat button, a grid checkmark and a reward's Spend have no note field, so
+     * only the log-row dialog passes one - and an emptied field there (`""`) still clears it.
      */
-    suspend fun setDefeated(index: Int, defeated: Boolean, note: String = "") =
-        mutate { it.setDefeated(index, defeated, note) }
+    suspend fun setDefeated(index: Int, defeated: Boolean, note: String? = null) =
+        // `?:` (Elvis) falls back to the right-hand side when [note] is null.
+        mutate { current -> current.setDefeated(index, defeated, note ?: current.drawLog[index].note) }
 
     /**
      * Discards the Draw Log entry at [index] without marking it defeated ([discarded] = true), or

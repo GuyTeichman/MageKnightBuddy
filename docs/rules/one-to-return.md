@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf` (base rulebook, Scenario Book), p.22.
 
-A **very competitive** "last hero standing" scenario: there is **no scoring at all** — Fame does not matter, and the winner is decided purely by who is standing on the portal when the game ends. **Competitive only**: the rulebook prints no Solo or Cooperative variant (and the win condition cannot work without opponents). Not a v1 target — captured here as reference. Because there is no score, the Score Calculator has nothing to compute for this scenario; only a winner (or "no winner") would be recorded.
+A **very competitive** "last hero standing" scenario: there is **no scoring at all** — Fame does not matter, and the winner is decided purely by who is standing on the portal when the game ends. **Competitive only**: the rulebook prints no Solo or Cooperative variant (and the win condition cannot work without opponents). Not in the app — captured here as reference. Because there is no score, the Score Calculator has nothing to compute for this scenario; only a winner (or "no winner") would be recorded.
 
 The Walkthrough (p.20, "Next Games") defines the "very competitive" group: no scoring, the winner decided by scenario-specific criteria.
 

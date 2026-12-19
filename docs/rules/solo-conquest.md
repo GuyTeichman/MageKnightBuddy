@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf`, Scenario List, p.19.
 
-This is the **v1 target scenario** for the Score Calculator.
+This was the Score Calculator's first scenario (`SoloConquestScoring`) and is still its most complete example.
 
 ## Overview
 
@@ -51,4 +51,4 @@ Won iff both cities were conquered (i.e. the "conquered all cities" bonus above 
 
 ## Note: other scenarios playable solo
 
-The rulebook notes any scenario can be played solo using setup modifications and special rules similar to Solo Conquest's — Solo Conquest is just the purpose-built, standard example. This is why the Score Calculator's domain model should treat "scenario" and "its scoring rules" as pluggable per-scenario, not hardcoded to Solo Conquest, even though only Solo Conquest is implemented in v1.
+The rulebook notes any scenario can be played solo using setup modifications and special rules similar to Solo Conquest's — Solo Conquest is just the purpose-built, standard example. This is why the Score Calculator's domain model should treat "scenario" and "its scoring rules" as pluggable per-scenario, not hardcoded to Solo Conquest — which is how the Score Calculator now covers many scenarios (see `Scenario.entries`).

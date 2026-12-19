@@ -239,7 +239,9 @@ data class EnemyPickerSession private constructor(
     /**
      * Sets the [defeated] flag and free-text [note] on the [drawLog] entry at [index] (chronological
      * order, since the log is append-only) - the one-tap Defeat action, and its inverse (for a
-     * faction reward token this same action is "Spend"). Since issue #251 this is **not** a pure
+     * faction reward token this same action is "Spend"). [note] replaces the entry's note; like
+     * [setDiscarded]'s, it defaults to the current one, so a one-tap Defeat / Spend keeps it (issue
+     * #399) - pass `""` explicitly to clear it. Since issue #251 this is **not** a pure
      * memory aid: defeating an on-board token moves it into its pile's discard, and un-defeating
      * pulls it back out, so a Replenish reshuffles exactly the defeated tokens.
      *
@@ -282,7 +284,7 @@ data class EnemyPickerSession private constructor(
      * reshuffled token, the draw pile); and, via the ruin cascade above, the parent ruin's
      * [DrawLogEntry.defeated] and RUIN pile. Nothing else.
      */
-    fun setDefeated(index: Int, defeated: Boolean = true, note: String = ""): EnemyPickerSession {
+    fun setDefeated(index: Int, defeated: Boolean = true, note: String = drawLog[index].note): EnemyPickerSession {
         val entry = drawLog[index]
         val updated = setDefeatedSingle(index, defeated, note)
 

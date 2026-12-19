@@ -225,6 +225,43 @@ class EnemyPickerSessionDiscardTest {
     }
 
     @Test
+    fun `a one-tap defeat or un-defeat keeps the entry's note, and an explicit empty note still clears it (issue 399)`() {
+        // The note is saved the way the log-row dialog saves a note-only edit.
+        val noted = twoDrawn().setDefeated(index = 0, defeated = false, note = "keep, NE tile")
+
+        // The zoom view's Defeat button / a grid checkmark: no note argument.
+        val defeated = noted.setDefeated(index = 0)
+        assertEquals(true, defeated.drawLog[0].defeated)
+        assertEquals("keep, NE tile", defeated.drawLog[0].note)
+        // ...and the token still moved into the discard: the one drawn orc_a, worked out by hand.
+        assertEquals(TokenPile(drawPile = listOf("orc_b"), discardPile = listOf("orc_a")), defeated.piles.getValue(TokenPileId.GREEN))
+
+        // Un-defeating with no note argument keeps it too.
+        val undefeated = defeated.setDefeated(index = 0, defeated = false)
+        assertEquals(false, undefeated.drawLog[0].defeated)
+        assertEquals("keep, NE tile", undefeated.drawLog[0].note)
+
+        // The dialog with its note field cleared passes "" explicitly: that still clears.
+        assertEquals("", defeated.setDefeated(index = 0, defeated = true, note = "").drawLog[0].note)
+        assertEquals("", noted.setDefeated(index = 0, defeated = true, note = "").drawLog[0].note)
+    }
+
+    @Test
+    fun `a one-tap defeat of a ruin's last enemy keeps both the enemy's and the ruin's notes (issue 399)`() {
+        val session = EnemyPickerSession.start(catalogue, shuffle = noShuffle, ruinCatalogue = listOf(ruinEwt))
+            .draw(mapOf(TokenPileId.RUIN to 1), batchId = 1L, shuffle = noShuffle) // log 0: the ruin
+            .summon(parentIndex = 0, pileIds = listOf(TokenPileId.GREEN), ephemeral = false, batchId = 2L, shuffle = noShuffle) // log 1: its enemy
+            .setDefeated(index = 0, defeated = false, note = "ruin, S")
+            .setDefeated(index = 1, defeated = false, note = "orc at ruin")
+
+        val after = session.setDefeated(index = 1)
+
+        // The cascade resolved the ruin (its only enemy is down) and neither note was lost.
+        assertEquals(true to "orc at ruin", after.drawLog[1].defeated to after.drawLog[1].note)
+        assertEquals(true to "ruin, S", after.drawLog[0].defeated to after.drawLog[0].note)
+    }
+
+    @Test
     fun `ruins, ruin enemies, summon children and faction rewards cannot be discarded undefeated`() {
         val session = EnemyPickerSession.start(
             catalogue, tokenSet = setOf(Expansion.BASE, Expansion.SHADES_OF_TEZLA_ELEMENTALIST), shuffle = noShuffle,
