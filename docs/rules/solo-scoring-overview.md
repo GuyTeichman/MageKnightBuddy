@@ -17,7 +17,7 @@ Some scenario scoring (e.g. Solo Conquest, see `solo-conquest.md`) counts how ma
 
 ## Achievements Scoring
 
-A Scoring Session's full set of scoring categories is its **Achievements Scoring**: the fixed **Standard Achievements Scoring** six, plus whichever optional variant categories are enabled (currently just Greatest Quester — see below). Which variants are enabled will eventually be a Settings choice; see `docs/context-scoring.md`.
+A Scoring Session's full set of scoring categories is its **Achievements Scoring**: the fixed **Standard Achievements Scoring** six, plus the optional variant categories (currently just Greatest Quester, offered in every scenario except For the Council and left at 0 when unused — see below). See `docs/context-scoring.md`.
 
 ### Standard Achievements Scoring
 
@@ -60,7 +60,9 @@ The Apocalypse Dragon expansion introduces **Quest cards** — optional objectiv
 |---|---|
 | **Greatest Quester** | 1 Fame per quest point scored (from completed Quest card steps) |
 
-Like the other six categories, Greatest Quester's Title (+3 Fame to whoever scored the most quest points, +1 if tied) only applies in multiplayer. Per the rulebook it's an optional category, gated on whether the scenario/session is using Quest cards — unlike the base six, which are always in play. The app doesn't have a Settings screen to gate it yet, though: until that exists, the Score Calculator scores it unconditionally (see `docs/context-scoring.md`'s Achievements Scoring and Settings entries).
+Like the other six categories, Greatest Quester's Title (+3 Fame to whoever scored the most quest points, +1 if tied) only applies in multiplayer. Per the rulebook it's an optional category, gated on whether the scenario/session is using Quest cards — unlike the base six, which are always in play.
+
+**Which scenarios.** Some scenarios require Quest cards, most don't, but Quest cards may be added to **any** scenario; whoever adds them decides before the game whether Greatest Quester is scored (Apocalypse Dragon rulebook p.12). So the Score Calculator offers the Greatest Quester input (quest points, default 0) in every scenario with a Fame-based score — all of them except For the Council (issue #420). For the Council is excluded because its score already *is* quest points (`for-the-council.md`): a Greatest Quester line there would count every quest point twice. A game played without Quest cards just leaves the input at 0. There's no expansion toggle in Settings to hide it; if one is ever added, it would gate this input (see `docs/context-scoring.md`'s Achievements Scoring and Settings entries).
 
 ## Solo play: no Titles
 

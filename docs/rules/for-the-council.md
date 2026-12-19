@@ -84,6 +84,8 @@ Success condition: Reputation of +2 or higher.
 
 Score = quest points, plus (or minus) quest points equal to your Reputation modifier (−10 if your Shield token is on the X space).
 
+No separate Greatest Quester line: the score is already built on quest points, and in solo the Greatest Quester Title (the only Greatest Quester scoring this scenario prints) isn't awarded. This is the one scenario where the Score Calculator doesn't offer the Greatest Quester page (issue #420; see `solo-scoring-overview.md`).
+
 ## Outcome (Won/Lost)
 
 - Competitive/Cooperative: Won iff every player ended on a space printing a Reputation modifier of +1 or higher (owner ruling - see above).

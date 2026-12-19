@@ -85,6 +85,8 @@ Base = your Fame. Standard Achievements Scoring, no Titles. Plus:
 - +1 point per unflipped card in the Dummy Player's Deed deck.
 - +5 points if "End of the Round" wasn't announced yet in your last Round.
 
+**Greatest Quester (optional).** If Quest cards were added to this game, also add 1 point per quest point (Apocalypse Dragon rulebook pp.12 and 43; no Title in solo). Quest cards may be used in any scenario, so the Score Calculator always offers this input, default 0 — see `solo-scoring-overview.md`.
+
 ## Outcome (Won/Lost)
 
 Won iff the Apocalypse Dragon was defeated; Lost otherwise. A score is always computed either way.

@@ -24,6 +24,9 @@ __pycache__/
 *.apk
 *.aab
 
+# Editor workspace files (machine-specific)
+*.code-workspace
+
 # Signing key and its passwords - never commit these (see docs/design/workflow.md, "Signing key")
 keystore.properties
 *.jks

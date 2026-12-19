@@ -7,7 +7,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * Tests for issue #203/D18-D19: collapsing the Draw Log into per-batch groups (a fresh, real
+ * Tests for issue #203: collapsing the Draw Log into per-batch groups (a fresh, real
  * decision - not previously covered, since [groupDrawLog] didn't exist before this issue) and
  * deciding which "on the board"/"defeated" bucket each group belongs in.
  */
