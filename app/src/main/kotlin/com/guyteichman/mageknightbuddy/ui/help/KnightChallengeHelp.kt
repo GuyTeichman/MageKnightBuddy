@@ -12,8 +12,9 @@ internal fun knightChallengeHelpKey(knight: Knight, key: String): String =
 
 /**
  * Swaps each standard help key in [keys] for [knight]'s own entry when [scenario] is Solo Conquest
- * Challenge and [fieldHelp] has one, so the "?" dialog states that Knight's overridden value (AD
- * rulebook p.42) instead of the standard one. Every other key, Knight, and scenario is unchanged.
+ * Challenge and [fieldHelp] has one, so the "?" dialog states that Knight's overridden value, and
+ * any win condition checked against that page's input (AD rulebook p.42), instead of the standard
+ * one. Every other key, Knight, and scenario is unchanged.
  */
 internal fun resolveHelpKeys(
     keys: List<String>,

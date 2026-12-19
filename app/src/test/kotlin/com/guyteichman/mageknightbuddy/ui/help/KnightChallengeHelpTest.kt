@@ -40,33 +40,40 @@ class KnightChallengeHelpTest {
         Knight.CORAL to setOf("Greatest Loot"),
     )
 
-    // Hand-derived from the same doc: the phrases each Knight entry must state (Scoring table for
-    // the categories, Outcome table for "All Cities Conquered").
+    // Hand-derived from the same doc: the phrases each Knight entry must state. The Scoring table
+    // gives the values; the Outcome table gives the win condition, which goes on the entry for
+    // the page where that tally is entered (never on "All Cities Conquered").
     private val expectedPhrases: Map<Pair<Knight, String>, List<String>> = mapOf(
         (Knight.ARYTHEA to "Greatest Leader") to listOf("full level"),
-        (Knight.ARYTHEA to "Greatest Beating") to listOf("no Fame"),
-        (Knight.GOLDYX to "Greatest Knowledge") to listOf("3 Fame per Spell", "1 per Advanced Action"),
-        (Knight.GOLDYX to "Greatest Loot") to listOf("2 Fame per Artifact", "1 per crystal"),
-        (Knight.NOROWAS to "Greatest Leader") to listOf("2 Fame per level", "unwounded Unit"),
-        (Knight.TOVAK to "Greatest Conqueror") to listOf("4 Fame per Shield"),
-        (Knight.WOLFHAWK to "Greatest Adventurer") to listOf("4 Fame per Shield"),
-        (Knight.BRAEVALAR to "Greatest Knowledge") to listOf("2 Fame per Spell", "2 per Advanced Action"),
-        (Knight.CORAL to "Greatest Loot") to listOf("4 Fame per Artifact", "1 per crystal"),
-        (Knight.ARYTHEA to "All Cities Conquered") to listOf("+15 Fame", "10+ Wound cards"),
-        (Knight.GOLDYX to "All Cities Conquered") to listOf("+15 Fame", "4+ Spells", "crystal of each color"),
-        (Knight.NOROWAS to "All Cities Conquered") to listOf("+15 Fame", "10+ levels"),
-        (Knight.TOVAK to "All Cities Conquered") to listOf("+15 Fame", "4+ Shields", "keeps"),
-        (Knight.WOLFHAWK to "All Cities Conquered") to listOf("+15 Fame", "4+ Shields", "adventure sites"),
-        (Knight.KRANG to "All Cities Conquered") to listOf("+15 Fame", "4+ different Fame values"),
-        (Knight.BRAEVALAR to "All Cities Conquered") to
-            listOf("+15 Fame", "all Basic Actions", "Advanced Action of each color"),
-        (Knight.CORAL to "All Cities Conquered") to listOf("+15 Fame", "3+ Artifacts", "4+ crystals"),
+        (Knight.ARYTHEA to "Greatest Beating") to listOf("no Fame", "at least 10 total Wounds"),
+        (Knight.GOLDYX to "Greatest Knowledge") to
+            listOf("3 Fame per Spell", "1 Fame per Advanced Action", "at least 4 Spells"),
+        (Knight.GOLDYX to "Greatest Loot") to listOf("2 Fame per Artifact", "1 Fame per crystal"),
+        (Knight.NOROWAS to "Greatest Leader") to
+            listOf("2 Fame per level", "unwounded Unit", "at least 10 levels"),
+        (Knight.TOVAK to "Greatest Conqueror") to listOf("4 Fame per Shield", "at least 4 of these"),
+        (Knight.WOLFHAWK to "Greatest Adventurer") to listOf("4 Fame per Shield", "at least 4 of these"),
+        (Knight.BRAEVALAR to "Greatest Knowledge") to
+            listOf("2 Fame per Spell", "2 Fame per Advanced Action"),
+        (Knight.CORAL to "Greatest Loot") to
+            listOf("4 Fame per Artifact", "1 Fame per crystal", "at least 3 Artifacts and 4 crystals"),
+    )
+
+    // Knights whose win condition is not on a page with its own Knight-only help entry, so it
+    // must be stated on the override entry above with the same wording the standard help uses.
+    private val winConditionEntries = setOf(
+        Knight.ARYTHEA to "Greatest Beating",
+        Knight.GOLDYX to "Greatest Knowledge",
+        Knight.NOROWAS to "Greatest Leader",
+        Knight.TOVAK to "Greatest Conqueror",
+        Knight.WOLFHAWK to "Greatest Adventurer",
+        Knight.CORAL to "Greatest Loot",
     )
 
     @Test
     fun `in Solo Conquest Challenge each overridden field resolves to its Knight entry and the rest stay standard`() {
         Knight.entries.forEach { knight ->
-            val knightFields = expectedOverrides.getValue(knight) + "All Cities Conquered"
+            val knightFields = expectedOverrides.getValue(knight)
             (achievementKeys + cityKeys).forEach { key ->
                 val expected = if (key in knightFields) knightChallengeHelpKey(knight, key) else key
                 assertEquals(
@@ -140,7 +147,13 @@ class KnightChallengeHelpTest {
         expectedPhrases.forEach { (knightAndField, phrases) ->
             val (knight, field) = knightAndField
             val entry = assertNotNull(help[knightChallengeHelpKey(knight, field)], "$knight / $field")
-            assertTrue(entry.text.startsWith("${knight.displayName}'s challenge: "), entry.text)
+            assertTrue(entry.text.startsWith("${knight.displayName} only: "), entry.text)
+            // The win condition appears only on the entry for the page where its tally is entered.
+            assertEquals(
+                knightAndField in winConditionEntries,
+                "To win the scenario" in entry.text,
+                "$knight / $field win condition: ${entry.text}",
+            )
             phrases.forEach { assertTrue(it in entry.text, "$knight / $field missing '$it': ${entry.text}") }
             assertTrue(
                 "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42" in entry.source,

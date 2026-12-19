@@ -180,7 +180,7 @@
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Crystal Colors in Inventory": {
-    "text": "Goldyx only: check every crystal color you have at least one of in your Inventory. To win the scenario you must have all 4 colors, plus at least 4 Spells in your deck.",
+    "text": "Goldyx only: check every crystal color you have at least one of in your Inventory. To win the scenario you must have all 4 colors.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Puppet Master": {
@@ -200,71 +200,39 @@
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Arythea's challenge: Greatest Leader": {
-    "text": "Arythea's challenge: total level of your Units. Wounded Units count their full level.",
+    "text": "Arythea only: the total level of all your Units. A wounded Unit counts as its full level.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Arythea's challenge: Greatest Beating": {
-    "text": "Arythea's challenge: Wound cards cost no Fame.",
+    "text": "Arythea only: Wound cards in your deck cost no Fame. To win the scenario you must have at least 10 total Wounds, in your deck or on Units.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Goldyx's challenge: Greatest Knowledge": {
-    "text": "Goldyx's challenge: 3 Fame per Spell, 1 per Advanced Action.",
+    "text": "Goldyx only: 3 Fame per Spell in your deck, plus 1 Fame per Advanced Action in your deck. To win the scenario you must have at least 4 Spells in your deck.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Goldyx's challenge: Greatest Loot": {
-    "text": "Goldyx's challenge: 2 Fame per Artifact, 1 per crystal.",
+    "text": "Goldyx only: 2 Fame per Artifact (in your deck or on a Unit), plus 1 Fame per crystal in your Inventory.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Norowas's challenge: Greatest Leader": {
-    "text": "Norowas's challenge: 2 Fame per level of each unwounded Unit. Wounded Units count half their level, rounded down.",
+    "text": "Norowas only: 2 Fame per level of each unwounded Unit. A wounded Unit counts as half its level, rounded down. To win the scenario your Units must total at least 10 levels.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Tovak's challenge: Greatest Conqueror": {
-    "text": "Tovak's challenge: 4 Fame per Shield on a keep, mage tower, or monastery.",
+    "text": "Tovak only: 4 Fame per Shield token you placed on a keep, mage tower, or monastery. To win the scenario you must have at least 4 of these Shield tokens.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Wolfhawk's challenge: Greatest Adventurer": {
-    "text": "Wolfhawk's challenge: 4 Fame per Shield on an adventure site, including mazes and labyrinths.",
+    "text": "Wolfhawk only: 4 Fame per Shield token you placed on an adventure site. To win the scenario you must have at least 4 of these Shield tokens.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Braevalar's challenge: Greatest Knowledge": {
-    "text": "Braevalar's challenge: 2 Fame per Spell, 2 per Advanced Action.",
+    "text": "Braevalar only: 2 Fame per Spell in your deck, plus 2 Fame per Advanced Action in your deck.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Coral's challenge: Greatest Loot": {
-    "text": "Coral's challenge: 4 Fame per Artifact, 1 per crystal.",
-    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
-  },
-  "Arythea's challenge: All Cities Conquered": {
-    "text": "Arythea's challenge: +15 Fame for both cities. Won also needs 10+ Wound cards in your deck and on Units.",
-    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
-  },
-  "Goldyx's challenge: All Cities Conquered": {
-    "text": "Goldyx's challenge: +15 Fame for both cities. Won also needs 4+ Spells and a crystal of each color.",
-    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
-  },
-  "Norowas's challenge: All Cities Conquered": {
-    "text": "Norowas's challenge: +15 Fame for both cities. Won also needs Units totalling 10+ levels.",
-    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
-  },
-  "Tovak's challenge: All Cities Conquered": {
-    "text": "Tovak's challenge: +15 Fame for both cities. Won also needs 4+ Shields on keeps, mage towers, or monasteries.",
-    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
-  },
-  "Wolfhawk's challenge: All Cities Conquered": {
-    "text": "Wolfhawk's challenge: +15 Fame for both cities. Won also needs 4+ Shields on adventure sites.",
-    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
-  },
-  "Krang's challenge: All Cities Conquered": {
-    "text": "Krang's challenge: +15 Fame for both cities. Won also needs Puppet Master tokens with 4+ different Fame values.",
-    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
-  },
-  "Braevalar's challenge: All Cities Conquered": {
-    "text": "Braevalar's challenge: +15 Fame for both cities. Won also needs all Basic Actions and an Advanced Action of each color in your deck.",
-    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
-  },
-  "Coral's challenge: All Cities Conquered": {
-    "text": "Coral's challenge: +15 Fame for both cities. Won also needs 3+ Artifacts and 4+ crystals.",
+    "text": "Coral only: 4 Fame per Artifact (in your deck or on a Unit), plus 1 Fame per crystal in your Inventory. To win the scenario you must have at least 3 Artifacts and 4 crystals.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Combat Level": {
