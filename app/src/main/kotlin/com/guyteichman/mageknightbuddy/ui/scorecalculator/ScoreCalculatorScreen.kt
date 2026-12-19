@@ -14,13 +14,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -291,8 +289,12 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
 
 /**
  * Top-level screen for the Score Calculator tab: the paginated Solo Conquest scoring wizard (see
- * docs/design/architecture.md's "Score Calculator flow"). Hosts the reset FAB and confirmation
- * dialog around [WizardContent], which renders the actual per-page fields.
+ * docs/design/architecture.md's "Score Calculator flow"). Hosts the top bar's close (X) button and
+ * its discard confirmation around [WizardContent], which renders the actual per-page fields.
+ *
+ * There is deliberately no floating "new session" button here (issue #391): a leftover from when
+ * this wizard was its own tab, it floated over every page's fields. To start over, close the
+ * wizard with X and tap the Scoreboard's own "Score new scenario" button.
  *
  * @param repository where a completed [com.guyteichman.mageknightbuddy.domain.ScoringSession] gets saved.
  * @param draftRepository where the wizard's in-progress field values are autosaved (issue #174),
@@ -329,10 +331,8 @@ fun ScoreCalculatorScreen(
     val currentPage = wizardPages[viewModel.pageIndex.coerceIn(wizardPages.indices)]
     // `remember { mutableStateOf(false) }` is plain Compose state, scoped to this composition -
     // fine here (unlike the wizard fields above) because a dismissed confirmation dialog isn't
-    // something that needs to survive a tab switch.
-    var showResetConfirmation by remember { mutableStateOf(false) }
-    // Same plain-Compose pattern as showResetConfirmation, but for the "close this wizard and go
-    // back to the Scoreboard" flow (the top-bar X and system back both route through it).
+    // something that needs to survive a tab switch. Drives the "close this wizard and go back to
+    // the Scoreboard" flow (the top-bar X and system back both route through it).
     var showExitConfirmation by remember { mutableStateOf(false) }
 
     // Intercept the system back gesture/button so it prompts before discarding, instead of
@@ -356,8 +356,8 @@ fun ScoreCalculatorScreen(
         },
     ) { topBarPadding ->
         // imePadding() shrinks this Box by however tall the soft keyboard currently is, so the
-        // wizard's navigation row (and the reset FAB) stay above the keyboard instead of being
-        // covered by it (issue #173). The scrollable field area inside gives up the space, and
+        // wizard's navigation row stays above the keyboard instead of being covered by it
+        // (issue #173). The scrollable field area inside gives up the space, and
         // Compose scrolls the focused text field back into view on its own. padding(topBarPadding)
         // keeps the content clear of the new TopAppBar.
         Box(
@@ -374,32 +374,11 @@ fun ScoreCalculatorScreen(
                 scope = scope,
                 onDone = onDone,
             )
-
-            ExtendedFloatingActionButton(
-                onClick = { showResetConfirmation = true },
-                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text("New scoring session") },
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(bottom = 88.dp, end = 16.dp),
-            )
         }
-    }
-
-    if (showResetConfirmation) {
-        DiscardEntryDialog(
-            dismissLabel = "Cancel",
-            onConfirm = {
-                viewModel.reset()
-                showResetConfirmation = false
-            },
-            onDismiss = { showResetConfirmation = false },
-        )
     }
 
     if (showExitConfirmation) {
         DiscardEntryDialog(
-            dismissLabel = "Keep editing",
             onConfirm = {
                 // reset() also blanks the persisted draft, so the abandoned entry isn't
                 // restored the next time the wizard is opened - keeping "will be lost" honest.
@@ -413,14 +392,12 @@ fun ScoreCalculatorScreen(
 }
 
 /**
- * The "Discard this entry?" confirmation shared by the reset FAB and the top-bar exit (X) button -
- * same title/body/confirm-button wording in both, differing only in what confirming actually does
- * ([onConfirm]) and the dismiss button's label ([dismissLabel]: "Cancel" for reset, "Keep editing"
- * for exit). [onDismiss] backs both the dismiss button and tapping outside the dialog
- * (`onDismissRequest`), matching what each original call site did.
+ * The "Discard this entry?" confirmation shown by the top-bar exit (X) button and system back.
+ * [onConfirm] discards and leaves; [onDismiss] backs both "Keep editing" and tapping outside the
+ * dialog (`onDismissRequest`).
  */
 @Composable
-private fun DiscardEntryDialog(dismissLabel: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+private fun DiscardEntryDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Discard this entry?") },
@@ -432,7 +409,7 @@ private fun DiscardEntryDialog(dismissLabel: String, onConfirm: () -> Unit, onDi
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(dismissLabel)
+                Text("Keep editing")
             }
         },
     )

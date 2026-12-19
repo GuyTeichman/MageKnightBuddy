@@ -465,7 +465,7 @@ class ScoreCalculatorViewModel(
         }
 
     /**
-     * Clears every field back to its default, for the "New scoring session" action - the
+     * Clears every field back to its default, after a save or when the wizard is closed - the
      * ViewModel would otherwise keep showing a finished session's data indefinitely, since its
      * whole reason for existing (per ADR-0002) is to *not* reset itself on tab switches. Each
      * field's default lives next to its declaration (see [resettable]) rather than being
