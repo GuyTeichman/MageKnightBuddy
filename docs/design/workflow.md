@@ -50,3 +50,8 @@ Before publishing a build (tagging `v*.*.*`), run one manual pass that forces An
 ## Publishing a build
 
 Pushing a version tag matching `v*.*.*` (e.g. `v0.1.0`) triggers `.github/workflows/publish.yml`, which runs the unit tests, builds the **debug** APK (auto-signed with the debug keystore — no release signing config exists yet, so an unsigned release build wouldn't be installable), and attaches it to a GitHub Release created for that tag. This is separate from `ci.yml`'s per-PR checks and isn't required for merging.
+
+Two steps the workflow does not do for you:
+
+1. **Bump the version first.** Before tagging, raise `versionCode` (by 1) and set `versionName` to match the tag (without the `v`) in `app/build.gradle.kts`, and merge that through a PR like any other change. Android refuses to install an APK over one with a higher `versionCode`, and `versionName` is what Android's app-info screen shows.
+2. **Mark pre-releases by hand.** `publish.yml` runs `gh release create` without `--prerelease`, so every release starts out as "Latest". For an `-alpha`/`-beta` tag, edit the release afterwards and tick "Set as a pre-release" (or `gh release edit <tag> --prerelease`), as was done for v1.1.0-alpha, v1.1.0-beta and v1.2.0-beta.
