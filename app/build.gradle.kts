@@ -36,6 +36,16 @@ android {
         compose = true
     }
 
+    androidResources {
+        // Keep the provenance README.md beside each asset folder in the repo but out of the APK.
+        // Setting this pattern replaces AGP's built-in one, so the first part repeats AGP 8.13's
+        // default (`!.svn:...:!*~`, the string built into AGP 8.13 / sdk-common 31.13) and only
+        // `!README.md` is new. A leading `!` means "skip silently"; `.*` skips dotfiles and
+        // `<dir>_*` skips folders whose name starts with an underscore.
+        ignoreAssetsPattern =
+            "!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!README.md"
+    }
+
     testOptions {
         // Robolectric loads Android framework resources (AndroidManifest, etc.) for tests that run
         // real Android types like Parcel/Bundle on the JVM - needed by the saved-state round-trip
