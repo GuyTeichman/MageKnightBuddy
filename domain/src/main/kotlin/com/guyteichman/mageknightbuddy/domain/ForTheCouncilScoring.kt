@@ -1,8 +1,9 @@
 package com.guyteichman.mageknightbuddy.domain
 
-// Solo win condition: Reputation modifier +2 or higher (docs/rules/for-the-council.md,
-// Scoring > Solo). The board only ever prints the modifier - there's no separate raw position
-// number to check - so this threshold, like the scoring bonus below, is a modifier comparison.
+// Solo win condition: "Reputation +2 or higher" (docs/rules/for-the-council.md, Scoring > Solo),
+// read as the printed Reputation modifier - an owner ruling on an ambiguous rulebook phrase (a bare
+// "Reputation +2" elsewhere means a track position; reading it that way here would make the
+// scenario too easy). So this threshold, like the scoring bonus below, is a modifier comparison.
 private const val SOLO_WINNING_REPUTATION = 2
 
 // A Shield token on the Reputation track's X space scores -10 quest points instead of a
@@ -13,8 +14,8 @@ private const val X_SPACE_PENALTY = -10
 /**
  * Inputs for scoring a solo For the Council session (docs/rules/for-the-council.md,
  * "Scoring" > "Solo"): quest points, and which [ReputationTrackSpace] your Shield token sits
- * on. That one space's modifier is used both for the scoring bonus/penalty and for the Outcome
- * check - see [ReputationTrackSpace] - so this only needs to record the space itself.
+ * on. The scoring bonus/penalty and the Outcome check are both derived from that one choice -
+ * see [ReputationTrackSpace] - so this only needs to record the space itself.
  */
 data class ForTheCouncilScoringInput(
     val questPoints: Int,
@@ -49,9 +50,10 @@ object ForTheCouncilScoring {
     }
 
     /**
-     * Win/Loss check (docs/rules/for-the-council.md, "Outcome" section): Won iff your Reputation
-     * modifier is +2 or higher; Lost otherwise (including on the X space, which has no modifier
-     * at all). A score is always produced either way.
+     * Win/Loss check (docs/rules/for-the-council.md, "Outcome" section): Won iff the Reputation
+     * modifier printed on your space is +2 or higher (owner ruling - see SOLO_WINNING_REPUTATION);
+     * Lost otherwise (including on the X space, which has no modifier at all). A score is always
+     * produced either way.
      */
     fun outcome(input: ForTheCouncilScoringInput): Outcome =
         if ((input.reputationTrackSpace.modifier ?: Int.MIN_VALUE) >= SOLO_WINNING_REPUTATION) Outcome.WON else Outcome.LOST

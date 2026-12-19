@@ -20,10 +20,13 @@ interface ConquestScoringTallies {
     val cardsRemainingInDummyDeck: Int
     val endOfRoundAnnounced: Boolean
     val questPoints: Int
+
+    /** Unused faction tokens held at game end, 1 Fame each (issue #377); 0 if none/not in play. */
+    val unusedFactionTokens: Int
 }
 
 /**
- * Shared Conquest-family breakdown: Fame and the six Standard Achievements (summed directly, no
+ * Shared Conquest-family breakdown: Fame, Unused Faction Tokens, and the six Standard Achievements (summed directly, no
  * Titles - solo play has nobody to compare against), Greatest Quester, +10 per city conquered,
  * +15 if all [totalCities] fell, then the Rounds-early/Dummy-deck/End-of-Round trio.
  */
@@ -31,9 +34,9 @@ internal fun conquestBreakdown(input: ConquestScoringTallies, totalCities: Int):
     // if/else used as an expression (Kotlin has no separate ternary operator) - the result
     // is assigned straight to the val. +15 for conquering *all* cities (rule: "All Cities Conquered").
     val allCitiesBonus = if (input.citiesConquered == totalCities) 15 else 0
-    // `+` concatenates lists here: the shared Fame/Achievements block, this family's own
-    // bonus lines, then the shared Rounds-Finished-Early/Dummy-Deck/End-of-Round trio.
-    return standardScoreLines(input.fame, input.standardAchievements) +
+    // `+` concatenates lists here: the shared Fame/Faction-Tokens/Achievements block, this
+    // family's own bonus lines, then the shared Rounds-Finished-Early/Dummy-Deck/End-of-Round trio.
+    return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
         listOf(
             ScoreLineItem("Greatest Quester", input.questPoints),
             ScoreLineItem("Cities Conquered", input.citiesConquered * 10),
@@ -62,6 +65,10 @@ data class SoloConquestScoringInput(
     override val cardsRemainingInDummyDeck: Int,
     override val endOfRoundAnnounced: Boolean,
     override val questPoints: Int,
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    override val unusedFactionTokens: Int = 0,
 ) : ScoringInput, ConquestScoringTallies
 
 /**
