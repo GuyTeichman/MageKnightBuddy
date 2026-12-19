@@ -260,6 +260,19 @@ class BackupCodecTest {
         assertIs<BackupDecodeResult.Malformed>(BackupCodec.decode(badScenario))
     }
 
+    @Test
+    fun `decode returns Malformed when a record's input is an unknown scoring-input type`() {
+        // Issue #392: a same-version file whose record uses a scoring-input subtype this build
+        // doesn't have (e.g. a scenario a newer build added) is refused as a whole - never a crash,
+        // and never a partial restore that would drop that game while wiping local history.
+        val badInput = """{"formatVersion":1,"exportedAtEpochMillis":0,"records":[""" +
+            """{"scenario":"for_the_council","knight":"NOROWAS","playerName":null,""" +
+            """"input":{"type":"input_from_a_newer_build","questPoints":1},""" +
+            """"score":0,"outcome":"LOST","playedAtEpochMillis":0}]}"""
+
+        assertIs<BackupDecodeResult.Malformed>(BackupCodec.decode(badInput))
+    }
+
     // --- Favorites in the backup (issue #236, format version 2) ---
 
     @Test
