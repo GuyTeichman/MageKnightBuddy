@@ -22,7 +22,7 @@ What lives elsewhere, so this doc doesn't repeat it:
 | **Enemy tokens** (p.4) | 8 green, 4 violet, 8 grey, 6 brown, 6 red, 6 white (38 in all), added to the matching piles. |
 | **Ruin tokens** (p.4) | 3 yellow hexagonal ruin tokens (2 "Ruins: Enemies", 1 "Ruins: Altars"). |
 
-p.2 says two of Wolfhawk's Basic Action cards are unique to her. The p.3 picture shows three of her cards by name — **Swift Reflexes**, **Tirelessness** and the standard **Rage** — so the two unique ones are presumably Swift Reflexes and Tirelessness (**Unverified - check the physical component**); the card text in the picture is too small to transcribe reliably. Her Skill Description cards show Skill names including Taunt, Dueling, Motivation and Howl of the Pack; their text is not legible in the scan.
+p.2 says two of Wolfhawk's Basic Action cards are unique to her. The p.3 picture shows three of her cards by name — **Swift Reflexes**, **Tirelessness** and the standard **Rage** — and the TTS mod's Wolfhawk deck confirms the two unique ones are **Swift Reflexes** (white) and **Tirelessness** (blue) — her other 14 cards are standard Basic Actions (issue #383). From the card scans, paraphrased: *Swift Reflexes* — Move 2, Ranged Attack 1, or reduce one enemy attack by 1; powered (white): Move 4, Ranged Attack 3, or reduce one enemy attack by 2. *Tirelessness* — Move 2, and the next card giving Move this turn (sideways included) gives +1 Move; powered (blue): Move 4, and every other card giving Move this turn (sideways included) gives +1 Move. Her Skill Description cards show Skill names including Taunt, Dueling, Motivation and Howl of the Pack; their text is not legible in the scan.
 
 ### Enemy tokens by name (p.4)
 

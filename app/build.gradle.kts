@@ -1,9 +1,35 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
 }
+
+// --- Release signing key (optional) -----------------------------------------------------------
+// Android only installs an update over an existing app when both are signed with the SAME key.
+// Without a fixed key every machine (and every CI run) signs with its own throwaway "debug" key,
+// so each published APK would force an uninstall - and uninstalling deletes the app's data.
+//
+// The key itself is never in the repo. Its location and passwords come from four values, read
+// from environment variables first (that's how .github/workflows/publish.yml passes them) and
+// otherwise from a git-ignored `keystore.properties` file in the repo root (for local builds):
+//   MKB_KEYSTORE_FILE, MKB_KEYSTORE_PASSWORD, MKB_KEY_ALIAS, MKB_KEY_PASSWORD
+// If they are absent, the build silently falls back to the usual per-machine debug key, so a
+// fresh clone still builds. See docs/design/workflow.md, "Signing key".
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    // `use` closes the stream when the block ends, even if load() throws.
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+/** Reads one signing value: environment variable first, then keystore.properties; blank = unset. */
+fun signingValue(name: String): String? =
+    System.getenv(name)?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(name)?.takeIf { it.isNotBlank() }
+
+val fixedKeystorePath = signingValue("MKB_KEYSTORE_FILE")
 
 android {
     namespace = "com.guyteichman.mageknightbuddy"
@@ -13,13 +39,33 @@ android {
         applicationId = "com.guyteichman.mageknightbuddy"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.2.0-beta"
+        versionCode = 5
+        versionName = "1.3.0-beta"
+    }
+
+    signingConfigs {
+        // Only defined when a keystore was actually supplied (see the block above `android {`).
+        if (fixedKeystorePath != null) {
+            create("fixed") {
+                // rootProject.file() resolves a relative path against the repo root; an absolute
+                // path (what CI passes) is used as-is.
+                storeFile = rootProject.file(fixedKeystorePath)
+                storePassword = signingValue("MKB_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("MKB_KEY_ALIAS")
+                keyPassword = signingValue("MKB_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
+        // Both build types use the fixed key when there is one, so the published APK (a debug
+        // build - see workflow.md) and a locally built one can be installed over each other.
+        debug {
+            if (fixedKeystorePath != null) signingConfig = signingConfigs.getByName("fixed")
+        }
         release {
             isMinifyEnabled = false
+            if (fixedKeystorePath != null) signingConfig = signingConfigs.getByName("fixed")
         }
     }
 

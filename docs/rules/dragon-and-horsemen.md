@@ -61,7 +61,43 @@ The five large tokens are shown only as small pictures on p.4. What can be read:
 - The four normal heads show, per level, an **Armor** badge and one or two **attack** icons, with a Fame 1 badge and the Arcane Immunity icon in the centre.
 - The Control head's ring mixes pink **Psychic Attack** badges, blue attack-bonus icons and coloured enemy-figure (summon) icons, consistent with the p.10 text (bonus at 4/8/12, summon at 3/7/11).
 
-**The per-level Armor and Attack values of all five heads are not legible in the rulebook** — they must come from the physical tokens. **Unverified - check the physical component.**
+The per-level values are not legible in the rulebook. They are transcribed below from the five head-token scans in the TTS mod (issue #383; each segment was rotated upright and read at full resolution). Level 1 is the segment just clockwise of the red line at the top; levels increase clockwise. The four normal heads' centres show **Fame 1**, **Arcane Immunity** and the Apocalypse faction icon; the Control head's centre shows the faction icon and Arcane Immunity but **no Fame badge** (matching "nobody ever gains Fame for the Control head").
+
+Normal heads, per level: **attack; Armor (resistance)**. "2 + 2" means two separate attacks. Abilities printed on every level of a head are given in the header instead of in each cell.
+
+| Level | War | Death (every attack: Paralyze) | Famine (every attack: Physical, Swift) | Pestilence (every attack: Physical) |
+|---|---|---|---|---|
+| 1 | Fire 2, Brutal; 2 (Physical) | Ice 2; 2 (Fire + Ice) | 2; 2 (Fire + Ice) | 2, Poison; 2 (Fire + Ice) |
+| 2 | Physical 2, Brutal; 2 (none) | Physical 3; 1 (Physical) | 2, Poison; 1 (Fire) | 3, Brutal; 1 (Ice) |
+| 3 | Fire 3, Brutal; 1 (Physical) | Ice 3; 1 (Fire + Ice) | 3; 1 (Fire + Ice) | 2 + 2, Poison; 1 (Ice) |
+| 4 | Physical 4, Paralyze; 1 (Physical) | Physical 4; 1 (Fire + Ice) | 3, Poison; 1 (Fire) | 5, Poison; 1 (Fire + Ice) |
+| 5 | Physical 4, Brutal; 2 (none) | Physical 5; 1 (Physical) | 4; 1 (Fire) | 5, Brutal; 1 (Ice) |
+| 6 | Fire 6, Brutal; 1 (Physical) | Ice 5; 1 (Fire + Ice) | 5; 1 (Fire + Ice) | 3 + 3, Poison; 1 (Ice) |
+| 7 | Physical 7, Paralyze; 1 (Physical) | Physical 6; 1 (Fire + Ice) | 5, Poison; 1 (Fire) | 7, Poison; 1 (Fire + Ice) |
+| 8 | Physical 7, Brutal; 2 (none) | Physical 7; 1 (Physical) | 7; 1 (Fire) | 8, Brutal; 1 (Ice) |
+| 9 | Fire 8, Brutal; 1 (Physical) | Ice 7; 1 (Fire + Ice) | 8; 1 (Fire + Ice) | 5 + 5, Poison; 1 (Ice) |
+| 10 | Physical 8, Paralyze; 1 (Physical) | Physical 8; 1 (Fire + Ice) | 8, Poison; 1 (Fire) | 11, Poison; 1 (Fire + Ice) |
+| 11 | Fire 10, Brutal; 1 (Physical) | Physical 8; 1 (Physical) | 10; 1 (Fire) | 11, Brutal; 1 (Ice) |
+| 12 | Fire 12, Brutal; 1 (Physical) | Ice 8; 1 (Fire + Ice) | 10, Poison; 1 (Fire) | 6 + 6, Poison; 1 (Ice) |
+
+Control head, per level:
+
+| Level | Effect |
+|---|---|
+| 1 | Psychic Attack 2 |
+| 2 | Psychic Attack 3 |
+| 3 | summon 1 possessed enemy (brown token icon) |
+| 4 | +1 Attack to every other head's attacks |
+| 5 | Psychic Attack 5 |
+| 6 | Psychic Attack 6 |
+| 7 | summon a red (Draconum) token |
+| 8 | +2 Attack to every other head's attacks |
+| 9 | Psychic Attack 9 |
+| 10 | Psychic Attack 10 |
+| 11 | summon a brown and a red token |
+| 12 | +3 Attack to every other head's attacks |
+
+Icon reading uses the TTS mod's enemy-ability icon sheet (orange skull = Brutal, white human figure = Paralyze, green drop = Poison, bow = Swift, grey pentagon = Physical resistance, red / blue pentagons = Fire / Ice resistance).
 
 ### Head ↔ colour mapping (p.32)
 
@@ -106,16 +142,18 @@ The rulebook shows the four cards only as small pictures. Each card has a **Site
 | Famine | Village / Monastery / Oasis / Refugee camp | Keep / Mage Tower / Crystal Mine | Rampaging |
 | Pestilence | Keep / Mage Tower / Crystal Mine | Village / Monastery / Oasis / Refugee camp | Rampaging |
 
-The site lists are reasonably legible after upscaling. **Unverified - check the physical component.**
+The site lists above are verified against the Horseman card scans in the TTS mod (issue #383).
 
-Stat tables, as far as they can be read (levels 1→6). **Low confidence; Unverified - check the physical component.** Ability icons beside the values are too small to identify reliably, and the **Fame column is not legible at all**.
+Stat tables (levels 1→6), verified against the Horseman card scans in the TTS mod (issue #383). Every card's **Fame** row is the same: **4, 5, 6, 7, 8, 9** (each with the Apocalypse Faction token icon). The ability and resistance apply at every level.
 
-| Horseman | Attack (type) | Attack by level 1–6 | Armor by level 1–6 | Other icons seen |
-|---|---|---|---|---|
-| War | Fire | 4, 5, 6, 7, 8, 9 | 4, 5, 6, 7, 8, 9 | a red skull-like ability icon beside the attack; a small icon beside Armor |
-| Death | Ice | 4, 4, 5, 6, 6, 7 | 4, 6, 7, 8, 10, 11 | an ability icon beside the attack; two resistance-style icons beside Armor |
-| Famine | Physical | 6, 7, 8, 9, 10, 11 (last value hard to read) | 6, 7, 7, 9, 10, 11 | a white ability icon beside the attack; a red (fire-resistance-like) icon beside Armor |
-| Pestilence | Physical | ?, 5, 6, 7, 8, 9 (level 1 unreadable) | 5, 7, 8, 9, 10, 11 | a green Poison-like icon beside the attack; a blue (ice-resistance-like) icon beside Armor |
+| Horseman | Attack (type) | Attack by level 1–6 | Attack ability | Armor by level 1–6 | Resistance |
+|---|---|---|---|---|---|
+| War | Fire | 4, 5, 6, 7, 8, 9 | Brutal | 4, 5, 6, 7, 8, 9 | Physical |
+| Death | Ice | 4, 4, 5, 6, 6, 7 | Paralyze | 4, 6, 7, 8, 10, 11 | Fire + Ice |
+| Famine | Physical | 6, 7, 8, 9, 10, 11 | Swift | 6, 7, 8, 9, 10, 11 | Fire |
+| Pestilence | Physical | 5, 5, 6, 7, 8, 9 | Poison | 5, 7, 8, 9, 10, 11 | Ice |
+
+(Corrections against the earlier rulebook-picture reading: Famine's level-3 Armor is **8**, not 7; Pestilence's level-1 Attack is **5**.)
 
 ## Against the Dragon: the Dragon's turn (pp.31–33)
 

@@ -70,18 +70,18 @@ However it starts, it is ordinary combat: the same four phases (Ranged and Siege
 Volkare fights alongside his troops. **Before the combat**, roll his mana die and put it on his large token next to the matching mana symbol: that column is the attack he uses against you in this combat.
 
 - Every one of his attacks is **Brutal** and has **Assassination** (damage from it cannot be assigned to Units, so the Hero must take all of it, plus any extra effects; it can still be blocked with Units' help — see `enemy-abilities.md` / `enemy-tokens.md` for the ability definitions).
-- The element, strength and any extra ability depend on the colour rolled. Read from the token picture on p.7 (and the same token on p.3):
+- The element, strength and any extra ability depend on the colour rolled. Read from the token picture on p.7 (and the same token on p.3), and verified against the General Volkare token scan in the TTS mod (issue #383):
 
 | Die colour | Attack | Extra ability (besides Brutal + Assassination) |
 |---|---|---|
 | Red | Fire 3 | none |
 | Blue | Ice 3 | none |
 | Green | Physical 4 | Poison |
-| White | Physical 3 | one more icon, which looks like Swift — **Unverified - check the physical component** |
-| Black | Physical 3 | one more icon, which looks like Paralyze (a pale human figure) — **Unverified - check the physical component** |
+| White | Physical 3 | Swift |
+| Black | Physical 3 | Paralyze |
 | Gold | Cold Fire 3 | none |
 
-  The strengths and elements are clearly legible; the token is only about 150 px wide in the 150 dpi scan, so the small extra-ability icons under the white and black columns could not be read with certainty. The Brutal (skull) and Assassination (dagger) icons appear under all six columns.
+  The Brutal (skull) and Assassination (dagger) icons appear under all six columns. The white column's extra icon is the Swift bow and the black column's is the Paralyze figure — too small to be sure of in the rulebook picture, clear on the TTS scan.
 - Treat his attack like any enemy attack: block it in the Block phase, or take its damage as Wounds in the Assign Damage phase (and suffer Poison or Paralysis if it has them). Because of Assassination, none of it can go to Units.
 
 ### Defeating Volkare
