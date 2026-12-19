@@ -147,11 +147,21 @@ ones and create a new face down pile. If all possessed enemy tokens are in use, 
 possessed enemy token with a possessed enemy."* (p.7)
 
 The possessed pile therefore behaves like every other **Token Pile**: 12 tokens, drawn face-down,
-**Replenished** from its discard when emptied. The one physical-only clause — *"if all possessed
-enemy tokens are in use, do not place a possessed enemy token"* — is about the cardboard scarcity of
-having several possessed enemies standing on the board at once in a multiplayer game. It is **moot in
-the Enemy Picker**, which models no board and discards a drawn token immediately (eager Replenish,
-issue #231): the pile is never "all in use", so a possessed draw always yields a possessed token.
+**Replenished** from its discard when emptied.
+
+The possessed token and its circular enemy **stay paired** for their whole life (owner ruling, issue
+#419): the possessed token stands on the board while its enemy does, and leaves with it. If the
+enemy is **defeated**, the possession ends and the possessed token is discarded with it (p.47 FAQ,
+Puppet Master: "the possession ends once the enemy is defeated"). If the enemy is **discarded
+undefeated**, both tokens are discarded (p.8, Ziggurat: "If you do not defeat the enemy, discard the
+tokens"). The rulebook never says where a defeated enemy's possessed token goes; the discard is the
+owner's ruling, and it matches every other token pile (see `enemy-tokens.md`'s "Token pile
+lifecycle"). In the Enemy Picker, marking a possessed enemy Defeated or Discarded moves both tokens
+to their discards, and undoing it brings both back.
+
+So "all in use" can happen: if every possessed token is standing under an enemy (draw pile and
+discard both empty), the rulebook's *"do not place a possessed enemy token with a possessed enemy"*
+applies, and the picker draws the circular enemy alone.
 
 ## The 12 possessed tokens
 
