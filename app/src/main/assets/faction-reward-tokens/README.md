@@ -21,7 +21,7 @@ existing `PileBackFace` — no faction-specific back code needed.
 
 ## Present
 
-All 24 tokens (6 types × 2 copies, but art is per *type* so 6 files per pile): the two Shades of Tezla
+All 24 token types (4 piles × 6 types; 48 physical tokens, but art is per *type* so 6 files per pile): the two Shades of Tezla
 factions (`reward_elementalist_*`, `reward_dark_crusader_*`) and the two Apocalypse Dragon factions
 (`reward_apocalypse_cult_*`, `reward_council_of_void_*`) — ids match `faction-reward-tokens.json`
 exactly.

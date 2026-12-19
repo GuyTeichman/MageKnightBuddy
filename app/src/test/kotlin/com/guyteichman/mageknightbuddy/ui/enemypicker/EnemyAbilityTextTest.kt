@@ -91,7 +91,7 @@ class EnemyAbilityTextTest {
         assertTrue("Only Siege Attacks" in text, text)
         assertTrue("Ranged and Siege Attacks phase" in text, text)
         // QRS p.2 / Rule Book p.9: also defending a fortified site -> no attacks at all in that phase.
-        assertTrue("fortified site" in text, "should cover double fortification: $text")
+        assertTrue("site fortification" in text, "should cover double fortification: $text")
         assertTrue("at all" in text, "double fortified means no attacks at all: $text")
     }
 

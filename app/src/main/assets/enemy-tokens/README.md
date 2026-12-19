@@ -61,12 +61,14 @@ pile's own bag (e.g. "Keep Garrisons" for grey, "Mage Tower Garrisons" for viole
 red, "Dungeon Monsters" for brown, "City Garrisons" for white). Each token's identity was
 cross-checked against the mod's "Enemy Tokens List" reference sheet before cropping, the same
 two-source method issue #178 used for green. Each image was re-encoded to 512×512 JPEG (quality 85)
-to keep the repo small. Apocalypse Dragon **possessed** token faces are **not** in that mod (it
-predates the expansion); they were sourced separately (rulebook p.7 superimposition art, issue #189).
+to keep the repo small. The Apocalypse Dragon **possessed** token faces were first cropped from the
+rulebook's p.7 superimposition art (issue #189), because the local copy of the mod used then had no
+Apocalypse Dragon content. The mod now includes all Apocalypse Dragon content, among it a
+**"Possessed Tokens"** bag, and issue #289 masked the faces to that bag's token mesh.
 
-The possessed pile-*back* (`backs/possessed.png`, issue #277) also came from outside the base mod: from a
-fan-made Apocalypse Dragon add-on — the **"Possessed Tokens"** `Custom_Model_Bag` present in the project
-author's own Tabletop Simulator saved game (`Saves/TS_AutoSave.json`). Unlike the round enemy backs (a
+The possessed pile-*back* (`backs/possessed.png`, issue #277) comes from the mod's own **"Possessed
+Tokens"** `Custom_Model_Bag`, read from the project author's Tabletop Simulator saved game
+(`Saves/TS_AutoSave.json`). Unlike the round enemy backs (a
 flat `CustomImage`), each possessed token is a 3D `Custom_Model`, so its art lives in `CustomMesh.DiffuseURL`
 (the starfield texture) shaped by `CustomMesh.MeshURL` (the token's outline). The bag's *own* mesh + diffuse
 are the face-down pile's appearance — a starfield **D-tile** — which was downloaded from Steam's CDN, its
@@ -78,10 +80,15 @@ as the round backs.
 The `backs/` pile-back art (issue #198) came from the same mod, one level up: every token object in
 a pile's bag (e.g. "Marauding Orcs" for green) carries a `CustomImage.ImageSecondaryURL` for its
 back face, and every token within one bag shares the exact same value — confirmed by parsing the
-mod's own JSON (`...\Mods\Workshop\1721301081.json`) rather than assumed, since a mismatch would
+mod's own JSON (`...\Mods\Workshop\1721301081.json` at the time) rather than assumed, since a mismatch would
 mean the physical tokens don't actually share one uniform back per color. Same crop/re-encode
 pipeline as the faces (512×512 JPEG, quality 85); no separate cross-check needed since the mod JSON
 already gives a single unambiguous URL per pile.
+
+**Re-verifying against the mod:** the local Workshop cache (`Mods\Workshop\1721301081.json`) can lag
+well behind the live mod. The copy on the author's machine is dated 2025-01-09 and has none of the
+Apocalypse Dragon content the mod now carries. Before re-checking any art or data against the mod,
+re-subscribe to refresh the cache, or load the mod and parse a fresh save (`Saves\TS_AutoSave.json`).
 
 ## Post-processing
 
