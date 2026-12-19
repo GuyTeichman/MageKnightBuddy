@@ -354,6 +354,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.FirstReconnaissance),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.HiddenValley -> HiddenValleyScoringInput(
                 fame = fame.toIntOrZero(),
@@ -363,6 +364,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.HiddenValley),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.RealmOfTheDead -> RealmOfTheDeadScoringInput(
                 fame = fame.toIntOrZero(),
@@ -373,6 +375,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.RealmOfTheDead),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.ForTheCouncil -> ForTheCouncilScoringInput(
                 questPoints = questPoints.toIntOrZero(),
@@ -386,6 +389,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.AgainstTheDragon),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.AgainstTheHorsemen -> AgainstTheHorsemenScoringInput(
                 fame = fame.toIntOrZero(),
@@ -395,6 +399,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.AgainstTheHorsemen),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.ApocalypseIsHere -> ApocalypseIsHereScoringInput(
                 fame = fame.toIntOrZero(),
@@ -405,6 +410,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.ApocalypseIsHere),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.FracturedLands -> FracturedLandsScoringInput(
                 fame = fame.toIntOrZero(),
@@ -421,6 +427,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.LifeAndDeath),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.LostRelic -> LostRelicScoringInput(
                 fame = fame.toIntOrZero(),
@@ -429,6 +436,7 @@ class ScoreCalculatorViewModel(
                 relicPiecesFound = relicPiecesFound,
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.AgainstTheApocalypse -> AgainstTheApocalypseScoringInput(
                 fame = fame.toIntOrZero(),
@@ -440,6 +448,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.AgainstTheApocalypse),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.SoloConquestChallenge -> SoloConquestChallengeScoringInput(
                 knight = knight,
@@ -478,6 +487,7 @@ class ScoreCalculatorViewModel(
                 raceLevel = raceLevel,
                 volkareDefeated = volkareDefeated,
                 cardsRemainingInVolkaresDeck = cardsRemainingInVolkaresDeck.toIntOrZero(),
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.VolkaresReturn -> VolkaresReturnScoringInput(
                 fame = fame.toIntOrZero(),
@@ -488,6 +498,7 @@ class ScoreCalculatorViewModel(
                 combatLevel = combatLevel,
                 raceLevel = raceLevel,
                 cardsRemainingInVolkareDeck = cardsRemainingInVolkaresDeck.toIntOrZero(),
+                questPoints = questPoints.toIntOrZero(),
             )
         }
 

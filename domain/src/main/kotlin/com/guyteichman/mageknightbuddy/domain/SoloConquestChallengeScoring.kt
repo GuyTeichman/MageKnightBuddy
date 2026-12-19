@@ -131,7 +131,7 @@ object SoloConquestChallengeScoring {
         return listOf(ScoreLineItem("Fame", input.fame), unusedFactionTokensLine(input.unusedFactionTokens)) +
             achievementsLines +
             listOf(
-                ScoreLineItem("Greatest Quester", input.questPoints),
+                greatestQuesterLine(input.questPoints),
                 ScoreLineItem("Cities Conquered", input.citiesConquered * 10),
                 ScoreLineItem("All Cities Conquered", allCitiesBonus),
                 ScoreLineItem("Rounds Finished Early", input.roundsFinishedEarly * 30),

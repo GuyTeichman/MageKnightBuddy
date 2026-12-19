@@ -54,7 +54,7 @@ internal fun conquestBreakdown(input: ConquestScoringTallies, totalCities: Int):
     // family's own bonus lines, then the shared Rounds-Finished-Early/Dummy-Deck/End-of-Round trio.
     return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
         listOf(
-            ScoreLineItem("Greatest Quester", input.questPoints),
+            greatestQuesterLine(input.questPoints),
             ScoreLineItem("Cities Conquered", input.citiesConquered * 10),
             ScoreLineItem("All Cities Conquered", allCitiesBonus),
         ) +

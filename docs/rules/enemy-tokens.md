@@ -61,7 +61,7 @@ rulebook states once at setup and then assumes throughout:
 
 Transcribed from the Tabletop Simulator Workshop mod "Mage Knight Plus (Highly Scripted)"
 (Workshop ID `1721301081`) — the same mod the Knight shield/card art came from (see
-`app/src/main/assets/knight-cards/README.md`). Two independent views inside that mod were
+`art-sources/knight-cards/README.md`). Two independent views inside that mod were
 cross-checked against each other and agree:
 
 - its **"Enemy Tokens List"** reference sheet (a single printed board of every base-game enemy

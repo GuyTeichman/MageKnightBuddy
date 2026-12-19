@@ -131,7 +131,7 @@ internal fun ZoomActionFooter(
 
 /**
  * The "< x of y >" prev/next row shown when a zoom dialog is viewing one entry out of a multi-token
- * batch (D3/D7) - identical in [TokenZoomDialog] and [SummonedChildZoomDialog], so it's shared here.
+ * batch (#197) - identical in [TokenZoomDialog] and [SummonedChildZoomDialog], so it's shared here.
  * Renders nothing for a single-entry batch ([ZoomState.logIndices] of size 1), matching the inlined
  * `if (state.logIndices.size > 1)` guard both dialogs used to repeat before this was factored out.
  */
@@ -154,7 +154,7 @@ internal fun ZoomNavRow(state: ZoomState, onNavigate: (Int) -> Unit) {
  * Zoomed view of a drawn token (or a tapped log entry): its art (or text fallback), name, stat line
  * and attacks, a "?" to open the full ability info window, prev/next with an "x of y" counter when a
  * whole batch was drawn at once, a Summon/Re-summon button when the token has a Summon attack
- * (issue #191), and a Defeat button (D2/D11) that also closes the window (issue #227).
+ * (issue #191), and a Defeat button (#178/#197) that also closes the window (issue #227).
  *
  * For an ordinary drawn enemy ([canDiscard], issue #379) a third button joins Close / Defeat in the
  * same row: "Discard" (discard without defeating - for enemies at a dungeon, tomb or monastery that
@@ -306,7 +306,7 @@ internal fun TokenZoomDialog(
                     }
                 }
                 ZoomNavRow(state = state, onNavigate = onNavigate)
-                // D11: Defeat is the primary (filled) action; Close stays a plain text button beside
+                // #197: Defeat is the primary (filled) action; Close stays a plain text button beside
                 // it, in that left-to-right order (see [ZoomActionFooter]'s own doc for why this is a
                 // custom Row, not AlertDialog's button slots). Defeating also closes the window
                 // (issue #227) - onDismiss here falls back to the grid this zoom was drilled into
@@ -588,9 +588,9 @@ internal fun FactionRewardZoomDialog(
 
 /**
  * The adaptive [LazyVerticalGrid] shell shared by [TokenGridDialog], [HeldRewardsDialog] and
- * [PileContentsGrid] (D9): columns that pack as many [GRID_CELL_MIN_SIZE]-or-wider cells per row as
+ * [PileContentsGrid] (#197): columns that pack as many [GRID_CELL_MIN_SIZE]-or-wider cells per row as
  * fit, capped at [GRID_MAX_HEIGHT] tall so a rare large batch scrolls internally instead of growing
- * the dialog (D10). [content] is the grid's own `items`/`itemsIndexed` call - callers differ only in
+ * the dialog (#197). [content] is the grid's own `items`/`itemsIndexed` call - callers differ only in
  * what they iterate and how they key it.
  */
 @Composable
@@ -693,10 +693,10 @@ internal fun RewardInfoDialog(token: FactionRewardToken, onDismiss: () -> Unit) 
 }
 
 /**
- * Grid overview of a multi-token draw batch (D3/D7), possibly spanning several piles at once
- * (D16): one cell per drawn token with art, name and (when [showDefeatToggle]) a Defeat toggle;
+ * Grid overview of a multi-token draw batch (#197), possibly spanning several piles at once
+ * (#192): one cell per drawn token with art, name and (when [showDefeatToggle]) a Defeat toggle;
  * tapping a cell opens that token's own zoomed detail with prev/next across the same batch. Sized
- * to content with a max height (D10) so a rare large batch scrolls internally instead of pushing
+ * to content with a max height (#197) so a rare large batch scrolls internally instead of pushing
  * the dialog off-screen, rather than always reserving full-screen space for the common small batch.
  *
  * Reused for a Summon Draw's own multi-child result (issue #191) with [showDefeatToggle] = false -
@@ -725,7 +725,7 @@ internal fun TokenGridDialog(
         text = {
             // Adaptive columns (not a fixed count) so 2-6 tokens - the common case - render as a
             // comfortably large grid, while a rare large batch just packs more/smaller columns
-            // automatically instead of needing separate tuning (D9).
+            // automatically instead of needing separate tuning (#197).
             TokenGrid {
                 // position = index within this batch (for prev/next); logIndex = the entry's real
                 // Draw Log index (for reading/writing its defeated flag).
@@ -979,7 +979,7 @@ internal fun PileContentsDialog(
 
 /**
  * One section of the [PileContentsDialog]: an adaptive grid of a composed pile's token [groups] (the
- * same grid the draw-result overview uses, D9, for a consistent look). Extracted so the face-down
+ * same grid the draw-result overview uses, #197, for a consistent look). Extracted so the face-down
  * draw pile and the discard render identically (issue #251); [onOpen] receives the tapped token id
  * and routes it to the right detail dialog.
  */
