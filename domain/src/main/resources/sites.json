@@ -181,7 +181,8 @@
     "category": "SETTLEMENT",
     "expansion": "LOST_LEGION",
     "sections": [
-      { "heading": "Recruiting", "body": "You can interact to recruit Units here. For purposes of recruiting, you may consider this to be any of the depicted sites. Units that require more advanced sites for recruitment have their cost increased. For Units that can be recruited on multiple sites, choose the cheapest option." }
+      { "heading": "Recruiting", "body": "You can interact to recruit Units here. For purposes of recruiting, you may consider this to be any of the depicted sites. Units that require more advanced sites for recruitment have their cost increased. For Units that can be recruited on multiple sites, choose the cheapest option." },
+      { "heading": "Cost Increase", "body": "Village: +0 Influence\nKeep, mage tower, monastery: +1\nCity: +3" }
     ],
     "art": "refugee_camp.jpg"
   },
