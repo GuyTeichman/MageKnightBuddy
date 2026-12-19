@@ -11,7 +11,6 @@ import com.guyteichman.mageknightbuddy.domain.Expansion
 import com.guyteichman.mageknightbuddy.domain.TokenPile
 import com.guyteichman.mageknightbuddy.domain.TokenPileId
 import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 
 // Enum names in older saved rows may no longer exist (e.g. "SHADES_OF_TEZLA" before issue #188 split
 // it into two faction entries). Room's decode must tolerate that: an unknown name is dropped rather
@@ -41,10 +40,10 @@ private fun DrawLogEntryDto.toDomain(): DrawLogEntry =
 // The pile map is keyed by the TokenPileId enum in the domain; JSON needs String keys, so the map
 // is serialized with each key's enum name and re-keyed back on the way in.
 private fun Map<TokenPileId, TokenPile>.toJson(): String =
-    Json.encodeToString(entries.associate { (id, pile) -> id.name to pile.toDto() })
+    PersistedJson.encodeToString(entries.associate { (id, pile) -> id.name to pile.toDto() })
 
 private fun String.toPileMap(): Map<TokenPileId, TokenPile> =
-    Json.decodeFromString<Map<String, TokenPileDto>>(this)
+    PersistedJson.decodeFromString<Map<String, TokenPileDto>>(this)
         // mapNotNull drops any pile whose id this build no longer knows (see tokenPileIdOrNull),
         // rather than crashing the whole restore on the first unknown key.
         .entries.mapNotNull { (name, dto) -> tokenPileIdOrNull(name)?.let { it to dto.toDomain() } }
@@ -59,9 +58,9 @@ private fun String.toPileMap(): Map<TokenPileId, TokenPile> =
 fun EnemyPickerSession.toEntity(updatedAt: Long = System.currentTimeMillis()): EnemyPickerSessionEntity = EnemyPickerSessionEntity(
     drawWithReplacement = drawWithReplacement,
     // Store the expansion set as a JSON array of enum names.
-    tokenSetJson = Json.encodeToString(tokenSet.map { it.name }),
+    tokenSetJson = PersistedJson.encodeToString(tokenSet.map { it.name }),
     pilesJson = piles.toJson(),
-    drawLogJson = Json.encodeToString(drawLog.map { it.toDto() }),
+    drawLogJson = PersistedJson.encodeToString(drawLog.map { it.toDto() }),
     updatedAt = updatedAt,
 )
 
@@ -71,8 +70,8 @@ fun EnemyPickerSession.toEntity(updatedAt: Long = System.currentTimeMillis()): E
  */
 fun EnemyPickerSessionEntity.toDomain(): EnemyPickerSession = EnemyPickerSession.restore(
     // mapNotNull drops any expansion name this build no longer knows (see [expansionOrNull]).
-    tokenSet = Json.decodeFromString<List<String>>(tokenSetJson).mapNotNull { expansionOrNull(it) }.toSet(),
+    tokenSet = PersistedJson.decodeFromString<List<String>>(tokenSetJson).mapNotNull { expansionOrNull(it) }.toSet(),
     drawWithReplacement = drawWithReplacement,
     piles = pilesJson.toPileMap(),
-    drawLog = Json.decodeFromString<List<DrawLogEntryDto>>(drawLogJson).map { it.toDomain() },
+    drawLog = PersistedJson.decodeFromString<List<DrawLogEntryDto>>(drawLogJson).map { it.toDomain() },
 )
