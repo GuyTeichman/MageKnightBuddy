@@ -250,11 +250,12 @@ data class EnemyPickerSession private constructor(
      * `shuffle`), so it is cleanly reversible.
      *
      * Un-defeat pulls the token back on the board from wherever it physically is: the discard if it's
-     * still there, otherwise the draw pile (it may have been reshuffled back by a Replenish). If it is
-     * in **neither** - it was reshuffled out *and* re-drawn, so all its copies are accounted for
-     * elsewhere - un-defeat can't return it without duplicating a physical token, so this is a
-     * **no-op** (the flag stays defeated). [canUndefeat] reports that case up front so the UI can
-     * block the control rather than let it silently do nothing.
+     * still there, otherwise the draw pile (it may have been reshuffled back by a Replenish). If its
+     * copy is gone - reshuffled out *and* re-drawn, so the copy now in the pile (if any) belongs to a
+     * newer entry for the same token (issue #345, see [canUndefeat]) - un-defeat can't return it
+     * without counting one physical token twice, so this is a **no-op** (the flag stays defeated).
+     * [canUndefeat] reports that case up front so the UI can block the control rather than let it
+     * silently do nothing.
      *
      * A **discarded** entry ([DrawLogEntry.discarded], issue #379 - see [setDiscarded]): defeating it
      * relabels it (sets [DrawLogEntry.defeated], clears [DrawLogEntry.discarded]) without moving any
@@ -268,10 +269,9 @@ data class EnemyPickerSession private constructor(
      *   (docs/rules/enemy-tokens.md).
      * - An un-defeat of one of those enemies un-resolves the ruin if it is resolved, **however it got
      *   resolved** (auto or the manual Resolve button): an enemy standing means the ruin isn't
-     *   cleared. The ruin's own un-defeat follows the usual [canUndefeat] rule: if its token is no
-     *   longer in the RUIN pile's draw or discard, the ruin stays resolved while the enemy still
-     *   returns to the board. (Known gap, issue #345: [canUndefeat] matches on token id only, so if
-     *   the same ruin token was re-drawn *and resolved again*, the old ruin is un-resolved too.)
+     *   cleared. The ruin's own un-defeat follows the usual [canUndefeat] rule: if its token was
+     *   re-drawn since (even if that newer ruin entry was resolved again and its token is back in the
+     *   RUIN discard), the old ruin stays resolved while the enemy still returns to the board.
      *
      * Only real lifecycle transitions cascade - a note-only edit, a refused un-defeat, or a stale
      * (superseded) batch's child never touches the ruin. The ruin keeps its own note. Under
@@ -301,8 +301,7 @@ data class EnemyPickerSession private constructor(
             freshDefeat && !ruin.defeated &&
                 updated.currentChildrenOf(parentIndex).all { updated.drawLog[it].defeated } ->
                 updated.setDefeatedSingle(parentIndex, defeated = true, note = ruin.note)
-            // setDefeatedSingle itself no-ops if the ruin's token is in neither RUIN pile list
-            // (canUndefeat; see #345 for the re-drawn-and-resolved-again gap).
+            // setDefeatedSingle itself no-ops if the ruin's token was re-drawn since (canUndefeat).
             realUndefeat && ruin.defeated ->
                 updated.setDefeatedSingle(parentIndex, defeated = false, note = ruin.note)
             else -> updated
@@ -317,7 +316,7 @@ data class EnemyPickerSession private constructor(
     private fun setDefeatedSingle(index: Int, defeated: Boolean, note: String): EnemyPickerSession {
         val entry = drawLog[index]
 
-        // Refuse an un-defeat we can't honour (token in neither pile), leaving flag + pile consistent.
+        // Refuse an un-defeat we can't honour (its copy was re-drawn), leaving flag + pile consistent.
         if (!defeated && entry.defeated && !drawWithReplacement && !entry.ephemeral && !canUndefeat(index)) {
             return this
         }
@@ -337,7 +336,7 @@ data class EnemyPickerSession private constructor(
             // On the board -> discard (a fresh defeat). Not for a discarded entry - already there.
             defeated && !entry.defeated && !entry.discarded -> pile.copy(discardPile = pile.discardPile + entry.tokenId)
             // Discard/draw -> on the board (un-defeat): pull one copy out of the discard if present,
-            // else the draw pile (reshuffled back). The no-op guard above guarantees it's in one.
+            // else the draw pile (reshuffled back). The no-op guard above guarantees a copy is there.
             !defeated && entry.defeated ->
                 if (entry.tokenId in pile.discardPile) {
                     pile.copy(discardPile = pile.discardPile.toMutableList().also { it.removeAt(it.indexOf(entry.tokenId)) })
@@ -354,15 +353,41 @@ data class EnemyPickerSession private constructor(
      * Whether the [drawLog] entry at [index] can be **un-defeated** - returned to the board (issue
      * #251). True for anything that isn't a blocked un-defeat: a non-defeated entry (nothing to undo),
      * a [drawWithReplacement] game or ephemeral child (the flag is pure memory there), or a defeated
-     * token still present in its pile's discard or draw pile. **False** only when a defeated token is
-     * in *neither* pile - reshuffled out and re-drawn - so un-defeating it would duplicate a physical
-     * copy. The UI uses this to disable / warn on the un-defeat control instead of no-opping silently.
+     * entry whose copy is still in its pile ([holdsPileCopy]). **False** when that copy was reshuffled
+     * out and re-drawn - un-defeating would count one physical token twice. The UI uses this to
+     * disable / warn on the un-defeat control instead of no-opping silently.
      */
     fun canUndefeat(index: Int): Boolean {
         val entry = drawLog[index]
         if (!entry.defeated || drawWithReplacement || entry.ephemeral) return true
+        return holdsPileCopy(index)
+    }
+
+    /**
+     * Whether the off-board (defeated or discarded) [drawLog] entry at [index] still has **its own**
+     * copy of its token in its pile's draw or discard pile - the shared test behind [canUndefeat] and
+     * [canUndiscard] (issue #345).
+     *
+     * Copies of one token id are interchangeable, so this is count-based rather than tracking which
+     * physical copy is which: if `n` copies of the id are in the pile, the `n` **newest** off-board
+     * entries for that id own them, and any older off-board entry's copy was reshuffled and re-drawn
+     * by a later entry. Checking only "is the id in the pile" (the pre-#345 rule) let an old entry
+     * take the copy a newer entry had put there - e.g. a single-copy ruin, re-drawn and resolved
+     * again, could be un-resolved through its old entry too. On-board and ephemeral entries hold no
+     * pile copy, so they never count as a claim. Newest is by log index (the log is append-only, so
+     * that is draw order); for a single-copy token that is exact, since each draw of it must come
+     * after the previous holder left the board.
+     */
+    private fun holdsPileCopy(index: Int): Boolean {
+        val entry = drawLog[index]
         val pile = piles[entry.pile] ?: return false
-        return entry.tokenId in pile.discardPile || entry.tokenId in pile.drawPile
+        // `count { ... }` returns how many elements match - here, copies of this id in each list.
+        val copiesInPile = pile.drawPile.count { it == entry.tokenId } + pile.discardPile.count { it == entry.tokenId }
+        // `drop(index + 1)` keeps only the entries drawn after this one.
+        val newerClaims = drawLog.drop(index + 1).count {
+            it.pile == entry.pile && it.tokenId == entry.tokenId && it.offBoard && !it.ephemeral
+        }
+        return newerClaims < copiesInPile
     }
 
     /**
@@ -410,10 +435,10 @@ data class EnemyPickerSession private constructor(
      *
      * Un-discarding ([discarded] = false) a discarded entry clears the flag and pulls its token back
      * on the board - from the discard if it's still there, else from the draw pile (a Replenish
-     * reshuffled it back). If it's in **neither** (reshuffled *and* re-drawn), returning it would
-     * duplicate a physical token, so this is a **no-op** - [canUndiscard] reports that up front, the
-     * same rule [canUndefeat] applies (and the same token-id matching, see issue #345). Un-discarding
-     * an entry that isn't discarded only changes the note.
+     * reshuffled it back). If its copy was reshuffled *and* re-drawn (issue #345), returning it would
+     * count one physical token twice, so this is a **no-op** - [canUndiscard] reports that up front,
+     * the same rule [canUndefeat] applies. Un-discarding an entry that isn't discarded only changes
+     * the note.
      *
      * Under [drawWithReplacement] no pile is ever touched - only the flag and note change, just as
      * for [setDefeated]. A possessed enemy moves only its circular token; the possessed companion
@@ -427,7 +452,7 @@ data class EnemyPickerSession private constructor(
         val entry = drawLog[index]
         require(!discarded || canDiscard(index)) { "entry $index (${entry.tokenId}) can't be discarded undefeated" }
 
-        // Refuse an un-discard we can't honour (token in neither pile), leaving flag + pile consistent.
+        // Refuse an un-discard we can't honour (its copy was re-drawn), leaving flag + pile consistent.
         if (!discarded && !canUndiscard(index)) return this
 
         val updatedEntry = if (discarded) {
@@ -451,7 +476,7 @@ data class EnemyPickerSession private constructor(
             pile.copy(discardPile = pile.discardPile.toMutableList().also { it.removeAt(it.indexOf(entry.tokenId)) })
         } else {
             // Not in the discard, so a Replenish reshuffled it back (the canUndiscard guard above
-            // guarantees it's in one of the two).
+            // guarantees a copy is in one of the two).
             pile.copy(drawPile = pile.drawPile.toMutableList().also { it.removeAt(it.indexOf(entry.tokenId)) })
         }
         return copy(piles = piles + (entry.pile to updatedPile), drawLog = updatedLog)
@@ -460,15 +485,14 @@ data class EnemyPickerSession private constructor(
     /**
      * Whether the [drawLog] entry at [index] can be **un-discarded** - returned to the board (issue
      * #379). The [canUndefeat] rule for a discarded entry: true for anything that isn't discarded, or
-     * under [drawWithReplacement]; for a discarded token, true only while it is still in its pile's
-     * discard or draw pile. False means it was reshuffled out and re-drawn, so returning it would
-     * duplicate a physical copy; the UI warns instead.
+     * under [drawWithReplacement]; for a discarded token, true only while its own copy is still in its
+     * pile ([holdsPileCopy]). False means that copy was reshuffled out and re-drawn, so returning it
+     * would count one physical token twice; the UI warns instead.
      */
     fun canUndiscard(index: Int): Boolean {
         val entry = drawLog[index]
         if (!entry.discarded || drawWithReplacement) return true
-        val pile = piles[entry.pile] ?: return false
-        return entry.tokenId in pile.discardPile || entry.tokenId in pile.drawPile
+        return holdsPileCopy(index)
     }
 
     /**
