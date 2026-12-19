@@ -15,7 +15,10 @@ import com.guyteichman.mageknightbuddy.domain.LostRelicScoringInput
 import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.RealmOfTheDeadScoringInput
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
+import com.guyteichman.mageknightbuddy.domain.Scenario
+import com.guyteichman.mageknightbuddy.domain.ScoresRoundsFinishedEarly
 import com.guyteichman.mageknightbuddy.domain.ScoringInput
+import com.guyteichman.mageknightbuddy.domain.SoloBlitzScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestChallengeScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.StandardAchievements
@@ -59,6 +62,17 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         questPoints = questPoints,
+        unusedFactionTokens = unusedFactionTokens,
+    )
+    is SoloBlitzScoringInput -> ScoringInputDto.SoloBlitz(
+        fame = fame,
+        standardAchievements = standardAchievements.toDto(),
+        citiesConquered = citiesConquered,
+        roundsFinishedEarly = roundsFinishedEarly,
+        cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
+        endOfRoundAnnounced = endOfRoundAnnounced,
+        questPoints = questPoints,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is FirstReconnaissanceScoringInput -> ScoringInputDto.FirstReconnaissance(
         fame = fame,
@@ -67,6 +81,7 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         roundsFinishedEarly = roundsFinishedEarly,
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ForTheCouncilScoringInput -> ScoringInputDto.ForTheCouncil(
         questPoints = questPoints,
@@ -79,6 +94,7 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         roundsFinishedEarly = roundsFinishedEarly,
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is RealmOfTheDeadScoringInput -> ScoringInputDto.RealmOfTheDead(
         fame = fame,
@@ -88,6 +104,7 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         roundsFinishedEarly = roundsFinishedEarly,
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is AgainstTheDragonScoringInput -> ScoringInputDto.AgainstTheDragon(
         fame = fame,
@@ -96,6 +113,7 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         roundsFinishedEarly = roundsFinishedEarly,
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is AgainstTheHorsemenScoringInput -> ScoringInputDto.AgainstTheHorsemen(
         fame = fame,
@@ -104,6 +122,7 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         roundsFinishedEarly = roundsFinishedEarly,
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ApocalypseIsHereScoringInput -> ScoringInputDto.ApocalypseIsHere(
         fame = fame,
@@ -113,11 +132,13 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         roundsFinishedEarly = roundsFinishedEarly,
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is FracturedLandsScoringInput -> ScoringInputDto.FracturedLands(
         fame = fame,
         standardAchievements = standardAchievements.toDto(),
         questPoints = questPoints,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is LifeAndDeathScoringInput -> ScoringInputDto.LifeAndDeath(
         fame = fame,
@@ -127,6 +148,7 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         roundsFinishedEarly = roundsFinishedEarly,
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is LostRelicScoringInput -> ScoringInputDto.LostRelic(
         fame = fame,
@@ -134,6 +156,7 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         relicPiecesFound = relicPiecesFound,
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is AgainstTheApocalypseScoringInput -> ScoringInputDto.AgainstTheApocalypse(
         fame = fame,
@@ -144,6 +167,7 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         roundsFinishedEarly = roundsFinishedEarly,
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is SoloConquestChallengeScoringInput -> ScoringInputDto.SoloConquestChallenge(
         knightName = knight.name,
@@ -161,6 +185,7 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         allBasicActionsInDeck = allBasicActionsInDeck,
         distinctAdvancedActionColorsInDeck = distinctAdvancedActionColorsInDeck,
         finalSpaceMoveCostAtNight = finalSpaceMoveCostAtNight,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is VolkaresQuestScoringInput -> ScoringInputDto.VolkaresQuest(
         fame = fame,
@@ -170,6 +195,7 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         raceLevelName = raceLevel.name,
         volkareDefeated = volkareDefeated,
         cardsRemainingInVolkaresDeck = cardsRemainingInVolkaresDeck,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is VolkaresReturnScoringInput -> ScoringInputDto.VolkaresReturn(
         fame = fame,
@@ -179,8 +205,20 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
         combatLevelName = combatLevel.name,
         raceLevelName = raceLevel.name,
         cardsRemainingInVolkareDeck = cardsRemainingInVolkareDeck,
+        unusedFactionTokens = unusedFactionTokens,
     )
 }
+
+/**
+ * A stored "Rounds finished early" count, forced into [scenario]'s legal range (issue #393).
+ * v1.0.0 asked for it in an unbounded number box, so an old session or backup can hold a count the
+ * scenario's Round limit can't produce - which the domain `*ScoringInput` now rejects. Clamping
+ * here keeps every such record loading instead of crashing. Only the re-derived breakdown changes:
+ * the session's total was saved in its own column when it was recorded.
+ */
+private fun Int.clampedTo(scenario: ScoresRoundsFinishedEarly): Int =
+    // coerceIn returns the value unchanged if it's inside the range, else the nearest end of it.
+    coerceIn(scenario.roundsFinishedEarlyRange)
 
 /** Converts any [ScoringInputDto] variant back to its domain [ScoringInput]; the inverse of [ScoringInput.toDto]. */
 fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
@@ -188,18 +226,30 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         citiesConquered = citiesConquered,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.SoloConquest),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         questPoints = questPoints,
+        unusedFactionTokens = unusedFactionTokens,
+    )
+    is ScoringInputDto.SoloBlitz -> SoloBlitzScoringInput(
+        fame = fame,
+        standardAchievements = standardAchievements.toDomain(),
+        citiesConquered = citiesConquered,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.SoloBlitz),
+        cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
+        endOfRoundAnnounced = endOfRoundAnnounced,
+        questPoints = questPoints,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.FirstReconnaissance -> FirstReconnaissanceScoringInput(
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         cityRevealed = cityRevealed,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.FirstReconnaissance),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.ForTheCouncil -> ForTheCouncilScoringInput(
         questPoints = questPoints,
@@ -209,57 +259,64 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         highPriestessDefeated = highPriestessDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.HiddenValley),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.RealmOfTheDead -> RealmOfTheDeadScoringInput(
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         graveyardsSealed = graveyardsSealed,
         necromancerDefeated = necromancerDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.RealmOfTheDead),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.AgainstTheDragon -> AgainstTheDragonScoringInput(
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         headsDefeated = headsDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.AgainstTheDragon),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.AgainstTheHorsemen -> AgainstTheHorsemenScoringInput(
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         horsemenDefeated = horsemenDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.AgainstTheHorsemen),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.ApocalypseIsHere -> ApocalypseIsHereScoringInput(
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         horsemenDefeated = horsemenDefeated,
         headsDefeated = headsDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.ApocalypseIsHere),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.FracturedLands -> FracturedLandsScoringInput(
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         questPoints = questPoints,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.LifeAndDeath -> LifeAndDeathScoringInput(
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         tezlaSpiritDefeated = tezlaSpiritDefeated,
         darkTezlaDefeated = darkTezlaDefeated,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.LifeAndDeath),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.LostRelic -> LostRelicScoringInput(
         fame = fame,
@@ -267,6 +324,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         relicPiecesFound = relicPiecesFound,
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.AgainstTheApocalypse -> AgainstTheApocalypseScoringInput(
         fame = fame,
@@ -274,16 +332,17 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         destroyedSiteTokens = destroyedSiteTokens,
         zigguratFloorsConquered = zigguratFloorsConquered,
         pyramidFloorsConquered = pyramidFloorsConquered,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.AgainstTheApocalypse),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.SoloConquestChallenge -> SoloConquestChallengeScoringInput(
         knight = Knight.valueOf(knightName),
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         citiesConquered = citiesConquered,
-        roundsFinishedEarly = roundsFinishedEarly,
+        roundsFinishedEarly = roundsFinishedEarly.clampedTo(Scenario.SoloConquestChallenge),
         cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
         endOfRoundAnnounced = endOfRoundAnnounced,
         questPoints = questPoints,
@@ -294,6 +353,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         allBasicActionsInDeck = allBasicActionsInDeck,
         distinctAdvancedActionColorsInDeck = distinctAdvancedActionColorsInDeck,
         finalSpaceMoveCostAtNight = finalSpaceMoveCostAtNight,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.VolkaresQuest -> VolkaresQuestScoringInput(
         fame = fame,
@@ -303,6 +363,7 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         raceLevel = RaceLevel.valueOf(raceLevelName),
         volkareDefeated = volkareDefeated,
         cardsRemainingInVolkaresDeck = cardsRemainingInVolkaresDeck,
+        unusedFactionTokens = unusedFactionTokens,
     )
     is ScoringInputDto.VolkaresReturn -> VolkaresReturnScoringInput(
         fame = fame,
@@ -312,5 +373,6 @@ fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
         combatLevel = CombatLevel.valueOf(combatLevelName),
         raceLevel = RaceLevel.valueOf(raceLevelName),
         cardsRemainingInVolkareDeck = cardsRemainingInVolkareDeck,
+        unusedFactionTokens = unusedFactionTokens,
     )
 }

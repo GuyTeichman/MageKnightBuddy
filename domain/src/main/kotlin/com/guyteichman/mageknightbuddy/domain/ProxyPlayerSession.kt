@@ -28,6 +28,14 @@ data class ProxyPlayerSession private constructor(
     // Whether this session began on a night Round (Round 1 = night) instead of the usual day
     // start - set once at setup, never changed afterward. See [isDay].
     val startsAtNight: Boolean = false,
+    // This Round's Tactic Card draft - mirrors [DummyPlayerSession.tacticState] exactly, see its
+    // own doc comment.
+    val tacticState: TacticState = TacticState(),
+    // Whether this is a solo game (issue #179) - mirrors [DummyPlayerSession.isSolo]/[scenario].
+    // The setup UI now threads a real solo/co-op choice through here (issue #220); the default just
+    // preserves every pre-existing caller's behavior (solo, "Conquest").
+    val isSolo: Boolean = true,
+    val scenario: Scenario = Scenario.SoloConquest,
 ) {
     /**
      * Whether the current [round] is a day round - see [isDayRound] for the odd/even derivation
@@ -44,6 +52,26 @@ data class ProxyPlayerSession private constructor(
      */
     val remainingByColor: Map<CardColor, Int>
         get() = CardColor.entries.associateWith { color -> deckOrder.count { it.matches(color) } }
+
+    /**
+     * The [CardIdentity.DualColor] Advanced Action cards already added to this Proxy Player's deck -
+     * mirrors [DummyPlayerSession.usedDualColorCards] (issue #213): each of the 4 dual-color cards
+     * is a physical singleton, so once added it can never be added again, and the End Round dialog
+     * drops it from the pickable Advanced Action options.
+     *
+     * Unlike the standard Dummy Player, a Proxy Player card can also be the current [objectiveCard]
+     * (a freshly-flipped Advanced Action can become the objective being pursued - see [playTurn]),
+     * so that slot is folded into the union alongside [deckOrder] and [discardPile]; missing it
+     * would let an in-play dual-color objective card be wrongly offered as still available. The two
+     * `filterIsInstance` steps first keep only [ProxyPlayerCard.AdvancedAction]s, then - after
+     * mapping each to its [CardIdentity] - keep only the dual-color identities.
+     */
+    val usedDualColorCards: Set<CardIdentity.DualColor>
+        get() = (deckOrder + discardPile + listOfNotNull(objectiveCard))
+            .filterIsInstance<ProxyPlayerCard.AdvancedAction>()
+            .map { it.identity }
+            .filterIsInstance<CardIdentity.DualColor>()
+            .toSet()
 
     /**
      * How many turns have been played so far in the current [round] - mirrors
@@ -146,13 +174,50 @@ data class ProxyPlayerSession private constructor(
         return copy(
             objectiveCard = null,
             objectiveShields = 0,
-            deckOrder = (deckOrder + discardAfterObjective + ProxyPlayerCard.AdvancedAction(advancedActionOfferColor)).shuffled(),
+            // reshuffleForNewRound (RoundReshuffle.kt) is the same merge DummyPlayerSession.endRound
+            // uses - see its own comment - just with the lingering objective already folded into
+            // discardAfterObjective above.
+            deckOrder = reshuffleForNewRound(
+                deckOrder,
+                discardAfterObjective,
+                ProxyPlayerCard.AdvancedAction(advancedActionOfferColor),
+            ),
             discardPile = emptyList(),
             crystals = crystals + (spellOfferColor to crystals.getValue(spellOfferColor) + 1),
             round = round + 1,
             roundEnded = false,
+            // See DummyPlayerSession.endRound's matching comment: fields here are all read on
+            // `this`, i.e. before round advances.
+            tacticState = tacticState.advanceForRound(
+                isVolkare = false,
+                isSolo = isSolo,
+                scenario = scenario,
+                round = round,
+                startsAtNight = startsAtNight,
+                isDay = isDay,
+            ),
             log = log + ProxyPlayerEvent.RoundEnded(round, advancedActionOfferColor, spellOfferColor, discardedObjective),
         )
+    }
+
+    /**
+     * Records the real player's Tactic pick for the active Day/Night pile ([isDay]) - mirrors
+     * [DummyPlayerSession.pickPlayerTactic], including logging a [ProxyPlayerEvent.TacticPicked] entry.
+     */
+    fun pickPlayerTactic(card: Int): ProxyPlayerSession = copy(
+        tacticState = tacticState.pickPlayer(card, isDay),
+        log = log + ProxyPlayerEvent.TacticPicked(round, isDay, card, pickedByPlayer = true),
+    )
+
+    /**
+     * Draws the Proxy Player's Tactic pick at random for the active Day/Night pile ([isDay]) -
+     * mirrors [DummyPlayerSession.pickDummyTactic], including logging a [ProxyPlayerEvent.TacticPicked] entry.
+     */
+    fun pickDummyTactic(random: Random = Random): ProxyPlayerSession {
+        val next = tacticState.pickDummy(isDay, random)
+        // pickDummy always sets dummyPick to a freshly-drawn 1-6 value, so this is never null here.
+        val card = requireNotNull(next.dummyPick)
+        return copy(tacticState = next, log = log + ProxyPlayerEvent.TacticPicked(round, isDay, card, pickedByPlayer = false))
     }
 
     /**
@@ -217,6 +282,8 @@ data class ProxyPlayerSession private constructor(
             wasRandom: Boolean = false,
             deckOrder: List<ProxyPlayerCard> = buildStartingDeck(knight).shuffled(),
             startsAtNight: Boolean = false,
+            isSolo: Boolean = true,
+            scenario: Scenario = Scenario.SoloConquest,
         ): ProxyPlayerSession = ProxyPlayerSession(
             knight = knight,
             wasRandom = wasRandom,
@@ -229,12 +296,19 @@ data class ProxyPlayerSession private constructor(
             objectiveShields = 0,
             log = listOf(ProxyPlayerEvent.RoundStarted(round = 1)),
             startsAtNight = startsAtNight,
+            isSolo = isSolo,
+            scenario = scenario,
         )
 
         /** Begins a new session with a randomly-chosen [Knight] - mirrors [DummyPlayerSession.startRandom]. */
-        fun startRandom(random: Random = Random, startsAtNight: Boolean = false): ProxyPlayerSession {
+        fun startRandom(
+            random: Random = Random,
+            startsAtNight: Boolean = false,
+            isSolo: Boolean = true,
+            scenario: Scenario = Scenario.SoloConquest,
+        ): ProxyPlayerSession {
             val knight = Knight.entries.toList().random(random)
-            return start(knight, wasRandom = true, startsAtNight = startsAtNight)
+            return start(knight, wasRandom = true, startsAtNight = startsAtNight, isSolo = isSolo, scenario = scenario)
         }
 
         /** Reconstructs a session from its full persisted state - not for general use; [start]/[startRandom] begin a new session. */
@@ -250,6 +324,9 @@ data class ProxyPlayerSession private constructor(
             objectiveShields: Int,
             log: List<ProxyPlayerEvent>,
             startsAtNight: Boolean = false,
+            tacticState: TacticState = TacticState(),
+            isSolo: Boolean = true,
+            scenario: Scenario = Scenario.SoloConquest,
         ): ProxyPlayerSession = ProxyPlayerSession(
             knight = knight,
             wasRandom = wasRandom,
@@ -262,6 +339,9 @@ data class ProxyPlayerSession private constructor(
             objectiveShields = objectiveShields,
             log = log,
             startsAtNight = startsAtNight,
+            tacticState = tacticState,
+            isSolo = isSolo,
+            scenario = scenario,
         )
     }
 }

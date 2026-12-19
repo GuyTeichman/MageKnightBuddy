@@ -6,24 +6,30 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,8 +38,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.guyteichman.mageknightbuddy.data.ScoreCalculatorDraftRepository
 import com.guyteichman.mageknightbuddy.data.ScoringSessionRepository
 import com.guyteichman.mageknightbuddy.domain.BRAEVALAR_FINAL_SPACE_MOVE_COST_RANGE
 import com.guyteichman.mageknightbuddy.domain.CardColor
@@ -43,7 +52,8 @@ import com.guyteichman.mageknightbuddy.domain.Outcome
 import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.Scenario
-import com.guyteichman.mageknightbuddy.ui.components.CardColorDot
+import com.guyteichman.mageknightbuddy.domain.ScoresRoundsFinishedEarly
+import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
 import com.guyteichman.mageknightbuddy.ui.components.CrystalIcon
 import com.guyteichman.mageknightbuddy.ui.components.KnightShieldIcon
 import com.guyteichman.mageknightbuddy.ui.components.LabelPillPicker
@@ -58,6 +68,7 @@ import com.guyteichman.mageknightbuddy.ui.components.difficultyPillColor
 import com.guyteichman.mageknightbuddy.ui.components.label
 import com.guyteichman.mageknightbuddy.ui.help.FieldHelp
 import com.guyteichman.mageknightbuddy.ui.help.HelpButton
+import com.guyteichman.mageknightbuddy.ui.scenarioart.ScenarioPickerField
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -71,7 +82,9 @@ import kotlinx.coroutines.launch
  */
 private enum class WizardPage(val title: String, val helpKeys: List<String> = emptyList()) {
     SETUP("Setup"),
-    FAME("Fame", listOf("Fame")),
+    // Unused faction tokens (issue #377) share the Fame page rather than getting their own page:
+    // they are Fame too, and every scenario that visits FAME can hand them out.
+    FAME("Fame", listOf("Fame", "Unused Faction Tokens")),
     GREATEST_KNOWLEDGE("Greatest Knowledge", listOf("Greatest Knowledge")),
     GREATEST_LEADER("Greatest Leader", listOf("Greatest Leader")),
     GREATEST_ADVENTURER("Greatest Adventurer", listOf("Greatest Adventurer")),
@@ -80,10 +93,17 @@ private enum class WizardPage(val title: String, val helpKeys: List<String> = em
     GREATEST_BEATING("Greatest Beating", listOf("Greatest Beating")),
     GREATEST_QUESTER("Greatest Quester", listOf("Greatest Quester")),
     CITIES_CONQUERED("Cities Conquered", listOf("Cities Conquered", "All Cities Conquered")),
+    // Solo Blitz's own version of CITIES_CONQUERED: same scoring lines, but one city
+    // (docs/rules/solo-blitz.md), so it needs its own widget (one checkbox) and help text that
+    // doesn't cite Solo Conquest's two cities. Its Round limit is handled by the shared
+    // ROUNDS_FINISHED_EARLY page (issue #393).
+    BLITZ_CITY_CONQUERED("City Conquered", listOf("Solo Blitz: City Conquered")),
     CITY_REVEALED("City Revealed", listOf("City Revealed")),
     HIGH_PRIESTESS_DEFEATED("High Priestess Defeated", listOf("High Priestess Defeated")),
     GRAVEYARDS_SEALED("Graveyards Sealed", listOf("Graveyards Sealed", "Necromancer Defeated")),
-    ROUNDS_FINISHED_EARLY("Rounds Finished Early", listOf("Rounds Finished Early")),
+    // Help key is per scenario ("<displayName>: Rounds Finished Early"), since each scenario has
+    // its own Round limit and rulebook page - see [helpKeysFor] (issue #393).
+    ROUNDS_FINISHED_EARLY("Rounds Finished Early"),
     DUMMY_PLAYER_STATUS("Dummy Player Status", listOf("Dummy Player's Deck", "End of Round")),
     COUNCIL_QUEST_POINTS("Quest Points", listOf("For the Council: Quest Points")),
     COUNCIL_REPUTATION("Reputation", listOf("For the Council: Reputation")),
@@ -149,6 +169,16 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
         listOf(
             WizardPage.GREATEST_QUESTER,
             WizardPage.CITIES_CONQUERED,
+            WizardPage.ROUNDS_FINISHED_EARLY,
+            WizardPage.DUMMY_PLAYER_STATUS,
+            WizardPage.RESULT,
+        )
+    // Same page sequence as Solo Conquest (same input shape - see SoloBlitzScoringInput), with the
+    // page that depends on the city count swapped for Solo Blitz's own.
+    Scenario.SoloBlitz -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+        listOf(
+            WizardPage.GREATEST_QUESTER,
+            WizardPage.BLITZ_CITY_CONQUERED,
             WizardPage.ROUNDS_FINISHED_EARLY,
             WizardPage.DUMMY_PLAYER_STATUS,
             WizardPage.RESULT,
@@ -259,17 +289,38 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
 }
 
 /**
+ * The [FieldHelp] keys for [page]'s "?" button. Usually just [WizardPage.helpKeys]; the shared
+ * Rounds Finished Early page instead picks [scenario]'s own entry, so the help names that
+ * scenario's Round limit and cites its own rulebook page (issue #393).
+ */
+private fun helpKeysFor(page: WizardPage, scenario: Scenario): List<String> = when (page) {
+    WizardPage.ROUNDS_FINISHED_EARLY -> listOf("${scenario.displayName}: Rounds Finished Early")
+    else -> page.helpKeys
+}
+
+/**
  * Top-level screen for the Score Calculator tab: the paginated Solo Conquest scoring wizard (see
- * docs/design/architecture.md's "Score Calculator flow"). Hosts the reset FAB and confirmation
- * dialog around [WizardContent], which renders the actual per-page fields.
+ * docs/design/architecture.md's "Score Calculator flow"). Hosts the top bar's close (X) button and
+ * its discard confirmation around [WizardContent], which renders the actual per-page fields.
+ *
+ * There is deliberately no floating "new session" button here (issue #391): a leftover from when
+ * this wizard was its own tab, it floated over every page's fields. To start over, close the
+ * wizard with X and tap the Scoreboard's own "Score new scenario" button.
  *
  * @param repository where a completed [com.guyteichman.mageknightbuddy.domain.ScoringSession] gets saved.
+ * @param draftRepository where the wizard's in-progress field values are autosaved (issue #174),
+ * so they survive the app being killed while backgrounded rather than just tab switches.
  * @param fieldHelp the bundled "?" help text/citations (see [FieldHelp]), keyed by [WizardPage.helpKeys].
- * @param onDone called after a successful save, to navigate back to the Scoreboard tab.
+ * @param onDone called after a successful save, to pop back to the Scoreboard list (this wizard
+ * is a nested destination inside the Scoreboard tab - see [com.guyteichman.mageknightbuddy.ui.scoreboard.ScoreboardTab]).
  */
+// @OptIn: TopAppBar is still an experimental Material3 API (same opt-in the Scoreboard's
+// breakdown screen uses).
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ScoreCalculatorScreen(
     repository: ScoringSessionRepository,
+    draftRepository: ScoreCalculatorDraftRepository,
     fieldHelp: Map<String, FieldHelp>,
     onDone: () -> Unit,
 ) {
@@ -278,7 +329,7 @@ fun ScoreCalculatorScreen(
     // instance across recompositions (and, per ADR-0002, across this tab being navigated away
     // from and back). The factory is needed because this ViewModel's constructor takes a
     // repository the default lookup can't provide on its own.
-    val viewModel: ScoreCalculatorViewModel = viewModel(factory = ScoreCalculatorViewModel.factory(repository))
+    val viewModel: ScoreCalculatorViewModel = viewModel(factory = ScoreCalculatorViewModel.factory(repository, draftRepository))
     // A CoroutineScope tied to this composable's lifecycle, used below to launch the suspend
     // `viewModel.save()` call from a plain (non-suspend) button click handler.
     val scope = rememberCoroutineScope()
@@ -291,49 +342,88 @@ fun ScoreCalculatorScreen(
     val currentPage = wizardPages[viewModel.pageIndex.coerceIn(wizardPages.indices)]
     // `remember { mutableStateOf(false) }` is plain Compose state, scoped to this composition -
     // fine here (unlike the wizard fields above) because a dismissed confirmation dialog isn't
-    // something that needs to survive a tab switch.
-    var showResetConfirmation by remember { mutableStateOf(false) }
+    // something that needs to survive a tab switch. Drives the "close this wizard and go back to
+    // the Scoreboard" flow (the top-bar X and system back both route through it).
+    var showExitConfirmation by remember { mutableStateOf(false) }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        WizardContent(
-            viewModel = viewModel,
-            wizardPages = wizardPages,
-            currentPage = currentPage,
-            fieldHelp = fieldHelp,
-            scope = scope,
-            onDone = onDone,
-        )
+    // Intercept the system back gesture/button so it prompts before discarding, instead of
+    // silently popping the wizard off the Scoreboard tab's back stack and losing a part-entered
+    // session. Routes through the same confirmation as the top-bar close button below.
+    BackHandler { showExitConfirmation = true }
 
-        ExtendedFloatingActionButton(
-            onClick = { showResetConfirmation = true },
-            icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-            text = { Text("New scoring session") },
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Score new scenario") },
+                // A close (X) affordance for abandoning the entry and returning to the Scoreboard
+                // list - the wizard is a create flow pushed onto that tab's nested NavHost, so it
+                // needs a visible way out besides finishing on the last page (issue #248).
+                navigationIcon = {
+                    IconButton(onClick = { showExitConfirmation = true }) {
+                        Icon(Icons.Filled.Close, contentDescription = "Cancel scoring")
+                    }
+                },
+            )
+        },
+    ) { topBarPadding ->
+        // imePadding() shrinks this Box by however tall the soft keyboard currently is, so the
+        // wizard's navigation row stays above the keyboard instead of being covered by it
+        // (issue #173). The scrollable field area inside gives up the space, and
+        // Compose scrolls the focused text field back into view on its own. padding(topBarPadding)
+        // keeps the content clear of the new TopAppBar.
+        Box(
             modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(bottom = 88.dp, end = 16.dp),
-        )
+                .fillMaxSize()
+                .padding(topBarPadding)
+                .imePadding(),
+        ) {
+            WizardContent(
+                viewModel = viewModel,
+                wizardPages = wizardPages,
+                currentPage = currentPage,
+                fieldHelp = fieldHelp,
+                scope = scope,
+                onDone = onDone,
+            )
+        }
     }
 
-    if (showResetConfirmation) {
-        AlertDialog(
-            onDismissRequest = { showResetConfirmation = false },
-            title = { Text("Discard this entry?") },
-            text = { Text("Any unsaved progress on this scoring session will be lost.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    viewModel.reset()
-                    showResetConfirmation = false
-                }) {
-                    Text("Discard")
-                }
+    if (showExitConfirmation) {
+        DiscardEntryDialog(
+            onConfirm = {
+                // reset() also blanks the persisted draft, so the abandoned entry isn't
+                // restored the next time the wizard is opened - keeping "will be lost" honest.
+                viewModel.reset()
+                showExitConfirmation = false
+                onDone()
             },
-            dismissButton = {
-                TextButton(onClick = { showResetConfirmation = false }) {
-                    Text("Cancel")
-                }
-            },
+            onDismiss = { showExitConfirmation = false },
         )
     }
+}
+
+/**
+ * The "Discard this entry?" confirmation shown by the top-bar exit (X) button and system back.
+ * [onConfirm] discards and leaves; [onDismiss] backs both "Keep editing" and tapping outside the
+ * dialog (`onDismissRequest`).
+ */
+@Composable
+private fun DiscardEntryDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Discard this entry?") },
+        text = { Text("Any unsaved progress on this scoring session will be lost.") },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text("Discard")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Keep editing")
+            }
+        },
+    )
 }
 
 /**
@@ -350,6 +440,9 @@ private fun WizardContent(
     scope: CoroutineScope,
     onDone: () -> Unit,
 ) {
+    // Used by the pages below to dismiss the keyboard when the last field's "Done" key is tapped.
+    val focusManager = LocalFocusManager.current
+
     Column(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -358,8 +451,9 @@ private fun WizardContent(
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
-                if (currentPage.helpKeys.isNotEmpty()) {
-                    HelpButton(keys = currentPage.helpKeys, fieldHelp = fieldHelp)
+                val helpKeys = helpKeysFor(currentPage, viewModel.scenario)
+                if (helpKeys.isNotEmpty()) {
+                    HelpButton(keys = helpKeys, fieldHelp = fieldHelp)
                 }
             }
             LinearProgressIndicator(
@@ -381,20 +475,17 @@ private fun WizardContent(
             // check you'd get dispatching over a sealed interface.
             when (currentPage) {
                 WizardPage.SETUP -> {
-                    LabeledDropdown(
-                        label = "Scenario",
-                        // Sorted alphabetically by displayName for the picker only (issue #110) -
-                        // Scenario.entries itself stays in rulebook/release order, since other code
-                        // (e.g. wizardPagesFor's exhaustive `when`) has no reason to care about
-                        // dropdown ordering.
-                        options = Scenario.entries.sortedBy { it.displayName },
+                    // Art-forward Scenario picker (issue #287): shows the scenario's background art
+                    // and opens a bottom-sheet gallery of all scenarios. The alphabetical sort that
+                    // the old LabeledDropdown did (issue #110) now lives inside ScenarioPickerField.
+                    ScenarioPickerField(
                         selected = viewModel.scenario,
-                        displayName = { it.displayName },
                         onSelected = { viewModel.scenarioId = it.id },
                     )
                     LabeledDropdown(
                         label = "Knight",
-                        options = Knight.entries.sortedBy { it.displayName },
+                        // Shared alphabetical order; its first entry is the default (issue #122).
+                        options = Knight.pickerOrder,
                         selected = viewModel.knight,
                         displayName = { it.displayName },
                         onSelected = { viewModel.knight = it },
@@ -404,13 +495,39 @@ private fun WizardContent(
                         value = viewModel.playerName,
                         onValueChange = { viewModel.playerName = it },
                         label = { Text("Player name (optional)") },
+                        // Last (and only) text field on this page, so the keyboard's action key
+                        // just dismisses itself rather than offering a "next field" jump.
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                WizardPage.FAME -> NumberField(label = "Fame", value = viewModel.fame, onValueChange = { viewModel.fame = it })
+                WizardPage.FAME -> {
+                    NumberField(
+                        label = "Fame",
+                        value = viewModel.fame,
+                        onValueChange = { viewModel.fame = it },
+                        imeAction = ImeAction.Next,
+                    )
+                    // Scored as its own breakdown line (1 Fame each), so it's kept out of the
+                    // Fame total above - the Fame help entry says so too.
+                    NumberField(
+                        label = "Unused faction tokens",
+                        value = viewModel.unusedFactionTokens,
+                        onValueChange = { viewModel.unusedFactionTokens = it },
+                    )
+                }
                 WizardPage.GREATEST_KNOWLEDGE -> {
-                    NumberField(label = "Spells in deck", value = viewModel.spellsInDeck, onValueChange = { viewModel.spellsInDeck = it })
+                    // Two fields on this page: the first offers "Next" (jump to the second), the
+                    // second keeps NumberField's default "Done" (dismiss the keyboard). Same
+                    // pattern on every other multi-field page below.
+                    NumberField(
+                        label = "Spells in deck",
+                        value = viewModel.spellsInDeck,
+                        onValueChange = { viewModel.spellsInDeck = it },
+                        imeAction = ImeAction.Next,
+                    )
                     NumberField(
                         label = "Advanced Actions in deck",
                         value = viewModel.advancedActionsInDeck,
@@ -419,10 +536,19 @@ private fun WizardContent(
                 }
                 WizardPage.GREATEST_LEADER -> {
                     Text("Units (healthy / wounded, per level)", style = MaterialTheme.typography.labelLarge)
+                    // Rows 1-3 chain straight on to the next row's fields; only level 4's
+                    // "Wounded" field ends the page, so it's the one that shows "Done".
                     UnitLevelRow(1, viewModel.unitLevel1Healthy, { viewModel.unitLevel1Healthy = it }, viewModel.unitLevel1Wounded, { viewModel.unitLevel1Wounded = it })
                     UnitLevelRow(2, viewModel.unitLevel2Healthy, { viewModel.unitLevel2Healthy = it }, viewModel.unitLevel2Wounded, { viewModel.unitLevel2Wounded = it })
                     UnitLevelRow(3, viewModel.unitLevel3Healthy, { viewModel.unitLevel3Healthy = it }, viewModel.unitLevel3Wounded, { viewModel.unitLevel3Wounded = it })
-                    UnitLevelRow(4, viewModel.unitLevel4Healthy, { viewModel.unitLevel4Healthy = it }, viewModel.unitLevel4Wounded, { viewModel.unitLevel4Wounded = it })
+                    UnitLevelRow(
+                        4,
+                        viewModel.unitLevel4Healthy,
+                        { viewModel.unitLevel4Healthy = it },
+                        viewModel.unitLevel4Wounded,
+                        { viewModel.unitLevel4Wounded = it },
+                        woundedImeAction = ImeAction.Done,
+                    )
                 }
                 WizardPage.GREATEST_ADVENTURER -> NumberField(
                     label = "Shields on adventure sites",
@@ -430,7 +556,12 @@ private fun WizardContent(
                     onValueChange = { viewModel.shieldsOnAdventureSites = it },
                 )
                 WizardPage.GREATEST_LOOT -> {
-                    NumberField(label = "Artifacts", value = viewModel.artifacts, onValueChange = { viewModel.artifacts = it })
+                    NumberField(
+                        label = "Artifacts",
+                        value = viewModel.artifacts,
+                        onValueChange = { viewModel.artifacts = it },
+                        imeAction = ImeAction.Next,
+                    )
                     NumberField(
                         label = "Crystals in Inventory",
                         value = viewModel.crystalsInInventory,
@@ -464,6 +595,13 @@ private fun WizardContent(
                         onCheckedChange = { viewModel.city2Conquered = it },
                     )
                 }
+                // Reuses city1Conquered (the ViewModel reads only that one for Solo Blitz), so no
+                // new saved field is needed for the single city.
+                WizardPage.BLITZ_CITY_CONQUERED -> LabeledCheckbox(
+                    label = "City conquered",
+                    checked = viewModel.city1Conquered,
+                    onCheckedChange = { viewModel.city1Conquered = it },
+                )
                 WizardPage.CITY_REVEALED -> LabeledSwitch(
                     label = "Capital city revealed",
                     checked = viewModel.cityRevealed,
@@ -496,11 +634,17 @@ private fun WizardContent(
                     selected = ReputationTrackSpace.valueOf(viewModel.reputationTrackSpaceName),
                     onSelect = { viewModel.reputationTrackSpaceName = it.name },
                 )
-                WizardPage.ROUNDS_FINISHED_EARLY -> NumberField(
-                    label = "Rounds finished before the Round 6 limit",
-                    value = viewModel.roundsFinishedEarly,
-                    onValueChange = { viewModel.roundsFinishedEarly = it },
-                )
+                // Bounded to 0..(Round limit - 1) for the selected scenario (issue #393). `as?` is a
+                // safe cast (null instead of a crash if it fails); every scenario that visits this
+                // page implements ScoresRoundsFinishedEarly, so the null branch never renders.
+                WizardPage.ROUNDS_FINISHED_EARLY -> (viewModel.scenario as? ScoresRoundsFinishedEarly)?.let { rules ->
+                    NumberPillPicker(
+                        label = "Rounds finished early",
+                        range = rules.roundsFinishedEarlyRange,
+                        selected = viewModel.roundsFinishedEarlyFor(rules),
+                        onSelect = { viewModel.roundsFinishedEarly = it.toString() },
+                    )
+                }
                 WizardPage.DUMMY_PLAYER_STATUS -> {
                     NumberField(
                         label = "Cards remaining in Dummy Player's deck",
@@ -581,29 +725,29 @@ private fun WizardContent(
                 )
                 WizardPage.GOLDYX_CHALLENGE -> {
                     Text("Crystal colors in Inventory", style = MaterialTheme.typography.labelLarge)
-                    ColorCheckbox(
-                        icon = { CrystalIcon(CardColor.RED) },
+                    LabeledCheckbox(
                         label = "${CardColor.RED.label} crystal",
                         checked = viewModel.goldyxRedCrystal,
                         onCheckedChange = { viewModel.goldyxRedCrystal = it },
+                        leadingIcon = { CrystalIcon(CardColor.RED) },
                     )
-                    ColorCheckbox(
-                        icon = { CrystalIcon(CardColor.GREEN) },
+                    LabeledCheckbox(
                         label = "${CardColor.GREEN.label} crystal",
                         checked = viewModel.goldyxGreenCrystal,
                         onCheckedChange = { viewModel.goldyxGreenCrystal = it },
+                        leadingIcon = { CrystalIcon(CardColor.GREEN) },
                     )
-                    ColorCheckbox(
-                        icon = { CrystalIcon(CardColor.BLUE) },
+                    LabeledCheckbox(
                         label = "${CardColor.BLUE.label} crystal",
                         checked = viewModel.goldyxBlueCrystal,
                         onCheckedChange = { viewModel.goldyxBlueCrystal = it },
+                        leadingIcon = { CrystalIcon(CardColor.BLUE) },
                     )
-                    ColorCheckbox(
-                        icon = { CrystalIcon(CardColor.WHITE) },
+                    LabeledCheckbox(
                         label = "${CardColor.WHITE.label} crystal",
                         checked = viewModel.goldyxWhiteCrystal,
                         onCheckedChange = { viewModel.goldyxWhiteCrystal = it },
+                        leadingIcon = { CrystalIcon(CardColor.WHITE) },
                     )
                 }
                 WizardPage.KRANG_CHALLENGE -> {
@@ -611,6 +755,7 @@ private fun WizardContent(
                         label = "Highest Fame value among held Enemy tokens",
                         value = viewModel.puppetMasterHighestFameValue,
                         onValueChange = { viewModel.puppetMasterHighestFameValue = it },
+                        imeAction = ImeAction.Next,
                     )
                     NumberField(
                         label = "Distinct Fame values among held Enemy tokens",
@@ -625,29 +770,29 @@ private fun WizardContent(
                         onCheckedChange = { viewModel.allBasicActionsInDeck = it },
                     )
                     Text("Advanced Action colors in deck", style = MaterialTheme.typography.labelLarge)
-                    ColorCheckbox(
-                        icon = { CardColorDot(CardColor.RED) },
+                    LabeledCheckbox(
                         label = "${CardColor.RED.label} Advanced Action",
                         checked = viewModel.braevalarRedAdvancedAction,
                         onCheckedChange = { viewModel.braevalarRedAdvancedAction = it },
+                        leadingIcon = { CardColorMarker(CardColor.RED) },
                     )
-                    ColorCheckbox(
-                        icon = { CardColorDot(CardColor.GREEN) },
+                    LabeledCheckbox(
                         label = "${CardColor.GREEN.label} Advanced Action",
                         checked = viewModel.braevalarGreenAdvancedAction,
                         onCheckedChange = { viewModel.braevalarGreenAdvancedAction = it },
+                        leadingIcon = { CardColorMarker(CardColor.GREEN) },
                     )
-                    ColorCheckbox(
-                        icon = { CardColorDot(CardColor.BLUE) },
+                    LabeledCheckbox(
                         label = "${CardColor.BLUE.label} Advanced Action",
                         checked = viewModel.braevalarBlueAdvancedAction,
                         onCheckedChange = { viewModel.braevalarBlueAdvancedAction = it },
+                        leadingIcon = { CardColorMarker(CardColor.BLUE) },
                     )
-                    ColorCheckbox(
-                        icon = { CardColorDot(CardColor.WHITE) },
+                    LabeledCheckbox(
                         label = "${CardColor.WHITE.label} Advanced Action",
                         checked = viewModel.braevalarWhiteAdvancedAction,
                         onCheckedChange = { viewModel.braevalarWhiteAdvancedAction = it },
+                        leadingIcon = { CardColorMarker(CardColor.WHITE) },
                     )
                     NumberPillPicker(
                         label = "Final space's normal Move cost at Night",
@@ -740,21 +885,6 @@ private fun WizardContent(
                 Text(if (isLastPage) "Done" else "Next")
             }
         }
-    }
-}
-
-/**
- * A checkbox with a colored crystal/card-color icon and label, used by Goldyx's and Braevalar's
- * "which colors do you have at least one of" fields - one row per [CardColor], with the
- * ViewModel deriving the actual `distinctXColors` Int count from however many are checked
- * (same pattern Solo Conquest's two named-city checkboxes already use for `citiesConquered`).
- */
-@Composable
-private fun ColorCheckbox(icon: @Composable () -> Unit, label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Checkbox(checked = checked, onCheckedChange = onCheckedChange)
-        icon()
-        Text(label)
     }
 }
 

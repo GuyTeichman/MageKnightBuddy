@@ -22,10 +22,16 @@ class MainActivity : ComponentActivity() {
             MageKnightBuddyTheme {
                 MageKnightBuddyApp(
                     repository = app.scoringSessionRepository,
+                    draftRepository = app.scoreCalculatorDraftRepository,
                     dummyPlayerRepository = app.dummyPlayerSessionRepository,
                     volkareRepository = app.volkareSessionRepository,
                     proxyPlayerRepository = app.proxyPlayerSessionRepository,
+                    enemyPickerRepository = app.enemyPickerSessionRepository,
+                    favoriteSitesRepository = app.favoriteSitesRepository,
                     fieldHelp = app.fieldHelp,
+                    tutorials = app.tutorials,
+                    tutorialProgress = app.tutorialProgressRepository,
+                    appReset = app.appReset,
                 )
             }
         }

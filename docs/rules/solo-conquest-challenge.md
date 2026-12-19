@@ -1,8 +1,8 @@
 # Solo Conquest Challenge
 
-Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 40–42.
+Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf` (Apocalypse Dragon rulebook), pages 41–42.
 
-This is the scenario referenced in `CONTEXT.md`'s **Knight** entry: the Apocalypse Dragon expansion's knight-specific variant of Solo Conquest, where the Knight you play changes both the victory condition and several Achievements Scoring formulas. Not a v1 target — captured here as reference for when this scenario gets implemented.
+This is the scenario referenced in `docs/context-scoring.md`'s **Knight** entry: the Apocalypse Dragon expansion's knight-specific variant of Solo Conquest, where the Knight you play changes both the victory condition and several Achievements Scoring formulas. The Score Calculator scores it (`SoloConquestChallengeScoring`), including the Knight-specific Challenge pages for the Knights whose objective needs an extra field (see `docs/design/architecture.md`).
 
 ## Overview
 
@@ -11,6 +11,8 @@ This is the scenario referenced in `CONTEXT.md`'s **Knight** entry: the Apocalyp
 - Uses all the same rules as the base game's Solo Conquest (see `solo-conquest.md`) **except where indicated below**.
 
 ## Additional setup
+
+Apocalypse Dragon rulebook p.41.
 
 Some Heroes require specific Countryside Map tiles to be included (the rest of the Countryside tiles are chosen randomly as usual):
 
@@ -39,10 +41,14 @@ A specific Skill token is also set aside per Knight, for use in the "First Level
 
 ## Additional special rules
 
-- **First Level Up** (reaching level 2): instead of flipping two Skill tokens and choosing one, take the Skill token set aside during setup directly (the other flip goes to the Common Skills area). You still take one Advanced Action card as usual.
+Apocalypse Dragon rulebook p.42.
+
+- **First Level Up** (reaching level 2): take the Skill token set aside during setup. This replaces the whole normal Skill step for that level-up: you do **not** flip two Skill tokens, keep one and put the other in the Common Skills area, so nothing is added to the Common Skills area at this level. You still take any one Advanced Action card from the Advanced Action offer as usual.
 - **Subsequent Level Ups to even levels** (4, 6, 8, 10): you must take one of the two flipped Skill tokens — you may not take from the Common Skills area on these levels.
 
 ## Outcome (Won/Lost)
+
+Apocalypse Dragon rulebook p.42.
 
 Won iff both cities were conquered **and** your Knight's additional objective (below) is met; Lost otherwise — a score is still counted either way. The objective check reads from the same raw tallies already entered for scoring (e.g. Arythea's objective is a Wound-card count, the same count that feeds her Greatest Beating override below) — no separate input needed.
 
@@ -54,12 +60,14 @@ Won iff both cities were conquered **and** your Knight's additional objective (b
 | Tovak | At least 4 Shield tokens that count towards Greatest Conqueror |
 | Wolfhawk | At least 4 Shield tokens that count towards Greatest Adventurer |
 | Krang | At least 4 Enemy tokens from the Puppet Master Skill with different Fame values |
-| Braevalar | All Basic Action cards still in your deck (none thrown away), and at least one Advanced Action card of each color in your deck |
+| Braevalar | All Basic Action cards still in your deck (none thrown away), and at least one Advanced Action card of each color in your deck. A dual-color Advanced Action card (from the dual-color cards expansion) counts as only **one** of its two colors for this check — it can never satisfy two colors at once. |
 | Coral | At least 3 Artifacts in your deck and 4 crystals in your Inventory |
 
 ## Scoring
 
-Score as normal Solo Conquest (Fame base + Standard Achievements Scoring, no Titles + the Solo Conquest scenario bonuses — see `solo-conquest.md`), **except** each Knight overrides specific Achievements Scoring formulas:
+Apocalypse Dragon rulebook p.42.
+
+Score as normal Solo Conquest (Fame base + all six Standard Achievements Scoring categories, no Titles + the Solo Conquest scenario bonuses — see `solo-conquest.md`), **except** where the table below says otherwise for your Knight. A Knight's entry either changes the formula of a named Achievements category, or adds an extra bonus on top; no Knight loses any Standard Achievements category.
 
 | Knight | Override |
 |---|---|
@@ -68,8 +76,8 @@ Score as normal Solo Conquest (Fame base + Standard Achievements Scoring, no Tit
 | Norowas | Greatest Leader: **2** Fame per level of each *unwounded* Unit (not 1). |
 | Tovak | Greatest Conqueror: **4** Fame per Shield token (not 2). |
 | Wolfhawk | Greatest Adventurer: **4** Fame per Shield token (not 2). |
-| Krang | Score Fame equal to the highest Fame value among Enemy tokens still held from the Puppet Master Skill, **plus** 2 Fame for each distinct Fame value among those tokens (including the one just scored). Replaces the standard categories entirely for Krang. |
+| Krang | No category changes — all six Standard Achievements score as normal. **Plus** two extra bonuses: score Fame equal to the highest Fame value among Enemy tokens still held from the Puppet Master Skill, **and** 2 Fame for each distinct Fame value among those tokens (including the one just scored). |
 | Braevalar | Greatest Knowledge: **2** Fame per Advanced Action (not 1). **Plus**: score Fame equal to the normal Move cost (at Night) of the space you finish the game on (Mountains = 5, Lakes = 2). |
 | Coral | Greatest Loot: **4** Fame per Artifact (not 2), and **1** Fame per crystal (not per 2). |
 
-This confirms the domain modeling decision in `CONTEXT.md`: scoring must be a function of `(session data, knight)`, not just session data — this scenario is the concrete case where Knight changes the formula, not just the record-keeping metadata.
+This confirms the domain modeling decision in `docs/context-scoring.md`: scoring must be a function of `(session data, knight)`, not just session data — this scenario is the concrete case where Knight changes the formula, not just the record-keeping metadata.

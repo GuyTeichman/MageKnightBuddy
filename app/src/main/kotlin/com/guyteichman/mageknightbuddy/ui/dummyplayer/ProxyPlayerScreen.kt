@@ -5,9 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -16,28 +14,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.UnfoldLess
-import androidx.compose.material.icons.filled.UnfoldMore
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,21 +33,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.guyteichman.mageknightbuddy.data.ProxyPlayerSessionRepository
+import com.guyteichman.mageknightbuddy.data.TutorialProgressRepository
 import com.guyteichman.mageknightbuddy.domain.CardColor
 import com.guyteichman.mageknightbuddy.domain.CardIdentity
 import com.guyteichman.mageknightbuddy.domain.ProxyPlayerCard
 import com.guyteichman.mageknightbuddy.domain.objectiveLabel
 import com.guyteichman.mageknightbuddy.domain.ProxyPlayerEvent
 import com.guyteichman.mageknightbuddy.domain.ProxyPlayerSession
-import com.guyteichman.mageknightbuddy.ui.components.CardColorDot
+import com.guyteichman.mageknightbuddy.domain.turnsRemaining
+import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
 import com.guyteichman.mageknightbuddy.ui.components.CrystalIcon
 import com.guyteichman.mageknightbuddy.ui.components.KnightShieldIcon
 import com.guyteichman.mageknightbuddy.ui.components.label
 import com.guyteichman.mageknightbuddy.ui.help.FieldHelp
 import com.guyteichman.mageknightbuddy.ui.help.HelpButton
+import com.guyteichman.mageknightbuddy.ui.tutorial.Tutorial
+import com.guyteichman.mageknightbuddy.ui.tutorial.TutorialDialog
+import com.guyteichman.mageknightbuddy.ui.tutorial.TutorialKeys
+import com.guyteichman.mageknightbuddy.ui.tutorial.rememberScreenTutorialState
 import kotlinx.coroutines.launch
 
 /**
@@ -84,14 +74,6 @@ private fun ProxyPlayerCard.colors(): List<CardColor> = when (this) {
     is ProxyPlayerCard.UniqueAction -> listOf(color)
     is ProxyPlayerCard.AdvancedAction -> identity.colors()
 }
-
-/**
- * Just the color(s) [this] card renders as (e.g. "Green", or "Blue/White" for a dual-color card) -
- * no Basic/Unique/Advanced Action suffix, unlike [displayText]. Basic-vs-Advanced only matters for
- * the *objective* card (it's what the movement-point bonus depends on) - a merely revealed or
- * discarded card in the log doesn't need that distinction stated.
- */
-private fun ProxyPlayerCard.colorLabel(): String = colors().joinToString("/") { it.label }
 
 /** Sort key for laying out a deck of [ProxyPlayerCard]s in a stable, color-grouped order (see [CardColor]'s declaration order). */
 private fun ProxyPlayerCard.sortKey(): Int = colors().minOf { it.ordinal }
@@ -123,11 +105,13 @@ private fun ProxyPlayerCard.objectiveLabel(): String = when (this) {
  * Not `private`: called from `DummyPlayerScreen.kt`'s `DummyPlayerTab`, the same cross-file
  * relationship `VolkareScreen.kt`'s `VolkareAiScreen` has with it.
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProxyPlayerAiScreen(
     repository: ProxyPlayerSessionRepository,
     fieldHelp: Map<String, FieldHelp>,
+    tutorials: Map<String, Tutorial>,
+    tutorialProgress: TutorialProgressRepository,
     onBack: () -> Unit
 ) {
     val viewModel: ProxyPlayerAiViewModel = viewModel(factory = ProxyPlayerAiViewModel.factory(repository))
@@ -136,82 +120,97 @@ fun ProxyPlayerAiScreen(
     var showEndRoundDialog by remember { mutableStateOf(false) }
     var showSummary by remember { mutableStateOf(false) }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Proxy Player") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },
-                actions = {
-                    if (session != null) {
-                        RoundChip(round = session.round, turn = session.turnInRound)
-                        Spacer(modifier = Modifier.width(8.dp))
-                    }
-                },
-            )
-        },
-        // Bottom action row, mirroring DummyPlayerScreen.kt's DummyPlayerAiScreen - Play Turn and
-        // End Round are always available, unlike Explored/Completed below which only make sense
-        // once there's a current objective to resolve.
-        bottomBar = {
-            if (session != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Button(
-                        onClick = { scope.launch { viewModel.playTurn() } },
-                        enabled = !session.roundEnded && !viewModel.isBusy,
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Text("Play Turn")
-                    }
-                    OutlinedButton(
-                        onClick = { showEndRoundDialog = true },
-                        enabled = !viewModel.isBusy,
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Text("End Round")
-                    }
-                }
-            }
-        },
-    ) { padding ->
-        if (session == null) {
-            // Restoring from Room is asynchronous (see ProxyPlayerAiViewModel's init block); this
-            // only shows for the brief window before that first restore completes.
-            Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
-            }
+    // Proxy Player AI screen's tutorial (issue #161): auto-shows first visit, re-openable via the top bar.
+    val tutorial = rememberScreenTutorialState(TutorialKeys.PROXY, tutorials, tutorialProgress)
+    if (tutorial.isVisible) tutorial.tutorial?.let { TutorialDialog(it, onDismiss = tutorial::dismiss) }
+
+    // Mirrors DummyPlayerScreen.kt's DummyPlayerAiScreen - see its own comments for why this is
+    // derived rather than a toggled boolean, and how the auto-pick effect below decides when the
+    // Proxy Player itself should draw.
+    val tacticState = session?.tacticState
+    val needsTacticPick = tacticState != null && (tacticState.playerPick == null || tacticState.dummyPick == null)
+
+    if (session != null) {
+        AutoPickDummyTactic(
+            tacticState = session.tacticState,
+            isVolkare = false,
+            isSolo = session.isSolo,
+            onPick = { scope.launch { viewModel.pickDummyTactic() } },
+        )
+    }
+
+    // Log rows most-recent-first, matching DummyPlayerAiScreen (issue #35). Turn numbers (issue
+    // #270) are computed over the chronological log, then zipped on so each row keeps its own turn
+    // through the reverse. remember(session.log) keeps this off every recomposition - it only
+    // re-runs when the log itself changes. Computed here rather than inside AiTurnScaffold's
+    // trailing content lambda: that lambda's type is LazyListScope.() -> Unit, which is *not* a
+    // @Composable context (only the item {...}/items {...} blocks inside it are), so `remember`
+    // can't be called there directly.
+    val rows = session?.let { s -> remember(s.log) { s.log.zip(proxyTurnNumbers(s.log)).asReversed() } } ?: emptyList()
+
+    // AiTurnScaffold (issue #319) is the shared Scaffold shell all 3 AI screens use - see its own
+    // doc comment in AiTurnScaffold.kt. Play Turn/End Round are always available here, unlike
+    // Explored/Completed below which only make sense once there's a current objective to resolve.
+    AiTurnScaffold(
+        title = "Proxy Player",
+        onBack = onBack,
+        roundChip = if (session != null) {
+            { RoundChip(round = session.round, turn = session.turnInRound, isDay = session.isDay) }
         } else {
+            null
+        },
+        tutorial = tutorial,
+        isLoading = session == null,
+        canUndo = viewModel.canUndo,
+        isBusy = viewModel.isBusy,
+        onUndo = { scope.launch { viewModel.undo() } },
+        playTurnEnabled = session != null && !session.roundEnded && !needsTacticPick,
+        onPlayTurn = { scope.launch { viewModel.playTurn() } },
+        endRoundEnabled = !needsTacticPick,
+        onEndRound = { showEndRoundDialog = true },
+        // Held back while the tutorial is open (issue #161) so a first-time player can read it
+        // before being made to pick a Tactic - otherwise the picker stacks on top and blocks the
+        // tutorial.
+        tacticPicker = {
+            if (session != null && needsTacticPick && !tutorial.isVisible) {
+                TacticPickerDialog(
+                    isDay = session.isDay,
+                    tacticState = session.tacticState,
+                    aiLabel = "Proxy Player",
+                    enabled = !viewModel.isBusy && session.tacticState.playerPick == null,
+                    onPickPlayer = { card -> scope.launch { viewModel.pickPlayerTactic(card) } },
+                )
+            }
+        },
+    ) {
+        // This lambda body only ever runs while isLoading is false above (i.e. session != null),
+        // but Kotlin can't infer that across the two separate composable calls - the explicit
+        // null check keeps the compiler happy without an unsafe !! anywhere.
+        if (session != null) {
             // A local val, not repeated session.objectiveCard reads: ProxyPlayerCard is declared
             // in the domain module, so Kotlin can't smart-cast a nullable property read from a
             // different module across two statements - capturing it once here gives the compiler
             // (and this code) one non-null local to work with instead.
             val objectiveCard = session.objectiveCard
 
-            // LazyColumn, not a plain Column: the deck tableau, objective details, and event log
-            // together can easily outgrow one screen (mirrors DummyPlayerScreen.kt's
-            // DummyPlayerAiScreen, which has the same shape of content).
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                item { ProxyPlayerHeroRow(session = session) }
-                // The toggle button lives inside ProxyPlayerDeckPanel's own header instead of the
-                // top app bar, so it reads as attached to the panel it controls - matches
-                // DummyPlayerScreen.kt's DeckPanel. The body still swaps mutually exclusively.
-                item {
-                    ProxyPlayerDeckPanel(showSummary = showSummary, onToggleSummary = { showSummary = !showSummary }) {
-                        if (showSummary) ProxyPlayerStatGridBody(session = session) else ProxyPlayerTableauBody(session = session)
+            item { HeroRow(knight = session.knight, wasRandom = session.wasRandom) }
+            // The toggle button lives inside DeckPanel's own header instead of the top app
+            // bar, so it reads as attached to the panel it controls. The body still swaps
+            // mutually exclusively. DeckPanel/HeroRow/StatGridBody are shared directly with
+            // DummyPlayerScreen.kt's DummyPlayerAiScreen (issue #318) - only the tableau body
+            // stays a separate copy, since its layout/data source genuinely differ (see
+            // ProxyPlayerTableauBody's own doc comment).
+            item {
+                DeckPanel(showSummary = showSummary, onToggleSummary = { showSummary = !showSummary }) {
+                    if (showSummary) {
+                        StatGridBody(remainingByColor = session.remainingByColor, crystals = session.crystals)
+                    } else {
+                        ProxyPlayerTableauBody(session = session, fieldHelp = fieldHelp)
                     }
                 }
-                item {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            }
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         if (objectiveCard == null) {
                             Text("No current objective - tap Play Turn to draw one.")
                         } else {
@@ -323,24 +322,25 @@ fun ProxyPlayerAiScreen(
                         }
                     }
                 }
-                item {
-                    Text(
-                        "Log",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                // Most-recent-first, matching DummyPlayerScreen.kt's DummyPlayerAiScreen (issue #35).
-                items(session.log.asReversed()) { event ->
-                    LogRow(entry = event.describe())
-                }
+            item {
+                Text(
+                    "Log",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            items(rows) { (event, turnInRound) ->
+                LogRow(entry = event.describe(turnInRound))
             }
         }
     }
 
-    if (showEndRoundDialog) {
-        ProxyPlayerEndRoundDialog(
+    if (showEndRoundDialog && session != null) {
+        EndRoundDialog(
             fieldHelp = fieldHelp,
+            // Dual-color cards already in the deck (or the current objective) are singletons - drop
+            // them from the picker (issue #213).
+            usedDualColorCards = session.usedDualColorCards,
             onDismiss = { showEndRoundDialog = false },
             onConfirm = { advancedActionOfferColor, spellOfferColor ->
                 scope.launch {
@@ -349,28 +349,6 @@ fun ProxyPlayerAiScreen(
                 }
             },
         )
-    }
-}
-
-/**
- * Knight shield icon, name, and a "Random" badge if the Knight was randomly rolled at setup - a
- * Proxy Player-mode copy of `DummyPlayerScreen.kt`'s file-private `HeroRow` (same duplication
- * rationale as [ProxyPlayerEndRoundDialog]'s doc comment).
- */
-@Composable
-private fun ProxyPlayerHeroRow(session: ProxyPlayerSession) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        KnightShieldIcon(knight = session.knight, size = 32.dp, tint = MaterialTheme.colorScheme.primary)
-        Text(session.knight.displayName, style = MaterialTheme.typography.titleMedium)
-        if (session.wasRandom) {
-            Surface(shape = RoundedCornerShape(percent = 50), color = MaterialTheme.colorScheme.primaryContainer) {
-                Text(
-                    "RANDOM",
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                    style = MaterialTheme.typography.labelSmall,
-                )
-            }
-        }
     }
 }
 
@@ -423,61 +401,40 @@ private fun ProxyPlayerObjectiveCard(objectiveCard: ProxyPlayerCard, shields: In
 }
 
 /**
- * The deck panel's shared shell: a title, the Summary/Full View toggle button (styled and placed
- * so it reads as part of this panel rather than a stray top-bar label), and [content] (either
- * [ProxyPlayerTableauBody] or [ProxyPlayerStatGridBody]) below - a Proxy Player-mode copy of
- * `DummyPlayerScreen.kt`'s file-private `DeckPanel` (same duplication rationale as
- * [ProxyPlayerEndRoundDialog]'s doc comment).
- */
-@Composable
-private fun ProxyPlayerDeckPanel(showSummary: Boolean, onToggleSummary: () -> Unit, content: @Composable () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text("Deck", style = MaterialTheme.typography.titleMedium)
-                OutlinedButton(
-                    onClick = onToggleSummary,
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                ) {
-                    Icon(
-                        if (showSummary) Icons.Filled.UnfoldMore else Icons.Filled.UnfoldLess,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(if (showSummary) "Full View" else "Summary")
-                }
-            }
-            content()
-        }
-    }
-}
-
-/**
  * The card-tableau body: how many cards are left in the deck, a pile of their colors ([MiniCard]
  * per card, via [ProxyPlayerCard.colors]), a per-color count breakdown
  * ([ProxyPlayerSession.remainingByColor]), and the crystal Inventory - a Proxy Player-mode copy of
- * `DummyPlayerScreen.kt`'s file-private `TableauBody` (same duplication rationale as
- * [ProxyPlayerEndRoundDialog]'s doc comment). Rendered inside [ProxyPlayerDeckPanel]'s Column - no
- * Card or padding of its own.
+ * `DummyPlayerScreen.kt`'s file-private `TableauBody`. Kept as its own composable (unlike
+ * `HeroRow`/`DeckPanel`/`StatGridBody`/`EndRoundDialog`, which this screen shares directly with
+ * `DummyPlayerScreen.kt` - issue #318) because its layout and data source genuinely differ: it
+ * reads [ProxyPlayerCard] (with its own [ProxyPlayerCard.isNonBasic] star-badge flag, which
+ * `MiniCard`'s Dummy-side callers don't need) rather than `CardIdentity`, and wraps its "cards left
+ * in deck" line in an extra `Column` the Dummy version doesn't have. Rendered inside [DeckPanel]'s
+ * Column - no Card or padding of its own.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ProxyPlayerTableauBody(session: ProxyPlayerSession) {
+private fun ProxyPlayerTableauBody(session: ProxyPlayerSession, fieldHelp: Map<String, FieldHelp>) {
     Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(session.deckOrder.size.toString(), style = MaterialTheme.typography.headlineMedium)
                 Text(
-                    "left in deck",
+                    "cards left in deck",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            // Estimated turns left in the Round (issue #283) - same shared line the Dummy screen
+            // uses. remember keyed on deck+crystals keeps the estimate off every recomposition.
+            val estimate = remember(session.deckOrder, session.crystals) { session.turnsRemaining }
+            TurnsRemainingLine(
+                estimate = estimate,
+                deckEmpty = session.deckOrder.isEmpty(),
+                roundEnded = session.roundEnded,
+                aiLabel = "Proxy",
+                fieldHelp = fieldHelp,
+            )
         }
     }
     FlowRow(
@@ -504,7 +461,7 @@ private fun ProxyPlayerTableauBody(session: ProxyPlayerSession) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        CardColorDot(color = color)
+                        CardColorMarker(color = color)
                         Text(
                             session.remainingByColor.getValue(color).toString(),
                             style = MaterialTheme.typography.bodySmall,
@@ -530,62 +487,37 @@ private fun ProxyPlayerTableauBody(session: ProxyPlayerSession) {
 }
 
 /**
- * The alternate, denser per-color tile grid, replacing [ProxyPlayerTableauBody] when "Summary" is
- * toggled on - a Proxy Player-mode copy of `DummyPlayerScreen.kt`'s file-private `StatGridBody`
- * (same duplication rationale as [ProxyPlayerEndRoundDialog]'s doc comment). Stays pure aggregate
- * counts, no non-basic (star badge) breakdown - that detail is only shown in the full expanded
- * view, where individual cards are drawn. Rendered inside [ProxyPlayerDeckPanel]'s Column - no Card
- * or padding of its own.
+ * Describes one [ProxyPlayerEvent] for [LogRow] - the Proxy Player counterpart to
+ * [DummyPlayerEvent.describe]. `internal` (not file-private) so `ProxyPlayerEventDescribeTest` can
+ * pin its exact wording directly, matching how the Dummy Player and Volkare `describe`s are tested.
+ *
+ * [turnInRound] is this entry's value from [proxyTurnNumbers] (non-null on either draw branch -
+ * [ProxyPlayerEvent.NewObjectiveDrawn]/[ProxyPlayerEvent.TurnContinued]), passed to [roundTurnMeta]
+ * so a turn row reads "Round N · Turn M" and everything else reads "Round N" (issue #270).
  */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun ProxyPlayerStatGridBody(session: ProxyPlayerSession) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-        CardColor.entries.forEach { color ->
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                modifier = Modifier.widthIn(max = 56.dp),
-            ) {
-                CardColorDot(color = color)
-                Text(session.remainingByColor.getValue(color).toString(), style = MaterialTheme.typography.titleMedium)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                    modifier = Modifier.widthIn(max = 56.dp),
-                ) {
-                    repeat(session.crystals.getValue(color)) { CrystalIcon(color = color) }
-                }
-            }
-        }
-    }
-}
-
-/** Describes one [ProxyPlayerEvent] for [LogRow] - the Proxy Player counterpart to `DummyPlayerScreen.kt`'s file-private `DummyPlayerEvent.describe()`. */
-private fun ProxyPlayerEvent.describe(): LogEntryText = when (this) {
+internal fun ProxyPlayerEvent.describe(turnInRound: Int?): LogEntryText = when (this) {
     is ProxyPlayerEvent.RoundStarted -> LogEntryText(
         icon = "◆",
         title = "Round started",
-        meta = "Round $round",
+        meta = roundTurnMeta(round, turnInRound),
         description = listOf(DescriptionSpan.Words("The Proxy Player's deck is shuffled and ready.")),
     )
 
     is ProxyPlayerEvent.NewObjectiveDrawn -> LogEntryText(
         icon = "▶",
         title = "Objective drawn",
-        meta = "Round $round",
+        meta = roundTurnMeta(round, turnInRound),
         description = buildList {
-            add(DescriptionSpan.Words("New objective: "))
+            add(DescriptionSpan.Words("Objective: "))
             addCardDots(objectiveCard.colors())
             add(DescriptionSpan.Words(" ${objectiveCard.displayText()}."))
             if (discarded.isNotEmpty()) {
-                add(DescriptionSpan.Words(" Also discarded: "))
+                // The other cards flipped in the same batch, as bare color dots (no per-card labels)
+                // to match the Dummy Player's top "Revealed:" list - issue #271's brevity pass.
+                add(DescriptionSpan.Words(" Revealed: "))
                 discarded.forEachIndexed { index, card ->
-                    if (index > 0) add(DescriptionSpan.Words(", "))
+                    if (index > 0) add(DescriptionSpan.Words(" "))
                     addCardDots(card.colors())
-                    // colorLabel(), not displayText() - Basic/Advanced only matters for the
-                    // objective card, not a merely-discarded one.
-                    add(DescriptionSpan.Words(" ${card.colorLabel()}"))
                 }
                 add(DescriptionSpan.Words("."))
             }
@@ -595,19 +527,18 @@ private fun ProxyPlayerEvent.describe(): LogEntryText = when (this) {
     is ProxyPlayerEvent.TurnContinued -> LogEntryText(
         icon = "▶",
         title = "Turn continued",
-        meta = "Round $round",
+        meta = roundTurnMeta(round, turnInRound),
         description = buildList {
-            add(DescriptionSpan.Words("Objective "))
+            add(DescriptionSpan.Words("Objective: "))
             addCardDots(objectiveCard.colors())
-            add(DescriptionSpan.Words(" ${objectiveCard.displayText()} now has $shieldsNow Shield(s)."))
+            add(DescriptionSpan.Words(" ${objectiveCard.displayText()}, now $shieldsNow Shield(s)."))
             if (revealed.isNotEmpty()) {
+                // Bare color dots (no per-card labels), matching the Dummy Player's top "Revealed:"
+                // list - issue #271's brevity pass.
                 add(DescriptionSpan.Words(" Revealed: "))
                 revealed.forEachIndexed { index, card ->
-                    if (index > 0) add(DescriptionSpan.Words(", "))
+                    if (index > 0) add(DescriptionSpan.Words(" "))
                     addCardDots(card.colors())
-                    // colorLabel(), not displayText() - Basic/Advanced only matters for the
-                    // objective card, not a merely-revealed one.
-                    add(DescriptionSpan.Words(" ${card.colorLabel()}"))
                 }
                 add(DescriptionSpan.Words("."))
             }
@@ -617,14 +548,14 @@ private fun ProxyPlayerEvent.describe(): LogEntryText = when (this) {
     is ProxyPlayerEvent.EndOfRoundAnnounced -> LogEntryText(
         icon = "⚑",
         title = "End of Round announced",
-        meta = "Round $round",
+        meta = roundTurnMeta(round, turnInRound),
         description = listOf(DescriptionSpan.Words("The deck ran out - other players get one more turn each, then the Round ends.")),
     )
 
     is ProxyPlayerEvent.ObjectiveResolved -> LogEntryText(
         icon = "⚑",
         title = "Objective resolved",
-        meta = "Round $round",
+        meta = roundTurnMeta(round, turnInRound),
         description = buildList {
             addCardDots(objectiveCard.colors())
             add(DescriptionSpan.Words(" ${objectiveCard.displayText()} - Completed."))
@@ -634,7 +565,7 @@ private fun ProxyPlayerEvent.describe(): LogEntryText = when (this) {
     is ProxyPlayerEvent.RoundEnded -> LogEntryText(
         icon = "⚑",
         title = "Round ended",
-        meta = "Round $round",
+        meta = roundTurnMeta(round, turnInRound),
         // Describes only the round-prep offer swap, which happens every Round regardless of why
         // it ended - mirrors DummyPlayerEvent.RoundEnded's equivalent description, plus one extra
         // sentence when a lingering objective was discarded (a case standard Dummy Player has no
@@ -655,64 +586,17 @@ private fun ProxyPlayerEvent.describe(): LogEntryText = when (this) {
             }
         },
     )
-}
 
-/**
- * The End Round dialog: a Proxy Player-mode copy of `DummyPlayerScreen.kt`'s file-private
- * `EndRoundDialog` (same fields - an Advanced Action offer [CardIdentity] via [IdentityPickerRow],
- * and a Spell offer color - since [ProxyPlayerAiViewModel.endRound] takes the exact same
- * `(CardIdentity, CardColor)` shape as the standard Dummy Player's `endRound` does). Duplicated
- * rather than shared directly because the two AI screens' ViewModels are distinct types with their
- * own `onConfirm` call sites - matching how `VolkareScreen.kt` keeps its own copies of
- * `RoundChip`/`MiniCard`/`LogRow` instead of reaching into `DummyPlayerScreen.kt`'s private ones.
- */
-@Composable
-private fun ProxyPlayerEndRoundDialog(
-    fieldHelp: Map<String, FieldHelp>,
-    onDismiss: () -> Unit,
-    onConfirm: (advancedActionOfferColor: CardIdentity, spellOfferColor: CardColor) -> Unit,
-) {
-    var advancedActionIdentity by remember { mutableStateOf<CardIdentity>(CardIdentity.SingleColor(CardColor.entries.first())) }
-    var spellColor by remember { mutableStateOf(CardColor.entries.first()) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        // usePlatformDefaultWidth = false + an explicit fillMaxWidth lets the dialog use most of
-        // the screen's width instead of Material's narrow default - same as the standard Dummy
-        // Player's End Round dialog.
-        properties = DialogProperties(usePlatformDefaultWidth = false),
-        modifier = Modifier.fillMaxWidth(fraction = 0.94f),
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("End Round", modifier = Modifier.weight(1f))
-                HelpButton(keys = listOf("Round-Prep Offers"), fieldHelp = fieldHelp)
-            }
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(
-                    "Pick the color removed from each offer during round-prep.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                IdentityPickerRow(
-                    label = "Advanced Action offer",
-                    selected = advancedActionIdentity,
-                    onSelect = { advancedActionIdentity = it },
-                )
-                ColorPickerRow(
-                    label = "Spell offer",
-                    selected = spellColor,
-                    onSelect = { spellColor = it },
-                    // A crystal of this color is what's granted, not a card - CrystalIcon fits better.
-                    chipIcon = { color -> CrystalIcon(color = color, size = 12.dp) },
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { onConfirm(advancedActionIdentity, spellColor) }) { Text("Confirm") }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
-        },
+    is ProxyPlayerEvent.TacticPicked -> LogEntryText(
+        icon = "◇",
+        title = "Tactic picked",
+        meta = roundTurnMeta(round, turnInRound),
+        // Mirrors DummyPlayerEvent.TacticPicked's describe() branch: both picks get their own
+        // entry, so the log's ordering shows which one picked first that Round.
+        description = listOf(
+            DescriptionSpan.Words(
+                "${if (pickedByPlayer) "You" else "The Proxy Player"} picked ${if (isDay) "Day" else "Night"} Tactic $card.",
+            ),
+        ),
     )
 }

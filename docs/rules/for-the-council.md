@@ -8,7 +8,7 @@ A short scenario built entirely around Quests: the Council of the Void tests you
 
 - Length: Three rounds (2 days and 1 night).
 - Purpose: a short scenario that uses Quests. Quest scoring, Reputation, and Titles determine your score.
-- Uses the Quests rules (Quest cards, Quest Points — see `CONTEXT.md`) throughout.
+- Uses the Quests rules (Quest cards, Quest Points — see `docs/context-scoring.md`) throughout.
 
 ## Setup (all variants)
 
@@ -48,16 +48,16 @@ To set up the Countryside tile stack: shuffle all Countryside tiles with a villa
 
 At the end of the second day.
 
-## Reputation modifier
+## Reputation vs. Reputation modifier
 
-Every "Reputation" figure below - the scoring bonus/penalty and the Outcome thresholds alike - refers to the single **Reputation modifier** number: the physical Reputation track prints exactly one number per space (per the base rulebook's Reputation track illustration, `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf`, p.2, p.7), and that's it - there's no separate raw step-count printed anywhere on the board, and no rule ever asks a player to count how many spaces they've moved from center. "Reputation +2" and "a Reputation modifier of +2" are the same thing.
+A Reputation track space carries two numbers: its **position** (spaces counted from the start, which is what a bare "Reputation +N" means in e.g. the Blitz rules - base rulebook p.19: "+2 Reputation, i.e. a bonus of +1") and its printed **Reputation modifier**. The full 15-space track, with both numbers, is recorded once in `docs/context-scoring.md`'s **Reputation Track Space** entry (source: base rulebook p.2 board illustration, Walkthrough p.6; interaction rules base rulebook p.8). In short: the track prints X, −5, −3, −2, −1, −1, 0, **0**, 0, +1, +1, +2, +2, +3, +5, everyone starts on the bold central 0, and the single X space is at the negative end.
 
-The track, most-negative to most-positive (`ReputationTrackSpace` in `domain/` encodes this table exactly):
+In this scenario **every Reputation figure is read as the printed modifier**:
+- **"Reputation modifier"** (the quest-point bonus/penalty) - the rulebook says so explicitly. The X space prints no number; it scores −10 instead.
+- **"Reputation of +N or higher"** (the success conditions) - also the printed modifier, **by owner ruling**: solo needs a space printing +2 or more, competitive/co-op a space printing +1 or more. The rulebook wording is ambiguous (elsewhere a bare "Reputation +2" is a position), but the position reading would make the scenario too easy.
+- **"Highest Reputation"** (Greatest Esteem, competitive only, not implemented) - **by owner ruling**, compare the printed modifiers and break ties by track position. Because the modifier never decreases along the track, this is the same as comparing positions: the player furthest along the track wins, and players count as tied (+1 each) only when they share a space. Implementing it would therefore need the full 15-space track, not just the 10 printed values.
 
-| Modifier | X | -5 | -3 | -2 | -1 | 0 | +1 | +2 | +3 | +5 |
-|---|---|---|---|---|---|---|---|---|---|---|
-
-The **X** space is at the negative end only (see the -10 quest-point line below) - the positive end has no X space, it simply tops out at +5. A Shield token sitting on X has no modifier at all, which is its own case for both scoring and the Outcome check. The app's Reputation step of the Score wizard shows this whole track as one tappable list - pick the space your token is actually on.
+The app currently scores only the Solo variant. Its Reputation step asks for the printed value under your token (the 10 distinct values X, −5, −3, −2, −1, 0, +1, +2, +3, +5 - `ReputationTrackSpace` in `domain/`), which is all Solo needs.
 
 ## Scoring
 
@@ -86,7 +86,7 @@ Score = quest points, plus (or minus) quest points equal to your Reputation modi
 
 ## Outcome (Won/Lost)
 
-- Competitive/Cooperative: Won iff every player ended with Reputation +1 or higher.
-- Solo: Won iff you ended with Reputation +2 or higher.
+- Competitive/Cooperative: Won iff every player ended on a space printing a Reputation modifier of +1 or higher (owner ruling - see above).
+- Solo: Won iff you ended on a space printing a Reputation modifier of +2 or higher (owner ruling - see above).
 
 A score is always computed either way.

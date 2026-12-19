@@ -1,5 +1,7 @@
 package com.guyteichman.mageknightbuddy.domain
 
+import kotlin.random.Random
+
 /**
  * Immutable snapshot of Volkare's state at a point in time - his deck, discard pile, current
  * round, and a log of events so far - for the Dummy Player tab's Volkare mode (Volkare's Return /
@@ -29,11 +31,21 @@ data class VolkareSession private constructor(
     // Whether this session began on a night Round (Round 1 = night) instead of the usual day
     // start - set once at setup, never changed afterward. See [isDay].
     val startsAtNight: Boolean = false,
+    // This Round's Tactic Card draft - mirrors [DummyPlayerSession.tacticState] exactly, see its
+    // own doc comment. Note [scenario] above (Return/Quest) is never read for Volkare's Tactic
+    // removal rule - it's fixed (TacticRules.kt's tacticRemovalRule, isVolkare branch), keyed only
+    // off [isSolo] below.
+    val tacticState: TacticState = TacticState(),
+    // Whether this is a solo game (issue #179) - mirrors [DummyPlayerSession.isSolo]. The setup UI
+    // now threads a real solo/co-op choice through here (issue #220); the default just preserves
+    // every pre-existing caller's behavior.
+    val isSolo: Boolean = true,
 ) {
     /**
      * Whether the current [round] is a day round - see [isDayRound] for the odd/even derivation
      * from [startsAtNight]. No rule of Volkare's currently reads this; it's tracked for parity
-     * with [DummyPlayerSession]/[ProxyPlayerSession] ahead of a planned day/night indicator.
+     * with [DummyPlayerSession]/[ProxyPlayerSession] and shown by the AI screen's round chip
+     * (issue #180).
      */
     val isDay: Boolean
         get() = isDayRound(round, startsAtNight)
@@ -94,7 +106,7 @@ data class VolkareSession private constructor(
 
         if (deckOrder.isEmpty()) {
             return when (scenario) {
-                Scenario.VolkaresReturn -> copy(log = log + VolkareEvent.Frenzy(round))
+                Scenario.VolkaresReturn -> copy(log = log + VolkareEvent.Frenzy(round, cityRevealed))
                 Scenario.VolkaresQuest -> copy(lost = true, log = log + VolkareEvent.QuestLost(round))
                 else -> throw IllegalStateException("VolkareSession only supports Volkare's Return/Quest, got $scenario")
             }
@@ -123,10 +135,27 @@ data class VolkareSession private constructor(
     /**
      * Advances to the next round. Unlike [DummyPlayerSession.endRound], this has no reshuffle or
      * crystal/offer interaction to apply - for Volkare, "ending round is purely a player
-     * convenience for tracking, not a game mechanic" (issue #128), so this just increments
-     * [round] and logs it.
+     * convenience for tracking, not a game mechanic" (issue #128) as far as Volkare's own deck/
+     * mana goes. It does still matter for Tactic Cards, though: like the other two modes, it
+     * applies whatever Tactic removal this Round triggers and clears both picks for the next
+     * Round (see [TacticState.advanceRound]/`TacticRules.kt`), so calling this is what makes the
+     * next Round's Tactic draft possible at all, not just a display nicety.
      */
-    fun endRound(): VolkareSession = copy(round = round + 1, log = log + VolkareEvent.RoundEnded(round))
+    fun endRound(): VolkareSession = copy(
+        round = round + 1,
+        // See DummyPlayerSession.endRound's matching comment: fields here are all read on `this`,
+        // i.e. before round advances. isVolkare = true always here, so [scenario] (Return/Quest)
+        // is ignored by tacticRemovalRule's Volkare branch - only [isSolo] matters.
+        tacticState = tacticState.advanceForRound(
+            isVolkare = true,
+            isSolo = isSolo,
+            scenario = scenario,
+            round = round,
+            startsAtNight = startsAtNight,
+            isDay = isDay,
+        ),
+        log = log + VolkareEvent.RoundEnded(round),
+    )
 
     /**
      * Flips the [cityRevealed] flag - see `CONTEXT.md`'s "City Revealed" entry. Meaningful for
@@ -135,6 +164,28 @@ data class VolkareSession private constructor(
      * nothing there ever reads it.
      */
     fun toggleCityRevealed(): VolkareSession = copy(cityRevealed = !cityRevealed)
+
+    /**
+     * Records the real player's Tactic pick for the active Day/Night pile ([isDay]) - mirrors
+     * [DummyPlayerSession.pickPlayerTactic]. Volkare's coop mode is always player-first (see
+     * `TacticRules.kt`'s `tacticPickOrder`), so this is the pick the player makes before Volkare's.
+     * Also logs a [VolkareEvent.TacticPicked] entry.
+     */
+    fun pickPlayerTactic(card: Int): VolkareSession = copy(
+        tacticState = tacticState.pickPlayer(card, isDay),
+        log = log + VolkareEvent.TacticPicked(round, isDay, card, pickedByPlayer = true),
+    )
+
+    /**
+     * Draws Volkare's own Tactic pick at random for the active Day/Night pile ([isDay]) - mirrors
+     * [DummyPlayerSession.pickDummyTactic]. Also logs a [VolkareEvent.TacticPicked] entry.
+     */
+    fun pickDummyTactic(random: Random = Random): VolkareSession {
+        val next = tacticState.pickDummy(isDay, random)
+        // pickDummy always sets dummyPick to a freshly-drawn 1-6 value, so this is never null here.
+        val card = requireNotNull(next.dummyPick)
+        return copy(tacticState = next, log = log + VolkareEvent.TacticPicked(round, isDay, card, pickedByPlayer = false))
+    }
 
     companion object {
         /**
@@ -165,6 +216,7 @@ data class VolkareSession private constructor(
             woundCount: Int = volkareWoundCount(scenario, raceLevel),
             deckOrder: List<VolkareCard> = buildDeck(woundCount).shuffled(),
             startsAtNight: Boolean = false,
+            isSolo: Boolean = true,
         ): VolkareSession = VolkareSession(
             scenario = scenario,
             raceLevel = raceLevel,
@@ -175,6 +227,7 @@ data class VolkareSession private constructor(
             lost = false,
             log = listOf(VolkareEvent.RoundStarted(round = 1)),
             startsAtNight = startsAtNight,
+            isSolo = isSolo,
         )
 
         /**
@@ -192,6 +245,8 @@ data class VolkareSession private constructor(
             lost: Boolean,
             log: List<VolkareEvent>,
             startsAtNight: Boolean = false,
+            tacticState: TacticState = TacticState(),
+            isSolo: Boolean = true,
         ): VolkareSession = VolkareSession(
             scenario = scenario,
             raceLevel = raceLevel,
@@ -202,6 +257,8 @@ data class VolkareSession private constructor(
             lost = lost,
             log = log,
             startsAtNight = startsAtNight,
+            tacticState = tacticState,
+            isSolo = isSolo,
         )
     }
 }

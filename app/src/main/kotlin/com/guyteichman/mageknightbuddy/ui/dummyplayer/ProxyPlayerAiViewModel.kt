@@ -7,6 +7,7 @@ import com.guyteichman.mageknightbuddy.data.ProxyPlayerSessionRepository
 import com.guyteichman.mageknightbuddy.domain.CardColor
 import com.guyteichman.mageknightbuddy.domain.CardIdentity
 import com.guyteichman.mageknightbuddy.domain.ProxyPlayerSession
+import kotlin.random.Random
 
 /**
  * Backs Proxy Player mode's AI (turn/round) screen: restores the saved [ProxyPlayerSession] on
@@ -31,7 +32,22 @@ class ProxyPlayerAiViewModel(repository: ProxyPlayerSessionRepository) :
     suspend fun endRound(advancedActionOfferColor: CardIdentity, spellOfferColor: CardColor) =
         mutate { it.endRound(advancedActionOfferColor, spellOfferColor) }
 
+    /** Records the real player's Tactic pick for this round and autosaves - see [ProxyPlayerSession.pickPlayerTactic]. */
+    suspend fun pickPlayerTactic(card: Int) = mutate { it.pickPlayerTactic(card) }
+
+    /**
+     * Draws the Dummy Player's Tactic pick for this round and autosaves - see [ProxyPlayerSession.pickDummyTactic].
+     * Records no undo entry of its own: it is always fired automatically right after the action
+     * that triggered it, so Undo reverts the two together (issue #340 - see
+     * [AutosaveSessionViewModel.mutate]).
+     */
+    suspend fun pickDummyTactic(random: Random = Random) = mutate(recordUndo = false) { it.pickDummyTactic(random) }
+
     companion object {
+        /**
+         * Builds the [ViewModelProvider.Factory] that creates this ViewModel with [repository].
+         * Needed because Compose's default `viewModel()` can only build no-argument ViewModels.
+         */
         fun factory(repository: ProxyPlayerSessionRepository): ViewModelProvider.Factory = viewModelFactory {
             initializer { ProxyPlayerAiViewModel(repository) }
         }

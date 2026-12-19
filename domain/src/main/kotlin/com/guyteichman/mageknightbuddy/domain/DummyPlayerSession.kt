@@ -33,11 +33,21 @@ data class DummyPlayerSession private constructor(
     // Whether this session began on a night Round (Round 1 = night) instead of the usual day
     // start - set once at setup, never changed afterward. See [isDay].
     val startsAtNight: Boolean = false,
+    // This Round's Tactic Card draft (docs/context-dummy-player.md's "Tactic Selection") - see
+    // [TacticState]. Deliberately dumb: [endRound] is what decides *whether* a removal fires,
+    // by consulting [isSolo]/[scenario] via TacticRules.kt's tacticRemovalRule/tacticRemovalTarget.
+    val tacticState: TacticState = TacticState(),
+    // Whether this is a solo game (issue #179) - read only by the Tactic-removal rule lookup in
+    // [endRound]. The setup UI now threads a real solo/co-op choice through here (issue #220); the
+    // default just preserves every pre-existing caller's behavior (solo, "Conquest").
+    val isSolo: Boolean = true,
+    val scenario: Scenario = Scenario.SoloConquest,
 ) {
     /**
      * Whether the current [round] is a day round - see [isDayRound] for the odd/even derivation
      * from [startsAtNight]. No Dummy Player rule currently reads this; it's tracked for parity
-     * with [ProxyPlayerSession]/[VolkareSession] ahead of a planned day/night indicator.
+     * with [ProxyPlayerSession]/[VolkareSession] and shown by the AI screen's round chip (issue
+     * #180).
      */
     val isDay: Boolean
         get() = isDayRound(round, startsAtNight)
@@ -54,6 +64,23 @@ data class DummyPlayerSession private constructor(
      */
     val remainingByColor: Map<CardColor, Int>
         get() = CardColor.entries.associateWith { color -> deckOrder.count { it.matches(color) } }
+
+    /**
+     * The [CardIdentity.DualColor] Advanced Action cards already added to this Dummy Player's deck.
+     * Each of the 4 dual-color cards is a physical singleton (see [CardIdentity.DUAL_COLOR_CARDS]):
+     * once one has been added to the Dummy Player's deck it's no longer available anywhere else in
+     * the game, so it can never be added a second time. The End Round dialog reads this to drop
+     * already-used dual-color cards from the pickable Advanced Action options (issue #213).
+     *
+     * Derived from [deckOrder] + [discardPile] because a dual-color card, once added, lives
+     * permanently in one pile or the other and is never removed - `endRound` reshuffles the whole
+     * discard pile back into the deck, so at any resting point the card is in exactly one of them.
+     * `filterIsInstance` keeps only the [CardIdentity.DualColor] entries (single-color cards aren't
+     * singletons - many cards of each color exist), and `toSet` collapses duplicates that can't
+     * actually occur but keeps the type a plain set of distinct cards.
+     */
+    val usedDualColorCards: Set<CardIdentity.DualColor>
+        get() = (deckOrder + discardPile).filterIsInstance<CardIdentity.DualColor>().toSet()
 
     /**
      * How many turns have been played so far in the *current* [round] - e.g. "Round 2, Turn 4" in
@@ -122,17 +149,53 @@ data class DummyPlayerSession private constructor(
      */
     fun endRound(advancedActionOfferColor: CardIdentity, spellOfferColor: CardColor): DummyPlayerSession = copy(
         // Reshuffle = undrawn deck + the ENTIRE discard pile + the newly-added offer card, all
-        // combined into one pile. discardPile resets to empty since every card it held just moved
+        // combined into one pile (reshuffleForNewRound, shared with ProxyPlayerSession.endRound -
+        // see RoundReshuffle.kt). discardPile resets to empty since every card it held just moved
         // into deckOrder.
-        deckOrder = (deckOrder + discardPile + advancedActionOfferColor).shuffled(),
+        deckOrder = reshuffleForNewRound(deckOrder, discardPile, advancedActionOfferColor),
         discardPile = emptyList(),
         // `map + Pair` builds a new Map with that one key's value replaced (or added) - the rest of
         // the entries are carried over unchanged, consistent with this class's immutable style.
         crystals = crystals + (spellOfferColor to crystals.getValue(spellOfferColor) + 1),
         round = round + 1,
         roundEnded = false,
+        // advanceForRound (TacticRules.kt) decides *whether* this Round's Tactic picks get
+        // permanently removed, based on this session's own isSolo/scenario and its
+        // round/startsAtNight/isDay - all read here on `this`, i.e. before round advances.
+        tacticState = tacticState.advanceForRound(
+            isVolkare = false,
+            isSolo = isSolo,
+            scenario = scenario,
+            round = round,
+            startsAtNight = startsAtNight,
+            isDay = isDay,
+        ),
         log = log + DummyPlayerEvent.RoundEnded(round, advancedActionOfferColor, spellOfferColor),
     )
+
+    /**
+     * Records the real player's Tactic pick for the active Day/Night pile ([isDay]) - thin
+     * wrapper around [TacticState.pickPlayer]; throws [IllegalArgumentException] if [card] isn't
+     * currently available (see that method's own doc comment). Also logs a
+     * [DummyPlayerEvent.TacticPicked] entry.
+     */
+    fun pickPlayerTactic(card: Int): DummyPlayerSession = copy(
+        tacticState = tacticState.pickPlayer(card, isDay),
+        log = log + DummyPlayerEvent.TacticPicked(round, isDay, card, pickedByPlayer = true),
+    )
+
+    /**
+     * Draws the Dummy Player's Tactic pick at random for the active Day/Night pile ([isDay]) -
+     * thin wrapper around [TacticState.pickDummy]. [random] is injectable for deterministic
+     * tests, same convention as [VolkareSession.playTurn]'s `manaRoll` parameter. Also logs a
+     * [DummyPlayerEvent.TacticPicked] entry.
+     */
+    fun pickDummyTactic(random: Random = Random): DummyPlayerSession {
+        val next = tacticState.pickDummy(isDay, random)
+        // pickDummy always sets dummyPick to a freshly-drawn 1-6 value, so this is never null here.
+        val card = requireNotNull(next.dummyPick)
+        return copy(tacticState = next, log = log + DummyPlayerEvent.TacticPicked(round, isDay, card, pickedByPlayer = false))
+    }
 
     companion object {
         /**
@@ -153,6 +216,8 @@ data class DummyPlayerSession private constructor(
                 .flatMap { color -> List(4) { CardIdentity.SingleColor(color) } }
                 .shuffled(),
             startsAtNight: Boolean = false,
+            isSolo: Boolean = true,
+            scenario: Scenario = Scenario.SoloConquest,
         ): DummyPlayerSession = DummyPlayerSession(
             knight = knight,
             wasRandom = wasRandom,
@@ -163,6 +228,8 @@ data class DummyPlayerSession private constructor(
             roundEnded = false,
             log = listOf(DummyPlayerEvent.RoundStarted(round = 1)),
             startsAtNight = startsAtNight,
+            isSolo = isSolo,
+            scenario = scenario,
         )
 
         /**
@@ -170,9 +237,14 @@ data class DummyPlayerSession private constructor(
          * the Dummy Player" step in docs/rules/dummy-player.md ("Setup"). Picks a random [Knight]
          * and delegates to [start] with [wasRandom] set to true.
          */
-        fun startRandom(random: Random = Random, startsAtNight: Boolean = false): DummyPlayerSession {
+        fun startRandom(
+            random: Random = Random,
+            startsAtNight: Boolean = false,
+            isSolo: Boolean = true,
+            scenario: Scenario = Scenario.SoloConquest,
+        ): DummyPlayerSession {
             val knight = Knight.entries.toList().random(random)
-            return start(knight, wasRandom = true, startsAtNight = startsAtNight)
+            return start(knight, wasRandom = true, startsAtNight = startsAtNight, isSolo = isSolo, scenario = scenario)
         }
 
         /**
@@ -190,6 +262,9 @@ data class DummyPlayerSession private constructor(
             roundEnded: Boolean,
             log: List<DummyPlayerEvent>,
             startsAtNight: Boolean = false,
+            tacticState: TacticState = TacticState(),
+            isSolo: Boolean = true,
+            scenario: Scenario = Scenario.SoloConquest,
         ): DummyPlayerSession = DummyPlayerSession(
             knight = knight,
             wasRandom = wasRandom,
@@ -200,6 +275,9 @@ data class DummyPlayerSession private constructor(
             roundEnded = roundEnded,
             log = log,
             startsAtNight = startsAtNight,
+            tacticState = tacticState,
+            isSolo = isSolo,
+            scenario = scenario,
         )
     }
 }

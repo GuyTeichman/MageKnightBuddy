@@ -1,8 +1,8 @@
 # Against the Horsemen
 
-Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 28–30.
+Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 28–31.
 
-A scenario built around the Four Horsemen enemy tokens converging on a central magical glade. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
+A scenario built around the Four Horsemen enemy tokens converging on a central magical glade. The Score Calculator scores this scenario's Solo variant (`AgainstTheHorsemenScoring`).
 
 ## Overview
 
@@ -11,7 +11,7 @@ A scenario built around the Four Horsemen enemy tokens converging on a central m
 
 ## Setup (all variants)
 
-Predefined map: Countryside tile 1 (central magical glade) face up in the center; 6 Countryside tiles face down around it; around those, 4 more Countryside tiles, 4 Core non-city tiles, and 4 City tiles face down per the rulebook's diagram. Every map-edge space counts as a coastline space (for Coral's Commandeer Vessel Skill). Shuffle the 4 Horsemen enemy tokens face down onto the 4 Core non-city tiles, each 6 spaces from the central glade.
+Predefined map: Countryside tile 1 (central magical glade) face up in the center; 6 Countryside tiles face down around it; around those, 4 more Countryside tiles, 4 Core non-city tiles, and 4 City tiles face down per the rulebook's diagram (transcribed in [`dragon-and-horsemen.md`](dragon-and-horsemen.md), "Against the Horsemen: map and cooperative attack"). Every map-edge space counts as a coastline space (for Coral's Commandeer Vessel Skill). Shuffle the 4 Horsemen enemy tokens face down onto the 4 Core non-city tiles, each 6 spaces from the central glade.
 
 - Countryside tiles: 11. Core city tiles: 4 (each level 1). Core non-city tiles: 4.
 
@@ -21,8 +21,8 @@ Predefined map: Countryside tile 1 (central magical glade) face up in the center
 - End of each Round except the last: each Horseman moves 2 spaces closer to the central glade (can move onto any space regardless of terrain/occupants/reveal status; ties broken by lowest-numbered Tactic card).
 - End of the third Round: surviving Horsemen enter the glade and start the ritual — the space stops being a portal or a safe space. Anyone there when this happens is out of the game. Entering afterward forces a fight against all undefeated Horsemen as that turn's action; they get site fortification (the space counts as fortified); Forced Withdrawal applies at end of turn if any remain undefeated.
 - A face-down Horseman token flips face up as soon as its space is revealed, and stays face up.
-- Combat against a Horseman uses the rulebook's "Combat Versus a Horseman" rules (not extracted here — needed to fight, not to score).
-- Round 4 of a multiplayer game: if multiple Horsemen share the central space, players may agree a cooperative attack on them (same conditions as a cooperative city attack).
+- Combat against a Horseman uses the rulebook's "Combat Versus a Horseman" rules — see [`dragon-and-horsemen.md`](dragon-and-horsemen.md).
+- Round 4 of a multiplayer game: if multiple Horsemen share the central space, players may agree a cooperative attack on them (same conditions as a cooperative city attack; full procedure in [`dragon-and-horsemen.md`](dragon-and-horsemen.md)).
 - Optional "Horsemen's Horses" variant: pair each Horseman token with a face-down brown enemy token that moves/flips with it and must be fought alongside it; defeating the horse scores its normal Fame, but a horse left undefeated when its Horseman is beaten is discarded for no Fame.
 - Optional Blitz variant: start with 1 Fame and 2(+1) Reputation, +1 Fame per level gained, one extra Source die and one extra Unit in the offer.
 

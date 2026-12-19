@@ -9,11 +9,13 @@ private const val TOTAL_CITIES_IN_SOLO_CONQUEST_CHALLENGE = 2
 // colors" tallies (crystals held, Advanced Actions in deck) can never exceed 4.
 private const val TOTAL_CARD_COLORS = 4
 
-// Normal Move cost at Night ranges 2-5 across all terrain types with a defined cost (more than
-// 4 terrain types exist, but their Night Move costs all fall within this range) - docs/rules/
-// solo-conquest-challenge.md's examples are Mountains = 5, Lakes = 2. Not private: the app layer's
-// wizard page needs the same range for its NumberPillPicker, so this is the one source of truth
-// for it rather than a second, easy-to-drift hardcoded `2..5` in the UI.
+/**
+ * Normal Move cost at Night ranges 2-5 across all terrain types with a defined cost (more than
+ * 4 terrain types exist, but their Night Move costs all fall within this range) - docs/rules/
+ * solo-conquest-challenge.md's examples are Mountains = 5, Lakes = 2. Not private: the app layer's
+ * wizard page needs the same range for its NumberPillPicker, so this is the one source of truth
+ * for it rather than a second, easy-to-drift hardcoded `2..5` in the UI.
+ */
 val BRAEVALAR_FINAL_SPACE_MOVE_COST_RANGE = 2..5
 
 // The Wound/Shield/Unit-level thresholds each Knight's additional objective checks against
@@ -68,10 +70,16 @@ data class SoloConquestChallengeScoringInput(
     // valid move cost, so it can't double as the "not this Knight" sentinel the other fields'
     // 0 defaults do.
     val finalSpaceMoveCostAtNight: Int = BRAEVALAR_FINAL_SPACE_MOVE_COST_RANGE.first,
+    // Faction tokens still held, unused, at game end - each worth 1 Fame (issue #377; see
+    // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
+    // (and a game played without faction tokens) scores exactly as before.
+    val unusedFactionTokens: Int = 0,
 ) : ScoringInput {
     // init runs on every construction (including copy()), so an out-of-range tally can never
     // reach the scoring math below - it fails fast at the point the bad value was created.
     init {
+        // Bounded by this scenario's own Round limit (issue #393).
+        requireRoundsFinishedEarly(roundsFinishedEarly, Scenario.SoloConquestChallenge)
         require(citiesConquered in 0..TOTAL_CITIES_IN_SOLO_CONQUEST_CHALLENGE) {
             "citiesConquered must be between 0 and $TOTAL_CITIES_IN_SOLO_CONQUEST_CHALLENGE, was $citiesConquered"
         }
@@ -104,25 +112,23 @@ object SoloConquestChallengeScoring {
 
     /**
      * Itemized score breakdown, per docs/rules/solo-conquest-challenge.md's "Scoring" section:
-     * Fame, then either the six Standard Achievements (with this Knight's formula overrides
-     * applied) or, for Krang, a single "Puppet Master" line that replaces all six, then
-     * Greatest Quester and the shared Solo Conquest scenario bonuses.
+     * Fame, then the six Standard Achievements (with this Knight's formula overrides applied),
+     * then any Knight-specific bonus line (Braevalar's Final Space Move Cost, Krang's Puppet
+     * Master), then Greatest Quester and the shared Solo Conquest scenario bonuses. Every Knight
+     * keeps all six Standard Achievements - the rulebook says to "score as normal except where
+     * indicated", and Krang's and Braevalar's extra bullets are additions, not replacements.
      */
     fun breakdown(input: SoloConquestChallengeScoringInput): List<ScoreLineItem> {
         val allCitiesBonus =
             if (input.citiesConquered == TOTAL_CITIES_IN_SOLO_CONQUEST_CHALLENGE) 15 else 0
         val endOfRoundBonus = if (!input.endOfRoundAnnounced) 5 else 0
 
-        // listOf + `+` to concatenate: build the six-category block for every Knight except
-        // Krang (whose Puppet Master formula "replaces the standard categories entirely" per
-        // the rulebook table), so the two shapes stay easy to tell apart at a glance.
-        val achievementsLines = if (input.knight == Knight.KRANG) {
-            listOf(ScoreLineItem("Puppet Master", puppetMasterFame(input)))
-        } else {
-            achievementCategoryLines(input) + braevalarMoveCostLine(input)
-        }
+        // `+` concatenates lists: the six categories, then whichever Knight-specific bonus line
+        // applies (each helper returns an empty list for every other Knight).
+        val achievementsLines =
+            achievementCategoryLines(input) + braevalarMoveCostLine(input) + krangPuppetMasterLine(input)
 
-        return listOf(ScoreLineItem("Fame", input.fame)) +
+        return listOf(ScoreLineItem("Fame", input.fame), unusedFactionTokensLine(input.unusedFactionTokens)) +
             achievementsLines +
             listOf(
                 ScoreLineItem("Greatest Quester", input.questPoints),
@@ -229,11 +235,17 @@ object SoloConquestChallengeScoring {
         }
 
     /**
-     * Krang's replacement for all six Standard Achievements: the highest Fame value among his
-     * held Puppet Master Enemy tokens, plus 2 Fame per distinct Fame value among them.
+     * Krang's extra bonus line, scored on top of the six Standard Achievements: the highest Fame
+     * value among his held Puppet Master Enemy tokens, plus 2 Fame per distinct Fame value among
+     * them (the highest one included). Empty for every other Knight, like [braevalarMoveCostLine].
      */
-    private fun puppetMasterFame(input: SoloConquestChallengeScoringInput): Int =
-        input.puppetMasterHighestFameValue + 2 * input.puppetMasterDistinctFameValues
+    private fun krangPuppetMasterLine(input: SoloConquestChallengeScoringInput): List<ScoreLineItem> =
+        if (input.knight == Knight.KRANG) {
+            val fame = input.puppetMasterHighestFameValue + 2 * input.puppetMasterDistinctFameValues
+            listOf(ScoreLineItem("Puppet Master", fame))
+        } else {
+            emptyList()
+        }
 
     /**
      * Each Knight's additional victory objective (docs/rules/solo-conquest-challenge.md,
