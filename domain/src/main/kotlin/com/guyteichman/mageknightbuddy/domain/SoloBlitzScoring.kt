@@ -1,7 +1,9 @@
 package com.guyteichman.mageknightbuddy.domain
 
-// Solo Blitz has a single core city tile, level 6 (docs/rules/solo-blitz.md, Setup), so
-// conquering it is also "all cities" for the +15 bonus and the win.
+/**
+ * Solo Blitz has a single core city tile, level 6 (docs/rules/solo-blitz.md, Setup), so
+ * conquering it is also "all cities" for the +15 bonus and the win.
+ */
 const val TOTAL_CITIES_IN_SOLO_BLITZ = 1
 
 /**
