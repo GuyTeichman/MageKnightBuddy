@@ -203,7 +203,7 @@ fun SettingsScreen(
 
             Text("About", style = MaterialTheme.typography.titleMedium)
             Text(
-                "MageKnightBuddy is a free, open-source companion app.",
+                "Mage Knight Buddy is a free, open-source companion app.",
                 style = MaterialTheme.typography.bodyMedium,
             )
 
@@ -221,7 +221,7 @@ fun SettingsScreen(
 
             Text("Credits", style = MaterialTheme.typography.titleMedium)
             Text(
-                "MageKnightBuddy is a companion for the Mage Knight board game and reproduces its " +
+                "Mage Knight Buddy is a companion for the Mage Knight board game and reproduces its " +
                     "art and rules text. Credit and thanks to the people whose work it builds on:",
                 style = MaterialTheme.typography.bodyMedium,
             )

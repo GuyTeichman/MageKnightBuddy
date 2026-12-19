@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MageKnightBuddy</string>
+    <string name="app_name">Mage Knight Buddy</string>
     <string name="tab_scoreboard">Scoreboard</string>
     <string name="tab_dummy_player">Dummy Player</string>
     <string name="tab_enemy_picker">Enemies</string>
