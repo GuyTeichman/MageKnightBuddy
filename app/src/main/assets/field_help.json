@@ -40,7 +40,7 @@
     "source": "Solo Conquest scoring, rulebook p.19; Volkare's Camp, Lost Legion rulebook p.10"
   },
   "All Cities Conquered": {
-    "text": "+15 Fame bonus if you conquered every city in the game. To Win the scenario you must conquer every city.",
+    "text": "+15 Fame bonus if you conquered every city in the game. To win the scenario you must conquer every city.",
     "source": "Solo Conquest scoring, rulebook p.19"
   },
   "First Reconnaissance: Rounds Finished Early": {
@@ -124,11 +124,11 @@
     "source": "For the Council scoring, Solo, Apocalypse Dragon rulebook p.25"
   },
   "Round-Prep Offers": {
-    "text": "When a Dummy Player is in play,  the lowest Advanced Action offer card is added to the Dummy Player's deck (which is then reshuffled) instead of being discarded, and the lowest Spell offer card grants the Dummy Player one crystal of its color, with no 3-crystal cap.",
+    "text": "When a Dummy Player is in play, the lowest Advanced Action offer card is added to the Dummy Player's deck (which is then reshuffled) instead of being discarded, and the lowest Spell offer card grants the Dummy Player one crystal of its color, with no 3-crystal cap.",
     "source": "Cooperative and Solo Scenarios, Dummy Player, rulebook p.15"
   },
   "Turns Remaining": {
-    "text": "An estimate of how many turns are left in this Round. Each turn the automated player flips 3 cards, then 1 extra card per crystal it holds matching the color of the 3rd card. Once its deck runs out, its next turn declares End of Round. Since the deck order is shuffled and hidden, the exact number of turns left is unknown.The range displayed here runs from the fewest possible turns (many crystal-matched chains, so it burns through the deck fast) to the most (few or no chains), and always counts the final End-of-Round turn.",
+    "text": "An estimate of how many turns are left in this Round. Each turn the automated player flips 3 cards, then 1 extra card per crystal it holds matching the color of the 3rd card. Once its deck runs out, its next turn declares End of Round. Since the deck order is shuffled and hidden, the exact number of turns left is unknown. The range displayed here runs from the fewest possible turns (many crystal-matched chains, so it burns through the deck fast) to the most (few or no chains), and always counts the final End-of-Round turn.",
     "source": "Cooperative and Solo Scenarios, Dummy Player, rulebook p.15 (Proxy Player: Apocalypse Dragon rulebook pp.16-19)"
   },
   "Heads Defeated": {
@@ -171,7 +171,7 @@
     "text": "+3 Fame for each Destroyed Site token in your Inventory.",
     "source": "Against the Apocalypse scoring, Solo, Apocalypse Dragon rulebook p.28"
   },
-  "Ziggurat/Pyramid Conquered": {
+  "Ziggurat/Pyramid Floors Conquered": {
     "text": "+5 Fame for each of the Ziggurat and the Pyramid you conquered at least one floor of. To win the scenario you must conquer a floor of both the Ziggurat and the Pyramid.",
     "source": "Against the Apocalypse scoring, Solo, Apocalypse Dragon rulebook p.28"
   },
@@ -180,7 +180,7 @@
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Crystal Colors in Inventory": {
-    "text": "Goldyx only: check every crystal color you have at least one of in your Inventory. To win the scenario you must have all 4 colours, plus at least 4 Spells in your deck.",
+    "text": "Goldyx only: check every crystal color you have at least one of in your Inventory. To win the scenario you must have all 4 colors, plus at least 4 Spells in your deck.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Puppet Master": {
@@ -200,7 +200,7 @@
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Combat Level": {
-    "text": "How difficult is the combat against Volkare and the city, chosen before setup. Higher Combat Level gives a higher Fame bonus.",
+    "text": "How difficult the combat against Volkare and the city is, chosen before setup. Higher Combat Level gives a higher Fame bonus.",
     "source": "Volkare's Quest / Volkare's Return, Scenario difficulty, Lost Legion rulebook p.17/p.14"
   },
   "Race Level": {

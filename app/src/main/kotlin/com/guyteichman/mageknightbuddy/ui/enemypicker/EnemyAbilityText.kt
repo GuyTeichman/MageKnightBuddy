@@ -23,7 +23,7 @@ internal fun AttackElement.displayName(): String = when (this) {
 
 /** Title + one-line rules description for a whole-token [DefensiveAbility]. */
 internal fun DefensiveAbility.describe(): Pair<String, String> = when (this) {
-    DefensiveAbility.FORTIFIED -> "Fortified" to "Only Siege Attacks can be used against it in the Ranged and Siege Attacks phase. IF this enemy has site fortification as well, it cannot be attacked at all during the Ranged and Siege phase."
+    DefensiveAbility.FORTIFIED -> "Fortified" to "Only Siege Attacks can be used against it in the Ranged and Siege Attacks phase. If this enemy has site fortification as well, it cannot be attacked at all during the Ranged and Siege phase."
     DefensiveAbility.ELUSIVE -> "Elusive" to "Increased Armor value. The lower value is used only in the Attack phase, and only if all its attacks are successfully Blocked. Any Armor modifications apply to both values."
     DefensiveAbility.ARCANE_IMMUNITY -> "Arcane Immunity" to "Not affected by any non-Attack/Block effects. Effects that directly affect its attacks still apply."
     DefensiveAbility.UNFORTIFIED -> "Unfortified" to "All site fortifications are ignored for this enemy."
