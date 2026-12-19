@@ -31,11 +31,18 @@ abstract class AutosaveSessionViewModel<T>(
     private val repository: SingleSlotAutosaveRepository<T, *>,
 ) : ViewModel() {
 
+    /**
+     * The restored or latest session; null until the restore finishes, and stays null if nothing
+     * was saved.
+     */
     var session: T? by mutableStateOf(null)
         private set
 
-    // Guards mutate{} against a double-tap firing two overlapping mutations - button click
-    // handlers disable themselves on this flag, so it only needs to be read/written here.
+    /**
+     * True while a [mutate] is running. Guards mutate{} against a double-tap firing two overlapping
+     * mutations - button click handlers disable themselves on this flag, so it only needs to be
+     * read/written here.
+     */
     var isBusy: Boolean by mutableStateOf(false)
         private set
 
