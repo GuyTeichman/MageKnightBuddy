@@ -1,6 +1,6 @@
 # Domain glossary — Scoring / Score Calculator
 
-Terms for the Scoreboard tab, the Score Calculator wizard, and the Scoring Session model that backs both. See `CONTEXT.md` for the other two glossary slices (Dummy Player tab, Enemy Picker).
+Terms for the Scoreboard tab, the Score Calculator wizard, and the Scoring Session model that backs both. See `CONTEXT.md` for the other three glossary slices (Dummy Player tab, Enemy Picker, Sites).
 
 **Scenario**:
 A named game setup, with its own map/tile configuration, end condition, and scoring rules, defined in the rulebook's Scenario Book (e.g. Solo Conquest, First Reconnaissance).
@@ -19,7 +19,7 @@ The optional free-text name of whoever physically played a Scoring Session, ente
 _Avoid_: User, name (ambiguous with Knight's display name)
 
 **Scoreboard**:
-The tab and screen listing every Scoring Session saved on this device, as a table (Knight / Score / Outcome), most recent first. Tapping a row opens that session's full category breakdown. Distinct from **Global Scoreboard** (stub, below).
+The tab and screen listing every Scoring Session saved on this device, as a list of full-width art cards (scenario art, Knight avatar, score, Won/Lost pill; issue #286), most recent first. Tapping a row opens that session's full category breakdown. Distinct from **Global Scoreboard** (stub, below).
 _Avoid_: History, leaderboard (leaderboard is reserved for the future Global Scoreboard)
 
 **Global Scoreboard** (stub):
@@ -30,7 +30,7 @@ Whether a Scoring Session was Won or Lost. Always **derived** from the same raw 
 _Avoid_: Result, victory (Outcome is the stored Won/Lost value; "victory condition" is the rule that computes it)
 
 **Standard Achievements Scoring**:
-The fixed six scoring categories used by every scenario: Greatest Knowledge, Greatest Leader, Greatest Adventurer, Greatest Loot, Greatest Conqueror, Greatest Beating. Each has its own point formula based on deck/inventory/unit contents. Matches the rulebook's own "STANDARD ACHIEVEMENTS SCORING" heading (p.15) exactly — always in play, no expansions or Settings required. See `docs/rules/solo-scoring-overview.md`.
+The fixed six scoring categories used by every scenario except For the Council (which has no Fame or Standard Achievements at all): Greatest Knowledge, Greatest Leader, Greatest Adventurer, Greatest Loot, Greatest Conqueror, Greatest Beating. Each has its own point formula based on deck/inventory/unit contents. Matches the rulebook's own "STANDARD ACHIEVEMENTS SCORING" heading (p.15) exactly — always in play, no expansions or Settings required. See `docs/rules/solo-scoring-overview.md`.
 _Avoid_: Achievements Scoring (that term is reserved for the umbrella that also includes optional variants; use this term for the fixed six)
 
 **Achievements Scoring**:
@@ -73,4 +73,12 @@ The bonus (typically +3 Fame) an Achievements Scoring category awards to whichev
 _Avoid_: Bonus, achievement (Title is the comparison bonus; "Achievement" is the category itself)
 
 **Settings** (partial):
-The eventual place a player chooses which expansions and optional scoring variants (e.g. Greatest Quester) are in effect — answering "which expansions do I *own*", globally and stably. Deliberately **not** the same question as `docs/context-enemy-picker.md`'s **Enemy Picker**'s **Token Set** (which expansions' tokens are in *this game's* piles, a per-game setup choice a scenario can dictate); the two share the word "expansion" and nothing else, so don't collapse them. A minimal Settings *screen* now exists (Backup & Restore, plus static About and app-icon Credits sections — see `docs/design/architecture.md`), but this expansion/variant-toggle role of Settings is **not built yet** — deferred to a later phase. Until it is, the app behaves as if its default will be "every expansion enabled" (see Achievements Scoring) — so Apocalypse Dragon content like Greatest Quester is scored unconditionally rather than gated behind a toggle that doesn't exist yet.
+The eventual place a player chooses which expansions and optional scoring variants (e.g. Greatest Quester) are in effect — answering "which expansions do I *own*", globally and stably. Deliberately **not** the same question as `docs/context-enemy-picker.md`'s **Enemy Picker**'s **Token Set** (which expansions' tokens are in *this game's* piles, a per-game setup choice a scenario can dictate); the two share the word "expansion" and nothing else, so don't collapse them. A minimal Settings *screen* now exists (Backup & Restore, Reset, About, Credits — see `docs/design/architecture.md`), but this expansion/variant-toggle role of Settings is **not built yet** — deferred to a later phase. Until it is, the app behaves as if its default will be "every expansion enabled" (see Achievements Scoring) — so Apocalypse Dragon content like Greatest Quester is scored unconditionally rather than gated behind a toggle that doesn't exist yet.
+
+**Backup**:
+A JSON file the player saves and restores from the Settings screen, through the Android file picker (Google Drive, local storage, anywhere). It holds every finished **Scoring Session** and the Sites tab's favorites, not the in-progress autosaves. Restore **replaces** the local records after a confirmation. The file carries its own `formatVersion`, separate from the Room schema (`BackupCodec`, `BackupDocument` in `data/`; [ADR-0009](adr/0009-saf-json-backup-instead-of-drive-api.md)).
+_Avoid_: Sync, export (nothing is merged or kept in step; one file, one snapshot)
+
+**Reset**:
+The Settings action (issue #304) that returns the app to its first-launch state: it deletes every saved and in-progress game, the Sites favorites, and the **Tutorial** "seen" flags (`AppReset` in `data/`). It does not touch a Backup file.
+_Avoid_: Clear history (it clears far more than the Scoreboard)
