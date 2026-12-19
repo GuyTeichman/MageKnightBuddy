@@ -20,8 +20,10 @@ fun createDatabase(context: Context): MageKnightBuddyDatabase =
         // Android platform's built-in SQLite. Using the same driver in production and in
         // JVM unit tests keeps their behavior identical - see ADR-0003 for why tests need this.
         .setDriver(BundledSQLiteDriver())
-        // No migrations are written yet, so a version bump would otherwise crash at runtime.
-        // Instead, wipe and recreate all tables on schema changes - acceptable pre-release,
-        // since there's no user data to preserve yet.
+        // No Migrations are written yet, so a version bump would otherwise crash at runtime;
+        // instead Room drops and recreates every table. Releases have shipped (v1.0.0 onward), so
+        // this is no longer harmless: the next version bump would silently wipe every saved
+        // session and all scoring history. Schema export is also off (see MageKnightBuddyDatabase),
+        // so there are no schema files yet to write or test a Migration against.
         .fallbackToDestructiveMigration(dropAllTables = true)
         .build()

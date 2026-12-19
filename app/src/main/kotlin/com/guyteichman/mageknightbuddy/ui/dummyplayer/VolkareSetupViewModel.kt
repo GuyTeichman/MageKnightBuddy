@@ -23,7 +23,8 @@ import kotlinx.coroutines.launch
  * Backs Volkare mode's setup fields (Scenario, Race Level, Wound count) - the Volkare counterpart
  * to [DummyPlayerSetupViewModel]. The setup screen hosts this alongside [DummyPlayerSetupViewModel]
  * and [ProxyPlayerSetupViewModel] side by side, switching which one drives Start/Restore based on
- * which mode is currently selected in `DummyPlayerScreen.kt`'s `DummyPlayerModeSelector`.
+ * which mode is currently selected in `DummyPlayerScreen.kt`'s `VolkareOrKnightSelector` /
+ * `StandardOrProxyPlayerSelector`.
  */
 @OptIn(SavedStateHandleSaveableApi::class)
 class VolkareSetupViewModel(

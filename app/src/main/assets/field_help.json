@@ -124,7 +124,7 @@
     "source": "For the Council scoring, Solo, Apocalypse Dragon rulebook p.25"
   },
   "Round-Prep Offers": {
-    "text": "When a Dummy Player is in play, the lowest Advanced Action offer card is added to the Dummy Player's deck (which is then reshuffled) instead of being discarded, and the lowest Spell offer card grants the Dummy Player one crystal of its color, with no 3-crystal cap.",
+    "text": "When a Dummy Player is in play, the lowest Advanced Action offer card is added to the Dummy Player's deck instead of going under the Advanced Action deck. Its deck and discard pile are then shuffled together. The lowest Spell offer card also grants the Dummy Player one crystal of its color, with no 3-crystal cap.",
     "source": "Cooperative and Solo Scenarios, Dummy Player, rulebook p.15"
   },
   "Turns Remaining": {
@@ -133,11 +133,11 @@
   },
   "Heads Defeated": {
     "text": "+5 Fame for each Apocalypse Dragon head you defeated (excluding the Control head, which auto-defeats once the other 4 fall).",
-    "source": "Against the Dragon scoring, Solo, Apocalypse Dragon rulebook p.34"
+    "source": "Against the Dragon / Apocalypse is Here scoring, Solo, Apocalypse Dragon rulebook p.34/p.38"
   },
   "All Heads Defeated": {
     "text": "+15 Fame more if you defeated all heads. To win the scenario you must defeat all heads.",
-    "source": "Against the Dragon scoring, Solo, Apocalypse Dragon rulebook p.34"
+    "source": "Against the Dragon / Apocalypse is Here scoring, Solo, Apocalypse Dragon rulebook p.34/p.38"
   },
   "Horsemen Defeated": {
     "text": "+4 Fame for each of the Four Horsemen you defeated.",
@@ -201,11 +201,11 @@
   },
   "Combat Level": {
     "text": "How difficult the combat against Volkare and the city is, chosen before setup. Higher Combat Level gives a higher Fame bonus.",
-    "source": "Volkare's Quest / Volkare's Return, Scenario difficulty, Lost Legion rulebook p.17/p.14"
+    "source": "Volkare's Quest / Volkare's Return, Scenario difficulty, Lost Legion rulebook p.15/p.12"
   },
   "Race Level": {
     "text": "How much time pressure Volkare exerts, chosen before setup. This determines the multiplier (1× / 1.5× / 2×) applied to the Volkare Combat Bonus if you defeat him.",
-    "source": "Volkare's Quest / Volkare's Return, Scenario difficulty, Lost Legion rulebook p.17/p.14"
+    "source": "Volkare's Quest / Volkare's Return, Scenario difficulty, Lost Legion rulebook p.15/p.12"
   },
   "Volkare's Quest: Cities Conquered": {
     "text": "+5 Fame for each city you conquered.",
@@ -228,7 +228,7 @@
     "source": "Mage Knight: The Apocalypse Dragon rulebook, p.17"
   },
   "Proxy Player Objective": {
-    "text": "Green: move to the closest unconquered adventure site. Red: closest unconquered fortified site or monastery. White: closest site to recruit a Unit or learn an Advanced Action/Spell. Blue: whichever of those is furthest from the portal. If none is reachable, explore instead.",
+    "text": "Green: move to the closest unconquered adventure site. Red: closest unconquered fortified site or unburned monastery. White: closest site to recruit a Unit or learn an Advanced Action/Spell. Blue: the closest of those further from the portal than its Hero. If none is reachable, explore instead.",
     "source": "Mage Knight: The Apocalypse Dragon rulebook, p.16-17"
   }
 }

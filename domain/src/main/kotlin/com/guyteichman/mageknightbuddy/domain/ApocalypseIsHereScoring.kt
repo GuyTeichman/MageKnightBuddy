@@ -2,7 +2,7 @@ package com.guyteichman.mageknightbuddy.domain
 
 // Apocalypse is Here always starts with exactly 4 Horsemen (docs/rules/apocalypse-is-here.md,
 // "Overview") and 5 Apocalypse Dragon heads - 1 Control head plus 4 others ("Key facts" section,
-// citing page 36) - so both totals below are fixed, not scenario-configurable.
+// citing page 34) - so both totals below are fixed, not scenario-configurable.
 private const val TOTAL_HORSEMEN = 4
 private const val TOTAL_NON_CONTROL_HEADS = 4
 

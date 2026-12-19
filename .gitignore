@@ -20,6 +20,10 @@ captures/
 __pycache__/
 *.pyc
 
+# Release artifacts (never commit these)
+*.apk
+*.aab
+
 # Editor workspace files (machine-specific)
 *.code-workspace
 
