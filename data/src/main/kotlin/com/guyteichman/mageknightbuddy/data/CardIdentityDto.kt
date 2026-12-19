@@ -26,15 +26,17 @@ sealed interface CardIdentityDto {
     data class DualColor(val colorA: String, val colorB: String) : CardIdentityDto
 }
 
-// Maps a domain CardIdentity to its DTO mirror. `internal` (rather than `private`) makes this
-// visible to both mapper files above, which live in the same Gradle module but different source
-// files - a single shared copy instead of one private copy per mapper.
+/**
+ * Maps a domain CardIdentity to its DTO mirror. `internal` (rather than `private`) makes this
+ * visible to both mapper files above, which live in the same Gradle module but different source
+ * files - a single shared copy instead of one private copy per mapper.
+ */
 internal fun CardIdentity.toDto(): CardIdentityDto = when (this) {
     is CardIdentity.SingleColor -> CardIdentityDto.SingleColor(color.name)
     is CardIdentity.DualColor -> CardIdentityDto.DualColor(colorA.name, colorB.name)
 }
 
-// The reverse of toDto() above.
+/** The reverse of [toDto]: maps the stored DTO back to a domain [CardIdentity]. */
 internal fun CardIdentityDto.toDomain(): CardIdentity = when (this) {
     is CardIdentityDto.SingleColor -> CardIdentity.SingleColor(CardColor.valueOf(color))
     is CardIdentityDto.DualColor -> CardIdentity.DualColor(CardColor.valueOf(colorA), CardColor.valueOf(colorB))

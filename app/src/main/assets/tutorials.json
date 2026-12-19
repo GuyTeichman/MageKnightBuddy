@@ -3,24 +3,24 @@
     "title": "Dummy Player Setup",
     "steps": [
       {
-        "title": "What this tab is for",
-        "body": "This tab runs an automated opponent that paces your solo or cooperative game. It never plays the board for you: the Standard opponent simply paces the round, while Volkare and the Proxy Player also tell you how to move their figure and when they fight — which you carry out at the table."
+        "title": "What this tab does",
+        "body": "This tab runs your automated opponent in a solo or cooperative game. The app plays the opponent's cards. If the opponent moves or fights, the app tells you and you carry it out at the table."
       },
       {
-        "title": "First: Volkare or a Knight",
-        "body": "Choose Volkare — the Lost Legion antagonist, who has no Knight — or a Knight you aren't playing, which stands in as the opponent."
+        "title": "Choose an opponent",
+        "body": "Pick Volkare, the Lost Legion opponent, or a Knight that nobody is playing."
       },
       {
-        "title": "Then: Standard or Proxy Player",
-        "body": "If you picked a Knight, choose how richly to run it. Standard just flips cards to keep the game moving. Proxy Player (from Apocalypse Dragon) is a fuller opponent that chases objectives around the map."
+        "title": "Standard or Proxy Player",
+        "body": "A Knight can run in two ways. Standard only flips cards to set the pace of each round. Proxy Player, from Apocalypse Dragon, also travels the map chasing objectives."
       },
       {
-        "title": "Set the options and Start",
-        "body": "Toggle Cooperative play and whether the game starts at night, then tap Start."
+        "title": "Start the game",
+        "body": "Set Cooperative play and Starts at night if they apply, then tap Start."
       },
       {
-        "title": "Resuming a game",
-        "body": "The app autosaves after every action, so you can close it mid-game. Next time, the Restore Game button on this screen picks up exactly where you left off — deck, round, and log intact."
+        "title": "Coming back later",
+        "body": "The app saves after every action, so you can close it mid-game. Tap Restore Game on this screen to pick up where you left off."
       }
     ]
   },
@@ -28,28 +28,28 @@
     "title": "Dummy Player",
     "steps": [
       {
-        "title": "A pacing opponent",
-        "body": "The Dummy Player is a stand-in that races you through the rounds. It never fights or moves on the map — watching its deck shrink is how you gauge how much time you have left."
+        "title": "What the Dummy Player does",
+        "body": "The Dummy Player sets the pace of each round. It never moves or fights. When its deck runs out, the round is about to end."
       },
       {
-        "title": "Tactics each round",
-        "body": "Each round opens with a Tactic draft for turn order. Pick your card in the popup — the app applies the correct pick order and Tactic removal for your specific scenario, so you never have to look those rules up."
+        "title": "Tactics",
+        "body": "Each round starts with choosing Tactics. Pick your card in the popup. The app handles the pick order and removes Tactics as your scenario requires."
       },
       {
         "title": "Play Turn",
-        "body": "Tap Play Turn and the app plays the whole turn for you, flipping the Dummy Player's cards by your scenario's rules. You never track that yourself — just watch its deck shrink, because that shrinking deck is your clock."
+        "body": "Tap Play Turn on the Dummy Player's turn. The app flips its cards and shows how many are left."
       },
       {
-        "title": "Ending and preparing a round",
-        "body": "When its deck runs empty it announces End of the Round — everyone takes one last turn, then tap End Round. The app reshuffles its deck and swaps the offers for you; the dialog just asks which colour was removed from the Advanced Action offer and which from the Spell offer, so it can keep the deck right."
+        "title": "End of the round",
+        "body": "When its deck is empty, the Dummy Player announces End of the Round. Everyone takes one more turn, then tap End Round. The app asks which colour left the Advanced Action offer and which left the Spell offer, then updates and reshuffles the deck."
       },
       {
-        "title": "Undo anything",
-        "body": "Tapped the wrong thing? The undo arrow at the bottom-left reverts your last action, so mistakes are cheap."
+        "title": "Undo",
+        "body": "The undo arrow at the bottom left takes back your last action."
       },
       {
-        "title": "Why the deck count matters",
-        "body": "Some scenarios (such as Solo Conquest) score you on how many cards are left in the Dummy Player's deck at the end — so keep an eye on the count in the header."
+        "title": "Cards left",
+        "body": "Some scenarios, such as Solo Conquest, score the cards left in the Dummy Player's deck at the end of the game. The count is in the header."
       }
     ]
   },
@@ -57,32 +57,36 @@
     "title": "Proxy Player",
     "steps": [
       {
-        "title": "A richer opponent",
-        "body": "The Proxy Player, from Apocalypse Dragon, is a fuller opponent than the Standard Dummy Player: instead of just flipping cards, it actively chases objectives around the map. As with Volkare, the app narrates what it does; you resolve the real movement and combat at the table."
+        "title": "What the Proxy Player does",
+        "body": "The Proxy Player, from Apocalypse Dragon, is a Dummy Player that also travels the map chasing objectives. The app tells you what it does. You move its figure and resolve its fights at the table."
       },
       {
-        "title": "Tactics each round",
-        "body": "Each round opens with a Tactic draft for turn order. Pick your card in the popup — the app applies the pick order and Tactic removal your scenario uses, so you don't have to track them."
+        "title": "Tactics",
+        "body": "Each round starts with choosing Tactics. Pick your card in the popup. The app handles the pick order and removes Tactics as your scenario requires."
       },
       {
-        "title": "Objective cards",
-        "body": "Each turn it works toward an Objective Card drawn from its deck. The app tells you in plain words where that card's colour is headed — and there's a \"?\" next to it if you want the full breakdown."
+        "title": "Objectives",
+        "body": "The Proxy Player works toward one Objective Card at a time. The app shows where it is heading. Tap \"?\" next to it for the details."
       },
       {
         "title": "Play Turn",
-        "body": "Tap Play Turn: if it already has an objective it adds a Shield token and flips 3 cards; otherwise it draws a new objective and flips 2 more. Crystals matching the last card's colour flip extra cards, just like the Dummy Player."
+        "body": "Tap Play Turn on its turn. With an objective, it adds a Shield token and flips 3 cards. Without one, it draws a new objective and flips 2 more cards. Crystals matching the last card's colour flip extra cards, as for the Dummy Player."
       },
       {
-        "title": "Movement points",
-        "body": "The app totals the objective's movement points for you — from the card type, its Shield tokens, and a Source-die bonus (including the gold die on days). Move its figure that many spaces toward its target."
+        "title": "Movement",
+        "body": "The app adds up the objective's movement points: the card type, its Shield tokens, and a Source die bonus (including the gold die by day). Move its figure that many spaces toward the target."
       },
       {
-        "title": "Finishing an objective",
-        "body": "Keep tapping Play Turn while it travels; it piles on Shield tokens and edges toward its target. Once you resolve the objective at the table, tap Complete Objective to clear it."
+        "title": "Completing an objective",
+        "body": "Keep tapping Play Turn each turn while it travels. Once you have resolved the objective at the table, tap Complete Objective."
       },
       {
-        "title": "Ending and preparing a round — and undo",
-        "body": "When its deck runs empty it announces End of the Round — everyone takes one last turn, then tap End Round. Just like the Dummy Player, the dialog asks which colour was removed from the Advanced Action offer and which from the Spell offer, so it can rebuild the deck; any unfinished objective is cleared for you. Tapped the wrong thing? The undo arrow at the bottom-left reverts your last action."
+        "title": "End of the round",
+        "body": "When its deck is empty, the Proxy Player announces End of the Round. Everyone takes one more turn, then tap End Round. The app asks which colour left the Advanced Action offer and which left the Spell offer, then rebuilds the deck. An unfinished objective is cleared."
+      },
+      {
+        "title": "Undo",
+        "body": "The undo arrow at the bottom left takes back your last action."
       }
     ]
   },
@@ -90,24 +94,36 @@
     "title": "Volkare",
     "steps": [
       {
-        "title": "The Lost Legion antagonist",
-        "body": "Volkare replaces the Dummy Player in Volkare's Return and Volkare's Quest, racing you across the map. The app narrates each card he reveals; you move his figure and resolve any fight at the table."
+        "title": "Who Volkare is",
+        "body": "Volkare takes the Dummy Player's place in Volkare's Return and Volkare's Quest. The app tells you what each of his cards means. You move his figure and resolve his fights at the table."
       },
       {
-        "title": "Tactics each round",
-        "body": "Each round opens with a Tactic draft for turn order. Whatever your scenario, and whether you're playing solo or cooperatively, the app applies the right pick order and Tactic removal for you — so you never look those rules up."
+        "title": "Tactics",
+        "body": "Each round starts with choosing Tactics. Pick your card in the popup. The app handles the pick order and removes Tactics as your scenario requires, solo or cooperative."
       },
       {
-        "title": "One card per turn",
-        "body": "Volkare's deck is dealt once and never reshuffled. Each turn reveals a single card — tap Play Turn and the app tells you what it means: which way he moves, whether the Source die (one of the shared mana dice) is rerolled, or whether he attacks. Volkare never calls End of the Round himself, so when your own round ends, tap End Round to advance to the next one."
+        "title": "Play Turn",
+        "body": "Volkare reveals one card per turn. Tap Play Turn and the app tells you what happens: where he moves, whether a Source die is rerolled, or whether he attacks. His deck is never reshuffled."
+      },
+      {
+        "title": "End Round",
+        "body": "Volkare never announces End of the Round. When your round ends, tap End Round to start the next one."
       },
       {
         "title": "City Revealed (Return only)",
-        "body": "In Volkare's Return, flip the City Revealed switch once the city tile appears on the board. Before it's set, moves are narrated as fixed compass directions; after, as moving toward the city."
+        "body": "In Volkare's Return, turn on City Revealed once the city tile is on the map. Until then he moves in fixed compass directions. After that he moves toward the city."
       },
       {
-        "title": "Deck's end — and undo",
-        "body": "In Volkare's Return an empty deck triggers Frenzy: every turn afterward is a double move, forever. In Volkare's Quest, his last move card means he reached the portal and you've lost the race. A Quest move that would leave the map goes toward the portal instead. Next to the portal he steps onto it; his next move there wins. Tapped wrong? The undo arrow reverts your last action."
+        "title": "The portal (Quest only)",
+        "body": "In Volkare's Quest, a move that would leave the map goes toward the portal instead. From the space next to the portal he steps onto it, and his next move wins him the game."
+      },
+      {
+        "title": "When the deck runs out",
+        "body": "In Volkare's Return, an empty deck starts Frenzy: he moves twice every turn from then on. In Volkare's Quest, his last move card takes him to the portal and you lose."
+      },
+      {
+        "title": "Undo",
+        "body": "The undo arrow takes back your last action."
       }
     ]
   },
@@ -115,28 +131,28 @@
     "title": "Enemies",
     "steps": [
       {
-        "title": "Replaces the token piles",
-        "body": "This tab replaces the face-down enemy, ruin and faction token piles. It saves your progress for the whole game."
+        "title": "What this tab does",
+        "body": "This tab replaces the face-down piles of enemy, ruin and faction tokens. It keeps track of them for the whole game."
       },
       {
         "title": "Drawing a token",
-        "body": "Tap a pile's face to draw one. To draw several, even from different piles, set their steppers and tap Draw. Tap \"?\" on a drawn token for its abilities. You fight it at the table."
+        "body": "Tap a pile to draw one token. To draw several at once, even from different piles, set their steppers and tap Draw. Tap \"?\" on a drawn token to see its abilities. You fight it at the table."
       },
       {
-        "title": "The Draw Log is your board memory",
-        "body": "Every draw goes in the Draw Log, newest first. The app tracks no map, so the log is your record of which enemies still stand. Tap an entry's checkmark to add a note, like 'keep, NE tile'."
+        "title": "The Draw Log",
+        "body": "Every draw is listed in the Draw Log, newest first. The app doesn't know the map, so the log is your record of which enemies are still in play. Tap an entry's checkmark to add a note, such as \"keep, NE tile\"."
       },
       {
-        "title": "Marking defeats",
-        "body": "Beat a token? Tap Defeat on its zoomed view, or its checkmark in a grid. On a log entry, the checkmark opens Defeated, Discarded and the note. Left a dungeon, tomb or monastery enemy undefeated? Tap Discard; Return undoes it."
+        "title": "Defeating and discarding",
+        "body": "Defeated a token? Tap Defeat on its zoomed view, or its checkmark in a grid. In the log, the checkmark opens Defeated, Discarded and the note. Tap Discard for a dungeon, tomb or monastery enemy you left undefeated. Return undoes it."
       },
       {
         "title": "Choosing your tokens",
-        "body": "Tap the strip at the top to pick expansions and Draw with replacement. Apply & Reset rebuilds the piles and clears the log."
+        "body": "Tap the strip at the top to choose expansions and turn on Draw with replacement. Apply & Reset rebuilds the piles and clears the log."
       },
       {
-        "title": "Surveying a pile",
-        "body": "Tap a pile's count line to see which tokens remain, by type (never in draw order)."
+        "title": "What's left in a pile",
+        "body": "Tap the count under a pile to see which tokens are left, grouped by type. The draw order stays hidden."
       }
     ]
   }
