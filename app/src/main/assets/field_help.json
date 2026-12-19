@@ -1,6 +1,6 @@
 {
   "Fame": {
-    "text": "Your Fame total at game end, before Achievements and bonuses. Unused faction tokens go in their own field.",
+    "text": "Your Fame total at game end, before Achievements and bonuses.",
     "source": "Solo Conquest scoring, rulebook p.19"
   },
   "Unused Faction Tokens": {
@@ -12,11 +12,11 @@
     "source": "Standard Achievements Scoring, rulebook p.15"
   },
   "Greatest Leader": {
-    "text": "The total level of all your Units. A wounded Unit only counts half its level, rounded down.",
+    "text": "The total level of all your Units. A wounded Unit counts as half its level, rounded down.",
     "source": "Standard Achievements Scoring, rulebook p.15"
   },
   "Greatest Adventurer": {
-    "text": "2 Fame per Shield token you placed on an adventure site, including mazes and labyrinths.",
+    "text": "2 Fame per Shield token you placed on an adventure site.",
     "source": "Standard Achievements Scoring, rulebook p.15; Maze/Labyrinth, Lost Legion rulebook p.5"
   },
   "Greatest Loot": {
@@ -36,11 +36,11 @@
     "source": "Apocalypse Dragon Variant Rules, rulebook p.43"
   },
   "Cities Conquered": {
-    "text": "+10 Fame for each city you conquered this game. The default Solo Conquest setup uses a Level 5 city and a Level 8 city, but players may pick different levels to adjust difficulty.",
-    "source": "Solo Conquest scoring, rulebook p.19"
+    "text": "+10 Fame for each city you conquered this game.",
+    "source": "Solo Conquest scoring, rulebook p.19; Volkare's Camp, Lost Legion rulebook p.10"
   },
   "All Cities Conquered": {
-    "text": "+15 Fame bonus if you conquered every city in the game — this is also what determines whether you Won or Lost.",
+    "text": "+15 Fame bonus if you conquered every city in the game. To win the scenario you must conquer every city.",
     "source": "Solo Conquest scoring, rulebook p.19"
   },
   "First Reconnaissance: Rounds Finished Early": {
@@ -84,7 +84,7 @@
     "source": "Solo Conquest scoring, rulebook p.19"
   },
   "Solo Blitz: City Conquered": {
-    "text": "+10 Fame, plus +15 for all cities: +25 total. Conquering it wins the game.",
+    "text": "+10 Fame for conquering the city, plus +15 for conquering all cities: +25 total. To win the scenario you must conquer the city.",
     "source": "Solo Blitz scoring, Apocalypse Dragon rulebook p.24"
   },
   "Solo Blitz: Rounds Finished Early": {
@@ -92,7 +92,7 @@
     "source": "Solo Blitz scoring, Apocalypse Dragon rulebook p.24"
   },
   "Dummy Player's Deck": {
-    "text": "+1 Fame for each card still unflipped in the Dummy Player's Deed deck at game end — a fuller deck means you finished with time to spare.",
+    "text": "+1 Fame for each card still unflipped in the Dummy Player's Deed deck at game end.",
     "source": "Solo Conquest scoring, rulebook p.19"
   },
   "End of Round": {
@@ -100,35 +100,35 @@
     "source": "Solo Conquest scoring, rulebook p.19"
   },
   "City Revealed": {
-    "text": "+10 Fame if you revealed the map's capital city by the end of the game — this is also what determines whether you Won or Lost.",
+    "text": "+10 Fame if you revealed the map's city by the end of the game. To win the scenario you must reveal the city.",
     "source": "First Reconnaissance scoring, Solo, Apocalypse Dragon rulebook p.23"
   },
   "High Priestess Defeated": {
-    "text": "+20 Fame if you defeated the High Priestess — this is also what determines whether you Won or Lost.",
+    "text": "+20 Fame if you defeated the High Priestess. To win the scenario you must defeat the High Priestess.",
     "source": "The Hidden Valley scoring, Solo, Shades of Tezla Scenario Book p.26"
   },
   "Graveyards Sealed": {
-    "text": "+5 Fame for each Graveyard you sealed, plus +10 more if you sealed both Graveyards and also defeated the Necromancer.",
+    "text": "+5 Fame for each Graveyard you sealed, plus +10 more if you sealed both Graveyards and also defeated the Necromancer. To win the scenario you must seal all graveyards.",
     "source": "The Realm of the Dead scoring, Solo, Shades of Tezla Scenario Book p.25"
   },
   "Necromancer Defeated": {
-    "text": "+10 Fame if you defeated the Necromancer — sealing both Graveyards and defeating the Necromancer is also what determines whether you Won or Lost.",
+    "text": "+10 Fame if you defeated the Necromancer. To win the scenario you must defeat the Necromancer.",
     "source": "The Realm of the Dead scoring, Solo, Shades of Tezla Scenario Book p.25"
   },
   "For the Council: Quest Points": {
-    "text": "Your total Quest Points scored — the base of your score in this Quest-driven scenario. There's no Fame or Standard Achievements scoring in For the Council.",
+    "text": "Your total Quest Points scored.",
     "source": "For the Council scoring, Solo, Apocalypse Dragon rulebook p.25"
   },
   "For the Council: Reputation": {
-    "text": "Tap the number under your Shield token: that many Quest Points, or −10 on X. +2 or higher wins.",
+    "text": "Your Reputation modifier. The X spot is counted as −10. To win the scenario your Reputation modifier must be +2 or higher.",
     "source": "For the Council scoring, Solo, Apocalypse Dragon rulebook p.25"
   },
   "Round-Prep Offers": {
-    "text": "When a Dummy Player is in play, round-prep changes: the lowest Advanced Action offer card goes into the Dummy Player's deck (which is then reshuffled) instead of being discarded, and the lowest Spell offer card still goes to the bottom of the Spell deck as usual but also grants the Dummy Player one crystal of its color, with no 3-crystal cap.",
+    "text": "When a Dummy Player is in play, the lowest Advanced Action offer card is added to the Dummy Player's deck (which is then reshuffled) instead of being discarded, and the lowest Spell offer card grants the Dummy Player one crystal of its color, with no 3-crystal cap.",
     "source": "Cooperative and Solo Scenarios, Dummy Player, rulebook p.15"
   },
   "Turns Remaining": {
-    "text": "A rough estimate of how many turns are left in this Round. Each turn the automated player flips 3 cards, then 1 extra card per crystal it holds matching the color of the 3rd card; once its deck runs out, its next turn declares End of Round. Since the deck order is shuffled and hidden, the exact number varies — the range runs from the fewest possible turns (many crystal-matched chains, so it burns through the deck fast) to the most (few or no chains), and always counts the final End-of-Round turn.",
+    "text": "An estimate of how many turns are left in this Round. Each turn the automated player flips 3 cards, then 1 extra card per crystal it holds matching the color of the 3rd card. Once its deck runs out, its next turn declares End of Round. Since the deck order is shuffled and hidden, the exact number of turns left is unknown. The range displayed here runs from the fewest possible turns (many crystal-matched chains, so it burns through the deck fast) to the most (few or no chains), and always counts the final End-of-Round turn.",
     "source": "Cooperative and Solo Scenarios, Dummy Player, rulebook p.15 (Proxy Player: Apocalypse Dragon rulebook pp.16-19)"
   },
   "Heads Defeated": {
@@ -136,7 +136,7 @@
     "source": "Against the Dragon scoring, Solo, Apocalypse Dragon rulebook p.34"
   },
   "All Heads Defeated": {
-    "text": "+15 Fame more if you defeated all 4 heads — this is also what determines whether you Won or Lost (the Control head auto-defeats once the other 4 fall).",
+    "text": "+15 Fame more if you defeated all heads. To win the scenario you must defeat all heads.",
     "source": "Against the Dragon scoring, Solo, Apocalypse Dragon rulebook p.34"
   },
   "Horsemen Defeated": {
@@ -144,7 +144,7 @@
     "source": "Against the Horsemen scoring, Solo, Apocalypse Dragon rulebook p.31"
   },
   "All Horsemen Defeated": {
-    "text": "+15 Fame more if you defeated all four Horsemen — this is also what determines whether you Won or Lost.",
+    "text": "+15 Fame more if you defeated all four Horsemen. To win the scenario you must defeat all Horsemen.",
     "source": "Against the Horsemen scoring, Solo, Apocalypse Dragon rulebook p.31"
   },
   "Apocalypse is Here: Horsemen Defeated": {
@@ -152,11 +152,11 @@
     "source": "Apocalypse is Here scoring, Solo, Apocalypse Dragon rulebook p.38"
   },
   "Avatars Defeated": {
-    "text": "+10 Fame for each Avatar of Tezla you defeated — Tezla's Spirit for the Elementalists, Dark Tezla for the Dark Crusaders.",
+    "text": "+10 Fame for each Avatar of Tezla you defeated: Tezla's Spirit for the Elementalists, Dark Tezla for the Dark Crusaders.",
     "source": "Life and Death scoring, Solo, Shades of Tezla Scenario Book p.23"
   },
   "Both Avatars Defeated": {
-    "text": "+15 Fame more if you defeated both Avatars — this is also what determines whether you Won or Lost.",
+    "text": "+15 Fame if you defeated both Avatars. To win the scenario you must defeat both Avatars.",
     "source": "Life and Death scoring, Solo, Shades of Tezla Scenario Book p.23"
   },
   "Relic Pieces Found": {
@@ -164,7 +164,7 @@
     "source": "The Lost Relic scoring, Solo, Shades of Tezla Scenario Book p.28"
   },
   "All Relic Pieces Found": {
-    "text": "+10 Fame more if you found every piece of the relic — this is also what determines whether you Won or Lost.",
+    "text": "+10 Fame more if you found every piece of the relic. To win the scenario you must find every piece of the relic.",
     "source": "The Lost Relic scoring, Solo, Shades of Tezla Scenario Book p.28"
   },
   "Destroyed Site Tokens": {
@@ -172,43 +172,43 @@
     "source": "Against the Apocalypse scoring, Solo, Apocalypse Dragon rulebook p.28"
   },
   "Ziggurat/Pyramid Floors Conquered": {
-    "text": "+5 Fame for each of the ziggurat and the pyramid you conquered at least one floor of — a flat bonus per site, not scaled by which exact floor you reached. Conquering a floor of both is also required to Win.",
+    "text": "+5 Fame for each of the Ziggurat and the Pyramid you conquered at least one floor of. To win the scenario you must conquer a floor of both the Ziggurat and the Pyramid.",
     "source": "Against the Apocalypse scoring, Solo, Apocalypse Dragon rulebook p.28"
   },
   "Wound Cards on Units": {
-    "text": "Arythea only: your Wound cards attached to Units, added to your Wounds in deck for her Win condition (at least 10 total). Her Greatest Beating also scores 0 regardless of Wounds in deck.",
+    "text": "Arythea only: Number of Wound cards attached to Units, added to your Wounds in deck. To win the scenario you must have at least 10 total Wounds. These wounds will not apply the usual penalty to your Fame.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Crystal Colors in Inventory": {
-    "text": "Goldyx only: check every crystal color you have at least one of in your Inventory. Having all 4, plus at least 4 Spells in your deck, is required to Win.",
+    "text": "Goldyx only: check every crystal color you have at least one of in your Inventory. To win the scenario you must have all 4 colors, plus at least 4 Spells in your deck.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Puppet Master": {
-    "text": "Krang only, on top of Standard Achievements: highest Fame among Puppet Master tokens, +2 per distinct Fame value. 4+ distinct values needed to Win.",
+    "text": "Krang only: highest Fame among Puppet Master tokens, +2 per distinct Fame value. To win the scenario you must have at least 4 distinct values.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "All Basic Actions in Deck": {
-    "text": "Braevalar only: whether every Basic Action card is still in your deck (none thrown away) — required, along with having an Advanced Action of every color, to Win.",
+    "text": "Braevalar only: whether every Basic Action card is still in your deck (none thrown away). To win the scenario you must keep every Basic Action card in your deck.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Advanced Action Colors in Deck": {
-    "text": "Braevalar only: colors of Advanced Actions in your deck (a dual-color card counts as one color). All 4 needed to Win.",
+    "text": "Braevalar only: colors of Advanced Actions in your deck (a dual-color card counts as one color). To win the scenario you must have Advanced Actions of all 4 colors.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Final Space Move Cost": {
-    "text": "Braevalar only: +Fame equal to the normal Move cost (at Night) of the space you finish the game on, e.g. Mountains = 5, Lakes = 2.",
+    "text": "Braevalar only: gain Fame equal to the normal Move cost (at Night) of the space you finish the game on. Mountains count as 5, Lakes as 2.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Combat Level": {
-    "text": "How tough Volkare and the city are, chosen before setup — Daring, Heroic, or Legendary. This is also the base value (30/40/50) the Volkare Combat Bonus starts from if you defeat him.",
+    "text": "How difficult the combat against Volkare and the city is, chosen before setup. Higher Combat Level gives a higher Fame bonus.",
     "source": "Volkare's Quest / Volkare's Return, Scenario difficulty, Lost Legion rulebook p.17/p.14"
   },
   "Race Level": {
-    "text": "How much time pressure Volkare exerts, chosen before setup — Fair, Tight, or Thrilling. This is also the multiplier (1× / 1.5× / 2×) applied to the Volkare Combat Bonus if you defeat him.",
+    "text": "How much time pressure Volkare exerts, chosen before setup. This determines the multiplier (1× / 1.5× / 2×) applied to the Volkare Combat Bonus if you defeat him.",
     "source": "Volkare's Quest / Volkare's Return, Scenario difficulty, Lost Legion rulebook p.17/p.14"
   },
   "Volkare's Quest: Cities Conquered": {
-    "text": "+5 Fame for each city you conquered (Solo setup always has 2). Conquering cities isn't this scenario's goal, unlike Volkare's Return's +20 for its one city.",
+    "text": "+5 Fame for each city you conquered.",
     "source": "Volkare's Quest scoring, Lost Legion rulebook p.17"
   },
   "City Conquered (Volkare's Return)": {
@@ -216,15 +216,15 @@
     "source": "Volkare's Return scoring, Lost Legion rulebook p.14"
   },
   "Volkare Defeated": {
-    "text": "Whether Volkare's entire army was destroyed — this determines whether you Won or Lost, and whether the Volkare Combat Bonus applies at all.",
+    "text": "Whether Volkare's entire army was destroyed. To win the scenario you must defeat Volkare's entire army.",
     "source": "Volkare's Quest / Volkare's Return, Outcome, Lost Legion rulebook p.17/p.14"
   },
   "Volkare Combat Bonus": {
-    "text": "Only scored if Volkare was defeated: start from 30/40/50 Fame for Daring/Heroic/Legendary Combat Level, +2 Fame per card still left in Volkare's deck, then multiply that subtotal only by 1× / 1.5× / 2× for Fair/Tight/Thrilling Race Level.",
+    "text": "Only scored if Volkare was defeated: start from 30/40/50 Fame for Daring/Heroic/Legendary Combat Level, +2 Fame per card still left in Volkare's deck, then multiply that subtotal by 1× / 1.5× / 2× for Fair/Tight/Thrilling Race Level.",
     "source": "Volkare's Quest / Volkare's Return scoring, Lost Legion rulebook p.17/p.14"
   },
   "Proxy Player Movement": {
-    "text": "Move by the most direct path toward your objective - terrain cost doesn't matter. You can't move into a space with another Hero, a lake, or a mountain. If your path would provoke or pass through a rampaging enemy, or pass through an unconquered fortified site/another player's keep, stop and resolve that instead of continuing.",
+    "text": "Move by the most direct path toward your objective, ignoring terrain cost. You cannot move into a space with another Hero, a lake, or a mountain. If your path would provoke or pass through a rampaging enemy, or pass through an unconquered fortified site/another player's keep, stop and resolve that instead of continuing.",
     "source": "Mage Knight: The Apocalypse Dragon rulebook, p.17"
   },
   "Proxy Player Objective": {

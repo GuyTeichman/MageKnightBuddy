@@ -4,7 +4,7 @@ Source: `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-
 
 The Scenario Book introduces these as optional rules to mix into other scenarios. Each heading carries the format the rulebook prints next to it. None of them is implemented in the app. Two of them do touch things the app models:
 
-- **Volkare's Camp in Place of a City** changes Solo Conquest scoring (city-leader and Greatest Conqueror inputs) — see "Scoring" below.
+- **Volkare's Camp in Place of a City** affects scoring (the camp counts as a city; pursuit Shields add Fame) — entered through the existing city inputs, see "Scoring" below.
 - **Control Over the Offers** and **More Players → Tactics in cooperative scenarios** interact with the Dummy Player's end-of-round and Tactic rules (`dummy-player.md`, `docs/context-dummy-player.md`).
 
 The general Volkare rules these variants lean on (army by level, his attack, assaulting him, cooperative assault) are in `volkare-combat.md`.
@@ -53,7 +53,10 @@ Once conquered, the camp gives three advantages — **on the camp space and on e
 - The **camp leader counts as a city leader**, and **a Shield on Volkare's token counts as a Shield on a City card**.
 - **Each Shield placed on the camp or an adjacent space by pursuing adds 1 Fame to the Greatest Conqueror category.**
 
-For the app: Solo Conquest scoring (`solo-conquest.md`, `solo-scoring-overview.md`) has no input for either effect. In a Solo Conquest game using this variant, the player's camp Shields would have to be entered as city Shields, and pursuit Shields add +1 each to Greatest Conqueror (which is otherwise 2 per Shield on a keep, mage tower or monastery).
+For the app (owner decision, issue #378): the camp scores like a city, so the Score Calculator has **no separate input** for this variant. Enter it through the existing city inputs:
+
+- A conquered camp counts as a **conquered city** (e.g. Solo Conquest's "Cities Conquered" and the all-cities bonus — the camp replaced one of the cities, so conquering every city includes the camp).
+- **Pursuit Shields** have no field of their own. In solo play no Titles are awarded, so which line the Fame lands on doesn't change the total: add **1 per pursuit Shield** to your Fame total. Don't count them as Greatest Conqueror Shields — that input is 2 Fame per Shield on a keep, mage tower or monastery, which would double-count them.
 
 ### Sub-variants
 
