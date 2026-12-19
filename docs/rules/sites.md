@@ -200,6 +200,11 @@ match `docs/rules/enemy-tokens.md`.
   gain an Artifact and three random mana crystals as your reward. Roll a mana die three times to
   determine their color. If gold is rolled, you choose the color you gain; if black is rolled you
   get Fame +1 instead of a crystal.
+- **Source note:** the replacement of defeated monsters by new face-down brown tokens comes from the
+  Quick Reference Sheet. The base Rule Book (p.10, Combat Outcomes 3c) only says the surviving
+  monsters are returned face up and stay; it never mentions a replacement draw. **By owner ruling**
+  the two do not conflict and both apply: survivors stay face up, and each defeated monster is
+  replaced by a face-down brown token. Same rule in `enemy-tokens.md` ("Token pile lifecycle").
 
 ### Dungeon
 `id: dungeon` · `category: ADVENTURE_SITE` · `expansion: BASE` · QRS p.1

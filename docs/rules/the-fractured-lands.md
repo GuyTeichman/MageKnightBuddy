@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 40–41.
 
-An open-ended exploration/quest scenario with no definitive combat goal — teleportation via "folding corridors" is the signature mechanic. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
+An open-ended exploration/quest scenario with no definitive combat goal — teleportation via "folding corridors" is the signature mechanic. The Score Calculator scores this scenario's Solo variant (`FracturedLandsScoring`).
 
 ## Overview
 

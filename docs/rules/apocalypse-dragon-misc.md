@@ -91,7 +91,7 @@ The five new tiles are shown in one small picture, unlabelled individually. The 
 | \*11\* (Core non-city) | lake | forest | wasteland, pyramid | desert | wasteland | plains, village | swamp, an adventure site (a bone/skull-ring icon — not identified) |
 | \*12\* (Core non-city) | wasteland, draconum | hills | desert, oasis | desert, pyramid | mountain | forest | swamp, monastery |
 
-Cross-checks: the two ziggurat tiles are Countryside and the two pyramid tiles are Core, matching Against the Apocalypse's setup and `solo-conquest-challenge.md`'s "ziggurat tiles 16, 17". The tile shown in the p.14 "Child Seer" quest example has the same layout as \*12\* above.
+Cross-checks: the two ziggurat tiles are Countryside and the two pyramid tiles are Core, matching Against the Apocalypse's setup and `solo-conquest-challenge.md`'s Coral row (the Ziggurat tiles are 16 and 17). The tile shown in the p.14 "Child Seer" quest example has the same layout as \*12\* above.
 
 ## Table of contents (p.3)
 

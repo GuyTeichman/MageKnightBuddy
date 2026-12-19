@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf` (base rulebook, Scenario Book), page 21.
 
-**Competitive only** — the rulebook prints no Solo or Cooperative variant for this scenario, unlike e.g. First Reconnaissance or the Apocalypse Dragon scenarios. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented (whether as-is for multiplayer, or house-ruled into a solo variant).
+**Competitive only** — the rulebook prints no Solo or Cooperative variant for this scenario, unlike e.g. First Reconnaissance or the Apocalypse Dragon scenarios. Not in the app — captured here as reference in case this scenario is ever implemented (whether as-is for multiplayer, or house-ruled into a solo variant).
 
 ## Overview
 
