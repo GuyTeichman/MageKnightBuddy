@@ -41,9 +41,10 @@ alongside:
 - **`Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`** (abbreviated **AD Rulebook** below) —
   the Apocalypse Dragon has no Quick Reference Sheet, so its three Site Description cards are
   transcribed from this rulebook directly: the Oasis paragraph and the shared Ziggurat/Pyramid rules
-  under "New Map Features" (p.8), the floor→enemy-color table (p.8), and the Ziggurat Site Description
-  card reproduced in the p.9 example. See the Apocalypse Dragon section below for two deliberate
-  transcription limits (per-color trap values; the Pyramid card).
+  under "New Map Features" (p.8), the floor→enemy-color table (p.8), the Ziggurat Site Description
+  card reproduced in the p.9 example, and the component photo on p.5, which shows all three Site
+  Description cards (Oasis, Ziggurat, Pyramid) as small thumbnails. See the Apocalypse Dragon section
+  below for what was read off those pictures and how reliably.
 
 ## Expansion attribution
 
@@ -54,7 +55,7 @@ Every entry's `expansion` is verified against a rulebook, not inferred from the 
 | `BASE` | QRS p.1 | Crystal Mines, Magical Glade, Marauding Orcs, Draconum, Village, Monastery, Mage Tower, Keep, Monster Den, Spawning Grounds, Dungeon, Tomb, Ancient Ruins (13) |
 | `LOST_LEGION` | QRS p.2 + Expansion Rulebook p.5 ("New Map Features") | Walls, Deep Mines, Refugee Camp, Maze, Labyrinth (5) |
 | `SHADES_OF_TEZLA` | QRS p.2 + Expansion Rulebook p.21 ("New Map Location Tiles") | Hidden Valley Tile, Necropolis Tile, Graveyard Tile (3) |
-| `APOCALYPSE_DRAGON` | AD Rulebook p.8 ("New Map Features") + p.9 (Ziggurat card) | Oasis, Ziggurat, Pyramid (3) |
+| `APOCALYPSE_DRAGON` | AD Rulebook p.8 ("New Map Features") + p.9 (Ziggurat card) + p.5 (component photo of all three cards) | Oasis, Ziggurat, Pyramid (3) |
 
 The **Krang** expansion adds **no** sites — its only new rule is the "Flip Back Ability" (Expansion
 Rulebook p.18) — which is why the Sites domain uses its own `SiteExpansion` enum
@@ -226,7 +227,7 @@ match `docs/rules/enemy-tokens.md`.
 ### Ancient Ruins
 `id: ancient_ruins` · `category: ADVENTURE_SITE` · `expansion: BASE` · QRS p.1
 
-- **When Revealed:** Place a yellow token face up if it is Day, face down if it is Night. A face
+- **When Revealed:** Place a yellow token here face up if it is Day, face down if it is Night. A face
   down token is revealed at the start of the next Day Round, or if someone enters the space.
 - **While Unconquered:** You can enter the ancient ruins as your action for the turn. There will
   either be an altar there, or enemies to fight.
@@ -270,7 +271,7 @@ hence `TERRAIN_FEATURE`.
 - **Recruiting:** You can interact to recruit Units here. For purposes of recruiting, you may
   consider this to be any of the depicted sites. Units that require more advanced sites for
   recruitment have their cost increased. For Units that can be recruited on multiple sites, choose
-  the cheapest price. *(Expansion Rulebook p.5 spells it out: recruit any Unit from the offer; a
+  the cheapest option. *(Expansion Rulebook p.5 spells it out: recruit any Unit from the offer; a
   Unit that can be recruited in a Village costs its normal price, one recruitable only in a
   keep/mage tower/monastery costs 1 Influence more, and a city-only Unit costs 3 more. All regular
   interaction rules — including Reputation — still apply.)*
@@ -282,19 +283,41 @@ Maze and Labyrinth are "new adventure sites" (Expansion Rulebook p.5). They shar
 enter/choose-path/fight structure; the two differ only in the enemy fought and the reward tier (the
 Labyrinth adds an Advanced Action).
 
+**Path cost → reward.** The amount of Move you pay picks both the path and its reward. The QRS
+text only lists the three rewards in order ("two crystals of your choice, a Spell, or an
+Artifact"); the pairing comes from the Maze Site Description card pictured in Expansion Rulebook
+p.5, whose reward row labels the crystals **2**, the Spell **4** and the Artifact **6**, and from
+the rulebook text ("the amount of Move points you spend determines what your reward will be"; the
+Shield goes on "one of the three numbers, according to the Move points you paid"):
+
+| Move paid | Maze reward | Labyrinth reward |
+|-----------|-------------|------------------|
+| 2 | two mana crystals of your choice | two mana crystals of your choice + an Advanced Action |
+| 4 | a Spell | a Spell + an Advanced Action |
+| 6 | an Artifact | an Artifact + an Advanced Action |
+
+Further Expansion Rulebook p.5 details: paying less than 2 Move means you failed to enter and
+nothing happens; the crystals are *chosen*, never rolled (unlike a Monster Den's); you may pay the
+Move with separate Move effects played now (leftover Move points from the movement part of your
+turn cannot be used), and a Unit can only provide that Move if it is the one Unit you chose to take
+with you.
+
 - **Entering:** You may enter a maze as your action. If you do so, you may choose one ready
   unwounded Unit to accompany you. You cannot use any Unit other than the chosen one during the
   entire action. Then choose a path and fight.
 - **Choosing Path:** Pay 2, 4, or 6 Move. (Move points left from the Move phase cannot be used for
   this.)
 - **Combat:** Draw and fight a **brown** (Dungeon Monster) enemy token. Whether you defeat it or
-  not, discard it afterwards (next time, a new token will be drawn). *(The QRS art is ambiguous on
-  the color; Expansion Rulebook p.5 confirms "a random brown monster enemy token (in a maze)".)*
+  not, discard it afterwards (next time, a new token will be drawn). *(The QRS text literally says
+  a "tan" enemy token. There is no tan pile: it means the brown Dungeon Monster pile, as Expansion
+  Rulebook p.5 confirms — "a random brown monster enemy token (in a maze)".)*
 - **Reward:** If you defeat it, claim your reward according to the amount of Move points you have
-  paid: two crystals of your choice, a Spell, or an Artifact. Put your Shield on the corresponding
-  spot on the map to mark this path as conquered.
+  paid — 2 Move: two crystals of your choice; 4 Move: a Spell; 6 Move: an Artifact (see the table
+  above). Put your Shield on the corresponding spot on the map to mark this path as conquered.
 - **Partially Conquered:** Another player may enter the maze, but will have to choose another path.
   No player may successfully conquer the same maze twice, and each path may be conquered only once.
+- **Final Scoring:** During final scoring, each maze provides 2 Fame (toward the Greatest Adventurer
+  title) for anyone who has a Shield token on it. *(Expansion Rulebook p.5; not printed on the QRS.)*
 
 ### Labyrinth
 `id: labyrinth` · `category: ADVENTURE_SITE` · `expansion: LOST_LEGION` · QRS p.2 · Expansion Rulebook p.5
@@ -308,11 +331,15 @@ Labyrinth adds an Advanced Action).
   it afterwards (next time, a new token will be drawn). *(Expansion Rulebook p.5: "a random Draconum
   enemy token (in a labyrinth)".)*
 - **Reward:** If you defeat it, claim your reward according to the amount of Move points you have
-  paid: two crystals of your choice, a Spell, or an Artifact. In all three cases, you also gain an
-  Advanced Action. Put your Shield on the map to mark this path as conquered.
+  paid — 2 Move: two crystals of your choice; 4 Move: a Spell; 6 Move: an Artifact (see the table
+  under Maze). In all three cases, you also gain an Advanced Action. Put your Shield on the
+  corresponding spot on the map to mark this path as conquered.
 - **Partially Conquered:** Another player may enter the labyrinth, but will have to choose another
   path. No player may successfully conquer the same labyrinth twice, and each path may be conquered
   only once.
+- **Final Scoring:** During final scoring, each labyrinth provides 2 Fame (toward the Greatest
+  Adventurer title) for anyone who has a Shield token on it. *(Expansion Rulebook p.5; not printed on
+  the QRS.)*
 
 ---
 
@@ -337,7 +364,8 @@ Essence and Imbued With Magic text — with an added move cost.
 
 - **Eternal Night:** During the Day, Night rules apply in a Necropolis Tile.
 - **Imbued With Magic:** At Night, if you start your turn on a Necropolis Tile, then you gain a
-  black mana crystal.
+  black mana **token** (QRS p.2 — a token, not a crystal; black mana can never be held as a
+  crystal).
 - **Movement:** The move cost of the Necropolis space is 2.
 
 ### Graveyard Tile
@@ -345,7 +373,7 @@ Essence and Imbued With Magic text — with an added move cost.
 
 - **Eternal Night:** During the Day, Night rules apply in a graveyard.
 - **Imbued With Magic:** At Night, if you start your turn in a graveyard, then you gain a black mana
-  crystal.
+  **token** (QRS p.2 — a token, not a crystal, as for the Necropolis).
 - **Movement:** The move cost of the Graveyard space is determined by the terrain type shown on the
   space it covers (just like a Ruins tile). The fact that Night rules apply while in a graveyard
   does not affect the Move cost of the terrain it is in (so to move into a forest space that has a
@@ -357,23 +385,39 @@ Essence and Imbued With Magic text — with an added move cost.
 
 The Apocalypse Dragon expansion has no Quick Reference Sheet, so these three Site Description cards
 are transcribed from the AD Rulebook: the Oasis paragraph and the shared Ziggurat/Pyramid rules under
-"New Map Features" (p.8), the floor→enemy-color table (p.8), and the Ziggurat card reproduced in the
-p.9 example. Two deliberate transcription limits, called out here rather than resolved silently
-(per this repo's rules-doc discipline — don't code around an ambiguity while leaving the doc as-is):
+"New Map Features" (p.8), the floor→enemy-color table (p.8), the Ziggurat card reproduced in the p.9
+example (legible at high zoom), and the p.5 component photo, which shows **all three** Site
+Description cards — Oasis, Ziggurat and Pyramid — as small thumbnails. (An earlier draft of this doc
+said the rulebook never shows the Pyramid card; that was wrong — it is the third card on p.5.)
 
-- **Per-color trap values are not transcribed.** Each floor's trap is chosen by rolling mana dice and
-  picking a rolled color; the specific attack for each color is a small icon table printed on the
-  physical Site Description card. The AD Rulebook reproduces only the Ziggurat card (p.9, at a size
-  too small to read the trap icons reliably) and never shows the Pyramid card at all, so enumerating
-  the per-color trap attacks would mean guessing — especially for the Pyramid. The entries below
-  describe the trap *mechanic* faithfully and point at the card, mirroring how the base **Ancient
-  Ruins** entry says "Draw the enemies depicted on the yellow token" without enumerating every
-  variant.
-- **The Pyramid's per-floor rewards are taken to mirror the Ziggurat's** (Floor 1 two crystals /
-  Floor 2 a Spell / Floor 3 an Artifact). The AD Rulebook shows those reward tiers only on the
-  Ziggurat card and distinguishes the two sites solely by enemy color (p.8 table) and terrain, so the
-  Pyramid is transcribed as the Ziggurat's twin — **pending verification against the physical Pyramid
-  card.**
+How reliable each picture-derived detail is, called out here rather than resolved silently (per this
+repo's rules-doc discipline):
+
+- **Pyramid rewards — verified.** The p.5 thumbnail shows two crystals on every floor's reward icon
+  (plus a Spell on floor 2 and an Artifact on floor 3), and the project author confirmed the wording
+  against the physical Pyramid card: floor 1 two crystals of your choice / floor 2 a Spell and two
+  crystals of your choice / floor 3 an Artifact and two crystals of your choice. This is **not** the
+  Ziggurat's reward ladder (an earlier draft wrongly inferred the two were identical; issue #348).
+- **Oasis prices — verified.** Read off the p.5 thumbnail and confirmed by the project author
+  against the physical Oasis card; see the Oasis entry.
+- **Trap table — partly legible.** Each floor's trap is chosen by rolling mana dice and picking a
+  rolled color; the attack for each color is an icon row on the card. The Ziggurat row (p.9 card) is
+  transcribed below as far as it can be read; the Pyramid's row on the p.5 thumbnail has the same
+  layout (six die colors, same icon shapes) but no number on it is legible.
+
+**Trap table (Ziggurat card, AD Rulebook p.9).** One entry per mana-die color, in the card's order:
+
+| Die color | Trap attack | Confidence |
+|-----------|-------------|------------|
+| Blue | Ice Attack 2 | legible (blue Ice attack icon); **Unverified - check the physical component** |
+| Red | Fire Attack 2 | legible; confirmed by the p.9 example text ("the Fire 2 attack from that trap" after choosing red) |
+| White | a physical Attack (value unreadable) plus one ability icon | **Unverified - check the physical component** |
+| Green | a physical Attack (value unreadable) plus what looks like the Poison icon | **Unverified - check the physical component** |
+| Gold | Psychic Attack 4 | legible (purple Psychic attack icon); **Unverified - check the physical component** |
+| Black | a physical Attack (value unreadable) plus two ability icons | **Unverified - check the physical component** |
+
+Whether the Pyramid's trap values match the Ziggurat's is **Unverified - check the physical
+component.**
 
 ### Oasis
 `id: oasis` · `category: SETTLEMENT` · `expansion: APOCALYPSE_DRAGON` · AD Rulebook p.8
@@ -383,7 +427,14 @@ A new inhabited map feature; it interacts like a village and also revitalizes yo
 "Category taxonomy" note above).
 
 - **Interaction:** During interaction at an oasis, you may recruit Units that can be recruited at
-  villages, buy healing, and buy and sell mana crystals.
+  villages (Units with the village icon), buy healing, and buy and sell mana crystals (AD Rulebook
+  p.8). The prices are printed only on the Oasis Site Description card (AD Rulebook p.5 thumbnail):
+  - **Healing:** 1 point of Healing for 3 Influence (the same price as a Village).
+  - **Crystal trading:** sell a mana crystal for 2 Influence; buy a mana crystal for 4 Influence.
+
+  Confirmed by the project author against the physical Oasis card (first read off the p.5
+  thumbnail; the card's own section headings read as "Recruiting", "Healing", "Crystal Trading" and
+  "Revitalized").
 - **Revitalizing:** An oasis also revitalizes you; if you start your turn on an oasis, you get Move 2.
   *(The physical Oasis reminder token states the same: "Gain +2 Move for starting on the Oasis
   Site.")*
@@ -392,14 +443,17 @@ A new inhabited map feature; it interacts like a village and also revitalizes yo
 `id: ziggurat` · `category: ADVENTURE_SITE` · `expansion: APOCALYPSE_DRAGON` · AD Rulebook p.8-9
 
 Ziggurat and Pyramid are new adventure sites fought across three ascending floors. They share the
-same enter / trap / fight-or-ascend structure and reward tiers, differing only in the enemy colors
-drawn per floor (the two differ exactly as Maze and Labyrinth do — same structure, different foe).
+same enter / trap / fight-or-ascend structure, differing in the enemy colors drawn per floor and in
+their rewards (the Pyramid adds two crystals of your choice to every floor's reward — see the
+Pyramid entry).
 
 - **Entering:** You may enter a ziggurat as your action; as usual for an adventure site, you can
-  ignore it even if you are on its space. You start on Floor 1 and continue until you leave. You
-  cannot use any Units during the action (neither to activate their abilities nor to assign damage to
-  them). Healing may be used before combat starts, and any Wounds added to your hand during combat
-  count toward knockout.
+  ignore it even if you are on its space. You start on Floor 1 and continue until you leave. Units
+  cannot be used (the card says so in those words) for the whole action part of your turn, neither
+  to activate their abilities nor to assign damage to them. Healing may be used before combat
+  starts, and **only** Wounds added to your hand during combat count toward knockout — so Wounds
+  taken from the traps beforehand do not (AD Rulebook p.8; the trap consequence is an owner-confirmed
+  reading).
 - **Floors:** On each floor you encounter a trap and then decide whether to fight an apocalypse
   possessed enemy and leave, or ascend to the next floor. Floor 1: roll 3 mana dice, then fight an
   apocalypse possessed **green** enemy or ascend to floor 2. Floor 2: roll 2 mana dice, then fight an
@@ -412,10 +466,11 @@ drawn per floor (the two differ exactly as Maze and Labyrinth do — same struct
 - **Traps:** After rolling, choose one of the colors rolled (on floor 3 there is only one die, so no
   choice) and face the corresponding trap shown on the Site Description card. Block its attack or
   assign its damage as if in combat. A trap cannot be prevented from attacking, but effects that
-  reduce the value of an attack still apply. *(The per-color trap attacks themselves are not
-  transcribed — see the note at the top of this section.)*
+  reduce the value of an attack still apply. The per-color attacks are in the trap table at the top
+  of this section (partly unverified).
 - **Reward:** If you defeat the enemy, claim that floor's reward — Floor 1: two random mana crystals;
-  Floor 2: a Spell; Floor 3: an Artifact — and mark that floor with your Shield token on the
+  Floor 2: a Spell; Floor 3: an Artifact (Ziggurat card, AD Rulebook p.9; the p.9 example also says
+  floor 1 pays "two random mana crystals") — and mark that floor with your Shield token on the
   corresponding number. Because you defeated an apocalypse possessed enemy, you also gain an
   Apocalypse Faction token. If you do not defeat the enemy, discard the tokens and the action ends
   with no reward.
@@ -427,21 +482,22 @@ drawn per floor (the two differ exactly as Maze and Labyrinth do — same struct
   Adventurer title) for anyone who has a Shield token on it.
 
 ### Pyramid
-`id: pyramid` · `category: ADVENTURE_SITE` · `expansion: APOCALYPSE_DRAGON` · AD Rulebook p.8
+`id: pyramid` · `category: ADVENTURE_SITE` · `expansion: APOCALYPSE_DRAGON` · AD Rulebook p.5, p.8
 
-The Pyramid is the Ziggurat's twin: identical enter / trap / fight-or-ascend structure, reward tiers,
-partial-conquest, and 2-Fame final scoring — differing only in the enemy colors drawn per floor
-(**gray / white / red** instead of green / purple / brown, per the AD Rulebook p.8 floor→color
-table). The rulebook reproduces only the Ziggurat card, so the Pyramid's shared text is transcribed
-from the Ziggurat card (see the reward-inference note at the top of this section).
+The Pyramid shares the Ziggurat's enter / trap / fight-or-ascend structure, partial-conquest and
+2-Fame final scoring (AD Rulebook p.8 states these rules for both sites together). It differs in two
+ways: the enemy colors drawn per floor (**gray / white / red** instead of green / purple / brown, per
+the AD Rulebook p.8 floor→color table), and the rewards, which add two crystals of your choice to
+every floor (Pyramid card on the AD Rulebook p.5 component photo, confirmed by the project author
+against the physical card).
 
 - **Entering:** You may enter a pyramid as your action; as usual for an adventure site, you can ignore
-  it even if you are on its space. You start on Floor 1 and continue until you leave. You cannot use
-  any Units during the action (neither to activate their abilities nor to assign damage to them).
-  Healing may be used before combat starts, and any Wounds added to your hand during combat count
-  toward knockout.
-- **Floors:** A pyramid works exactly like a ziggurat, differing only in the colors of the enemies
-  you fight. Floor 1: roll 3 mana dice, then fight an apocalypse possessed **gray** enemy or ascend
+  it even if you are on its space. You start on Floor 1 and continue until you leave. Units cannot
+  be used for the whole action part of your turn, neither to activate their abilities nor to assign
+  damage to them. Healing may be used before combat starts, and **only** Wounds added to your hand
+  during combat count toward knockout (AD Rulebook p.8).
+- **Floors:** A pyramid works like a ziggurat, differing in the colors of the enemies you fight (and
+  in its rewards, below). Floor 1: roll 3 mana dice, then fight an apocalypse possessed **gray** enemy or ascend
   to floor 2. Floor 2: roll 2 mana dice, then fight an apocalypse possessed **white** enemy or ascend
   to floor 3. Floor 3: roll 1 mana die, then fight an apocalypse possessed **red** enemy and leave.
   To fight, reveal a random possessed enemy token together with a random enemy token of the floor's
@@ -449,10 +505,11 @@ from the Ziggurat card (see the reward-inference note at the top of this section
 - **Traps:** After rolling, choose one of the colors rolled (on floor 3 there is only one die, so no
   choice) and face the corresponding trap shown on the Site Description card. Block its attack or
   assign its damage as if in combat. A trap cannot be prevented from attacking, but effects that
-  reduce the value of an attack still apply.
-- **Reward:** If you defeat the enemy, claim that floor's reward — Floor 1: two random mana crystals;
-  Floor 2: a Spell; Floor 3: an Artifact — and mark that floor with your Shield token on the
-  corresponding number. Because you defeated an apocalypse possessed enemy, you also gain an
+  reduce the value of an attack still apply. *(Per-color values: see the trap table at the top of
+  this section; whether they match the Ziggurat's is unverified.)*
+- **Reward:** If you defeat the enemy, claim that floor's reward — Floor 1: two mana crystals of your
+  choice; Floor 2: a Spell and two mana crystals of your choice; Floor 3: an Artifact and two mana
+  crystals of your choice — and mark that floor with your Shield token on the corresponding number. Because you defeated an apocalypse possessed enemy, you also gain an
   Apocalypse Faction token. If you do not defeat the enemy, discard the tokens and the action ends
   with no reward.
 - **Partially Conquered:** You may not enter the same pyramid again once you have conquered a floor of
@@ -469,10 +526,10 @@ from the Ziggurat card (see the reward-inference note at the top of this section
 First-draft transcription from the QRS + Expansion Rulebook + AD Rulebook, **pending verification by
 the project author against the physical Site Description cards** (same sourcing caveat as
 `docs/rules/enemy-tokens.md`). The `category` taxonomy in particular is an app-side grouping open to
-revision (see above). For the three Apocalypse Dragon sites specifically, two transcription limits are
-still open: the per-color trap values are not transcribed, and the Pyramid's per-floor rewards are
-inferred to mirror the Ziggurat's — both detailed in the Apocalypse Dragon section above and worth
-resolving against the physical Ziggurat *and* Pyramid Site Description cards.
+revision (see above). For the three Apocalypse Dragon sites, the Pyramid rewards are verified against
+the physical card, and so are the Oasis prices; still open is most of the trap table
+(white / green / black values, and whether the Pyramid's traps match the Ziggurat's) — all detailed in
+the Apocalypse Dragon section above and worth checking against the physical Site Description cards.
 
 ---
 
