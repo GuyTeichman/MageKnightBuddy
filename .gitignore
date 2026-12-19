@@ -20,6 +20,9 @@ captures/
 __pycache__/
 *.pyc
 
+# Editor workspace files (machine-specific)
+*.code-workspace
+
 # Signing key and its passwords - never commit these (see docs/design/workflow.md, "Signing key")
 keystore.properties
 *.jks

@@ -116,7 +116,7 @@ fun EnemyPickerTab(
     // (not token ids) so the zoom dialog's Defeat button can call setDefeated on the right entry -
     // token id alone can't disambiguate two copies of the same token drawn in one batch.
     var zoom by remember { mutableStateOf<ZoomState?>(null) }
-    // The grid overview for a multi-token draw (N > 1, D3/D7); zoom above nests inside it when a
+    // The grid overview for a multi-token draw (N > 1, #197); zoom above nests inside it when a
     // cell is tapped, so dismissing zoom alone falls back to the grid instead of closing everything.
     var gridState by remember { mutableStateOf<GridState?>(null) }
     // Summon Draw (issue #191): the result of tapping Summon/Re-summon on whichever entry `zoom` is
@@ -194,12 +194,12 @@ fun EnemyPickerTab(
             viewModel.draw(draws, possessed)
             // mutate() has published the new session by the time draw() returns, so the last
             // `total` log entries (draws only ever append) are exactly what was just drawn,
-            // across every pile in `draws` (D12's TokenPileId.entries order).
+            // across every pile in `draws` (#192's TokenPileId.entries order).
             val log = viewModel.session?.drawLog ?: return@launch
             val total = draws.values.sum()
             val newIndices = (log.size - total until log.size).toList()
-            // D7: a single draw skips the grid and goes straight to its detail, same as today;
-            // only a batch of more than one - whether from one pile or several (D13) - opens
+            // #197: a single draw skips the grid and goes straight to its detail, same as today;
+            // only a batch of more than one - whether from one pile or several (#192) - opens
             // the grid overview.
             if (total == 1) {
                 zoom = ZoomState(newIndices, 0)
@@ -275,8 +275,8 @@ fun EnemyPickerTab(
         onShowTutorial = tutorial::show,
         onDraw = onDraw,
         onOpenToken = { index -> zoom = ZoomState(listOf(index), 0); summonGrid = null; summonZoom = null },
-        // Reopening a batch from the Draw Log (#203/D18) is fully identical to the grid a fresh
-        // draw opens - same GridState, same TokenGridDialog, same D8 checkboxes/D10 dismiss - so
+        // Reopening a batch from the Draw Log (#203) is fully identical to the grid a fresh
+        // draw opens - same GridState, same TokenGridDialog, same #197 checkboxes and dismiss - so
         // this just sets the same `gridState` `onDraw`'s N>1 branch does.
         onOpenBatch = { indices -> gridState = GridState(indices); zoom = null; summonGrid = null; summonZoom = null },
         onOpenDefeatDialog = { index -> defeatDialogIndex = index },
@@ -513,13 +513,13 @@ fun EnemyPickerTab(
  */
 internal data class ZoomState(val logIndices: List<Int>, val index: Int)
 
-/** Immutable UI state for the multi-draw grid overview (D3): the Draw Log indices of one batch. */
+/** Immutable UI state for the multi-draw grid overview (#197): the Draw Log indices of one batch. */
 internal data class GridState(val logIndices: List<Int>)
 
 /**
- * The scrollable body of the Enemy Picker: a card per [TokenPile], two per row (D14), the Draw
+ * The scrollable body of the Enemy Picker: a card per [TokenPile], two per row (#192), the Draw
  * Log, and the staged config section - plus a bottom [DrawBar] that fires a draw across every pile
- * with a nonzero stepper (D13). Stateless apart from the staged per-pile quantities and the staged
+ * with a nonzero stepper (#192). Stateless apart from the staged per-pile quantities and the staged
  * config edits, which it owns because neither belongs in the persisted session.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -543,7 +543,7 @@ private fun EnemyPickerContent(
     showSetupSheet: Boolean,
     onSetShowSetupSheet: (Boolean) -> Unit,
 ) {
-    // Staged draw quantities, keyed by pile (D13): 0/absent means "not part of the next draw."
+    // Staged draw quantities, keyed by pile (#192): 0/absent means "not part of the next draw."
     // Lives here rather than inside each PileCard so the bottom DrawBar can see every pile's total
     // and reset them all at once after firing - a plain `remember`, like ConfigSection's staging
     // below, since losing this on rotation is a minor inconvenience, not lost game state.
@@ -602,7 +602,7 @@ private fun EnemyPickerContent(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     // Each card gets equal weight, so a full row (2 cards) splits evenly in half and
-                    // a trailing lone card (D14 - today, Ruin) fills the whole row's width instead;
+                    // a trailing lone card (#192 - today, Ruin) fills the whole row's width instead;
                     // fillMaxHeight then stretches each to the shared row height set above.
                     row.forEach { pileId ->
                         val pile = session.piles.getValue(pileId)
@@ -721,7 +721,7 @@ private fun EnemyPickerTopBar(onOpenSettings: () -> Unit, onShowTutorial: () -> 
 }
 
 /**
- * The bottom bar's single global draw action (D13/D15): always visible, disabled while nothing is
+ * The bottom bar's single global draw action (#192): always visible, disabled while nothing is
  * staged (`total == 0`) rather than hidden, so the bar's presence never jumps around as steppers
  * change.
  */
@@ -750,7 +750,7 @@ private fun DrawBar(total: Int, possessed: Boolean, enabled: Boolean, onDraw: ()
  * the stepper to 1 and firing "Draw"), name, how many tokens are left / drawn, and a 0..N quantity
  * stepper. Fully "controlled" (no local state of its own) - [quantity] and [onQuantityChange] are
  * hoisted to [EnemyPickerContent] so its bottom [DrawBar] can read every card's total and reset
- * them all at once (D13); there is no per-card Draw button any more, only the art's tap shortcut.
+ * them all at once (#192); there is no per-card Draw button any more, only the art's tap shortcut.
  */
 @Composable
 private fun PileCard(
@@ -863,7 +863,7 @@ private fun PileCard(
     }
 }
 
-/** A compact "− N +" stepper clamped to 0..[max] (D13 - 0 means "not part of the next draw"). */
+/** A compact "− N +" stepper clamped to 0..[max] (#192 - 0 means "not part of the next draw"). */
 @Composable
 private fun QuantityStepper(quantity: Int, onQuantityChange: (Int) -> Unit, max: Int) {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -890,12 +890,12 @@ private fun QuantityStepper(quantity: Int, onQuantityChange: (Int) -> Unit, max:
 
 /**
  * The Draw Log (see `CONTEXT.md`'s "Draw Log"): newest-first, split into the batches still **on the
- * board** (top) and the **defeated** ones (dimmed, below). Since #203/D18, one row is one *batch*
+ * board** (top) and the **defeated** ones (dimmed, below). Since #203, one row is one *batch*
  * (a shared [DrawLogEntry.batchId]), not one token - a size-1 batch renders exactly like the old
  * one-row-per-token model ([DrawLogRow], tapping opens that token zoomed), while a size>1 batch
  * collapses into [DrawLogBatchRow] and tapping it reopens the same grid overview a fresh draw would
- * (D18's "fully identical" call - no separate read-only mode). A batch stays "on the board" until
- * every member is defeated (D19), so it moves exactly once rather than flapping between sections as
+ * (#203's "fully identical" call - no separate read-only mode). A batch stays "on the board" until
+ * every member is defeated (#203), so it moves exactly once rather than flapping between sections as
  * individual members get cleared.
  */
 @Composable
@@ -1104,12 +1104,12 @@ private fun DrawLogRow(
 }
 
 /**
- * A collapsed Draw Log row for a batch of more than one token (#203/D18/D20): up to
+ * A collapsed Draw Log row for a batch of more than one token (#203): up to
  * [BATCH_ROW_THUMBNAIL_CAP] small art thumbnails (+N for the rest), an "N tokens drawn" title, and a
  * subtitle with the pile name - only when every member shares one, since #192 will eventually allow
- * a batch to span piles, and D16 already decided per-token pile labels aren't needed once art color
+ * a batch to span piles, and #192 already decided per-token pile labels aren't needed once art color
  * conveys it - plus on-board/defeated counts. No Defeat control of its own: defeating a batch member
- * only happens through the grid's own checkboxes ([TokenGridDialog]/D8), which [onOpenBatch] reopens
+ * only happens through the grid's own checkboxes ([TokenGridDialog]/#197), which [onOpenBatch] reopens
  * (tapping the row or its "View" button both fire it - either the whole card or just the button is a
  * fine tap target here, since there's nothing else on the row to conflict with).
  */
@@ -1267,16 +1267,16 @@ private const val MAX_BATCH = 20
  */
 internal const val FACTION_REWARD_DISCARD_FOOTER = "Or discard during interactions for 1 Fame or 3 Influence."
 
-/** Grid cell min width (D9): sized so the common 2-6 token batch reads as a comfortably large grid. */
+/** Grid cell min width (#197): sized so the common 2-6 token batch reads as a comfortably large grid. */
 internal val GRID_CELL_MIN_SIZE = 96.dp
 
-/** Grid dialog max height (D10): a batch taller than this scrolls internally instead of growing the dialog. */
+/** Grid dialog max height (#197): a batch taller than this scrolls internally instead of growing the dialog. */
 internal val GRID_MAX_HEIGHT = 400.dp
 
 /** Size of a superimposed summoned-child thumbnail (issue #191), relative to the summoner's own art. */
 internal const val SUMMON_BADGE_SCALE = 0.45f
 
-/** Most thumbnails a collapsed Draw Log batch row shows before summarizing the rest as "+N" (D20). */
+/** Most thumbnails a collapsed Draw Log batch row shows before summarizing the rest as "+N" (#203). */
 private const val BATCH_ROW_THUMBNAIL_CAP = 4
 
 /**
@@ -1288,7 +1288,7 @@ private const val BATCH_ROW_THUMBNAIL_CAP = 4
 internal const val SUMMON_STACK_GAP = -0.10f
 
 /**
- * "Armor 3 · Fame 2" summary line for a token. Deliberately *excludes* the attack (D5): the
+ * "Armor 3 · Fame 2" summary line for a token. Deliberately *excludes* the attack (#178): the
  * attack(s) are listed in full just below this line in the zoom, so repeating them here was
  * redundant. An Elusive token shows both Armor values as "3/6" (lower/higher) - the higher one is
  * what a player faces until they block all its attacks (Lost Legion, "Elusive"), so hiding it would

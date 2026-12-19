@@ -35,7 +35,7 @@ internal val Knight.faceAsset: String
 
 /**
  * A [Knight]'s face as a circular avatar at [size], cropped tight from their identity-card art
- * (`app/src/main/assets/knight-faces/<knight>.jpg`, derived from `knight-cards/` per issue #285).
+ * (`app/src/main/assets/knight-faces/<knight>.jpg`, derived from the repo's `art-sources/knight-cards/` per issue #285).
  *
  * Loads the image from Android *assets* the same way the Sites tab's `SiteThumbnail` does
  * (`BitmapFactory` + `remember(key)` so scrolling a list doesn't re-decode), and clips it to a
