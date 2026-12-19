@@ -199,6 +199,74 @@
     "text": "Braevalar only: +Fame equal to the normal Move cost (at Night) of the space you finish the game on, e.g. Mountains = 5, Lakes = 2.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
+  "Arythea's challenge: Greatest Leader": {
+    "text": "Arythea's challenge: total level of your Units. Wounded Units count their full level.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Arythea's challenge: Greatest Beating": {
+    "text": "Arythea's challenge: Wound cards cost no Fame.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Goldyx's challenge: Greatest Knowledge": {
+    "text": "Goldyx's challenge: 3 Fame per Spell, 1 per Advanced Action.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Goldyx's challenge: Greatest Loot": {
+    "text": "Goldyx's challenge: 2 Fame per Artifact, 1 per crystal.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Norowas's challenge: Greatest Leader": {
+    "text": "Norowas's challenge: 2 Fame per level of each unwounded Unit. Wounded Units count half their level, rounded down.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Tovak's challenge: Greatest Conqueror": {
+    "text": "Tovak's challenge: 4 Fame per Shield on a keep, mage tower, or monastery.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Wolfhawk's challenge: Greatest Adventurer": {
+    "text": "Wolfhawk's challenge: 4 Fame per Shield on an adventure site, including mazes and labyrinths.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Braevalar's challenge: Greatest Knowledge": {
+    "text": "Braevalar's challenge: 2 Fame per Spell, 2 per Advanced Action.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Coral's challenge: Greatest Loot": {
+    "text": "Coral's challenge: 4 Fame per Artifact, 1 per crystal.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Arythea's challenge: All Cities Conquered": {
+    "text": "Arythea's challenge: +15 Fame for both cities. Won also needs 10+ Wound cards in your deck and on Units.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Goldyx's challenge: All Cities Conquered": {
+    "text": "Goldyx's challenge: +15 Fame for both cities. Won also needs 4+ Spells and a crystal of each color.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Norowas's challenge: All Cities Conquered": {
+    "text": "Norowas's challenge: +15 Fame for both cities. Won also needs Units totalling 10+ levels.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Tovak's challenge: All Cities Conquered": {
+    "text": "Tovak's challenge: +15 Fame for both cities. Won also needs 4+ Shields on keeps, mage towers, or monasteries.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Wolfhawk's challenge: All Cities Conquered": {
+    "text": "Wolfhawk's challenge: +15 Fame for both cities. Won also needs 4+ Shields on adventure sites.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Krang's challenge: All Cities Conquered": {
+    "text": "Krang's challenge: +15 Fame for both cities. Won also needs Puppet Master tokens with 4+ different Fame values.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Braevalar's challenge: All Cities Conquered": {
+    "text": "Braevalar's challenge: +15 Fame for both cities. Won also needs all Basic Actions and an Advanced Action of each color in your deck.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Coral's challenge: All Cities Conquered": {
+    "text": "Coral's challenge: +15 Fame for both cities. Won also needs 3+ Artifacts and 4+ crystals.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
   "Combat Level": {
     "text": "How tough Volkare and the city are, chosen before setup — Daring, Heroic, or Legendary. This is also the base value (30/40/50) the Volkare Combat Bonus starts from if you defeat him.",
     "source": "Volkare's Quest / Volkare's Return, Scenario difficulty, Lost Legion rulebook p.17/p.14"

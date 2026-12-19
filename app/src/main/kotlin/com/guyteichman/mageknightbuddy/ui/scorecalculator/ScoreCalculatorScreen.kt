@@ -68,6 +68,7 @@ import com.guyteichman.mageknightbuddy.ui.components.difficultyPillColor
 import com.guyteichman.mageknightbuddy.ui.components.label
 import com.guyteichman.mageknightbuddy.ui.help.FieldHelp
 import com.guyteichman.mageknightbuddy.ui.help.HelpButton
+import com.guyteichman.mageknightbuddy.ui.help.resolveHelpKeys
 import com.guyteichman.mageknightbuddy.ui.scenarioart.ScenarioPickerField
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -451,7 +452,14 @@ private fun WizardContent(
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
-                val helpKeys = helpKeysFor(currentPage, viewModel.scenario)
+                // In Solo Conquest Challenge, resolveHelpKeys swaps in the selected Knight's own
+                // entry for any field that Knight's challenge overrides (issue #426).
+                val helpKeys = resolveHelpKeys(
+                    helpKeysFor(currentPage, viewModel.scenario),
+                    viewModel.scenario,
+                    viewModel.knight,
+                    fieldHelp,
+                )
                 if (helpKeys.isNotEmpty()) {
                     HelpButton(keys = helpKeys, fieldHelp = fieldHelp)
                 }
