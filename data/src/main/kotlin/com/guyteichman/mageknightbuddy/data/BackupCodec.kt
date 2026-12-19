@@ -27,13 +27,24 @@ object BackupCodec {
      * Bumped 2 -> 3: added `unusedFactionTokens` to every Fame-bearing [ScoringInputDto] variant
      * (issue #377). Same reasoning: it defaults to 0, so this build reads v1/v2 files fine, and the
      * bump makes an older build report a v3 file as UnsupportedVersion instead of Malformed.
+     *
+     * Bumped 3 -> 4: added the Solo Blitz scenario - a new `solo_blitz` [ScoringInputDto] variant
+     * and scenario id (issue #382). Same reasoning again: this build reads v1-v3 files unchanged,
+     * and an older build that meets a Solo Blitz record (unknown type tag) reports UnsupportedVersion
+     * ("update the app") rather than Malformed. A new scenario gets a bump like a new field does.
      */
-    const val FORMAT_VERSION = 3
+    const val FORMAT_VERSION = 4
 
     // Compact (not pretty-printed) so the on-disk format is stable and byte-exactly testable;
     // kotlinx.serialization emits object keys in declaration order deterministically. The bare
     // default Json is also strict (unknown keys fail), which is what routes a foreign file to
     // Malformed below rather than being silently accepted.
+    //
+    // Deliberately NOT PersistedJson's ignoreUnknownKeys (issue #392): restore *replaces* all local
+    // history, so silently dropping a newer file's extra fields would be quiet data loss. A backup
+    // carries a formatVersion stamp for exactly this - an additive change bumps FORMAT_VERSION and
+    // an older build reports UnsupportedVersion; anything else unknown refuses the whole file
+    // (Malformed) and leaves local data untouched. Either way, decode never throws.
     private val json = Json
 
     // A lenient reader used only to sniff the formatVersion out of an otherwise-unknown document

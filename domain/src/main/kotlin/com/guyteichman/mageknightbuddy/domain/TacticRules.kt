@@ -13,11 +13,13 @@ package com.guyteichman.mageknightbuddy.domain
  * [RemovalTarget.BOTH] for solo, since solo gets no Scenario picker in the UI at all.
  *
  * [scenario] is only read for Standard/Proxy Player coop mode. [Scenario.VolkaresReturn],
- * [Scenario.VolkaresQuest], and [Scenario.SoloConquestChallenge] must never reach the coop
- * branch below - the first two are Volkare-only (excluded from the coop Scenario picker
- * entirely, since Volkare's own rule is fixed and doesn't depend on [Scenario]), and the third
- * has no documented coop variant anywhere in the rulebook (also excluded from the picker). Each
- * throws here as a defensive "should never happen" guard, not a real UI path.
+ * [Scenario.VolkaresQuest], [Scenario.SoloConquestChallenge], and [Scenario.SoloBlitz] must never
+ * reach the coop branch below - the first two are Volkare-only (excluded from the coop Scenario
+ * picker entirely, since Volkare's own rule is fixed and doesn't depend on [Scenario]), and the
+ * last two have no documented coop variant anywhere in the rulebook (also excluded from the
+ * picker; Solo Blitz is solo-only by definition, and its solo rule - both picks removed every
+ * Round, docs/rules/solo-blitz.md - is exactly the solo branch's). Each throws here as a
+ * defensive "should never happen" guard, not a real UI path.
  */
 fun tacticRemovalRule(isVolkare: Boolean, isSolo: Boolean, scenario: Scenario): TacticRemovalRule {
     // Volkare is checked first: its rule is fixed and doesn't follow the general solo/coop split
@@ -46,7 +48,7 @@ fun tacticRemovalRule(isVolkare: Boolean, isSolo: Boolean, scenario: Scenario): 
         Scenario.LostRelic,
         -> TacticRemovalRule.Never
 
-        Scenario.VolkaresReturn, Scenario.VolkaresQuest, Scenario.SoloConquestChallenge ->
+        Scenario.VolkaresReturn, Scenario.VolkaresQuest, Scenario.SoloConquestChallenge, Scenario.SoloBlitz ->
             throw IllegalArgumentException(
                 "$scenario has no coop Tactic-removal rule - it must be excluded from the coop Scenario picker (see ADR-0008)",
             )

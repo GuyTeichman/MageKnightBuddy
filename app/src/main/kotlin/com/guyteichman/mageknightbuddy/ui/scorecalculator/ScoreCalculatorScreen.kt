@@ -14,13 +14,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,6 +52,7 @@ import com.guyteichman.mageknightbuddy.domain.Outcome
 import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.Scenario
+import com.guyteichman.mageknightbuddy.domain.ScoresRoundsFinishedEarly
 import com.guyteichman.mageknightbuddy.ui.components.CardColorMarker
 import com.guyteichman.mageknightbuddy.ui.components.CrystalIcon
 import com.guyteichman.mageknightbuddy.ui.components.KnightShieldIcon
@@ -94,10 +93,17 @@ private enum class WizardPage(val title: String, val helpKeys: List<String> = em
     GREATEST_BEATING("Greatest Beating", listOf("Greatest Beating")),
     GREATEST_QUESTER("Greatest Quester", listOf("Greatest Quester")),
     CITIES_CONQUERED("Cities Conquered", listOf("Cities Conquered", "All Cities Conquered")),
+    // Solo Blitz's own version of CITIES_CONQUERED: same scoring lines, but one city
+    // (docs/rules/solo-blitz.md), so it needs its own widget (one checkbox) and help text that
+    // doesn't cite Solo Conquest's two cities. Its Round limit is handled by the shared
+    // ROUNDS_FINISHED_EARLY page (issue #393).
+    BLITZ_CITY_CONQUERED("City Conquered", listOf("Solo Blitz: City Conquered")),
     CITY_REVEALED("City Revealed", listOf("City Revealed")),
     HIGH_PRIESTESS_DEFEATED("High Priestess Defeated", listOf("High Priestess Defeated")),
     GRAVEYARDS_SEALED("Graveyards Sealed", listOf("Graveyards Sealed", "Necromancer Defeated")),
-    ROUNDS_FINISHED_EARLY("Rounds Finished Early", listOf("Rounds Finished Early")),
+    // Help key is per scenario ("<displayName>: Rounds Finished Early"), since each scenario has
+    // its own Round limit and rulebook page - see [helpKeysFor] (issue #393).
+    ROUNDS_FINISHED_EARLY("Rounds Finished Early"),
     DUMMY_PLAYER_STATUS("Dummy Player Status", listOf("Dummy Player's Deck", "End of Round")),
     COUNCIL_QUEST_POINTS("Quest Points", listOf("For the Council: Quest Points")),
     COUNCIL_REPUTATION("Reputation", listOf("For the Council: Reputation")),
@@ -163,6 +169,16 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
         listOf(
             WizardPage.GREATEST_QUESTER,
             WizardPage.CITIES_CONQUERED,
+            WizardPage.ROUNDS_FINISHED_EARLY,
+            WizardPage.DUMMY_PLAYER_STATUS,
+            WizardPage.RESULT,
+        )
+    // Same page sequence as Solo Conquest (same input shape - see SoloBlitzScoringInput), with the
+    // page that depends on the city count swapped for Solo Blitz's own.
+    Scenario.SoloBlitz -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+        listOf(
+            WizardPage.GREATEST_QUESTER,
+            WizardPage.BLITZ_CITY_CONQUERED,
             WizardPage.ROUNDS_FINISHED_EARLY,
             WizardPage.DUMMY_PLAYER_STATUS,
             WizardPage.RESULT,
@@ -273,9 +289,23 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
 }
 
 /**
+ * The [FieldHelp] keys for [page]'s "?" button. Usually just [WizardPage.helpKeys]; the shared
+ * Rounds Finished Early page instead picks [scenario]'s own entry, so the help names that
+ * scenario's Round limit and cites its own rulebook page (issue #393).
+ */
+private fun helpKeysFor(page: WizardPage, scenario: Scenario): List<String> = when (page) {
+    WizardPage.ROUNDS_FINISHED_EARLY -> listOf("${scenario.displayName}: Rounds Finished Early")
+    else -> page.helpKeys
+}
+
+/**
  * Top-level screen for the Score Calculator tab: the paginated Solo Conquest scoring wizard (see
- * docs/design/architecture.md's "Score Calculator flow"). Hosts the reset FAB and confirmation
- * dialog around [WizardContent], which renders the actual per-page fields.
+ * docs/design/architecture.md's "Score Calculator flow"). Hosts the top bar's close (X) button and
+ * its discard confirmation around [WizardContent], which renders the actual per-page fields.
+ *
+ * There is deliberately no floating "new session" button here (issue #391): a leftover from when
+ * this wizard was its own tab, it floated over every page's fields. To start over, close the
+ * wizard with X and tap the Scoreboard's own "Score new scenario" button.
  *
  * @param repository where a completed [com.guyteichman.mageknightbuddy.domain.ScoringSession] gets saved.
  * @param draftRepository where the wizard's in-progress field values are autosaved (issue #174),
@@ -312,10 +342,8 @@ fun ScoreCalculatorScreen(
     val currentPage = wizardPages[viewModel.pageIndex.coerceIn(wizardPages.indices)]
     // `remember { mutableStateOf(false) }` is plain Compose state, scoped to this composition -
     // fine here (unlike the wizard fields above) because a dismissed confirmation dialog isn't
-    // something that needs to survive a tab switch.
-    var showResetConfirmation by remember { mutableStateOf(false) }
-    // Same plain-Compose pattern as showResetConfirmation, but for the "close this wizard and go
-    // back to the Scoreboard" flow (the top-bar X and system back both route through it).
+    // something that needs to survive a tab switch. Drives the "close this wizard and go back to
+    // the Scoreboard" flow (the top-bar X and system back both route through it).
     var showExitConfirmation by remember { mutableStateOf(false) }
 
     // Intercept the system back gesture/button so it prompts before discarding, instead of
@@ -339,8 +367,8 @@ fun ScoreCalculatorScreen(
         },
     ) { topBarPadding ->
         // imePadding() shrinks this Box by however tall the soft keyboard currently is, so the
-        // wizard's navigation row (and the reset FAB) stay above the keyboard instead of being
-        // covered by it (issue #173). The scrollable field area inside gives up the space, and
+        // wizard's navigation row stays above the keyboard instead of being covered by it
+        // (issue #173). The scrollable field area inside gives up the space, and
         // Compose scrolls the focused text field back into view on its own. padding(topBarPadding)
         // keeps the content clear of the new TopAppBar.
         Box(
@@ -357,32 +385,11 @@ fun ScoreCalculatorScreen(
                 scope = scope,
                 onDone = onDone,
             )
-
-            ExtendedFloatingActionButton(
-                onClick = { showResetConfirmation = true },
-                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text("New scoring session") },
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(bottom = 88.dp, end = 16.dp),
-            )
         }
-    }
-
-    if (showResetConfirmation) {
-        DiscardEntryDialog(
-            dismissLabel = "Cancel",
-            onConfirm = {
-                viewModel.reset()
-                showResetConfirmation = false
-            },
-            onDismiss = { showResetConfirmation = false },
-        )
     }
 
     if (showExitConfirmation) {
         DiscardEntryDialog(
-            dismissLabel = "Keep editing",
             onConfirm = {
                 // reset() also blanks the persisted draft, so the abandoned entry isn't
                 // restored the next time the wizard is opened - keeping "will be lost" honest.
@@ -396,14 +403,12 @@ fun ScoreCalculatorScreen(
 }
 
 /**
- * The "Discard this entry?" confirmation shared by the reset FAB and the top-bar exit (X) button -
- * same title/body/confirm-button wording in both, differing only in what confirming actually does
- * ([onConfirm]) and the dismiss button's label ([dismissLabel]: "Cancel" for reset, "Keep editing"
- * for exit). [onDismiss] backs both the dismiss button and tapping outside the dialog
- * (`onDismissRequest`), matching what each original call site did.
+ * The "Discard this entry?" confirmation shown by the top-bar exit (X) button and system back.
+ * [onConfirm] discards and leaves; [onDismiss] backs both "Keep editing" and tapping outside the
+ * dialog (`onDismissRequest`).
  */
 @Composable
-private fun DiscardEntryDialog(dismissLabel: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+private fun DiscardEntryDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Discard this entry?") },
@@ -415,7 +420,7 @@ private fun DiscardEntryDialog(dismissLabel: String, onConfirm: () -> Unit, onDi
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(dismissLabel)
+                Text("Keep editing")
             }
         },
     )
@@ -446,8 +451,9 @@ private fun WizardContent(
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
-                if (currentPage.helpKeys.isNotEmpty()) {
-                    HelpButton(keys = currentPage.helpKeys, fieldHelp = fieldHelp)
+                val helpKeys = helpKeysFor(currentPage, viewModel.scenario)
+                if (helpKeys.isNotEmpty()) {
+                    HelpButton(keys = helpKeys, fieldHelp = fieldHelp)
                 }
             }
             LinearProgressIndicator(
@@ -589,6 +595,13 @@ private fun WizardContent(
                         onCheckedChange = { viewModel.city2Conquered = it },
                     )
                 }
+                // Reuses city1Conquered (the ViewModel reads only that one for Solo Blitz), so no
+                // new saved field is needed for the single city.
+                WizardPage.BLITZ_CITY_CONQUERED -> LabeledCheckbox(
+                    label = "City conquered",
+                    checked = viewModel.city1Conquered,
+                    onCheckedChange = { viewModel.city1Conquered = it },
+                )
                 WizardPage.CITY_REVEALED -> LabeledSwitch(
                     label = "Capital city revealed",
                     checked = viewModel.cityRevealed,
@@ -621,11 +634,17 @@ private fun WizardContent(
                     selected = ReputationTrackSpace.valueOf(viewModel.reputationTrackSpaceName),
                     onSelect = { viewModel.reputationTrackSpaceName = it.name },
                 )
-                WizardPage.ROUNDS_FINISHED_EARLY -> NumberField(
-                    label = "Rounds finished before the Round 6 limit",
-                    value = viewModel.roundsFinishedEarly,
-                    onValueChange = { viewModel.roundsFinishedEarly = it },
-                )
+                // Bounded to 0..(Round limit - 1) for the selected scenario (issue #393). `as?` is a
+                // safe cast (null instead of a crash if it fails); every scenario that visits this
+                // page implements ScoresRoundsFinishedEarly, so the null branch never renders.
+                WizardPage.ROUNDS_FINISHED_EARLY -> (viewModel.scenario as? ScoresRoundsFinishedEarly)?.let { rules ->
+                    NumberPillPicker(
+                        label = "Rounds finished early",
+                        range = rules.roundsFinishedEarlyRange,
+                        selected = viewModel.roundsFinishedEarlyFor(rules),
+                        onSelect = { viewModel.roundsFinishedEarly = it.toString() },
+                    )
+                }
                 WizardPage.DUMMY_PLAYER_STATUS -> {
                     NumberField(
                         label = "Cards remaining in Dummy Player's deck",

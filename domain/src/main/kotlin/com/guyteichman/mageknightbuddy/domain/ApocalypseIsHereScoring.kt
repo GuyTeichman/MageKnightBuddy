@@ -34,6 +34,8 @@ data class ApocalypseIsHereScoringInput(
     // init runs on every construction (including copy()), so an out-of-range tally can never
     // reach the scoring math below - it fails fast at the point the bad value was created.
     init {
+        // Bounded by this scenario's own Round limit (issue #393).
+        requireRoundsFinishedEarly(roundsFinishedEarly, Scenario.ApocalypseIsHere)
         require(horsemenDefeated in 0..TOTAL_HORSEMEN) {
             "horsemenDefeated must be between 0 and $TOTAL_HORSEMEN, was $horsemenDefeated"
         }

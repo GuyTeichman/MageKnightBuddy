@@ -26,14 +26,19 @@ sealed interface Scenario {
     // those ARE user-facing (rendered in HelpButton's Rule details dialog), but they cite the exact
     // section title printed on rulebook p.19, so renaming them would misdirect a player checking
     // the physical book.
-    data object SoloConquest : Scenario {
+    data object SoloConquest : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/solo-conquest.md, Solo length.
+        override val roundLimit = 6
         override val id = "solo_conquest"
         override val displayName = "Conquest"
     }
 
     // Titles below match each scenario's docs/rules/*.md title exactly, so the picker's
     // display names line up with the rules documentation.
-    data object FirstReconnaissance : Scenario {
+    data object FirstReconnaissance : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/first-reconnaissance.md, Solo length (the Cooperative
+        // variant's 3 Rounds doesn't apply - the Score Calculator only scores Solo).
+        override val roundLimit = 4
         override val id = "first_reconnaissance"
         override val displayName = "First Reconnaissance"
     }
@@ -43,27 +48,37 @@ sealed interface Scenario {
         override val displayName = "For the Council"
     }
 
-    data object HiddenValley : Scenario {
+    data object HiddenValley : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/hidden-valley.md, Solo length.
+        override val roundLimit = 4
         override val id = "hidden_valley"
         override val displayName = "The Hidden Valley"
     }
 
-    data object RealmOfTheDead : Scenario {
+    data object RealmOfTheDead : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/realm-of-the-dead.md, Solo length.
+        override val roundLimit = 4
         override val id = "realm_of_the_dead"
         override val displayName = "The Realm of the Dead"
     }
 
-    data object AgainstTheDragon : Scenario {
+    data object AgainstTheDragon : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/against-the-dragon.md, Solo length.
+        override val roundLimit = 4
         override val id = "against_the_dragon"
         override val displayName = "Against the Dragon"
     }
 
-    data object AgainstTheHorsemen : Scenario {
+    data object AgainstTheHorsemen : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/against-the-horsemen.md, Solo length.
+        override val roundLimit = 4
         override val id = "against_the_horsemen"
         override val displayName = "Against the Horsemen"
     }
 
-    data object ApocalypseIsHere : Scenario {
+    data object ApocalypseIsHere : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/apocalypse-is-here.md, Solo length.
+        override val roundLimit = 6
         override val id = "apocalypse_is_here"
         override val displayName = "Apocalypse is Here"
     }
@@ -73,7 +88,9 @@ sealed interface Scenario {
         override val displayName = "The Fractured Lands"
     }
 
-    data object LifeAndDeath : Scenario {
+    data object LifeAndDeath : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/life-and-death.md, Solo length.
+        override val roundLimit = 6
         override val id = "life_and_death"
         override val displayName = "Life and Death"
     }
@@ -83,12 +100,16 @@ sealed interface Scenario {
         override val displayName = "The Lost Relic"
     }
 
-    data object AgainstTheApocalypse : Scenario {
+    data object AgainstTheApocalypse : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/against-the-apocalypse.md, Solo length.
+        override val roundLimit = 3
         override val id = "against_the_apocalypse"
         override val displayName = "Against the Apocalypse"
     }
 
-    data object SoloConquestChallenge : Scenario {
+    data object SoloConquestChallenge : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/solo-conquest-challenge.md, Solo length.
+        override val roundLimit = 6
         override val id = "solo_conquest_challenge"
         override val displayName = "Solo Conquest Challenge"
     }
@@ -101,6 +122,18 @@ sealed interface Scenario {
     data object VolkaresReturn : Scenario {
         override val id = "volkares_return"
         override val displayName = "Volkare's Return"
+    }
+
+    // Solo-only, shorter face of the Conquest family (docs/rules/solo-blitz.md, Apocalypse Dragon
+    // rulebook p.24): 1 city, 4 Rounds. ADR-0008 kept it out of SoloConquest's "whole Conquest
+    // family" reuse and deferred it to this separate entry, because it scores differently (1 city,
+    // a different Round limit). Its displayName keeps "Solo" - there's no non-solo Solo Blitz face
+    // for the name to cover, and "Blitz" alone would be confused with the competitive Blitz Conquest.
+    data object SoloBlitz : Scenario, ScoresRoundsFinishedEarly {
+        // Round limit: docs/rules/solo-blitz.md, Solo length.
+        override val roundLimit = 4
+        override val id = "solo_blitz"
+        override val displayName = "Solo Blitz"
     }
 
     companion object {
@@ -122,6 +155,7 @@ sealed interface Scenario {
             SoloConquestChallenge,
             VolkaresQuest,
             VolkaresReturn,
+            SoloBlitz,
         )
 
         /** Looks up a [Scenario] by its stored [id] (e.g. when reading back from persistence). */

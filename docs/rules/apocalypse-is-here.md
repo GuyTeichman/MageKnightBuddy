@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 34–38.
 
-The expansion's full campaign-style scenario: stop the Four Horsemen (which empower the Dragon's heads as they destroy sites) and then defeat the Apocalypse Dragon itself. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
+The expansion's full campaign-style scenario: stop the Four Horsemen (which empower the Dragon's heads as they destroy sites) and then defeat the Apocalypse Dragon itself. The Score Calculator scores this scenario's Solo variant (`ApocalypseIsHereScoring`).
 
 ## Overview
 

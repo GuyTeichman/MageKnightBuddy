@@ -144,7 +144,7 @@ fun EnemyPickerTab(
     // Whether the held-faction-rewards grid (issue #252) is open - the pinned Draw Log entry's target.
     var heldRewardsOpen by remember { mutableStateOf(false) }
     // Set when an un-defeat was blocked (issue #251): the token has been reshuffled out of the discard
-    // and re-drawn, so it's in neither pile and can't be returned to the board without duplicating it.
+    // and re-drawn (issue #345 counts copies), so returning it to the board would duplicate it.
     var undefeatBlocked by remember { mutableStateOf(false) }
     // The same guard for taking back a *discard* (issue #379): set when that token was reshuffled out
     // of the discard and re-drawn, so returning it to the board would duplicate it.
@@ -162,9 +162,10 @@ fun EnemyPickerTab(
 
     // Every Defeat / Spend toggle funnels through here so the one un-defeat guard lives in a single
     // place (issue #251): un-defeating a token that's been reshuffled out of the discard and re-drawn
-    // (so it's in neither pile) would duplicate it, so instead of silently no-opping we warn. Defeats
-    // (and any un-defeat that can be honoured) go straight through to the ViewModel.
-    val requestSetDefeated: (Int, Boolean, String) -> Unit = { index, defeated, note ->
+    // (its copy is on the board again) would duplicate it, so instead of silently no-opping we warn. Defeats
+    // (and any un-defeat that can be honoured) go straight through to the ViewModel. A null note
+    // keeps the entry's current one (issue #399): only the log-row dialog edits notes.
+    val requestSetDefeated: (Int, Boolean, String?) -> Unit = { index, defeated, note ->
         if (!defeated && !session.canUndefeat(index)) {
             undefeatBlocked = true
         } else {
@@ -310,7 +311,7 @@ fun EnemyPickerTab(
             showDefeatToggle = true,
             currentChildOf = currentChildOf,
             onOpenDetail = { position -> zoom = ZoomState(grid.logIndices, position); summonGrid = null; summonZoom = null },
-            onToggleDefeated = { index, defeated -> requestSetDefeated(index, defeated, "") },
+            onToggleDefeated = { index, defeated -> requestSetDefeated(index, defeated, null) },
             // Tapping a discarded cell's bin icon returns it to the board (issue #379), the mirror
             // of tapping a defeated cell's filled checkmark to un-defeat it.
             onReturnDiscarded = { index -> requestSetDiscarded(index, false, null) },
@@ -336,7 +337,7 @@ fun EnemyPickerTab(
             heldIndices = heldRewardIndices,
             log = session.drawLog,
             onOpenDetail = { index -> zoom = ZoomState(listOf(index), 0); summonGrid = null; summonZoom = null },
-            onSpend = { index -> requestSetDefeated(index, true, "") },
+            onSpend = { index -> requestSetDefeated(index, true, null) },
             onDismiss = { heldRewardsOpen = false },
         )
     }
@@ -354,7 +355,7 @@ fun EnemyPickerTab(
                 token = reward,
                 entry = entry,
                 logIndex = state.logIndices[state.index],
-                onToggleSpent = { index, spent -> requestSetDefeated(index, spent, "") },
+                onToggleSpent = { index, spent -> requestSetDefeated(index, spent, null) },
                 onDismiss = { zoom = null; summonGrid = null; summonZoom = null },
             )
         } else if (ruin != null) {
@@ -366,7 +367,7 @@ fun EnemyPickerTab(
                 enemyName = { childIndex -> TokenCatalogue.byId(session.drawLog[childIndex].tokenId)?.name ?: session.drawLog[childIndex].tokenId },
                 onDrawEnemies = onDrawRuinEnemies,
                 onViewEnemies = openRuinEnemies,
-                onToggleDefeated = { index, defeated -> requestSetDefeated(index, defeated, "") },
+                onToggleDefeated = { index, defeated -> requestSetDefeated(index, defeated, null) },
                 onDismiss = { zoom = null; summonGrid = null; summonZoom = null },
             )
         } else {
@@ -375,7 +376,7 @@ fun EnemyPickerTab(
                 log = session.drawLog,
                 onNavigate = { newIndex -> zoom = state.copy(index = newIndex); summonGrid = null; summonZoom = null },
                 onShowInfo = { token -> infoToken = token },
-                onToggleDefeated = { index, defeated -> requestSetDefeated(index, defeated, "") },
+                onToggleDefeated = { index, defeated -> requestSetDefeated(index, defeated, null) },
                 canDiscard = { index -> session.canDiscard(index) },
                 onSetDiscarded = { index, discarded -> requestSetDiscarded(index, discarded, null) },
                 onSummon = onSummon,

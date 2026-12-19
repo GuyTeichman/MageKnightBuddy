@@ -116,27 +116,27 @@
     "steps": [
       {
         "title": "Replaces the token piles",
-        "body": "This tab stands in for the physical face-down enemy, ruin, and faction token piles. It's the real source of what each pile holds and what's been drawn, so it saves your progress for the whole game."
+        "body": "This tab replaces the face-down enemy, ruin and faction token piles. It saves your progress for the whole game."
       },
       {
         "title": "Drawing a token",
-        "body": "Tap a pile's face to draw one straight away. To draw several at once — even across different piles — set their steppers and then tap the Draw button in the bottom bar (it shows the running total). Each drawn token appears zoomed, and its \"?\" window explains any abilities. The app tracks no map and no combat — it just handles the draw; you fight the token at the table."
+        "body": "Tap a pile's face to draw one. To draw several, even from different piles, set their steppers and tap Draw. Tap \"?\" on a drawn token for its abilities. You fight it at the table."
       },
       {
         "title": "The Draw Log is your board memory",
-        "body": "Every draw is recorded in the Draw Log, newest first. Because the app models no board, this log is your only record of which enemies are still standing on which spaces — treat it as your memory of the table. Tap a single draw to jot a note on it (like 'keep, NE tile'), so the log remembers exactly where each enemy stands."
+        "body": "Every draw goes in the Draw Log, newest first. The app tracks no map, so the log is your record of which enemies still stand. Tap an entry's checkmark to add a note, like 'keep, NE tile'."
       },
       {
         "title": "Marking defeats",
-        "body": "Tap the checkmark on a log entry to mark it Defeated once you beat it. Undefeated tokens stay \"on the board\" at the top; defeated ones drop into the pile's discard and are reshuffled back only once that pile runs out. Lost at a dungeon, tomb or monastery? Tap Discard instead."
+        "body": "Beat a token? Tap Defeat on its zoomed view, or its checkmark in a grid. On a log entry, the checkmark opens Defeated, Discarded and the note. Left a dungeon, tomb or monastery enemy undefeated? Tap Discard; Return undoes it."
       },
       {
         "title": "Choosing your tokens",
-        "body": "Setup lives in its own sheet. Tap the token-set summary strip at the very top of the tab — it shows which expansions are currently in play — to open it, pick your expansions, and toggle Draw with replacement. Because changing them rebuilds the piles and clears the log, they only take effect when you tap Apply & Reset."
+        "body": "Tap the strip at the top to pick expansions and Draw with replacement. Apply & Reset rebuilds the piles and clears the log."
       },
       {
         "title": "Surveying a pile",
-        "body": "Tap a pile's count line to see which tokens remain — grouped by type, with counts, but never in draw order — handy for weighing your odds before you commit to a fight."
+        "body": "Tap a pile's count line to see which tokens remain, by type (never in draw order)."
       }
     ]
   }

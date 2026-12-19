@@ -6,14 +6,13 @@ import com.guyteichman.mageknightbuddy.domain.Scenario
 import com.guyteichman.mageknightbuddy.domain.ScoringSession
 import java.time.Instant
 import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 
 /** Converts a domain [ScoringSession] to its Room row, encoding [ScoringSession.input] as JSON via [ScoringInputDto]. */
 fun ScoringSession.toEntity(): ScoringSessionEntity = ScoringSessionEntity(
     scenario = scenario.id,
     knight = knight.name,
     playerName = playerName,
-    inputJson = Json.encodeToString(input.toDto()),
+    inputJson = PersistedJson.encodeToString(input.toDto()),
     score = score,
     outcome = outcome.name,
     playedAtEpochMillis = playedAt.toEpochMilli(),
@@ -30,12 +29,22 @@ data class StoredScoringSession(val id: Long, val session: ScoringSession)
 /** Pairs a Room row with its id as a [StoredScoringSession] (see that type for why the id is surfaced). */
 fun ScoringSessionEntity.toStored(): StoredScoringSession = StoredScoringSession(id = id, session = toDomain())
 
-/** Converts a Room row back to a domain [ScoringSession], decoding [ScoringSessionEntity.inputJson] via [ScoringInputDto]. */
+/**
+ * Like [toStored], but returns `null` for a row this build can't read - an unknown scenario id,
+ * knight, outcome or scoring-input type, typically saved by a newer version (issue #392) - instead of
+ * throwing. [ScoringSessionRepository] uses this so one such row can't crash the Scoreboard.
+ */
+fun ScoringSessionEntity.toStoredOrNull(): StoredScoringSession? = decodeOrNull { toStored() }
+
+/**
+ * Converts a Room row back to a domain [ScoringSession], decoding [ScoringSessionEntity.inputJson] via
+ * [ScoringInputDto]. Throws on a row this build can't read (see [toStoredOrNull] for the safe form).
+ */
 fun ScoringSessionEntity.toDomain(): ScoringSession = ScoringSession(
     scenario = Scenario.fromId(scenario),
     knight = Knight.valueOf(knight),
     playerName = playerName,
-    input = Json.decodeFromString<ScoringInputDto>(inputJson).toDomain(),
+    input = PersistedJson.decodeFromString<ScoringInputDto>(inputJson).toDomain(),
     score = score,
     outcome = Outcome.valueOf(outcome),
     playedAt = Instant.ofEpochMilli(playedAtEpochMillis),

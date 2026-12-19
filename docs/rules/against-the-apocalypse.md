@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 26–28.
 
-A short scenario centered on possessed enemies and destroyed/restorable sites. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
+A short scenario centered on possessed enemies and destroyed/restorable sites. The Score Calculator scores this scenario's Solo variant (`AgainstTheApocalypseScoring`).
 
 ## Overview
 

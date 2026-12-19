@@ -29,6 +29,7 @@ class UnusedFactionTokensScoringTest {
      */
     private fun inputsWithTokens(tokens: Int): List<Pair<ScoringInput, ScoringInput>> {
         val soloConquest = SoloConquestScoringInput(10, emptyAchievements, 0, 0, 0, true, 0)
+        val soloBlitz = SoloBlitzScoringInput(10, emptyAchievements, 0, 0, 0, true, 0)
         val firstRecon = FirstReconnaissanceScoringInput(10, emptyAchievements, false, 0, 0, true)
         val hiddenValley = HiddenValleyScoringInput(10, emptyAchievements, false, 0, 0, true)
         val realmOfTheDead = RealmOfTheDeadScoringInput(10, emptyAchievements, 0, false, 0, 0, true)
@@ -48,6 +49,7 @@ class UnusedFactionTokensScoringTest {
         )
         return listOf(
             soloConquest to soloConquest.copy(unusedFactionTokens = tokens),
+            soloBlitz to soloBlitz.copy(unusedFactionTokens = tokens),
             firstRecon to firstRecon.copy(unusedFactionTokens = tokens),
             hiddenValley to hiddenValley.copy(unusedFactionTokens = tokens),
             realmOfTheDead to realmOfTheDead.copy(unusedFactionTokens = tokens),
@@ -65,10 +67,10 @@ class UnusedFactionTokensScoringTest {
     }
 
     @Test
-    fun `every Fame-bearing scenario covers all 14 scenarios except For the Council`() {
+    fun `every Fame-bearing scenario covers all 15 scenarios except For the Council`() {
         // Guards the list above against a future scenario being added without the field.
         val covered = inputsWithTokens(0).map { it.first::class }.toSet()
-        assertEquals(14, covered.size)
+        assertEquals(15, covered.size)
     }
 
     @Test

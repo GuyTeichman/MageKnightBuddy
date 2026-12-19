@@ -21,15 +21,19 @@ class ScoringSessionRepository(private val dao: ScoringSessionDao) {
     // List<StoredScoringSession> via toStored(), without subscribing/collecting the flow itself -
     // callers still get a live, auto-updating stream. Each item carries its Room id (unlike the pure
     // domain ScoringSession), so the Scoreboard can delete an individual game by id (issue #304).
+    // mapNotNull + toStoredOrNull skips a row this build can't read (e.g. a scenario added by a newer
+    // version - issue #392) instead of crashing; the row stays in the table for a later build.
     fun getAll(): Flow<List<StoredScoringSession>> =
-        dao.getAll().map { entities -> entities.map { it.toStored() } }
+        dao.getAll().map { entities -> entities.mapNotNull { it.toStoredOrNull() } }
 
     /** Deletes the single saved game with this Room [id] (see [StoredScoringSession.id]); a no-op if it's already gone. */
     suspend fun delete(id: Long) = dao.deleteById(id)
 
-    // One-shot snapshot of the whole history, for writing a backup file (see BackupCodec).
+    // One-shot snapshot of the whole history, for writing a backup file (see BackupCodec). Skips
+    // unreadable rows the same way getAll() does (issue #392): a backup can only hold games this
+    // build understands, since each record is re-encoded through the domain type.
     suspend fun exportAll(): List<ScoringSession> =
-        dao.getAllOnce().map { it.toDomain() }
+        dao.getAllOnce().mapNotNull { entity -> entity.toStoredOrNull()?.session }
 
     /**
      * Replaces the entire saved history with [sessions] - the "restore from backup" operation.
