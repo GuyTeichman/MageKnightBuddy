@@ -10,6 +10,7 @@ Source: `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-
 ### Special rules (apply to all variants)
 
 - **Enemy tokens**: all Elementalist enemy tokens are sorted into separate piles. Rampaging enemies are picked from the Elementalist pile, except for those on tiles placed during setup — those enemy tokens gain the Ambush ability. Whenever a rampaging Elementalist enemy token is defeated, the player who defeated it may add a new map tile as if they had explored (this new tile does not have to be adjacent to that player's Hero).
+- **Which enemies gain Ambush** (p.25, clarifying the bullet above): every rampaging enemy is drawn from the Elementalist pile, and **all of them except the ones on the tiles placed during setup** gain the Ambush ability (Ambush is defined in `enemy-abilities.md`). This is the same exclusion as the Ambush Variant (p.20, `shades-of-tezla-rules.md`): enemies on the starting tiles never ambush.
 - **Exploring**: the valley is difficult to find and there is clearly sorcery at work — exploring costs triple the normal amount of Move. Any abilities that modify the Move cost of exploring apply *before* the tripling. Influence may be used as Move for the purpose of exploring.
 - **Cities**: when the White City tile is placed, place the Hidden Valley location tile over the city space, with the Elementalist's enemy tokens face up per the faction leader's level. You must move into the Hidden Valley space to attack the High Priestess and her followers — it is not a safe space. The keep on the White City tile is defended by 2 green Elementalist enemy tokens instead of the normal gray enemy token. If attacked by a player after another player has already conquered it, a random gray enemy token is used as the defender instead, as usual.
 - **Liberate Location**: none of the Hidden Valley's effects can be used until it has been liberated. Once liberated it acts as normal.
@@ -66,6 +67,8 @@ Source: `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-
 - +30 points for each Round finished before the Round limit.
 - +1 point for each card remaining in the Dummy Player's Deed deck not yet flipped this Round.
 - +5 points if "End of the Round" was not yet announced this Round.
+
+**Greatest Quester (optional).** If Quest cards were added to this game, also add 1 point per quest point (Apocalypse Dragon rulebook pp.12 and 43; no Title in solo). Quest cards may be used in any scenario, so the Score Calculator always offers this input, default 0 — see `solo-scoring-overview.md`.
 
 ## Outcome (Won/Lost) — all variants
 

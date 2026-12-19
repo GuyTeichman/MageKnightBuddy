@@ -9,6 +9,11 @@ The Scenario Book introduces these as optional rules to mix into other scenarios
 
 The general Volkare rules these variants lean on (army by level, his attack, assaulting him, cooperative assault) are in `volkare-combat.md`.
 
+Designer note (Expansion Rule Books p.10, Scenario Book intro): some variants and scenarios use this
+expansion's content, others only add variety or adjust base-game mechanics. The designers present Mage
+Knight as an open game system - they playtested many options, kept the ones they liked, and encourage
+players to experiment, combine the variants and scenarios, or invent their own.
+
 ## Volkare's Camp in Place of a City (any format) — p.10
 
 Volkare's Camp is a Core map tile. In **any scenario that doesn't already include Volkare but has unconquered enemy cities** (the rulebook names Conquest, Solo and Cooperation scenarios), the camp can replace one city. This is also the rulebook's suggested way to face Volkare in a **competitive** game (p.12), since all three Volkare scenarios are solo/cooperative only.
@@ -38,7 +43,7 @@ Three recommended ways to prepare the Core tiles:
   - **1 Shield for every two grey or green tokens** you defeat, rounded down (three greens = 1 Shield, same as two greens or one green + one grey).
 - Not all troops defeated → nothing else happens. You go back to your original space; you or someone else can fight the remaining troops later, **as with cities** (so the surviving tokens stay, and earlier Shields stay on the token).
 - All troops defeated → Volkare is captured and the camp is conquered. The assaulting player (or the player who called the cooperative assault) moves onto the camp space.
-- The **camp leader** is decided by the Shields on Volkare's token, by the same rules as a city leader. It need not be the player who moved onto the camp. (The camp card on p.3 adds the city-style tie-break: the player who placed a Shield there first. That card's text is small in the scan — treat this tie-break as **Unverified - check the physical component**; the base city rule it mirrors is the same.)
+- The **camp leader** is decided by the Shields on Volkare's token, by the same rules as a city leader. It need not be the player who moved onto the camp. (The camp card on p.3 adds the city-style tie-break: if tied, the player who placed a Shield there first becomes camp leader — verified against the Volkare's Camp card scan in the TTS mod, issue #383; the base city rule it mirrors is the same.)
 
 ### Conquered camp
 

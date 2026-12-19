@@ -49,4 +49,32 @@ Before publishing a build (tagging `v*.*.*`), run one manual pass that forces An
 
 ## Publishing a build
 
-Pushing a version tag matching `v*.*.*` (e.g. `v0.1.0`) triggers `.github/workflows/publish.yml`, which runs the unit tests, builds the **debug** APK (auto-signed with the debug keystore — no release signing config exists yet, so an unsigned release build wouldn't be installable), and attaches it to a GitHub Release created for that tag. This is separate from `ci.yml`'s per-PR checks and isn't required for merging.
+Pushing a version tag matching `v*.*.*` (e.g. `v0.1.0`) triggers `.github/workflows/publish.yml`, which runs the unit tests, builds the **debug** APK, signs it with the project's fixed signing key (see "Signing key" below), and attaches it to a GitHub Release created for that tag. This is separate from `ci.yml`'s per-PR checks and isn't required for merging.
+
+**Pre-releases are marked automatically.** If the tag contains a hyphen (`v1.3.0-alpha`, `-beta`, `-rc1`, ...), `publish.yml` passes `--prerelease` to `gh release create`, so the release is marked as a pre-release and never becomes "Latest". A plain `vX.Y.Z` tag makes a normal release. (Before this, v1.1.0-alpha, v1.1.0-beta and v1.2.0-beta were marked by hand.)
+
+One step the workflow does not do for you: **bump the version first.** Before tagging, raise `versionCode` (by 1) and set `versionName` to match the tag (without the `v`) in `app/build.gradle.kts`, and merge that through a PR like any other change. Android refuses to install an APK over one with a higher `versionCode`, and `versionName` is what Android's app-info screen shows.
+
+### Signing key
+
+Android installs an update over an existing app only if both were signed with the same key. A plain debug build is signed with a throwaway key that every machine and every CI run generates for itself, which is why the v1.1.0-beta and v1.2.0-beta APKs could not be installed over each other without uninstalling first (and uninstalling deletes the app's data). So releases are signed with one permanent key.
+
+The key is never committed. `app/build.gradle.kts` reads four values, from environment variables first and otherwise from a git-ignored `keystore.properties` in the repo root:
+
+| Name | Meaning |
+|---|---|
+| `MKB_KEYSTORE_FILE` | path to the `.jks` keystore file |
+| `MKB_KEYSTORE_PASSWORD` | the keystore's password |
+| `MKB_KEY_ALIAS` | the key's name inside the keystore |
+| `MKB_KEY_PASSWORD` | the key's password |
+
+When they are missing the build falls back to the ordinary debug key, so a fresh clone still builds; `publish.yml` prints a warning in that case.
+
+One-time setup:
+
+1. Create the keystore (outside the repo): `keytool -genkeypair -v -keystore mageknightbuddy-release.jks -alias mageknightbuddy -keyalg RSA -keysize 4096 -validity 10000`
+2. Add four repository secrets (GitHub → Settings → Secrets and variables → Actions): `MKB_KEYSTORE_BASE64` (the file, base64-encoded: `base64 -w0 mageknightbuddy-release.jks`), `MKB_KEYSTORE_PASSWORD`, `MKB_KEY_ALIAS`, `MKB_KEY_PASSWORD`.
+3. For local builds that should install over a released APK, create `keystore.properties` in the repo root with the four `MKB_*` lines (`MKB_KEYSTORE_FILE` pointing at the file).
+4. Back the keystore file and its passwords up somewhere that is not this machine and not this repo. GitHub secrets cannot be read back, so they are not a backup. If the key is lost, the next release cannot update existing installs.
+
+To check which key signed an APK: `apksigner verify --print-certs app-debug.apk` (in the Android SDK's `build-tools`).

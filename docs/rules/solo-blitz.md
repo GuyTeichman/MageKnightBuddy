@@ -45,7 +45,7 @@ When all cities are conquered (here: the one city), you get one last turn; the D
 ## Scoring
 
 1. **Base**: your Fame.
-2. **Standard Achievements Scoring** (see `solo-scoring-overview.md`), summed directly — **no Titles** are awarded.
+2. **Standard Achievements Scoring** (see `solo-scoring-overview.md`), summed directly — **no Titles** are awarded. The app also adds **Greatest Quester** (1 Fame per quest point; see `solo-scoring-overview.md`).
 3. **Goal and time bonuses** ("the other side of the Scoring card", i.e. the same bonuses as Solo Conquest):
    - +10 points for each city conquered (at most 1 city here, so at most +10).
    - +15 points more if you conquered **all** cities (here: the one city).

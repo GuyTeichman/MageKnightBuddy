@@ -387,6 +387,74 @@ class ScoringInputMapperTest {
         }
     }
 
+    // Issue #420: the 11 scenarios that gained a questPoints field. Their old-shape payloads above
+    // carry no questPoints key at all (the other 4 always had a required one).
+    private val questPointsAddedTypes = setOf(
+        "first_reconnaissance", "hidden_valley", "realm_of_the_dead", "against_the_dragon",
+        "against_the_horsemen", "apocalypse_is_here", "life_and_death", "lost_relic",
+        "against_the_apocalypse", "volkares_quest", "volkares_return",
+    )
+    private val questPointsAddedPayloads
+        get() = oldShapePayloads.filter { it.substringAfter(""""type":"""").substringBefore('"') in questPointsAddedTypes }
+
+    @Test
+    fun `a payload with no questPoints key loads as 0 Greatest Quester for every scenario that gained it`() {
+        assertEquals(11, questPointsAddedPayloads.size)
+        questPointsAddedPayloads.forEach { json ->
+            assertFalse(json.contains("questPoints"), json)
+            val input = Json.decodeFromString<ScoringInputDto>(json).toDomain()
+
+            assertEquals(0, input.breakdown().single { it.label == "Greatest Quester" }.value, json)
+            // Writing it back with 0 quest points omits the key again (encodeDefaults is off), so a
+            // session played without Quest cards keeps the shape older builds can read.
+            assertFalse(Json.encodeToString(input.toDto()).contains("questPoints"), json)
+        }
+    }
+
+    @Test
+    fun `every old-shape payload shows a Greatest Quester line, For the Council aside`() {
+        // The 4 scenarios that always had the field stored "questPoints":0, so all 15 read 0.
+        oldShapePayloads.forEach { json ->
+            val input = Json.decodeFromString<ScoringInputDto>(json).toDomain()
+            assertEquals(0, input.breakdown().single { it.label == "Greatest Quester" }.value, json)
+        }
+    }
+
+    @Test
+    fun `a non-zero questPoints count is written and read back for every scenario that gained it`() {
+        questPointsAddedPayloads.forEach { oldJson ->
+            // Same payload with 5 quest points added - hand-built, not encoder output.
+            val json = oldJson.removeSuffix("}") + ""","questPoints":5}"""
+            val input = Json.decodeFromString<ScoringInputDto>(json).toDomain()
+
+            assertEquals(5, input.breakdown().single { it.label == "Greatest Quester" }.value, json)
+            val reEncoded = Json.encodeToString(input.toDto())
+            // Declared after unusedFactionTokens (0 here, so omitted), so it is the final key.
+            assertTrue(reEncoded.endsWith(""""questPoints":5}"""), reEncoded)
+            assertEquals(input, Json.decodeFromString<ScoringInputDto>(reEncoded).toDomain())
+        }
+    }
+
+    @Test
+    fun `Volkare's Return with tokens and quest points writes both keys last, in declaration order`() {
+        val input = VolkaresReturnScoringInput(
+            fame = 27,
+            standardAchievements = achievements,
+            cityConquered = true,
+            volkareDefeated = false,
+            combatLevel = CombatLevel.LEGENDARY,
+            raceLevel = RaceLevel.THRILLING,
+            cardsRemainingInVolkareDeck = 8,
+            unusedFactionTokens = 2,
+            questPoints = 6,
+        )
+
+        val json = Json.encodeToString(input.toDto())
+
+        assertTrue(json.endsWith(""""cardsRemainingInVolkareDeck":8,"unusedFactionTokens":2,"questPoints":6}"""), json)
+        assertRoundTrips(input)
+    }
+
     // Issue #393: v1.0.0's "Rounds finished early" field was an unbounded number box, so a saved
     // session can hold a count above the scenario's real Round limit (or a negative one). Expected
     // maximum Fame per scenario, by hand: (Round limit - 1) x 30, with each Solo Round limit read off

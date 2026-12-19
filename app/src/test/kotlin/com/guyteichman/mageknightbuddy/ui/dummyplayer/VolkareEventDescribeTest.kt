@@ -25,7 +25,7 @@ class VolkareEventDescribeTest {
         assertEquals("◆", text.icon)
         assertEquals("Round 3", text.meta)
         assertEquals(
-            listOf(VolkareDescriptionSpan.Words("Volkare's deck is set - drawn once, never reshuffled.")),
+            listOf(VolkareDescriptionSpan.Words("Volkare's deck is drawn once and never reshuffled.")),
             text.description,
         )
     }
@@ -351,9 +351,9 @@ class VolkareEventDescribeTest {
         assertEquals("Round 4 · Turn 2", text.meta)
         assertEquals(
             listOf(
-                VolkareDescriptionSpan.Words("Deck empty: move 2 as "),
+                VolkareDescriptionSpan.Words("Deck empty: move twice in the "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
-                VolkareDescriptionSpan.Words(" Blue Spell; no reroll."),
+                VolkareDescriptionSpan.Words(" Blue direction. No dice are rerolled."),
             ),
             text.description,
         )
@@ -366,7 +366,7 @@ class VolkareEventDescribeTest {
         val text = VolkareEvent.Frenzy(round = 4, cityRevealed = true).describe(Scenario.VolkaresReturn, turnInRound = 2)
 
         assertEquals(
-            listOf(VolkareDescriptionSpan.Words("Deck empty: move 2 toward the city; no reroll. Next to it: Battle for the City.")),
+            listOf(VolkareDescriptionSpan.Words("Deck empty: move twice toward the city. No dice are rerolled. Next to it: Battle for the City.")),
             text.description,
         )
     }
@@ -405,7 +405,7 @@ class VolkareEventDescribeTest {
         assertEquals(
             listOf(
                 VolkareDescriptionSpan.Words(
-                    "That was the last card that could still move him toward the portal - his final move takes him into it. " +
+                    "That was the last card that could still move Volkare toward the portal, so his final move takes him into the portal. " +
                         "You lost this scenario.",
                 ),
             ),

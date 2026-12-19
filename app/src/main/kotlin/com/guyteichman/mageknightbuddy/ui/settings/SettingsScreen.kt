@@ -289,11 +289,11 @@ fun SettingsScreen(
             )
 
             // Scenario background art credits (issue #288). Each scenario is illustrated with a
-            // period painting behind its picker/scoreboard card; almost all are public-domain fine
-            // art (a courtesy credit - no attribution legally required), so they're thanked here.
+            // period painting behind its picker/scoreboard card; all but the two OFFICIAL ones are public-domain
+            // or CC0 (a courtesy credit - no attribution legally required), so they're thanked here.
             Text("Scenario backgrounds", style = MaterialTheme.typography.titleMedium)
             Text(
-                "Each scenario is accompanied by a public-domain painting. Thanks to the artists:",
+                "Most scenarios use a public-domain or CC0 painting. Thanks to the artists:",
                 style = MaterialTheme.typography.bodyMedium,
             )
 

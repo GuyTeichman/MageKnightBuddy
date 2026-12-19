@@ -392,7 +392,10 @@ The Apocalypse Dragon expansion has no Quick Reference Sheet, so these three Sit
 are transcribed from the AD Rulebook: the Oasis paragraph and the shared Ziggurat/Pyramid rules under
 "New Map Features" (p.8), the floor→enemy-color table (p.8), the Ziggurat card reproduced in the p.9
 example (legible at high zoom), and the p.5 component photo, which shows **all three** Site
-Description cards — Oasis, Ziggurat and Pyramid — as small thumbnails. (An earlier draft of this doc
+Description cards — Oasis, Ziggurat and Pyramid — as small thumbnails. All three cards are also
+scanned at full size in the TTS mod, which is what the trap table and Oasis headings below were
+verified against. (The cards themselves carry no final-scoring line; the 2-Fame Greatest Adventurer
+note in the Ziggurat/Pyramid entries comes from the rulebook text.) (An earlier draft of this doc
 said the rulebook never shows the Pyramid card; that was wrong — it is the third card on p.5.)
 
 How reliable each picture-derived detail is, called out here rather than resolved silently (per this
@@ -405,24 +408,22 @@ repo's rules-doc discipline):
   Ziggurat's reward ladder (an earlier draft wrongly inferred the two were identical; issue #348).
 - **Oasis prices — verified.** Read off the p.5 thumbnail and confirmed by the project author
   against the physical Oasis card; see the Oasis entry.
-- **Trap table — partly legible.** Each floor's trap is chosen by rolling mana dice and picking a
-  rolled color; the attack for each color is an icon row on the card. The Ziggurat row (p.9 card) is
-  transcribed below as far as it can be read; the Pyramid's row on the p.5 thumbnail has the same
-  layout (six die colors, same icon shapes) but no number on it is legible.
+- **Trap table — verified.** Each floor's trap is chosen by rolling mana dice and picking a rolled
+  color; the attack for each color is an icon row on the card. Every value below was read off the
+  Ziggurat and Pyramid Site Description card scans in the TTS mod (issue #383); the mod's own trap
+  script gives the same numbers.
 
-**Trap table (Ziggurat card, AD Rulebook p.9).** One entry per mana-die color, in the card's order:
+**Trap table (Ziggurat and Pyramid cards).** One entry per mana-die color, in the card's order. Each
+Pyramid trap is the Ziggurat trap with its attack raised by 1.
 
-| Die color | Trap attack | Confidence |
-|-----------|-------------|------------|
-| Blue | Ice Attack 2 | legible (blue Ice attack icon); **Unverified - check the physical component** |
-| Red | Fire Attack 2 | legible; confirmed by the p.9 example text ("the Fire 2 attack from that trap" after choosing red) |
-| White | a physical Attack (value unreadable) plus one ability icon | **Unverified - check the physical component** |
-| Green | a physical Attack (value unreadable) plus what looks like the Poison icon | **Unverified - check the physical component** |
-| Gold | Psychic Attack 4 | legible (purple Psychic attack icon); **Unverified - check the physical component** |
-| Black | a physical Attack (value unreadable) plus two ability icons | **Unverified - check the physical component** |
-
-Whether the Pyramid's trap values match the Ziggurat's is **Unverified - check the physical
-component.**
+| Die color | Ziggurat trap | Pyramid trap |
+|-----------|---------------|--------------|
+| Blue | Ice Attack 2 | Ice Attack 3 |
+| Red | Fire Attack 2 (matches the p.9 example, "the Fire 2 attack from that trap") | Fire Attack 3 |
+| White | Physical Attack 3, Swift | Physical Attack 4, Swift |
+| Green | Physical Attack 3, Poison | Physical Attack 4, Poison |
+| Gold | Psychic Attack 4 | Psychic Attack 5 |
+| Black | Physical Attack 4, Cumbersome and Brutal | Physical Attack 5, Cumbersome and Brutal |
 
 ### Oasis
 `id: oasis` · `category: SETTLEMENT` · `expansion: APOCALYPSE_DRAGON` · AD Rulebook p.8
@@ -431,18 +432,15 @@ A new inhabited map feature; it interacts like a village and also revitalizes yo
 `SETTLEMENT` for its village-like interaction despite the Magical-Glade-like Move bonus (see the
 "Category taxonomy" note above).
 
-- **Interaction:** During interaction at an oasis, you may recruit Units that can be recruited at
-  villages (Units with the village icon), buy healing, and buy and sell mana crystals (AD Rulebook
-  p.8). The prices are printed only on the Oasis Site Description card (AD Rulebook p.5 thumbnail):
-  - **Healing:** 1 point of Healing for 3 Influence (the same price as a Village).
-  - **Crystal trading:** sell a mana crystal for 2 Influence; buy a mana crystal for 4 Influence.
+The Oasis Site Description card's sections (headings as printed; verified against the card scan in
+the TTS mod, issue #383):
 
-  Confirmed by the project author against the physical Oasis card (first read off the p.5
-  thumbnail; the card's own section headings read as "Recruiting", "Healing", "Crystal Trading" and
-  "Revitalized").
-- **Revitalizing:** An oasis also revitalizes you; if you start your turn on an oasis, you get Move 2.
-  *(The physical Oasis reminder token states the same: "Gain +2 Move for starting on the Oasis
-  Site.")*
+- **Recruiting:** Units with the village icon may be recruited at an oasis (AD Rulebook p.8 says the
+  same: Units that can be recruited at villages).
+- **Healing:** 1 point of Healing for 3 Influence (the same price as a Village).
+- **Crystal Trading:** sell a mana crystal for 2 Influence; buy a mana crystal for 4 Influence.
+- **Revitalized:** if you start your turn on an oasis, you get Move 2. *(The physical Oasis reminder
+  token states the same: "Gain +2 Move for starting on the Oasis Site.")*
 
 ### Ziggurat
 `id: ziggurat` · `category: ADVENTURE_SITE` · `expansion: APOCALYPSE_DRAGON` · AD Rulebook p.8-9
@@ -472,7 +470,7 @@ Pyramid entry).
   choice) and face the corresponding trap shown on the Site Description card. Block its attack or
   assign its damage as if in combat. A trap cannot be prevented from attacking, but effects that
   reduce the value of an attack still apply. The per-color attacks are in the trap table at the top
-  of this section (partly unverified).
+  of this section.
 - **Reward:** If you defeat the enemy, claim that floor's reward — Floor 1: two random mana crystals;
   Floor 2: a Spell; Floor 3: an Artifact (Ziggurat card, AD Rulebook p.9; the p.9 example also says
   floor 1 pays "two random mana crystals") — and mark that floor with your Shield token on the
@@ -485,6 +483,17 @@ Pyramid entry).
   one may enter it again.
 - **Final Scoring:** During final scoring, each ziggurat provides 2 Fame (toward the Greatest
   Adventurer title) for anyone who has a Shield token on it.
+
+**Worked example (AD Rulebook p.9).** Coral enters a ziggurat as her action. Floor 1: she rolls three
+mana dice (green, green, red), picks red and chooses **not** to block its Fire 2 trap, so she takes a
+Wound into her hand (allowed: a trap is blocked *or* its damage is assigned, as in combat). Arythea
+has already claimed floor 2 of this ziggurat, so Coral may not leave on floor 2. Her choices are
+therefore: fight an apocalypse possessed **green** enemy on floor 1 and leave, or ascend **through**
+floor 2 to floor 3 — meeting the floor-2 trap *and* the floor-3 trap on the way — and then fight an
+apocalypse possessed **brown** enemy and leave. She stays on floor 1; winning would pay that floor's
+reward, two random mana crystals (each rolled on a mana die, `quests.md` "Gaining a random mana
+crystal"). What the example settles: a floor someone else has already marked can still be passed
+through, and you still face its trap on the way up; you just can't stop and fight there.
 
 ### Pyramid
 `id: pyramid` · `category: ADVENTURE_SITE` · `expansion: APOCALYPSE_DRAGON` · AD Rulebook p.5, p.8
@@ -511,7 +520,7 @@ against the physical card).
   choice) and face the corresponding trap shown on the Site Description card. Block its attack or
   assign its damage as if in combat. A trap cannot be prevented from attacking, but effects that
   reduce the value of an attack still apply. *(Per-color values: see the trap table at the top of
-  this section; whether they match the Ziggurat's is unverified.)*
+  this section — each is the Ziggurat's trap +1.)*
 - **Reward:** If you defeat the enemy, claim that floor's reward — Floor 1: two mana crystals of your
   choice; Floor 2: a Spell and two mana crystals of your choice; Floor 3: an Artifact and two mana
   crystals of your choice — and mark that floor with your Shield token on the corresponding number. Because you defeated an apocalypse possessed enemy, you also gain an
@@ -532,9 +541,8 @@ First-draft transcription from the QRS + Expansion Rulebook + AD Rulebook, **pen
 the project author against the physical Site Description cards** (same sourcing caveat as
 `docs/rules/enemy-tokens.md`). The `category` taxonomy in particular is an app-side grouping open to
 revision (see above). For the three Apocalypse Dragon sites, the Pyramid rewards are verified against
-the physical card, and so are the Oasis prices; still open is most of the trap table
-(white / green / black values, and whether the Pyramid's traps match the Ziggurat's) — all detailed in
-the Apocalypse Dragon section above and worth checking against the physical Site Description cards.
+the physical card, and so are the Oasis prices; the full Ziggurat and Pyramid trap table and the
+Oasis section headings are verified against the card scans in the TTS mod (issue #383).
 
 ---
 

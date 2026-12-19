@@ -118,22 +118,34 @@ class ScoreCalculatorViewModel(
         return AutosavingState(state) { autosaveDraft() }
     }
 
+    /** Index of the wizard page currently shown. */
     var pageIndex: Int by resettable("pageIndex", 0)
 
+    /**
+     * The [Scenario.id] of the scenario being scored. Stored as the id, not the Scenario itself,
+     * because a `data object` can't go into SavedStateHandle (issue #212).
+     */
     var scenarioId: String by resettable("scenarioId", Scenario.SoloConquest.id)
 
-    // Computed property (no backing field): re-derives the Scenario object from the stored id
-    // every time it's read, instead of storing the Scenario itself.
+    /**
+     * The scenario being scored. Computed property (no backing field): re-derives the Scenario
+     * object from the stored id every time it's read, instead of storing the Scenario itself.
+     */
     val scenario: Scenario get() = Scenario.fromId(scenarioId)
 
-    // Knight.default is the top row of the alphabetical Knight picker (issue #122).
+    /**
+     * The Knight the player played, saved with the score. Knight.default is the top row of the
+     * alphabetical Knight picker (issue #122).
+     */
     var knight: Knight by resettable("knight", Knight.default)
     var playerName: String by resettable("playerName", "")
 
     var fame: String by resettable("fame", "0")
-    // Faction tokens still unused at game end, 1 Fame each (issue #377). Asked on the Fame page of
-    // every scenario that has Fame; a String like the other free-text number fields. A draft saved
-    // before this field existed simply has no such key, so it stays at "0" (see [restoreDraft]).
+    /**
+     * Faction tokens still unused at game end, 1 Fame each (issue #377). Asked on the Fame page of
+     * every scenario that has Fame; a String like the other free-text number fields. A draft saved
+     * before this field existed simply has no such key, so it stays at "0" (see [restoreDraft]).
+     */
     var unusedFactionTokens: String by resettable("unusedFactionTokens", "0")
 
     var spellsInDeck: String by resettable("spellsInDeck", "0")
@@ -164,9 +176,12 @@ class ScoreCalculatorViewModel(
     // scenario is harmless.
     var cityRevealed: Boolean by resettable("cityRevealed", false)
     var highPriestessDefeated: Boolean by resettable("highPriestessDefeated", false)
-    // An Int (not a String like most other Int-backed fields above), since it's driven entirely
-    // by the NumberPillPicker widget (a fixed set of taps, no free-text typing) - same rationale
-    // as the Boolean fields below being stored as Boolean rather than "true"/"false" strings.
+    /**
+     * Graveyards sealed (The Realm of the Dead). An Int (not a String like most other Int-backed
+     * fields above), since it's driven entirely by the NumberPillPicker widget (a fixed set of
+     * taps, no free-text typing) - same rationale as the Boolean fields below being stored as
+     * Boolean rather than "true"/"false" strings.
+     */
     var graveyardsSealed: Int by resettable("graveyardsSealed", 0)
     var necromancerDefeated: Boolean by resettable("necromancerDefeated", false)
 
@@ -204,10 +219,13 @@ class ScoreCalculatorViewModel(
     var braevalarGreenAdvancedAction: Boolean by resettable("braevalarGreenAdvancedAction", false)
     var braevalarBlueAdvancedAction: Boolean by resettable("braevalarBlueAdvancedAction", false)
     var braevalarWhiteAdvancedAction: Boolean by resettable("braevalarWhiteAdvancedAction", false)
-    // An Int (not String), driven by NumberPillPicker(2..5) - same rationale as graveyardsSealed.
-    // Defaults to 2 (the range's minimum), matching the domain field's own non-zero default -
-    // see SoloConquestChallengeScoringInput.finalSpaceMoveCostAtNight's KDoc for why 0 can't be
-    // used as the usual "not this Knight" sentinel here.
+    /**
+     * Braevalar's objective: Night Move cost of the space the game ended on. An Int (not String),
+     * driven by NumberPillPicker(2..5) - same rationale as graveyardsSealed. Defaults to 2 (the
+     * range's minimum), matching the domain field's own non-zero default - see
+     * SoloConquestChallengeScoringInput.finalSpaceMoveCostAtNight's KDoc for why 0 can't be used as
+     * the usual "not this Knight" sentinel here.
+     */
     var finalSpaceMoveCostAtNight: Int by resettable("finalSpaceMoveCostAtNight", 2)
 
     // Combat/Race Level are shared by both Volkare scenarios (same two enums, same
@@ -221,10 +239,12 @@ class ScoreCalculatorViewModel(
     var cardsRemainingInVolkaresDeck: String by resettable("cardsRemainingInVolkaresDeck", "0")
     var cityConquered: Boolean by resettable("cityConquered", false)
 
-    // Which ReputationTrackSpace (printed value) the player's Shield token sits on, stored by enum
-    // name - the player picks the number printed under their token (ScoreCalculatorScreen's
-    // ReputationTrackPicker) and everything For the Council's scoring and Outcome need is derived
-    // from it (see ReputationTrackSpace).
+    /**
+     * Which ReputationTrackSpace (printed value) the player's Shield token sits on, stored by enum
+     * name - the player picks the number printed under their token (ScoreCalculatorScreen's
+     * ReputationTrackPicker) and everything For the Council's scoring and Outcome need is derived
+     * from it (see ReputationTrackSpace).
+     */
     var reputationTrackSpaceName: String by resettable("reputationTrackSpaceName", ReputationTrackSpace.CENTER.name)
 
     // Only runs when this instance started with a genuinely empty SavedStateHandle (see
@@ -334,6 +354,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.FirstReconnaissance),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.HiddenValley -> HiddenValleyScoringInput(
                 fame = fame.toIntOrZero(),
@@ -343,6 +364,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.HiddenValley),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.RealmOfTheDead -> RealmOfTheDeadScoringInput(
                 fame = fame.toIntOrZero(),
@@ -353,6 +375,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.RealmOfTheDead),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.ForTheCouncil -> ForTheCouncilScoringInput(
                 questPoints = questPoints.toIntOrZero(),
@@ -366,6 +389,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.AgainstTheDragon),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.AgainstTheHorsemen -> AgainstTheHorsemenScoringInput(
                 fame = fame.toIntOrZero(),
@@ -375,6 +399,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.AgainstTheHorsemen),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.ApocalypseIsHere -> ApocalypseIsHereScoringInput(
                 fame = fame.toIntOrZero(),
@@ -385,6 +410,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.ApocalypseIsHere),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.FracturedLands -> FracturedLandsScoringInput(
                 fame = fame.toIntOrZero(),
@@ -401,6 +427,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.LifeAndDeath),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.LostRelic -> LostRelicScoringInput(
                 fame = fame.toIntOrZero(),
@@ -409,6 +436,7 @@ class ScoreCalculatorViewModel(
                 relicPiecesFound = relicPiecesFound,
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.AgainstTheApocalypse -> AgainstTheApocalypseScoringInput(
                 fame = fame.toIntOrZero(),
@@ -420,6 +448,7 @@ class ScoreCalculatorViewModel(
                 roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.AgainstTheApocalypse),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.SoloConquestChallenge -> SoloConquestChallengeScoringInput(
                 knight = knight,
@@ -458,6 +487,7 @@ class ScoreCalculatorViewModel(
                 raceLevel = raceLevel,
                 volkareDefeated = volkareDefeated,
                 cardsRemainingInVolkaresDeck = cardsRemainingInVolkaresDeck.toIntOrZero(),
+                questPoints = questPoints.toIntOrZero(),
             )
             Scenario.VolkaresReturn -> VolkaresReturnScoringInput(
                 fame = fame.toIntOrZero(),
@@ -468,6 +498,7 @@ class ScoreCalculatorViewModel(
                 combatLevel = combatLevel,
                 raceLevel = raceLevel,
                 cardsRemainingInVolkareDeck = cardsRemainingInVolkaresDeck.toIntOrZero(),
+                questPoints = questPoints.toIntOrZero(),
             )
         }
 

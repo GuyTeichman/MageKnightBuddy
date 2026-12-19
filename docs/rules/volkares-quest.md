@@ -64,7 +64,7 @@ Source: Expansion Rule Books p.16 (The Lost Legion, Volkare's Quest, "Volkare's 
 - Reveal the top card of Volkare's deck; it determines his action this turn.
 - **Wound card**: Volkare makes camp — he does not move. Roll Volkare's mana die. If a Unit-offer slot marked with the rolled color still holds a Unit, remove it from the game (it's scared off; **unlike Volkare's Return, no army token is added**). That slot stays empty until the next Round.
 - **Non-Wound card (Action or Spell), any color — red included**: first look at the Source. If it holds one or more dice of the card's color, reroll one of them. During the day only, if no die of that color is there but a gold die is, reroll the gold die instead. A Spell rerolls only one die, even though it acts twice. This happens on every non-Wound card, whether or not Volkare then moves — a red card still triggers it. Same rule as Volkare's Return (p.13). A Wound card never rerolls a Source die (it rolls Volkare's own mana die instead, above). The rule gives no fallback at night, or when neither a matching die nor (by day) a gold die is in the Source; read literally, nothing is rerolled then.
-- **Green, blue, or white Action card**: move Volkare one space in the direction shown for that color on the Volkare's Quest scenario card (the card is attached to the map at setup so its picture matches the map's orientation — p.15; the arrows as read off the small p.16 picture are in "Scenario card (p.16 picture)" below, still **Unverified - check the physical component**). He does not pick between directions or steer toward the portal — he just follows the printed direction. While moving:
+- **Green, blue, or white Action card**: move Volkare one space in the direction shown for that color on the Volkare's Quest scenario card (the card is attached to the map at setup so its picture matches the map's orientation — p.15; the arrows are in "Scenario card (p.16 picture)" below, verified against the card scan in the TTS mod). He does not pick between directions or steer toward the portal — he just follows the printed direction. While moving:
   - He ignores terrain and anything else on the map.
   - He walks over unexplored (face-down) tiles without exploring them.
   - He always moves. If the printed direction would lead off the map shape, he moves one space closer to the portal instead.
@@ -130,6 +130,8 @@ Same shape as Volkare's Return — defeating Volkare is the real goal, scoring i
    - Multiply *that bonus only* by 1 / 1.5 / 2 for Fair / Tight / Thrilling Race Level.
 
    The multiplier applies solely to this Volkare-combat bonus (base value + per-card bonus) — it does **not** multiply the Fame/Achievements/city-conquest total from steps 1–3. Identical mechanic to Volkare's Return (see `volkares-return.md`), just with this scenario's own base-bonus/city-bonus numbers.
+
+**Greatest Quester (optional).** If Quest cards were added to this game, also add 1 point per quest point (Apocalypse Dragon rulebook pp.12 and 43; no Title in solo). Quest cards may be used in any scenario, so the Score Calculator always offers this input, default 0 — see `solo-scoring-overview.md`.
 
 ## Full difficulty table (solo and 2–4 players)
 
@@ -233,9 +235,23 @@ Source: same PDF, p.16. These complete "A player attacked by Volkare", "Attack o
 - **No carry-over**: kills beyond the threshold do not carry over to later turns; to slow him down again the players must eliminate a new set of tokens.
 - **After a win** (p.17): if you want a score, every player may play one more turn — for some players this just means flipping their Round Order token face up.
 
+## Designer tips (p.17, "A Few Tips")
+
+Source: same PDF, p.17. Strategy advice, not rules, but several points state how the scenario is meant to work:
+
+- **Fixed strength.** Unlike Volkare's Return, Volkare's army never grows here: scared-off Units add no gray tokens (see "Volkare's turn").
+- **Predictable path.** He follows the scenario card's arrows and ignores the map, so his route to the portal takes about the same number of turns every game. Players cannot delay him by where they place new map tiles.
+- **Enough cards by design.** His deck should always hold enough cards for him to win. If he runs out before reaching the portal and making his final move, the book assumes the players made a mistake (this app's handling: "Frenzy (deck exhausted)" above).
+- **Cities are not the goal.** The cities are low level and only worth +5 each, but conquering them can still help with levels and strong Units.
+- **Pace.** He moves fast, more so at a tighter Race level. It can pay to play even good cards sideways, to finish the Round sooner and give him one turn fewer. In a cooperative game one player may choose to skip playing the rest of their hand and end the Round sooner, once everyone else is ready to take their last turn.
+- **Intended strategy.** Level up and gather strength while staying out of his way, then get back to him before he enters the portal. Timing matters more than army size. Good movement cards let you spend longer at the Core-tile sites; plan the way back in advance and leave some sites unconquered so you can level and recruit on the return trip.
+- **Keep strength for the fight.** Beating his army may take several turns, even at a low Combat level. If one big fight fails to kill all his tokens and your hand and deck are then empty, you lose.
+- **Once he is at the portal** you must keep attacking him so his Round Order token stays face down; if he gets a turn and reveals a green, white or blue card, the players lose.
+- **Attacking alone** is allowed, but a cooperative assault is strongly advised at least for the first encounter.
+
 ## Scenario card (p.16 picture)
 
-Source: the Volkare's Quest scenario card as pictured on p.16 (and, partly hidden, on p.3). **Unverified - check the physical component**: the card is about 300 px wide in the 150 dpi scan.
+Source: the Volkare's Quest scenario card as pictured on p.16 (and, partly hidden, on p.3), verified against the full-size card scan in the TTS mod (issue #383): the arrows and every icon row below match.
 
 The card's map picture has Volkare's Camp (circled in red) at the **top centre**, with the map extending down and to both sides. Three arrows leave the camp. Read **relative to the card held upright** (title at the top):
 
@@ -243,9 +259,9 @@ The card's map picture has Volkare's Camp (circled in red) at the **top centre**
 |---|---|
 | **Green** | **down and to the left** (steeply) |
 | **White** | **down and to the right** |
-| **Blue** | **down and to the right**, drawn side by side with the white arrow and nearly parallel to it (the white one very slightly steeper) |
+| **Blue** | **down and to the right**, drawn side by side with the white arrow and parallel to it |
 
-Because the card is attached to the map with its picture oriented like the map, these arrows give Volkare's direction for each colour on the real map — all of them lead from the camp toward the portal side. Whether white and blue truly point in the same direction, or in two adjacent hex directions, can't be settled from the scan. Red has no arrow — a red card triggers an attack, not a move.
+Because the card is attached to the map with its picture oriented like the map, these arrows give Volkare's direction for each colour on the real map — all of them lead from the camp toward the portal side. White and blue point the **same way**: on the full-size scan the card's hexes are pointy-topped, and both arrows run about 26–30° off vertical, which is the down-right hex direction for both (the next hex directions are straight sideways or down-left, nowhere near either arrow). Red has no arrow — a red card triggers an attack, not a move.
 
 Icon rows on the card, top to bottom (read from the picture):
 

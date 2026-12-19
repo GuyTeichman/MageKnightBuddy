@@ -39,8 +39,15 @@ package com.guyteichman.mageknightbuddy.domain
  * [PossessedToken] paired with this entry's circular [tokenId], so the two together render as one
  * composite enemy showing summed stats ([PossessedEnemy.combine]). The entry's [pile] stays the
  * *circular* enemy's colour pile - the possessed pile is drawn as a companion, not the entry's own
- * pile. `null` for every ordinary (non-possessed) draw. One composite is one entry: it is defeated
- * with a single [defeated] flag, never split into two rows.
+ * pile. `null` for every ordinary (non-possessed) draw, and for a possessed draw made while every
+ * possessed token was already on the board (rulebook p.7). One composite is one entry: it is
+ * defeated with a single [defeated] flag, never split into two rows.
+ *
+ * [possessedPaired] says the possessed token shares this entry's lifecycle (issue #419): it stands on
+ * the board with the enemy and goes to the POSSESSED discard when the enemy is defeated or discarded
+ * (and back on an undo). Every possessed draw since #419 sets it. It is `false` for an entry saved
+ * before #419, whose possessed token was put in the discard at draw time - so
+ * [EnemyPickerSession] never moves that token again.
  *
  * [discarded] is the *other* way a token leaves the board (issue #379): **discarded without being
  * defeated**. Enemies drawn at a dungeon, tomb or monastery that the player fails to defeat are
@@ -62,6 +69,7 @@ data class DrawLogEntry(
     val ephemeral: Boolean = false,
     val possessedTokenId: String? = null,
     val discarded: Boolean = false,
+    val possessedPaired: Boolean = false,
 ) {
     init {
         // `require` throws IllegalArgumentException when its condition is false: an entry is never
