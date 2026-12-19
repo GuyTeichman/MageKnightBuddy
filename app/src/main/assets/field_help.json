@@ -37,7 +37,7 @@
   },
   "Cities Conquered": {
     "text": "+10 Fame for each city you conquered this game. Volkare's Camp counts as a city. The default Solo Conquest setup uses a Level 5 city and a Level 8 city, but players may pick different levels to adjust difficulty.",
-    "source": "Solo Conquest scoring, rulebook p.19"
+    "source": "Solo Conquest scoring, rulebook p.19; Volkare's Camp, Lost Legion rulebook p.10"
   },
   "All Cities Conquered": {
     "text": "+15 Fame bonus if you conquered every city in the game — this is also what determines whether you Won or Lost.",
