@@ -28,6 +28,7 @@ import com.guyteichman.mageknightbuddy.domain.SoloConquestChallengeScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.VolkaresQuestScoringInput
 import com.guyteichman.mageknightbuddy.domain.VolkaresReturnScoringInput
+import com.guyteichman.mageknightbuddy.domain.breakdown
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -320,6 +321,36 @@ class ScoreCalculatorViewModelTest {
         assertEquals(17, saved.score)
         val input = assertIs<FracturedLandsScoringInput>(saved.input)
         assertEquals(5, input.questPoints)
+    }
+
+    @Test
+    fun `quest points reach the Greatest Quester line in every scenario except For the Council`() = runTest {
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(FakeScoringSessionDao()), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+        viewModel.questPoints = "3"
+
+        // Issue #420: Quest cards can be added to any scenario, so all 15 Fame-based ones take them.
+        Scenario.entries.filter { it != Scenario.ForTheCouncil }.forEach { scenario ->
+            viewModel.scenarioId = scenario.id
+
+            assertEquals(3, viewModel.input.breakdown().single { it.label == "Greatest Quester" }.value, scenario.id)
+        }
+    }
+
+    @Test
+    fun `save carries quest points into a Volkare's Return session`() = runTest {
+        val fakeDao = FakeScoringSessionDao()
+        val viewModel = ScoreCalculatorViewModel(SavedStateHandle(), ScoringSessionRepository(fakeDao), ScoreCalculatorDraftRepository(FakeScoreCalculatorDraftDao()))
+
+        viewModel.scenarioId = Scenario.VolkaresReturn.id
+        viewModel.fame = "30"
+        viewModel.questPoints = "4"
+
+        viewModel.save()
+
+        val saved = fakeDao.inserted.single().toDomain()
+        // 30 fame + 4 quest points; city not conquered, Volkare not defeated = 34
+        assertEquals(34, saved.score)
+        assertEquals(4, assertIs<VolkaresReturnScoringInput>(saved.input).questPoints)
     }
 
     @Test

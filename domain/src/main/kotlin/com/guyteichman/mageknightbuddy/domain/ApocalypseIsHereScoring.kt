@@ -2,7 +2,7 @@ package com.guyteichman.mageknightbuddy.domain
 
 // Apocalypse is Here always starts with exactly 4 Horsemen (docs/rules/apocalypse-is-here.md,
 // "Overview") and 5 Apocalypse Dragon heads - 1 Control head plus 4 others ("Key facts" section,
-// citing page 36) - so both totals below are fixed, not scenario-configurable.
+// citing page 34) - so both totals below are fixed, not scenario-configurable.
 private const val TOTAL_HORSEMEN = 4
 private const val TOTAL_NON_CONTROL_HEADS = 4
 
@@ -30,6 +30,10 @@ data class ApocalypseIsHereScoringInput(
     // UNUSED_FACTION_TOKEN_FAME). Defaults to 0 so a session saved before this field existed
     // (and a game played without faction tokens) scores exactly as before.
     val unusedFactionTokens: Int = 0,
+    // Quest points for the optional Greatest Quester variant - 1 Fame each (issue #420; see
+    // greatestQuesterLine). Defaults to 0 so a session saved before this field existed (and a
+    // game played without Quest cards) scores exactly as before.
+    val questPoints: Int = 0,
 ) : ScoringInput {
     // init runs on every construction (including copy()), so an out-of-range tally can never
     // reach the scoring math below - it fails fast at the point the bad value was created.
@@ -59,7 +63,7 @@ object ApocalypseIsHereScoring {
 
     /**
      * Itemized score breakdown, one line per rule in docs/rules/apocalypse-is-here.md's
-     * "Scoring" > "Solo" section: Fame, the six Standard Achievements, Horsemen defeated, heads
+     * "Scoring" > "Solo" section: Fame, the six Standard Achievements, Greatest Quester, Horsemen defeated, heads
      * defeated (excluding the Control head) plus the all-heads bonus, Rounds finished early,
      * Dummy Player deck cards remaining, and the End of Round bonus.
      */
@@ -69,6 +73,7 @@ object ApocalypseIsHereScoring {
         // `+` concatenates lists here: the shared Fame/Achievements block, this scenario's own
         // bonus lines, then the shared Rounds-Finished-Early/Dummy-Deck/End-of-Round trio.
         return standardScoreLines(input.fame, input.unusedFactionTokens, input.standardAchievements) +
+            greatestQuesterLine(input.questPoints) +
             listOf(
                 ScoreLineItem("Horsemen Defeated", input.horsemenDefeated * 3),
                 ScoreLineItem("Heads Defeated", input.headsDefeated * 5),

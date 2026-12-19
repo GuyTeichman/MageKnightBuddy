@@ -23,9 +23,13 @@ the prerequisites below are in place.
    its `$(shell)` is broken on Windows, so the Makefile's auto-detection probes
    fail intermittently and return empty (issue #185). If `make doctor` reports a
    version starting with `3.`, this is your problem.
-3. **Android Studio** — for the bundled JBR (a JDK 17+, which AGP needs). The
-   Makefile scans common install paths for it; if yours is elsewhere, export
-   `JAVA_HOME` yourself, e.g. `export JAVA_HOME="/c/Program Files/Android/Android Studio/jbr"`.
+3. **Android Studio** — for the bundled JBR. The build needs a JDK 17–23: AGP
+   needs 17 or newer, and the Gradle 8.13 wrapper can't run on anything newer
+   than 23 (CI pins Temurin 17). A recent Android Studio ships JBR 24 or 25,
+   which Gradle rejects; in that case install a separate JDK 17 (e.g. Temurin
+   17) and export it as `JAVA_HOME`. The Makefile scans common install paths for
+   the JBR; if yours is elsewhere, or you use a separate JDK, export `JAVA_HOME`
+   yourself, e.g. `export JAVA_HOME="/c/Program Files/Android/Android Studio/jbr"`.
 4. **Android SDK** — set `sdk.dir` in `local.properties` (Android Studio writes
    it for you on first open). The Makefile reads the SDK path from there, the
    same file Gradle reads.
@@ -57,7 +61,7 @@ $p = [Environment]::GetEnvironmentVariable('Path','User')
 
 ```
 make doctor    # make >= 4.0, sh.exe is Git's, JAVA_HOME/ANDROID_SDK/AVD detected
-make test      # unit tests (domain + data)
+make test      # unit tests (domain + data + app)
 make build     # assemble + install the debug APK on a connected device/emulator
 ```
 
@@ -84,4 +88,4 @@ what keeps `cygpath` from being shadowed:
 PATH="/c/Program Files/Git/usr/bin:$PATH" JAVA_HOME="/c/Program Files/Android/Android Studio/jbr" ./gradlew <task>
 ```
 
-Adjust `JAVA_HOME` to wherever your Android Studio JBR actually lives.
+Adjust `JAVA_HOME` to wherever your Android Studio JBR (or separate JDK 17) actually lives.

@@ -143,6 +143,12 @@ private val standardAchievementPages = listOf(
     WizardPage.GREATEST_BEATING,
 )
 
+// The full Achievements Scoring block every Fame-based scenario asks for: the 6 Standard
+// Achievements plus the Greatest Quester page. Quest cards can be added to any scenario
+// (Apocalypse Dragon rulebook p.12), so every scenario except For the Council - whose score
+// already is quest points - offers it; it simply stays 0 in a game without Quest cards (issue #420).
+private val achievementPages = standardAchievementPages + WizardPage.GREATEST_QUESTER
+
 /**
  * The Knight-specific "Challenge" page for Solo Conquest Challenge - only Arythea, Goldyx, Krang,
  * and Braevalar need one (their Knight override adds brand-new input fields no other Knight's
@@ -166,9 +172,8 @@ private fun knightChallengePage(knight: Knight): List<WizardPage> = when (knight
  * other scenario's sequence is fixed regardless of [knight].
  */
 private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage> = when (scenario) {
-    Scenario.SoloConquest -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    Scenario.SoloConquest -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
-            WizardPage.GREATEST_QUESTER,
             WizardPage.CITIES_CONQUERED,
             WizardPage.ROUNDS_FINISHED_EARLY,
             WizardPage.DUMMY_PLAYER_STATUS,
@@ -176,29 +181,28 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
         )
     // Same page sequence as Solo Conquest (same input shape - see SoloBlitzScoringInput), with the
     // page that depends on the city count swapped for Solo Blitz's own.
-    Scenario.SoloBlitz -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    Scenario.SoloBlitz -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
-            WizardPage.GREATEST_QUESTER,
             WizardPage.BLITZ_CITY_CONQUERED,
             WizardPage.ROUNDS_FINISHED_EARLY,
             WizardPage.DUMMY_PLAYER_STATUS,
             WizardPage.RESULT,
         )
-    Scenario.FirstReconnaissance -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    Scenario.FirstReconnaissance -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
             WizardPage.CITY_REVEALED,
             WizardPage.ROUNDS_FINISHED_EARLY,
             WizardPage.DUMMY_PLAYER_STATUS,
             WizardPage.RESULT,
         )
-    Scenario.HiddenValley -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    Scenario.HiddenValley -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
             WizardPage.HIGH_PRIESTESS_DEFEATED,
             WizardPage.ROUNDS_FINISHED_EARLY,
             WizardPage.DUMMY_PLAYER_STATUS,
             WizardPage.RESULT,
         )
-    Scenario.RealmOfTheDead -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    Scenario.RealmOfTheDead -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
             WizardPage.GRAVEYARDS_SEALED,
             WizardPage.ROUNDS_FINISHED_EARLY,
@@ -213,21 +217,21 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
         WizardPage.COUNCIL_REPUTATION,
         WizardPage.RESULT,
     )
-    Scenario.AgainstTheDragon -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    Scenario.AgainstTheDragon -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
             WizardPage.HEADS_DEFEATED,
             WizardPage.ROUNDS_FINISHED_EARLY,
             WizardPage.DUMMY_PLAYER_STATUS,
             WizardPage.RESULT,
         )
-    Scenario.AgainstTheHorsemen -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    Scenario.AgainstTheHorsemen -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
             WizardPage.HORSEMEN_DEFEATED,
             WizardPage.ROUNDS_FINISHED_EARLY,
             WizardPage.DUMMY_PLAYER_STATUS,
             WizardPage.RESULT,
         )
-    Scenario.ApocalypseIsHere -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    Scenario.ApocalypseIsHere -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
             WizardPage.HORSEMEN_AND_HEADS_DEFEATED,
             WizardPage.ROUNDS_FINISHED_EARLY,
@@ -235,11 +239,11 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
             WizardPage.RESULT,
         )
     // The Fractured Lands has no rounds/dummy-deck/end-of-round bonuses at all (docs/rules/
-    // the-fractured-lands.md, Scoring > Solo) - it reuses the Greatest Quester page as-is, no
-    // scenario-specific page needed.
-    Scenario.FracturedLands -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
-        listOf(WizardPage.GREATEST_QUESTER, WizardPage.RESULT)
-    Scenario.LifeAndDeath -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    // the-fractured-lands.md, Scoring > Solo) - just Fame and the Achievements pages (Greatest
+    // Quester included), no scenario-specific page needed.
+    Scenario.FracturedLands -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
+        listOf(WizardPage.RESULT)
+    Scenario.LifeAndDeath -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
             WizardPage.AVATARS_DEFEATED,
             WizardPage.ROUNDS_FINISHED_EARLY,
@@ -247,13 +251,13 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
             WizardPage.RESULT,
         )
     // Lost Relic has no roundsFinishedEarly field (docs/rules/lost-relic.md, Scoring > Solo).
-    Scenario.LostRelic -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    Scenario.LostRelic -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
             WizardPage.RELIC_PIECES_FOUND,
             WizardPage.DUMMY_PLAYER_STATUS,
             WizardPage.RESULT,
         )
-    Scenario.AgainstTheApocalypse -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
+    Scenario.AgainstTheApocalypse -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
         listOf(
             WizardPage.DESTROYED_SITE_TOKENS,
             WizardPage.ZIGGURAT_PYRAMID_CONQUERED,
@@ -263,8 +267,8 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
         )
     // Same shape as Solo Conquest (Cities Conquered reuses that exact page - same 2-city setup),
     // plus one Knight-conditional "Challenge" page for the 4 Knights that need extra fields.
-    Scenario.SoloConquestChallenge -> listOf(WizardPage.SETUP, WizardPage.FAME) + standardAchievementPages +
-        listOf(WizardPage.GREATEST_QUESTER, WizardPage.CITIES_CONQUERED) +
+    Scenario.SoloConquestChallenge -> listOf(WizardPage.SETUP, WizardPage.FAME) + achievementPages +
+        listOf(WizardPage.CITIES_CONQUERED) +
         knightChallengePage(knight) +
         listOf(
             WizardPage.ROUNDS_FINISHED_EARLY,
@@ -275,14 +279,14 @@ private fun wizardPagesFor(scenario: Scenario, knight: Knight): List<WizardPage>
     // their own dedicated page (VOLKARE_DIFFICULTY) rather than living on the scenario-agnostic
     // SETUP page - shared by both Volkare scenarios since it's identical in both.
     Scenario.VolkaresQuest -> listOf(WizardPage.SETUP, WizardPage.VOLKARE_DIFFICULTY, WizardPage.FAME) +
-        standardAchievementPages +
+        achievementPages +
         listOf(
             WizardPage.VOLKARE_CITIES_CONQUERED,
             WizardPage.VOLKARE_COMBAT,
             WizardPage.RESULT,
         )
     Scenario.VolkaresReturn -> listOf(WizardPage.SETUP, WizardPage.VOLKARE_DIFFICULTY, WizardPage.FAME) +
-        standardAchievementPages +
+        achievementPages +
         listOf(
             WizardPage.CITY_AND_VOLKARE,
             WizardPage.RESULT,

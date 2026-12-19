@@ -153,17 +153,48 @@ class EnemyPickerSessionMapperTest {
 
         // Independent ground truth (not read off `session`): green [orc_a, orc_a, orc_b] draws the
         // first orc_a; the possessed pile [poss_1, poss_2] pairs poss_1 with it, so the entry carries
-        // both ids and poss_1 lands in the POSSESSED discard while poss_2 stays on the draw pile.
+        // both ids. poss_1 stands on the board with its enemy (issue 419): in neither POSSESSED list,
+        // while poss_2 stays on the draw pile.
         assertEquals(
-            DrawLogEntry(tokenId = "orc_a", pile = TokenPileId.GREEN, batchId = 3L, possessedTokenId = "poss_1"),
+            DrawLogEntry(tokenId = "orc_a", pile = TokenPileId.GREEN, batchId = 3L, possessedTokenId = "poss_1", possessedPaired = true),
             roundTripped.drawLog.single(),
         )
-        // The possessedTokenId specifically, called out since it's the new field.
+        // The possessedTokenId and possessedPaired specifically, called out since they're the possessed fields.
         assertEquals("poss_1", roundTripped.drawLog.single().possessedTokenId)
+        assertTrue(roundTripped.drawLog.single().possessedPaired)
+        assertTrue(""""possessedPaired":true""" in session.toEntity().drawLogJson)
         assertEquals(
-            TokenPile(drawPile = listOf("poss_2"), discardPile = listOf("poss_1")),
+            TokenPile(drawPile = listOf("poss_2"), discardPile = emptyList()),
             roundTripped.piles.getValue(TokenPileId.POSSESSED),
         )
+        assertEquals(1, roundTripped.onBoardCount(TokenPileId.POSSESSED))
+    }
+
+    @Test
+    fun `toDomain loads a pre-419 possessed entry as unpaired, so its already-discarded possessed token never moves again`() {
+        // The JSON a build before issue 419 wrote after one possessed draw: no "possessedPaired" key,
+        // and poss_1 already in the POSSESSED discard while orc_a still stands. Built by hand because
+        // the current mapper always writes the key.
+        val entity = EnemyPickerSessionEntity(
+            drawWithReplacement = false,
+            tokenSetJson = """["BASE","APOCALYPSE_DRAGON"]""",
+            pilesJson = """{"GREEN":{"drawPile":["orc_a","orc_b"],"discardPile":[]},""" +
+                """"POSSESSED":{"drawPile":["poss_2"],"discardPile":["poss_1"]}}""",
+            drawLogJson = """[{"tokenId":"orc_a","pile":"GREEN","batchId":3,"defeated":false,"note":"","possessedTokenId":"poss_1"}]""",
+            updatedAt = 1L,
+        )
+
+        val restored = entity.toDomain()
+
+        assertEquals(
+            listOf(DrawLogEntry(tokenId = "orc_a", pile = TokenPileId.GREEN, batchId = 3L, possessedTokenId = "poss_1", possessedPaired = false)),
+            restored.drawLog,
+        )
+        assertEquals(0, restored.onBoardCount(TokenPileId.POSSESSED))
+        // Defeating it later moves only the circular token; poss_1 is not discarded a second time.
+        val defeated = restored.setDefeated(index = 0)
+        assertEquals(TokenPile(drawPile = listOf("orc_a", "orc_b"), discardPile = listOf("orc_a")), defeated.piles.getValue(TokenPileId.GREEN))
+        assertEquals(TokenPile(drawPile = listOf("poss_2"), discardPile = listOf("poss_1")), defeated.piles.getValue(TokenPileId.POSSESSED))
     }
 
     @Test

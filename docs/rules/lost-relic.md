@@ -38,6 +38,7 @@ Required for this scenario. Before setup (laying out the map, dealing the offers
 - Example: starting at level 3, a player has 18 Influence and draws 5 Advanced Actions, 4 Units, 3 Spells, 2 Artifacts. They take one Advanced Action for free, then spend the remaining Influence on Peasants (4), a Spell (9), and a crystal (3) — 16 of 18 spent, leaving 2 Influence → 1 Fame.
 - Adjusting difficulty: the Influence-per-level rate, and the starting level itself, can both be tuned up or down.
 - FAQ (Expansion Rule Books p.28, Shades of Tezla FAQ): starting the game with a *Magic Familiars* Unit costs its Influence cost of 6 **plus a crystal**, which you can buy for 3 Influence like any other crystal under this variant.
+- Scope (p.28): the book prints this as a general **Variant Rule**. It is required for The Lost Relic, but it may also be adapted to other scenarios, or used to give new players a head start. The Apocalypse Dragon rulebook has its own version and a campaign version (`apocalypse-dragon-variants.md`).
 
 ## Competitive
 
@@ -88,6 +89,8 @@ Required for this scenario. Before setup (laying out the map, dealing the offers
 - +10 points if all pieces of the relic were found.
 - +1 point for each card remaining in the Dummy Player's Deed deck not yet flipped this Round.
 - +5 points if "End of the Round" was not yet announced this Round.
+
+**Greatest Quester (optional).** If Quest cards were added to this game, also add 1 point per quest point (Apocalypse Dragon rulebook pp.12 and 43; no Title in solo). Quest cards may be used in any scenario, so the Score Calculator always offers this input, default 0 — see `solo-scoring-overview.md`.
 
 ## Outcome (Won/Lost) — Cooperative and Solo
 

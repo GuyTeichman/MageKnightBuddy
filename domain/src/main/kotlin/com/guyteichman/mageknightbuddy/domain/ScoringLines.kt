@@ -1,17 +1,23 @@
 package com.guyteichman.mageknightbuddy.domain
 
-// Fame awarded per Round finished before the scenario's Round limit (docs/rules/solo-conquest.md
-// and every other Dummy-Player-driven scenario's "Scoring" section: "+30 points for each Round
-// finished before the Round limit").
+/**
+ * Fame awarded per Round finished before the scenario's Round limit (docs/rules/solo-conquest.md
+ * and every other Dummy-Player-driven scenario's "Scoring" section: "+30 points for each Round
+ * finished before the Round limit").
+ */
 const val ROUNDS_EARLY_FAME = 30
 
-// Fame awarded if "End of the Round" had not yet been announced in the player's final Round
-// (same scenarios' "Scoring" section: "+5 points if 'End of the Round' was not yet announced").
+/**
+ * Fame awarded if "End of the Round" had not yet been announced in the player's final Round
+ * (same scenarios' "Scoring" section: "+5 points if 'End of the Round' was not yet announced").
+ */
 const val END_OF_ROUND_BONUS = 5
 
-// Fame per faction token still held, unused, at game end (issue #377): "Any unused faction tokens
-// remaining at the end of the game are worth 1 Fame in final scoring" - Expansion Rule Books p.21
-// (Shades of Tezla) and Apocalypse Dragon rulebook p.6. See docs/rules/faction-reward-tokens.md.
+/**
+ * Fame per faction token still held, unused, at game end (issue #377): "Any unused faction tokens
+ * remaining at the end of the game are worth 1 Fame in final scoring" - Expansion Rule Books p.21
+ * (Shades of Tezla) and Apocalypse Dragon rulebook p.6. See docs/rules/faction-reward-tokens.md.
+ */
 const val UNUSED_FACTION_TOKEN_FAME = 1
 
 /**
@@ -42,6 +48,15 @@ fun standardScoreLines(fame: Int, unusedFactionTokens: Int, achievements: Standa
  */
 fun unusedFactionTokensLine(unusedFactionTokens: Int): ScoreLineItem =
     ScoreLineItem("Unused Faction Tokens", unusedFactionTokens * UNUSED_FACTION_TOKEN_FAME)
+
+/**
+ * The "Greatest Quester" line: 1 Fame per quest point (the Apocalypse Dragon's optional Greatest
+ * Quester variant, rulebook p.43; no Title in solo play). Quest cards can be added to any scenario
+ * (rulebook p.12), so every scenario with a Fame-based score carries this line right after the six
+ * Standard Achievements - 0 when the game had no Quest cards (issue #420).
+ */
+fun greatestQuesterLine(questPoints: Int): ScoreLineItem =
+    ScoreLineItem("Greatest Quester", questPoints)
 
 /**
  * The trailing "Rounds Finished Early / Dummy Player's Deck / End of Round" trio that closes

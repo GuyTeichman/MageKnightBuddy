@@ -9,11 +9,13 @@ private const val TOTAL_CITIES_IN_SOLO_CONQUEST_CHALLENGE = 2
 // colors" tallies (crystals held, Advanced Actions in deck) can never exceed 4.
 private const val TOTAL_CARD_COLORS = 4
 
-// Normal Move cost at Night ranges 2-5 across all terrain types with a defined cost (more than
-// 4 terrain types exist, but their Night Move costs all fall within this range) - docs/rules/
-// solo-conquest-challenge.md's examples are Mountains = 5, Lakes = 2. Not private: the app layer's
-// wizard page needs the same range for its NumberPillPicker, so this is the one source of truth
-// for it rather than a second, easy-to-drift hardcoded `2..5` in the UI.
+/**
+ * Normal Move cost at Night ranges 2-5 across all terrain types with a defined cost (more than
+ * 4 terrain types exist, but their Night Move costs all fall within this range) - docs/rules/
+ * solo-conquest-challenge.md's examples are Mountains = 5, Lakes = 2. Not private: the app layer's
+ * wizard page needs the same range for its NumberPillPicker, so this is the one source of truth
+ * for it rather than a second, easy-to-drift hardcoded `2..5` in the UI.
+ */
 val BRAEVALAR_FINAL_SPACE_MOVE_COST_RANGE = 2..5
 
 // The Wound/Shield/Unit-level thresholds each Knight's additional objective checks against
@@ -129,7 +131,7 @@ object SoloConquestChallengeScoring {
         return listOf(ScoreLineItem("Fame", input.fame), unusedFactionTokensLine(input.unusedFactionTokens)) +
             achievementsLines +
             listOf(
-                ScoreLineItem("Greatest Quester", input.questPoints),
+                greatestQuesterLine(input.questPoints),
                 ScoreLineItem("Cities Conquered", input.citiesConquered * 10),
                 ScoreLineItem("All Cities Conquered", allCitiesBonus),
                 ScoreLineItem("Rounds Finished Early", input.roundsFinishedEarly * 30),

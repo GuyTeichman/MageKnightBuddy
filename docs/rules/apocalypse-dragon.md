@@ -34,9 +34,12 @@ The Lua fields map to the printed icons as verified on the faces:
   modelled.
 
 **Correction to an earlier assumption:** issue #189 and the `tts_mod_asset_extraction` memory note
-both state "Apocalypse Dragon is NOT in this mod." That is wrong — the mod contains a "Possessed
-Tokens" bag (+ discards) and both faction reward-token sets ("Apocalypse Cult" / "Council of the
-Void", which the memory note mislabels as homebrew). AD content extracts by the established method.
+both state "Apocalypse Dragon is NOT in this mod." That is wrong — the current mod contains **all**
+of the Apocalypse Dragon content: the "Possessed Tokens" bag (+ discards), both faction reward-token
+sets ("Apocalypse Cult" / "Council of the Void", which the memory note mislabels as homebrew), the
+Dragon head and Horseman tokens and cards, Coral, the new map tiles, the Oasis / Ziggurat / Pyramid
+Site Description cards, the scenario and Quest cards (issue #383 verified the rules docs against
+them). AD content extracts by the established method.
 
 **Confirmed against the rulebook:** the Quick Reference page (p.48) prints all 12 possessed tokens
 with their copy counts, and every row of the table below matches it (types and counts; checked for
@@ -147,11 +150,21 @@ ones and create a new face down pile. If all possessed enemy tokens are in use, 
 possessed enemy token with a possessed enemy."* (p.7)
 
 The possessed pile therefore behaves like every other **Token Pile**: 12 tokens, drawn face-down,
-**Replenished** from its discard when emptied. The one physical-only clause — *"if all possessed
-enemy tokens are in use, do not place a possessed enemy token"* — is about the cardboard scarcity of
-having several possessed enemies standing on the board at once in a multiplayer game. It is **moot in
-the Enemy Picker**, which models no board and discards a drawn token immediately (eager Replenish,
-issue #231): the pile is never "all in use", so a possessed draw always yields a possessed token.
+**Replenished** from its discard when emptied.
+
+The possessed token and its circular enemy **stay paired** for their whole life (owner ruling, issue
+#419): the possessed token stands on the board while its enemy does, and leaves with it. If the
+enemy is **defeated**, the possession ends and the possessed token is discarded with it (p.47 FAQ,
+Puppet Master: "the possession ends once the enemy is defeated"). If the enemy is **discarded
+undefeated**, both tokens are discarded (p.8, Ziggurat: "If you do not defeat the enemy, discard the
+tokens"). The rulebook never says where a defeated enemy's possessed token goes; the discard is the
+owner's ruling, and it matches every other token pile (see `enemy-tokens.md`'s "Token pile
+lifecycle"). In the Enemy Picker, marking a possessed enemy Defeated or Discarded moves both tokens
+to their discards, and undoing it brings both back.
+
+So "all in use" can happen: if every possessed token is standing under an enemy (draw pile and
+discard both empty), the rulebook's *"do not place a possessed enemy token with a possessed enemy"*
+applies, and the picker draws the circular enemy alone.
 
 ## The 12 possessed tokens
 
@@ -186,10 +199,10 @@ it is universal.)
 - `Expansion.APOCALYPSE_DRAGON` gates the possessed pile into the **Token Set**, and a new
   `TokenPileId.POSSESSED` names it.
 
-## Out of scope here
+## Covered in other docs
 
-Faction-token inventory/Spend/scoring (separate work; rulebook p.6), the AD scenarios that *use*
-possessed enemies (all deferred — see `docs/rules/against-the-apocalypse.md`,
-`against-the-dragon.md`, `apocalypse-is-here.md`), Coral the new Hero (`apocalypse-dragon-misc.md`),
-Quest cards (`quests.md`), and the new map features (Oasis/Ziggurat/Pyramid, `sites.md`). Only the possessed-enemy token mechanics needed by the Enemy
-Picker are captured above.
+This doc covers only the possessed-enemy token mechanics the Enemy Picker needs. The rest of the
+expansion has its own docs: faction tokens (rulebook p.6, `faction-reward-tokens.md`), the AD
+scenarios that use possessed enemies (`against-the-apocalypse.md`, `against-the-dragon.md`,
+`apocalypse-is-here.md`), Coral the new Hero (`apocalypse-dragon-misc.md`), Quest cards
+(`quests.md`), and the new map features (Oasis/Ziggurat/Pyramid, `sites.md`).

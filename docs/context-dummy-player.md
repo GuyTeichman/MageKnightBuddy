@@ -1,9 +1,9 @@
 # Domain glossary — Dummy Player tab (Dummy Player / Volkare / Proxy Player)
 
-Terms for the Dummy Player tab's three modes — Dummy Player, Volkare, Proxy Player — and the deck/card model they share. See `CONTEXT.md` for the other two glossary slices (Scoring, Enemy Picker).
+Terms for the Dummy Player tab's three modes — Dummy Player, Volkare, Proxy Player — and the deck/card model they share. See `CONTEXT.md` for the other three glossary slices (Scoring, Enemy Picker, Sites).
 
 **Dummy Player**:
-The automated non-player character used to pace solo and cooperative games — it takes a simplified turn each round by flipping cards from its own deck. Some scenarios' scoring (e.g. Solo Conquest) counts cards remaining in the Dummy Player's deck. The default mode of the Dummy Player tab (below); most scenarios use this mode. Modeled by `DummyPlayerSession`, whose deck/discard pile are lists of **CardIdentity** — the type shared with the future **Proxy Player Session** so a Dual-Color Advanced Action card can enter either mode's deck.
+The automated non-player character used to pace solo and cooperative games — it takes a simplified turn each round by flipping cards from its own deck. Some scenarios' scoring (e.g. Solo Conquest) counts cards remaining in the Dummy Player's deck. The default mode of the Dummy Player tab (below); most scenarios use this mode. Modeled by `DummyPlayerSession`, whose deck/discard pile are lists of **CardIdentity** — the type shared with **Proxy Player Session** so a Dual-Color Advanced Action card can enter either mode's deck.
 _Avoid_: AI player, bot, opponent
 
 **Reshuffle** (Dummy/Proxy Player deck):
@@ -67,7 +67,7 @@ One of 2 cards, per Knight, that replace a generic card in that Knight's startin
 _Avoid_: Unique card (Mage Knight base rules also call one-off Artifacts "unique" — say "Unique Basic Action Card" for this specific meaning)
 
 **CardIdentity**:
-The domain type modeling which color(s) a **Dummy Player**/**Proxy Player** deck card counts as: `CardIdentity.SingleColor(color)` for an ordinary card, or `CardIdentity.DualColor(colorA, colorB)` for one of the 4 **Dual-Color Advanced Action Cards** (rejecting `colorA == colorB` — a card can't count as the same color twice). Shared by **Dummy Player Session**'s and the future **Proxy Player Session**'s deck/discard-pile representation, since a Dual-Color card can enter either mode's deck only via the same round-end Advanced Action offer step — see [ADR-0005](adr/0005-shared-advanced-action-card-type-for-dual-color-cards.md).
+The domain type modeling which color(s) a **Dummy Player**/**Proxy Player** deck card counts as: `CardIdentity.SingleColor(color)` for an ordinary card, or `CardIdentity.DualColor(colorA, colorB)` for one of the 4 **Dual-Color Advanced Action Cards** (rejecting `colorA == colorB` — a card can't count as the same color twice). Shared by **Dummy Player Session**'s and **Proxy Player Session**'s deck/discard-pile representation, since a Dual-Color card can enter either mode's deck only via the same round-end Advanced Action offer step — see [ADR-0005](adr/0005-shared-advanced-action-card-type-for-dual-color-cards.md).
 _Avoid_: CardColor alone (the plain 4-value color enum `CardIdentity` wraps — say "CardIdentity" when a card's dual-color-ness matters, "CardColor" for a bare color)
 
 **Dual-Color Advanced Action Card**:
