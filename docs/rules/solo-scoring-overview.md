@@ -3,7 +3,7 @@
 Sources:
 - `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf`, "Cooperative and Solo Scenarios" (p.15) and "Standard Achievements Scoring" (p.15).
 - `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, "Ziggurat / Pyramid" (p.8), "Faction Tokens" (p.6) and the "Greatest Quester" variant rule (p.43).
-- `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-2018.pdf`, "Maze/Labyrinth" (p.5, The Lost Legion) and "Faction Tokens" (p.21, Shades of Tezla).
+- `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-2018.pdf`, "Maze/Labyrinth" (p.5, The Lost Legion), "Volkare's Camp in Place of a City" (p.10, The Lost Legion) and "Faction Tokens" (p.21, Shades of Tezla).
 
 ## The Dummy Player
 
@@ -42,7 +42,11 @@ Note this is **Greatest Adventurer**, not Greatest Conqueror: ziggurats/pyramids
 
 #### New sites from the Lost Legion expansion: Maze and Labyrinth
 
-The Lost Legion adds two more **adventure sites**, the **Maze** and the **Labyrinth** (Expansion Rule Books p.5, "Maze/Labyrinth"). When you win one, you mark the space with your Shield token, placed on one of the site's three numbers (2, 4 or 6 — the Move points you paid to enter). In final scoring each Maze and Labyrinth gives **2 Fame towards Greatest Adventurer to every player who has a Shield token on it**. Several players can have a Shield on the same Maze/Labyrinth (each must take a different path), and each of them gets the 2 Fame. In solo play this just means: count your Shield on a Maze or Labyrinth as one more Shield on an adventure site — 2 Fame, the same as any other. The Greatest Adventurer formula above needs no change; the Score Calculator's "Shields on adventure sites" count simply includes them.
+The Lost Legion adds two more **adventure sites**, the **Maze** and the **Labyrinth** (Expansion Rule Books p.5, "Maze/Labyrinth"). When you win one, you mark the space with your Shield token, placed on one of the site's three numbers (2, 4 or 6 — the Move points you paid to enter). In final scoring each Maze and Labyrinth gives **2 Fame towards Greatest Adventurer to every player who has a Shield token on it**. Several players can have a Shield on the same Maze/Labyrinth (each must take a different path), and each of them gets the 2 Fame. In solo play this just means: count your Shield on a Maze or Labyrinth as one more Shield on an adventure site — 2 Fame, the same as any other. The Greatest Adventurer formula above needs no change; the Score Calculator's "Shields on adventure sites" count simply includes them, and the Greatest Adventurer help text names them.
+
+#### Volkare's Camp in Place of a City (Lost Legion variant)
+
+This variant (Expansion Rule Books p.10; full rules in `lost-legion-variants.md`) swaps one city for Volkare's Camp. For scoring, the camp is a city: its leader is a city leader and a Shield on Volkare's token is a Shield on a City card. On top of that, each Shield you placed on the camp or a space next to it by **pursuing** its leftover orcs/Draconum adds **1 Fame** to Greatest Conqueror. By owner decision (issue #378) the Score Calculator has no special input for it: count the conquered camp as a conquered city, and add 1 per pursuit Shield to the Fame total (same total, since solo play awards no Titles). Don't enter pursuit Shields as Greatest Conqueror Shields — that field pays 2 each.
 
 ### Greatest Quester (Apocalypse Dragon variant, optional)
 
