@@ -88,12 +88,22 @@ class TacticRulesTest {
 
     @Test
     fun `coop lookup throws for scenarios excluded from the coop Scenario picker`() {
-        val excluded = listOf(Scenario.VolkaresReturn, Scenario.VolkaresQuest, Scenario.SoloConquestChallenge)
+        val excluded = listOf(Scenario.VolkaresReturn, Scenario.VolkaresQuest, Scenario.SoloConquestChallenge, Scenario.SoloBlitz)
         for (scenario in excluded) {
             assertFailsWith<IllegalArgumentException>("expected throw for $scenario") {
                 tacticRemovalRule(isVolkare = false, isSolo = false, scenario = scenario)
             }
         }
+    }
+
+    @Test
+    fun `solo Solo Blitz removes both picks every Round, same as Solo Conquest`() {
+        // docs/rules/solo-blitz.md, Tactics (solo rule): "At the end of each Day or Night, remove
+        // both used Tactic cards" (Apocalypse Dragon rulebook p.24).
+        assertEquals(
+            TacticRemovalRule.EveryRound(RemovalTarget.BOTH),
+            tacticRemovalRule(isVolkare = false, isSolo = true, scenario = Scenario.SoloBlitz),
+        )
     }
 
     @Test
@@ -137,7 +147,7 @@ class TacticRulesTest {
     }
 
     @Test
-    fun `coopTacticScenarios is every Scenario except the 3 excluded from the coop picker`() {
+    fun `coopTacticScenarios is every Scenario except the 4 excluded from the coop picker`() {
         // Independent ground truth (not derived from tacticRemovalRule's own logic, per CLAUDE.md's
         // round-trip-assertion warning): every Scenario entry that has a real coop-branch row in
         // tacticRemovalRule's `when`, hand-listed from that function's table rather than computed
@@ -158,8 +168,8 @@ class TacticRulesTest {
         )
 
         assertEquals(expected.toSet(), coopTacticScenarios.toSet())
-        // Excluded 3 must genuinely be absent, not just "expected happens to be missing them".
-        for (excluded in listOf(Scenario.VolkaresReturn, Scenario.VolkaresQuest, Scenario.SoloConquestChallenge)) {
+        // Excluded 4 must genuinely be absent, not just "expected happens to be missing them".
+        for (excluded in listOf(Scenario.VolkaresReturn, Scenario.VolkaresQuest, Scenario.SoloConquestChallenge, Scenario.SoloBlitz)) {
             assertEquals(false, excluded in coopTacticScenarios, "$excluded should not appear in coopTacticScenarios")
         }
     }

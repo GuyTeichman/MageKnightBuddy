@@ -16,6 +16,7 @@ import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.RealmOfTheDeadScoringInput
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.ScoringInput
+import com.guyteichman.mageknightbuddy.domain.SoloBlitzScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestChallengeScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.StandardAchievements
@@ -52,6 +53,16 @@ private fun StandardAchievementsDto.toDomain(): StandardAchievements = StandardA
  */
 fun ScoringInput.toDto(): ScoringInputDto = when (this) {
     is SoloConquestScoringInput -> ScoringInputDto.SoloConquest(
+        fame = fame,
+        standardAchievements = standardAchievements.toDto(),
+        citiesConquered = citiesConquered,
+        roundsFinishedEarly = roundsFinishedEarly,
+        cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
+        endOfRoundAnnounced = endOfRoundAnnounced,
+        questPoints = questPoints,
+        unusedFactionTokens = unusedFactionTokens,
+    )
+    is SoloBlitzScoringInput -> ScoringInputDto.SoloBlitz(
         fame = fame,
         standardAchievements = standardAchievements.toDto(),
         citiesConquered = citiesConquered,
@@ -199,6 +210,16 @@ fun ScoringInput.toDto(): ScoringInputDto = when (this) {
 /** Converts any [ScoringInputDto] variant back to its domain [ScoringInput]; the inverse of [ScoringInput.toDto]. */
 fun ScoringInputDto.toDomain(): ScoringInput = when (this) {
     is ScoringInputDto.SoloConquest -> SoloConquestScoringInput(
+        fame = fame,
+        standardAchievements = standardAchievements.toDomain(),
+        citiesConquered = citiesConquered,
+        roundsFinishedEarly = roundsFinishedEarly,
+        cardsRemainingInDummyDeck = cardsRemainingInDummyDeck,
+        endOfRoundAnnounced = endOfRoundAnnounced,
+        questPoints = questPoints,
+        unusedFactionTokens = unusedFactionTokens,
+    )
+    is ScoringInputDto.SoloBlitz -> SoloBlitzScoringInput(
         fame = fame,
         standardAchievements = standardAchievements.toDomain(),
         citiesConquered = citiesConquered,
