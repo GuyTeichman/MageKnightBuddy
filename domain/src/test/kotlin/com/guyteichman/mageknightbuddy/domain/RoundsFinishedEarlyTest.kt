@@ -31,6 +31,10 @@ class RoundsFinishedEarlyTest {
         Row(Scenario.SoloConquest, 6) { r ->
             SoloConquestScoringInput(0, noAchievements, 0, r, 0, true, 0)
         },
+        // solo-blitz.md, Overview: "four Rounds (2 days and 2 nights)" (AD p.24).
+        Row(Scenario.SoloBlitz, 4) { r ->
+            SoloBlitzScoringInput(0, noAchievements, 0, r, 0, true, 0)
+        },
         // first-reconnaissance.md, Setup > Solo: "Four rounds (2 days and 2 nights)" (AD p.23).
         // The Cooperative variant is 3 Rounds, but the Score Calculator only scores Solo.
         Row(Scenario.FirstReconnaissance, 4) { r ->
