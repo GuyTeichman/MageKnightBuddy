@@ -38,7 +38,7 @@ Three recommended ways to prepare the Core tiles:
   - **1 Shield for every two grey or green tokens** you defeat, rounded down (three greens = 1 Shield, same as two greens or one green + one grey).
 - Not all troops defeated → nothing else happens. You go back to your original space; you or someone else can fight the remaining troops later, **as with cities** (so the surviving tokens stay, and earlier Shields stay on the token).
 - All troops defeated → Volkare is captured and the camp is conquered. The assaulting player (or the player who called the cooperative assault) moves onto the camp space.
-- The **camp leader** is decided by the Shields on Volkare's token, by the same rules as a city leader. It need not be the player who moved onto the camp. (The camp card on p.3 adds the city-style tie-break: the player who placed a Shield there first. That card's text is small in the scan — treat this tie-break as **Unverified - check the physical component**; the base city rule it mirrors is the same.)
+- The **camp leader** is decided by the Shields on Volkare's token, by the same rules as a city leader. It need not be the player who moved onto the camp. (The camp card on p.3 adds the city-style tie-break: if tied, the player who placed a Shield there first becomes camp leader — verified against the Volkare's Camp card scan in the TTS mod, issue #383; the base city rule it mirrors is the same.)
 
 ### Conquered camp
 

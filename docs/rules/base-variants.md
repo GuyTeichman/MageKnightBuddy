@@ -17,7 +17,7 @@ Optional rules from the base Rule Book. Expansion variants (Lost Legion, Krang, 
 
 For groups that aren't very competitive, or mixed-experience groups. Use any of these:
 
-- **No Interactive Spells** - remove the four Spells that hinder other players: **Mana Meltdown, Mana Claim, Mind Read, Energy Flow**, cards **#109-112**. (The book lists the four names and the number range together, not which number belongs to which name - **Unverified - check the physical cards** for the one-to-one mapping.) These are the same "four competitive Spells" that the solo and cooperative scenario docs remove at setup.
+- **No Interactive Spells** - remove the four Spells that hinder other players: **Mana Meltdown, Mana Claim, Mind Read, Energy Flow**, cards **#109-112**: Mana Meltdown #109, Mana Claim #110, Mind Read #111, Energy Flow #112 (the book lists only the names and the range together; the one-to-one mapping is read off the Spell card scans in the TTS mod, issue #383). These are the same "four competitive Spells" that the solo and cooperative scenario docs remove at setup.
 - **No Interactive Skills** - remove the Skills that affect other players: those marked with the interactive icon (their description on the Skill Description card also has a darker background).
 - **No Player vs. Player Combat** - players may not attack each other. A player who ends their movement on another player's space (except a city or the portal) is subject to **Forced Withdrawal** (`round-and-turn-structure.md`).
 - **Friendly Mana** - during the **Day**:
