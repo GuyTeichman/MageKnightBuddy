@@ -83,6 +83,14 @@
     "text": "+30 Fame per Round finished before the 6-Round limit.",
     "source": "Solo Conquest scoring, rulebook p.19"
   },
+  "Solo Blitz: City Conquered": {
+    "text": "+10 Fame, plus +15 for all cities: +25 total. Conquering it wins the game.",
+    "source": "Solo Blitz scoring, Apocalypse Dragon rulebook p.24"
+  },
+  "Solo Blitz: Rounds Finished Early": {
+    "text": "+30 Fame per Round finished before the 4-Round limit (max 3).",
+    "source": "Solo Blitz scoring, Apocalypse Dragon rulebook p.24"
+  },
   "Dummy Player's Deck": {
     "text": "+1 Fame for each card still unflipped in the Dummy Player's Deed deck at game end — a fuller deck means you finished with time to spare.",
     "source": "Solo Conquest scoring, rulebook p.19"

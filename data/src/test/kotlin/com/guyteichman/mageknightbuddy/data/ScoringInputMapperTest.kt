@@ -16,6 +16,7 @@ import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.RealmOfTheDeadScoringInput
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.ScoringInput
+import com.guyteichman.mageknightbuddy.domain.SoloBlitzScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestChallengeScoringInput
 import com.guyteichman.mageknightbuddy.domain.SoloConquestScoringInput
 import com.guyteichman.mageknightbuddy.domain.StandardAchievements
@@ -65,6 +66,61 @@ class ScoringInputMapperTest {
             endOfRoundAnnounced = false,
             questPoints = 9,
         )
+
+        assertRoundTrips(input)
+    }
+
+    @Test
+    fun `SoloBlitzScoringInput maps to its own solo_blitz DTO variant and round-trips through JSON`() {
+        val input = SoloBlitzScoringInput(
+            fame = 41,
+            standardAchievements = achievements,
+            citiesConquered = 1,
+            roundsFinishedEarly = 2,
+            cardsRemainingInDummyDeck = 5,
+            endOfRoundAnnounced = false,
+            questPoints = 3,
+            unusedFactionTokens = 2,
+        )
+
+        // Independently derived expected values (not read off the mapper's output): Solo Blitz must
+        // land in its *own* DTO variant, tagged "solo_blitz" - if it reused Solo Conquest's
+        // "solo_conquest" tag, it would come back as a SoloConquestScoringInput and be scored
+        // against 2 cities.
+        val dto = input.toDto()
+        assertEquals(
+            ScoringInputDto.SoloBlitz(
+                fame = 41,
+                standardAchievements = achievements.let {
+                    StandardAchievementsDto(
+                        spellsInDeck = 3,
+                        advancedActionsInDeck = 2,
+                        units = listOf(
+                            UnitTallyDto(level = 1, healthyCount = 1, woundedCount = 2),
+                            UnitTallyDto(level = 2, healthyCount = 3, woundedCount = 0),
+                            UnitTallyDto(level = 3, healthyCount = 0, woundedCount = 1),
+                            UnitTallyDto(level = 4, healthyCount = 2, woundedCount = 2),
+                        ),
+                        shieldsOnAdventureSites = 5,
+                        artifacts = 4,
+                        crystalsInInventory = 7,
+                        shieldsOnConquerSites = 6,
+                        woundsInDeck = 3,
+                    )
+                },
+                citiesConquered = 1,
+                roundsFinishedEarly = 2,
+                cardsRemainingInDummyDeck = 5,
+                endOfRoundAnnounced = false,
+                questPoints = 3,
+                unusedFactionTokens = 2,
+            ),
+            dto,
+        )
+        val json = Json.encodeToString<ScoringInputDto>(dto)
+        assertEquals(true, json.startsWith("""{"type":"solo_blitz","fame":41,"""), json)
+        // Declared last in the DTO (issue #377), so it is the final key.
+        assertEquals(true, json.endsWith(""""questPoints":3,"unusedFactionTokens":2}"""), json)
 
         assertRoundTrips(input)
     }
@@ -286,6 +342,9 @@ class ScoringInputMapperTest {
         """"shieldsOnAdventureSites":0,"artifacts":0,"crystalsInInventory":0,"shieldsOnConquerSites":0,"woundsInDeck":0}"""
     private val oldShapePayloads = listOf(
         """{"type":"solo_conquest","fame":10,"standardAchievements":$oldAchievementsJson,"citiesConquered":0,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true,"questPoints":0}""",
+        // Solo Blitz (issue #382) never shipped without the field, but a record from a pre-merge build
+        // of that branch has this shape, and it must load the same way as every other scenario.
+        """{"type":"solo_blitz","fame":10,"standardAchievements":$oldAchievementsJson,"citiesConquered":0,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true,"questPoints":0}""",
         """{"type":"first_reconnaissance","fame":10,"standardAchievements":$oldAchievementsJson,"cityRevealed":false,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
         """{"type":"hidden_valley","fame":10,"standardAchievements":$oldAchievementsJson,"highPriestessDefeated":false,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
         """{"type":"realm_of_the_dead","fame":10,"standardAchievements":$oldAchievementsJson,"graveyardsSealed":0,"necromancerDefeated":false,"roundsFinishedEarly":0,"cardsRemainingInDummyDeck":0,"endOfRoundAnnounced":true}""",
@@ -303,7 +362,7 @@ class ScoringInputMapperTest {
 
     @Test
     fun `a pre-issue-377 payload with no unusedFactionTokens key loads as 0 for every Fame-bearing scenario`() {
-        assertEquals(14, oldShapePayloads.size)
+        assertEquals(15, oldShapePayloads.size)
         oldShapePayloads.forEach { json ->
             val input = Json.decodeFromString<ScoringInputDto>(json).toDomain()
 

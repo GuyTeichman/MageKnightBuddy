@@ -59,6 +59,27 @@ sealed interface ScoringInputDto {
     val unusedFactionTokens: Int = 0,
 ) : ScoringInputDto
 
+    // Solo Blitz (issue #382): the same fields as SoloConquest above, but its own type tag, so a
+    // stored session decodes back to SoloBlitzScoringInput (scored against 1 city, not 2). Purely
+    // additive: records written before this variant existed never carry this tag, so they decode
+    // exactly as before - no Room migration is needed. The backup format still goes 3 -> 4, so an
+    // older build refuses a Solo Blitz backup cleanly (see BackupCodec.FORMAT_VERSION).
+    @Serializable
+    @SerialName("solo_blitz")
+    data class SoloBlitz(
+        val fame: Int,
+        val standardAchievements: StandardAchievementsDto,
+        val citiesConquered: Int,
+        val roundsFinishedEarly: Int,
+        val cardsRemainingInDummyDeck: Int,
+        val endOfRoundAnnounced: Boolean,
+        val questPoints: Int,
+        // Issue #377 - declared last and defaulting to 0 like every other Fame-bearing variant, so
+        // a record without the key (e.g. one saved by a build of this scenario before the merge
+        // with #377) decodes as "no unused faction tokens".
+        val unusedFactionTokens: Int = 0,
+    ) : ScoringInputDto
+
     @Serializable
     @SerialName("first_reconnaissance")
     data class FirstReconnaissance(
