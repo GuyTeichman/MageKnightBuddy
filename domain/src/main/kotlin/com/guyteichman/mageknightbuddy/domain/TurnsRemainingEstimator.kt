@@ -24,7 +24,7 @@ data class TurnEstimate(val min: Int, val max: Int) {
  * - if 4+ cards remain - flips `bonus` more, where `bonus` is the trigger card's chain value capped
  * by what's left. Finding the fewest/most turns to empty the deck is therefore a small optimization
  * (knapsack-like: pack the deck into turns whose sizes you partly choose via the trigger), which
- * [solveProductiveTurns] solves exactly. The `+ 1` adds the separate turn on which End of Round is
+ * [productiveTurns] solves exactly (with a provably optimal greedy walk). The `+ 1` adds the separate turn on which End of Round is
  * declared once the deck is empty.
  */
 fun estimateTurnsRemaining(chainBonuses: List<Int>): TurnEstimate {

@@ -150,8 +150,9 @@ The possessed pile therefore behaves like every other **Token Pile**: 12 tokens,
 **Replenished** from its discard when emptied. The one physical-only clause — *"if all possessed
 enemy tokens are in use, do not place a possessed enemy token"* — is about the cardboard scarcity of
 having several possessed enemies standing on the board at once in a multiplayer game. It is **moot in
-the Enemy Picker**, which models no board and discards a drawn token immediately (eager Replenish,
-issue #231): the pile is never "all in use", so a possessed draw always yields a possessed token.
+the Enemy Picker**: drawn enemy tokens stay on the board until defeated or discarded (issue #251,
+see `enemy-tokens.md`), but the possessed companion token is cycled straight to its discard when
+drawn, so the possessed pile is never "all in use" and a possessed draw always yields a possessed token.
 
 ## The 12 possessed tokens
 
@@ -186,10 +187,10 @@ it is universal.)
 - `Expansion.APOCALYPSE_DRAGON` gates the possessed pile into the **Token Set**, and a new
   `TokenPileId.POSSESSED` names it.
 
-## Out of scope here
+## Covered in other docs
 
-Faction-token inventory/Spend/scoring (separate work; rulebook p.6), the AD scenarios that *use*
-possessed enemies (all deferred — see `docs/rules/against-the-apocalypse.md`,
-`against-the-dragon.md`, `apocalypse-is-here.md`), Coral the new Hero (`apocalypse-dragon-misc.md`),
-Quest cards (`quests.md`), and the new map features (Oasis/Ziggurat/Pyramid, `sites.md`). Only the possessed-enemy token mechanics needed by the Enemy
-Picker are captured above.
+This doc covers only the possessed-enemy token mechanics the Enemy Picker needs. The rest of the
+expansion has its own docs: faction tokens (rulebook p.6, `faction-reward-tokens.md`), the AD
+scenarios that use possessed enemies (`against-the-apocalypse.md`, `against-the-dragon.md`,
+`apocalypse-is-here.md`), Coral the new Hero (`apocalypse-dragon-misc.md`), Quest cards
+(`quests.md`), and the new map features (Oasis/Ziggurat/Pyramid, `sites.md`).

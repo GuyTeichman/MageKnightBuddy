@@ -1,7 +1,7 @@
 package com.guyteichman.mageknightbuddy.domain
 
 // The Apocalypse Dragon always has 5 heads - 1 Control head plus 4 others (docs/rules/
-// against-the-dragon.md, "Key facts", citing page 9) - so this total is fixed, not
+// against-the-dragon.md, "Key facts", citing page 10) - so this total is fixed, not
 // scenario-configurable.
 private const val TOTAL_NON_CONTROL_HEADS = 4
 

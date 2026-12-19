@@ -507,7 +507,7 @@ private fun StandardOrProxyPlayerSelector(mode: DummyPlayerMode, onModeSelected:
  *
  * Used by both Standard and Proxy Player mode ([DummyPlayerMode]) - Volkare mode picks no Knight
  * at all (see `CONTEXT.md`'s "Volkare" entry), and mode selection itself now lives one level up
- * in [DummyPlayerModeSelector] rather than as a hidden entry in this dropdown.
+ * in [VolkareOrKnightSelector] and [StandardOrProxyPlayerSelector] rather than as a hidden entry in this dropdown.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
