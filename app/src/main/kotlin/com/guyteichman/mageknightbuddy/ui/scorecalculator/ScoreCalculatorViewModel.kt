@@ -32,6 +32,7 @@ import com.guyteichman.mageknightbuddy.domain.RaceLevel
 import com.guyteichman.mageknightbuddy.domain.RealmOfTheDeadScoringInput
 import com.guyteichman.mageknightbuddy.domain.ReputationTrackSpace
 import com.guyteichman.mageknightbuddy.domain.Scenario
+import com.guyteichman.mageknightbuddy.domain.ScoresRoundsFinishedEarly
 import com.guyteichman.mageknightbuddy.domain.ScoringInput
 import com.guyteichman.mageknightbuddy.domain.ScoringSession
 import com.guyteichman.mageknightbuddy.domain.SoloConquestChallengeScoringInput
@@ -265,6 +266,15 @@ class ScoreCalculatorViewModel(
         fields.forEach { field -> draft[field.key]?.let(field::setFromString) }
     }
 
+    /**
+     * [roundsFinishedEarly] as a number, clamped (`coerceIn`) to what [scenario]'s Round limit allows
+     * (issue #393). The wizard's picker can only pick legal values, but the text field can still
+     * hold an out-of-range one - from a draft saved before the picker existed, or left over from a
+     * longer scenario before switching - and the `*ScoringInput` would reject it.
+     */
+    fun roundsFinishedEarlyFor(scenario: ScoresRoundsFinishedEarly): Int =
+        roundsFinishedEarly.toIntOrZero().coerceIn(scenario.roundsFinishedEarlyRange)
+
     // Shared by every scenario except For the Council (which has no Standard Achievements at
     // all - see the `when` in [input]), so it's factored out instead of repeated 4 times.
     private val standardAchievements: StandardAchievements
@@ -297,7 +307,7 @@ class ScoreCalculatorViewModel(
                 unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 citiesConquered = listOf(city1Conquered, city2Conquered).count { it },
-                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.SoloConquest),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
                 questPoints = questPoints.toIntOrZero(),
@@ -307,7 +317,7 @@ class ScoreCalculatorViewModel(
                 unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 cityRevealed = cityRevealed,
-                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.FirstReconnaissance),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
             )
@@ -316,7 +326,7 @@ class ScoreCalculatorViewModel(
                 unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 highPriestessDefeated = highPriestessDefeated,
-                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.HiddenValley),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
             )
@@ -326,7 +336,7 @@ class ScoreCalculatorViewModel(
                 standardAchievements = standardAchievements,
                 graveyardsSealed = graveyardsSealed,
                 necromancerDefeated = necromancerDefeated,
-                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.RealmOfTheDead),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
             )
@@ -339,7 +349,7 @@ class ScoreCalculatorViewModel(
                 unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 headsDefeated = headsDefeated,
-                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.AgainstTheDragon),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
             )
@@ -348,7 +358,7 @@ class ScoreCalculatorViewModel(
                 unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 horsemenDefeated = horsemenDefeated,
-                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.AgainstTheHorsemen),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
             )
@@ -358,7 +368,7 @@ class ScoreCalculatorViewModel(
                 standardAchievements = standardAchievements,
                 horsemenDefeated = horsemenDefeated,
                 headsDefeated = headsDefeated,
-                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.ApocalypseIsHere),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
             )
@@ -374,7 +384,7 @@ class ScoreCalculatorViewModel(
                 standardAchievements = standardAchievements,
                 tezlaSpiritDefeated = tezlaSpiritDefeated,
                 darkTezlaDefeated = darkTezlaDefeated,
-                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.LifeAndDeath),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
             )
@@ -393,7 +403,7 @@ class ScoreCalculatorViewModel(
                 destroyedSiteTokens = destroyedSiteTokens.toIntOrZero(),
                 zigguratFloorsConquered = if (zigguratFloorConquered) 1 else 0,
                 pyramidFloorsConquered = if (pyramidFloorConquered) 1 else 0,
-                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.AgainstTheApocalypse),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
             )
@@ -403,7 +413,7 @@ class ScoreCalculatorViewModel(
                 unusedFactionTokens = unusedFactionTokens.toIntOrZero(),
                 standardAchievements = standardAchievements,
                 citiesConquered = listOf(city1Conquered, city2Conquered).count { it },
-                roundsFinishedEarly = roundsFinishedEarly.toIntOrZero(),
+                roundsFinishedEarly = roundsFinishedEarlyFor(Scenario.SoloConquestChallenge),
                 cardsRemainingInDummyDeck = cardsRemainingInDummyDeck.toIntOrZero(),
                 endOfRoundAnnounced = endOfRoundAnnounced,
                 questPoints = questPoints.toIntOrZero(),

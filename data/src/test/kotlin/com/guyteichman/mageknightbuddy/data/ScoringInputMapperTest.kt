@@ -328,6 +328,51 @@ class ScoringInputMapperTest {
         }
     }
 
+    // Issue #393: v1.0.0's "Rounds finished early" field was an unbounded number box, so a saved
+    // session can hold a count above the scenario's real Round limit (or a negative one). Expected
+    // maximum Fame per scenario, by hand: (Round limit - 1) x 30, with each Solo Round limit read off
+    // its docs/rules file's "Length" line - 6 Rounds -> 150, 4 Rounds -> 90, 3 Rounds -> 60.
+    private val maxRoundsEarlyFameByType = mapOf(
+        "solo_conquest" to 150,
+        "first_reconnaissance" to 90,
+        "hidden_valley" to 90,
+        "realm_of_the_dead" to 90,
+        "against_the_dragon" to 90,
+        "against_the_horsemen" to 90,
+        "apocalypse_is_here" to 150,
+        "life_and_death" to 150,
+        "against_the_apocalypse" to 60,
+        "solo_conquest_challenge" to 150,
+    )
+
+    // The v1.0.0-shaped payloads above for exactly the scenarios in maxRoundsEarlyFameByType.
+    private val roundsEarlyPayloads
+        get() = oldShapePayloads.filter { it.substringAfter(""""type":"""").substringBefore('"') in maxRoundsEarlyFameByType }
+
+    @Test
+    fun `a saved Rounds-finished-early count above the Round limit still loads, clamped to the highest legal count`() {
+        assertEquals(maxRoundsEarlyFameByType.size, roundsEarlyPayloads.size)
+        roundsEarlyPayloads.forEach { oldJson ->
+            val json = oldJson.replace(""""roundsFinishedEarly":0""", """"roundsFinishedEarly":9""")
+            val type = json.substringAfter(""""type":"""").substringBefore('"')
+
+            val input = Json.decodeFromString<ScoringInputDto>(json).toDomain()
+
+            assertEquals(maxRoundsEarlyFameByType.getValue(type), input.breakdown().single { it.label == "Rounds Finished Early" }.value, json)
+        }
+    }
+
+    @Test
+    fun `a saved negative Rounds-finished-early count still loads, clamped to 0`() {
+        roundsEarlyPayloads.forEach { oldJson ->
+            val json = oldJson.replace(""""roundsFinishedEarly":0""", """"roundsFinishedEarly":-2""")
+
+            val input = Json.decodeFromString<ScoringInputDto>(json).toDomain()
+
+            assertEquals(0, input.breakdown().single { it.label == "Rounds Finished Early" }.value, json)
+        }
+    }
+
     /** Round-trips [input] through [ScoringInput.toDto]/[ScoringInputDto.toDomain] and a JSON string, in both directions. */
     private fun assertRoundTrips(input: ScoringInput) {
         val dto = input.toDto()
