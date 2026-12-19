@@ -180,7 +180,7 @@
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Crystal Colors in Inventory": {
-    "text": "Goldyx only: check every crystal color you have at least one of in your Inventory. To win the scenario you must have all 4 colors, plus at least 4 Spells in your deck.",
+    "text": "Goldyx only: check every crystal color you have at least one of in your Inventory. To win the scenario you must have all 4 colors.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Puppet Master": {
@@ -197,6 +197,42 @@
   },
   "Final Space Move Cost": {
     "text": "Braevalar only: gain Fame equal to the normal Move cost (at Night) of the space you finish the game on. Mountains count as 5, Lakes as 2.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Arythea's challenge: Greatest Leader": {
+    "text": "Arythea only: the total level of all your Units. A wounded Unit counts as its full level.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Arythea's challenge: Greatest Beating": {
+    "text": "Arythea only: Wound cards in your deck cost no Fame. To win the scenario you must have at least 10 total Wounds, in your deck or on Units.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Goldyx's challenge: Greatest Knowledge": {
+    "text": "Goldyx only: 3 Fame per Spell in your deck, plus 1 Fame per Advanced Action in your deck. To win the scenario you must have at least 4 Spells in your deck.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Goldyx's challenge: Greatest Loot": {
+    "text": "Goldyx only: 2 Fame per Artifact (in your deck or on a Unit), plus 1 Fame per crystal in your Inventory.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Norowas's challenge: Greatest Leader": {
+    "text": "Norowas only: 2 Fame per level of each unwounded Unit. A wounded Unit counts as half its level, rounded down. To win the scenario your Units must total at least 10 levels.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Tovak's challenge: Greatest Conqueror": {
+    "text": "Tovak only: 4 Fame per Shield token you placed on a keep, mage tower, or monastery. To win the scenario you must have at least 4 of these Shield tokens.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Wolfhawk's challenge: Greatest Adventurer": {
+    "text": "Wolfhawk only: 4 Fame per Shield token you placed on an adventure site. To win the scenario you must have at least 4 of these Shield tokens.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Braevalar's challenge: Greatest Knowledge": {
+    "text": "Braevalar only: 2 Fame per Spell in your deck, plus 2 Fame per Advanced Action in your deck.",
+    "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
+  },
+  "Coral's challenge: Greatest Loot": {
+    "text": "Coral only: 4 Fame per Artifact (in your deck or on a Unit), plus 1 Fame per crystal in your Inventory. To win the scenario you must have at least 3 Artifacts and 4 crystals.",
     "source": "Solo Conquest Challenge, Apocalypse Dragon rulebook p.42"
   },
   "Combat Level": {
