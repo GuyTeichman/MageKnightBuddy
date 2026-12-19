@@ -82,6 +82,15 @@ class EnemyPickerViewModel(
         mutate { it.setDefeated(index, defeated, note) }
 
     /**
+     * Discards the Draw Log entry at [index] without marking it defeated ([discarded] = true), or
+     * returns a discarded one to the board ([discarded] = false), then autosaves (issue #379) - see
+     * [EnemyPickerSession.setDiscarded]. A null [note] keeps the entry's current note (the zoom
+     * dialog's one-tap button has no note field).
+     */
+    suspend fun setDiscarded(index: Int, discarded: Boolean, note: String? = null) =
+        mutate { current -> current.setDiscarded(index, discarded, note ?: current.drawLog[index].note) }
+
+    /**
      * The Summon Draw action (issue #191, `CONTEXT.md`'s "Summon Draw"): resolves the Draw Log
      * entry at [parentIndex] to its [EnemyToken] in [catalogue] and draws one token from every pile
      * its Summon attacks name, then autosaves. A no-op if the entry's token has no Summon attack

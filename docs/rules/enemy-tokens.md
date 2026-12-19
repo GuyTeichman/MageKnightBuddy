@@ -33,10 +33,11 @@ rulebook states once at setup and then assumes throughout:
     fail to defeat are **discarded** (3b) - to their pile's discard, the same place a defeated token
     goes, but with no Fame. The next Hero to fight there draws **new** enemies of the right colour.
     So "in the discard" does not mean "defeated": a token can reach the discard either way.
-    **Enemy Picker gap (issue #350):** the app has no separate "discard without defeating" action.
-    Its Defeat toggle (`EnemyPickerSession.setDefeated`) is what moves an on-board token into the
-    discard, and the picker tracks no Fame (ADR-0006), so marking such a token **Defeated** puts it
-    in exactly the right pile - only the Draw Log's "Defeated" label is wrong for this case.
+    **Enemy Picker:** the zoom view's **Discard** button (`EnemyPickerSession.setDiscarded`, issue
+    #379) moves an on-board token into its pile's discard without marking it defeated - the same pile
+    move as Defeat, but the Draw Log records it as **Discarded**, not Defeated. The picker models no
+    map, so it can't check the site; ruin tokens and ruin enemies, summoned tokens and faction reward
+    tokens can't be discarded this way (see `docs/context-enemy-picker.md`, **Discarded Undefeated**).
   - **Spawning grounds: survivors stay, defeated ones are replaced.** After a failed fight at a
     spawning grounds, the undefeated tokens are returned face up (Rule Book p.10, 3c) **and each
     defeated one is replaced by a new face-down brown token** (Quick Reference Sheet p.1, "Spawning

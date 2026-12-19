@@ -16,9 +16,13 @@ package com.guyteichman.mageknightbuddy.domain
  * the discard. The one exception is an **ephemeral** Summon child ([DrawLogEntry.ephemeral]), which
  * is discarded the instant it is drawn (it never sits on the board).
  *
+ * A token can leave the board two ways, both into its pile's discard: **defeated** ([setDefeated]) or
+ * **discarded without being defeated** ([setDiscarded], issue #379 - undefeated enemies at a dungeon,
+ * tomb or monastery, rulebook p.10 step 3b). The Draw Log records which one happened.
+ *
  * Follows the same shape as [VolkareSession]/[DummyPlayerSession]: a private constructor with a
  * companion-object [start]/[restore] pair, and every mutating method ([draw], [setDefeated],
- * [reset]) returns a **new** session rather than mutating this one. Randomness is always injected
+ * [setDiscarded], [reset]) returns a **new** session rather than mutating this one. Randomness is always injected
  * (`shuffle`) so tests are deterministic, mirroring [VolkareSession.start]'s explicit `deckOrder`.
  */
 data class EnemyPickerSession private constructor(
@@ -252,6 +256,10 @@ data class EnemyPickerSession private constructor(
      * **no-op** (the flag stays defeated). [canUndefeat] reports that case up front so the UI can
      * block the control rather than let it silently do nothing.
      *
+     * A **discarded** entry ([DrawLogEntry.discarded], issue #379 - see [setDiscarded]): defeating it
+     * relabels it (sets [DrawLogEntry.defeated], clears [DrawLogEntry.discarded]) without moving any
+     * token, since its token is already in the discard; un-defeating it changes only the note.
+     *
      * **Ruin auto-resolve (issue #342).** When [index] is a ruin enemy - a non-ephemeral [summon]
      * child whose parent entry was drawn from [TokenPileId.RUIN] - its parent ruin follows it:
      * - A fresh defeat of the **last** undefeated enemy in the ruin's current batch
@@ -268,6 +276,11 @@ data class EnemyPickerSession private constructor(
      * Only real lifecycle transitions cascade - a note-only edit, a refused un-defeat, or a stale
      * (superseded) batch's child never touches the ruin. The ruin keeps its own note. Under
      * [drawWithReplacement] the cascade still flips the ruin's flag but, as above, moves no pile.
+     *
+     * Fields touched: the entry's [DrawLogEntry.defeated], [DrawLogEntry.discarded] and
+     * [DrawLogEntry.note]; that entry's pile in [piles] (discard and, for an un-defeat of a
+     * reshuffled token, the draw pile); and, via the ruin cascade above, the parent ruin's
+     * [DrawLogEntry.defeated] and RUIN pile. Nothing else.
      */
     fun setDefeated(index: Int, defeated: Boolean = true, note: String = ""): EnemyPickerSession {
         val entry = drawLog[index]
@@ -309,7 +322,9 @@ data class EnemyPickerSession private constructor(
             return this
         }
 
-        val updatedEntry = entry.copy(defeated = defeated, note = note)
+        // Defeating a *discarded* entry (issue #379) just relabels it: clear [DrawLogEntry.discarded]
+        // so the entry is never both. Its token is already in the discard, so no pile move (below).
+        val updatedEntry = entry.copy(defeated = defeated, discarded = entry.discarded && !defeated, note = note)
         // toMutableList().also { it[index] = ... } replaces one element without mutating the
         // original list (drawLog stays untouched; a fresh list is stored on the copy).
         val updatedLog = drawLog.toMutableList().also { it[index] = updatedEntry }
@@ -319,8 +334,8 @@ data class EnemyPickerSession private constructor(
 
         val pile = piles[entry.pile] ?: return copy(drawLog = updatedLog)
         val updatedPile = when {
-            // On the board -> discard (a fresh defeat).
-            defeated && !entry.defeated -> pile.copy(discardPile = pile.discardPile + entry.tokenId)
+            // On the board -> discard (a fresh defeat). Not for a discarded entry - already there.
+            defeated && !entry.defeated && !entry.discarded -> pile.copy(discardPile = pile.discardPile + entry.tokenId)
             // Discard/draw -> on the board (un-defeat): pull one copy out of the discard if present,
             // else the draw pile (reshuffled back). The no-op guard above guarantees it's in one.
             !defeated && entry.defeated ->
@@ -357,7 +372,104 @@ data class EnemyPickerSession private constructor(
      * pile's remaining-to-draw count.
      */
     fun onBoardCount(pileId: TokenPileId): Int =
-        drawLog.count { it.pile == pileId && !it.defeated && !it.ephemeral }
+        // offBoard = defeated or discarded-undefeated (issue #379); either way it no longer stands.
+        drawLog.count { it.pile == pileId && !it.offBoard && !it.ephemeral }
+
+    /**
+     * Whether the [drawLog] entry at [index] is the kind of token that can be **discarded without
+     * being defeated** (issue #379, [setDiscarded]) - independent of its current state. Ultimate
+     * Edition Rule Book p.10, Combat Outcomes 3b: enemies drawn at a dungeon, tomb or monastery that
+     * you fail to defeat are discarded. The picker models no map, so it can't check the site; it
+     * allows any ordinary drawn enemy (a normal draw, including a summoner or a possessed enemy) and
+     * refuses the tokens the rule can't apply to:
+     * - a **ruin** token, and a ruin's own enemies (non-ephemeral [summon] children): undefeated ruin
+     *   enemies stay face up on the space (3c), and the ruin token leaves only when they're all beaten;
+     * - an ephemeral **Summon** child: already discarded the moment it was drawn;
+     * - a **faction reward** token: it is held and spent, never fought.
+     */
+    fun canDiscard(index: Int): Boolean {
+        val entry = drawLog[index]
+        return !entry.ephemeral &&
+            entry.parentIndex == null &&
+            entry.pile != TokenPileId.RUIN &&
+            !entry.pile.isFactionReward
+    }
+
+    /**
+     * Sends the [drawLog] entry at [index] to its pile's discard **without marking it defeated**
+     * (issue #379; [DrawLogEntry.discarded]), or with [discarded] = false takes that back. [note]
+     * replaces the entry's note; it defaults to the current one, so a one-tap Discard keeps it.
+     *
+     * Discarding ([discarded] = true; throws if ![canDiscard]):
+     * - an **on-board** entry: sets [DrawLogEntry.discarded] and moves its token into the pile's
+     *   discard - the same place a defeat puts it, so a **Replenish** reshuffles it and a later draw
+     *   can bring it back as a "new" enemy, as the rule says;
+     * - a **defeated** entry: relabels it (clears [DrawLogEntry.defeated], sets
+     *   [DrawLogEntry.discarded]); its token is already in the discard, so no pile move;
+     * - an already-discarded entry: only the note changes.
+     *
+     * Un-discarding ([discarded] = false) a discarded entry clears the flag and pulls its token back
+     * on the board - from the discard if it's still there, else from the draw pile (a Replenish
+     * reshuffled it back). If it's in **neither** (reshuffled *and* re-drawn), returning it would
+     * duplicate a physical token, so this is a **no-op** - [canUndiscard] reports that up front, the
+     * same rule [canUndefeat] applies (and the same token-id matching, see issue #345). Un-discarding
+     * an entry that isn't discarded only changes the note.
+     *
+     * Under [drawWithReplacement] no pile is ever touched - only the flag and note change, just as
+     * for [setDefeated]. A possessed enemy moves only its circular token; the possessed companion
+     * was already cycled to the POSSESSED discard when drawn.
+     *
+     * Fields touched: the entry's [DrawLogEntry.discarded], [DrawLogEntry.defeated] (cleared on the
+     * relabel only) and [DrawLogEntry.note]; that entry's pile in [piles]. Nothing else - no other
+     * entry, and no ruin cascade (ruins and their enemies can't be discarded).
+     */
+    fun setDiscarded(index: Int, discarded: Boolean = true, note: String = drawLog[index].note): EnemyPickerSession {
+        val entry = drawLog[index]
+        require(!discarded || canDiscard(index)) { "entry $index (${entry.tokenId}) can't be discarded undefeated" }
+
+        // Refuse an un-discard we can't honour (token in neither pile), leaving flag + pile consistent.
+        if (!discarded && !canUndiscard(index)) return this
+
+        val updatedEntry = if (discarded) {
+            entry.copy(defeated = false, discarded = true, note = note)
+        } else {
+            entry.copy(discarded = false, note = note)
+        }
+        // Replace one element in a copy of the log (the original list is never mutated).
+        val updatedLog = drawLog.toMutableList().also { it[index] = updatedEntry }
+
+        // Only an on-board <-> discarded transition moves a token, and never under replacement.
+        val leavesBoard = discarded && !entry.offBoard
+        val returnsToBoard = !discarded && entry.discarded
+        if (drawWithReplacement || !(leavesBoard || returnsToBoard)) return copy(drawLog = updatedLog)
+
+        val pile = piles[entry.pile] ?: return copy(drawLog = updatedLog)
+        val updatedPile = if (leavesBoard) {
+            pile.copy(discardPile = pile.discardPile + entry.tokenId)
+        } else if (entry.tokenId in pile.discardPile) {
+            // removeAt(indexOf(...)) drops exactly one copy, leaving any other copies of the token.
+            pile.copy(discardPile = pile.discardPile.toMutableList().also { it.removeAt(it.indexOf(entry.tokenId)) })
+        } else {
+            // Not in the discard, so a Replenish reshuffled it back (the canUndiscard guard above
+            // guarantees it's in one of the two).
+            pile.copy(drawPile = pile.drawPile.toMutableList().also { it.removeAt(it.indexOf(entry.tokenId)) })
+        }
+        return copy(piles = piles + (entry.pile to updatedPile), drawLog = updatedLog)
+    }
+
+    /**
+     * Whether the [drawLog] entry at [index] can be **un-discarded** - returned to the board (issue
+     * #379). The [canUndefeat] rule for a discarded entry: true for anything that isn't discarded, or
+     * under [drawWithReplacement]; for a discarded token, true only while it is still in its pile's
+     * discard or draw pile. False means it was reshuffled out and re-drawn, so returning it would
+     * duplicate a physical copy; the UI warns instead.
+     */
+    fun canUndiscard(index: Int): Boolean {
+        val entry = drawLog[index]
+        if (!entry.discarded || drawWithReplacement) return true
+        val pile = piles[entry.pile] ?: return false
+        return entry.tokenId in pile.discardPile || entry.tokenId in pile.drawPile
+    }
 
     /**
      * Rebuilds every pile from [catalogue] (and [ruinCatalogue] for the RUIN pile) and clears the

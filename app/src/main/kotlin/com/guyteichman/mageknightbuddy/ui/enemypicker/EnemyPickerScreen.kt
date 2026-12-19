@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Tune
@@ -145,6 +146,9 @@ fun EnemyPickerTab(
     // Set when an un-defeat was blocked (issue #251): the token has been reshuffled out of the discard
     // and re-drawn, so it's in neither pile and can't be returned to the board without duplicating it.
     var undefeatBlocked by remember { mutableStateOf(false) }
+    // The same guard for taking back a *discard* (issue #379): set when that token was reshuffled out
+    // of the discard and re-drawn, so returning it to the board would duplicate it.
+    var undiscardBlocked by remember { mutableStateOf(false) }
     // Whether the setup bottom sheet (issue #199) is open. Hoisted here (rather than inside
     // EnemyPickerContent) so a *confirmed* Apply & Reset / Reset piles can close it as part of the
     // confirmed action, while cancelling the confirm leaves it open with the user's staged edits.
@@ -165,6 +169,17 @@ fun EnemyPickerTab(
             undefeatBlocked = true
         } else {
             scope.launch { viewModel.setDefeated(index, defeated, note) }
+        }
+    }
+
+    // The Discard-undefeated counterpart (issue #379): every "discard without defeating" / "return
+    // to board" goes through here, so the one un-discard guard (canUndiscard) lives in one place.
+    // A null note keeps the entry's current one.
+    val requestSetDiscarded: (Int, Boolean, String?) -> Unit = { index, discarded, note ->
+        if (!discarded && !session.canUndiscard(index)) {
+            undiscardBlocked = true
+        } else {
+            scope.launch { viewModel.setDiscarded(index, discarded, note) }
         }
     }
 
@@ -296,6 +311,9 @@ fun EnemyPickerTab(
             currentChildOf = currentChildOf,
             onOpenDetail = { position -> zoom = ZoomState(grid.logIndices, position); summonGrid = null; summonZoom = null },
             onToggleDefeated = { index, defeated -> requestSetDefeated(index, defeated, "") },
+            // Tapping a discarded cell's bin icon returns it to the board (issue #379), the mirror
+            // of tapping a defeated cell's filled checkmark to un-defeat it.
+            onReturnDiscarded = { index -> requestSetDiscarded(index, false, null) },
             onDismiss = { gridState = null; zoom = null; summonGrid = null; summonZoom = null },
         )
     }
@@ -358,6 +376,8 @@ fun EnemyPickerTab(
                 onNavigate = { newIndex -> zoom = state.copy(index = newIndex); summonGrid = null; summonZoom = null },
                 onShowInfo = { token -> infoToken = token },
                 onToggleDefeated = { index, defeated -> requestSetDefeated(index, defeated, "") },
+                canDiscard = { index -> session.canDiscard(index) },
+                onSetDiscarded = { index, discarded -> requestSetDiscarded(index, discarded, null) },
                 onSummon = onSummon,
                 onViewSummoned = onViewSummoned,
                 currentChildrenOf = { index -> session.currentChildrenOf(index) },
@@ -434,10 +454,18 @@ fun EnemyPickerTab(
     }
 
     defeatDialogIndex?.let { index ->
+        val entry = session.drawLog[index]
         DefeatDialog(
-            entry = session.drawLog[index],
-            onSave = { defeated, note ->
-                requestSetDefeated(index, defeated, note)
+            entry = entry,
+            canDiscard = session.canDiscard(index),
+            onSave = { defeated, discarded, note ->
+                // The dialog's two switches are mutually exclusive; routeDefeatDialogSave picks the
+                // one session call that state needs (see its doc), and `when` on the sealed result
+                // dispatches it.
+                when (val save = routeDefeatDialogSave(entry, defeated, discarded)) {
+                    is DefeatDialogSave.SetDiscarded -> requestSetDiscarded(index, save.discarded, note)
+                    is DefeatDialogSave.SetDefeated -> requestSetDefeated(index, save.defeated, note)
+                }
                 defeatDialogIndex = null
             },
             onDismiss = { defeatDialogIndex = null },
@@ -464,6 +492,15 @@ fun EnemyPickerTab(
             title = { Text("Can't undo this defeat") },
             text = { Text("This token has already been reshuffled back into its pile and drawn again, so it can no longer be returned to the board. A pile Reset clears this up.") },
             confirmButton = { TextButton(onClick = { undefeatBlocked = false }) { Text("OK") } },
+        )
+    }
+
+    if (undiscardBlocked) {
+        AlertDialog(
+            onDismissRequest = { undiscardBlocked = false },
+            title = { Text("Can't undo this discard") },
+            text = { Text("This token has already been reshuffled back into its pile and drawn again, so it can no longer be returned to the board. A pile Reset clears this up.") },
+            confirmButton = { TextButton(onClick = { undiscardBlocked = false }) { Text("OK") } },
         )
     }
 }
@@ -885,8 +922,12 @@ private fun DrawLogSection(
         val heldRewardCount = rewardGroups.count { !log[it.logIndices.first()].defeated }
         val spentRewardGroups = rewardGroups.filter { log[it.logIndices.first()].defeated }
 
-        val onBoard = normalGroups.filter { !it.allDefeated(log) }
-        val defeated = normalGroups.filter { it.allDefeated(log) }
+        // "Off the board" = defeated, or discarded without being defeated (issue #379).
+        val onBoard = normalGroups.filter { !it.allOffBoard(log) }
+        val defeated = normalGroups.filter { it.allOffBoard(log) }
+        // Name the lower section for what's in it: plain "Defeated" unless a discarded-undefeated
+        // token sits there too.
+        val anyDiscarded = defeated.any { group -> group.logIndices.any { log[it].discarded } }
 
         // The single pinned "Faction rewards held: N" entry, always at the very top of the log.
         if (heldRewardCount > 0) {
@@ -906,7 +947,7 @@ private fun DrawLogSection(
         }
         if (hasDefeated) {
             Text(
-                "Defeated",
+                if (anyDiscarded) "Defeated or discarded" else "Defeated",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -999,13 +1040,14 @@ private fun DrawLogRow(
     val summonedChildToken = summonedChild?.let { TokenCatalogue.byId(it.tokenId) }
     // A possessed enemy (Apocalypse Dragon) shows its composite face as the leading thumbnail.
     val possessed = entry.possessedToken()
-    // Defeated/spent rows are de-emphasised (dimmed name), since the on-board enemies are what still
-    // needs attention.
-    val nameColor = if (entry.defeated) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
+    // Defeated/spent/discarded rows are de-emphasised (dimmed name), since the on-board enemies are
+    // what still needs attention.
+    val nameColor = if (entry.offBoard) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
     val hasLeadingFace = ruin != null || reward != null || summonedChildToken != null || (possessed != null && token != null)
     // A reward token's "defeated" flag means "spent", so its toggle reads differently.
     val doneDesc = when {
         reward != null -> if (entry.defeated) "Spent" else "Mark spent"
+        entry.discarded -> "Discarded"
         else -> if (entry.defeated) "Defeated" else "Mark defeated"
     }
     Card(modifier = Modifier.fillMaxWidth()) {
@@ -1034,6 +1076,8 @@ private fun DrawLogRow(
                 Text(
                     text = entry.pile.displayName() +
                         (if (possessed != null) " · Possessed" else "") +
+                        // Labelled so a discarded row can't be mistaken for a defeated one (#379).
+                        (if (entry.discarded) " · Discarded" else "") +
                         (if (entry.note.isNotBlank()) " · ${entry.note}" else ""),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1041,8 +1085,14 @@ private fun DrawLogRow(
             }
             TextButton(onClick = { onOpenToken(index) }) { Text("View") }
             IconButton(onClick = { onOpenDefeatDialog(index) }) {
+                // A discarded entry (issue #379) gets the bin icon, not a checkmark, so it never reads
+                // as defeated; tapping still opens the Defeat dialog, where it can be changed.
                 Icon(
-                    imageVector = if (entry.defeated) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                    imageVector = when {
+                        entry.discarded -> Icons.Filled.Delete
+                        entry.defeated -> Icons.Filled.CheckCircle
+                        else -> Icons.Outlined.CheckCircle
+                    },
                     contentDescription = doneDesc,
                     tint = if (entry.defeated) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1064,10 +1114,13 @@ private fun DrawLogRow(
 @Composable
 private fun DrawLogBatchRow(group: DrawLogGroup, log: List<DrawLogEntry>, onOpenBatch: (List<Int>) -> Unit) {
     val entries = group.logIndices.map { log[it] }
-    val onBoardCount = entries.count { !it.defeated }
-    val defeatedCount = entries.size - onBoardCount
+    val onBoardCount = entries.count { !it.offBoard }
+    val defeatedCount = entries.count { it.defeated }
+    // Discarded-undefeated members (issue #379) are counted separately, and only mentioned if any.
+    val discardedCount = entries.count { it.discarded }
+    val counts = "$onBoardCount on board, $defeatedCount defeated" + (if (discardedCount > 0) ", $discardedCount discarded" else "")
     val pileLabel = entries.map { it.pile }.distinct().singleOrNull()?.displayName()
-    val subtitle = listOfNotNull(pileLabel, "$onBoardCount on board, $defeatedCount defeated").joinToString(" · ")
+    val subtitle = listOfNotNull(pileLabel, counts).joinToString(" · ")
 
     Card(modifier = Modifier.fillMaxWidth().clickable { onOpenBatch(group.logIndices) }) {
         Row(
