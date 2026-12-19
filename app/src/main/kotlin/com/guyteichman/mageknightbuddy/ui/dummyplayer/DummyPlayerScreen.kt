@@ -1338,7 +1338,7 @@ internal fun EndRoundDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(
-                    "Pick the color removed from each offer during round-prep.",
+                    "Pick the card color removed from each offer during round-prep.",
                     style = MaterialTheme.typography.bodySmall,
                 )
                 IdentityPickerRow(

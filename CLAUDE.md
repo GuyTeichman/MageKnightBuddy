@@ -1,10 +1,10 @@
 # MageKnightBuddy
 
-Android companion app for the *Mage Knight* board game: a solo score calculator, a Dummy Player/Volkare/Proxy Player turn tracker, and an Enemy Picker that replaces the physical token piles — see `docs/design/architecture.md` for the current tab roadmap and what's still deferred. Personal project for the author's own Android phone — native Kotlin + Jetpack Compose, possible iOS port later (see ADR-0001).
+Android companion app for the *Mage Knight* board game: a solo score calculator, a Dummy Player/Volkare/Proxy Player turn tracker, an Enemy Picker that replaces the physical token piles, and a Sites reference tab — see `docs/design/architecture.md` for the current tab roadmap and what's still deferred. Personal project for the author's own Android phone — native Kotlin + Jetpack Compose, possible iOS port later (see ADR-0001).
 
 ## Where things live
 
-- `CONTEXT.md` — index into the domain glossary, split by domain area into `docs/context-scoring.md`, `docs/context-dummy-player.md`, and `docs/context-enemy-picker.md`. Check the relevant one before introducing a new domain term, and update it the moment a term gets resolved or sharpened — don't let it drift out of sync with the code.
+- `CONTEXT.md` — index into the domain glossary, split by domain area into `docs/context-scoring.md`, `docs/context-dummy-player.md`, `docs/context-enemy-picker.md`, and `docs/context-sites.md`. Check the relevant one before introducing a new domain term, and update it the moment a term gets resolved or sharpened — don't let it drift out of sync with the code.
 - `docs/design/architecture.md` — module layout, tab roadmap, Score Calculator flow, and what's explicitly out of scope right now.
 - `docs/design/workflow.md` — the GitHub issue → branch → PR → CI → merge loop, including the standing authorization for Claude to push branches and open PRs when pointed at a specific issue. **Every PR that touches Compose UI must include 1-3 screenshots** (skip only for changes with no visual surface — domain logic, docs, CI config); since `gh` can't upload attachments directly, this goes through the `assets` branch — see "Attaching screenshots to a PR" in that doc for the exact steps. This is easy to silently skip because it's a step inside a referenced doc, not this file — treat forgetting it as a workflow bug, not a one-off miss.
 - `docs/adr/` — architecture decision records. Only hard-to-reverse, non-obvious, real-trade-off decisions get one (see `docs/adr/0001-*.md` for the template in use).
@@ -24,7 +24,7 @@ Android companion app for the *Mage Knight* board game: a solo score calculator,
   - This is exactly why `DummyPlayerSessionMapperTest`'s round-trip tests never caught `endRound()`'s discard-pile bug (issue #148) for its entire life: `assertEquals(session, roundTripped)` was true for the buggy output just as it would've been for correct output — the test could never have told the difference (issue #150).
 - Domain logic must be testable without an emulator — that's the reason it's isolated in a pure Kotlin module. If a `domain` class needs an Android SDK type to test, it belongs in the wrong module.
 - **No destructive Room migrations.** Releases have shipped, so from schema version 15 onward every schema change needs a real `Migration`, a committed schema JSON in `data/schemas/`, and a migration test; never widen the destructive fallback to cover it. See "Room schema changes" in `docs/design/workflow.md`.
-- Stay in scope: scope grows as scenarios/tabs get built — see `docs/design/architecture.md`'s tab roadmap for what's implemented and its "Explicitly out of scope for now" section for what's deliberately deferred (currently most of Settings — a minimal Backup/About/Credits screen exists, but expansion toggles and help-citation visibility don't — plus Global Scoreboard, live in-game tracking, and a few smaller items). Don't build out anything on that deferred list unless explicitly asked.
+- Stay in scope: scope grows as scenarios/tabs get built — see `docs/design/architecture.md`'s tab roadmap for what's implemented and its "Explicitly out of scope for now" section for what's deliberately deferred (currently most of Settings — a minimal Backup & Restore/Reset/About/Credits screen exists, but expansion toggles and help-citation visibility don't — plus Global Scoreboard, live in-game tracking, and a few smaller items). Don't build out anything on that deferred list unless explicitly asked.
 - Before calling any rule-derived logic done — scoring formulas, Dummy/Volkare/Proxy Player mechanics, anything else with a `docs/rules/*.md` counterpart — cross-check it against that doc rather than trusting memory of the rulebook or of an issue's paraphrase of it.
 - `main` is branch-protected: work happens on a branch, merges via PR, and requires the `test` and `build` CI checks (`.github/workflows/ci.yml`) to pass. See `docs/design/workflow.md` for the full issue → PR → merge loop.
 
@@ -35,12 +35,10 @@ The default Claude Code behavior is "no comments unless the WHY is non-obvious."
 - Every public class/object/function gets a short KDoc-style summary: what it is/does and why it exists. Keep it brief — a sentence or two, not a spec.
 - Add inline comments narrating non-obvious steps inside function bodies, especially the first time a Kotlin or Compose idiom appears in a file that isn't self-evident to someone who reads code structurally but doesn't know Kotlin deeply (e.g. `copy()`, `associateWith`, sealed-interface dispatch via `when`, scope functions, `remember`/state hoisting/`LaunchedEffect`).
 - Applies uniformly across `domain/`, `data/`, and `app/`.
-- Forward-only for existing code: comment a file when you're already touching it for another reason, don't go out of your way otherwise. The one exception is the tracked retroactive pass below.
+- Forward-only for existing code: comment a file when you're already touching it for another reason, don't go out of your way otherwise.
 - Test files: descriptive backtick-named test functions already document intent — no extra KDoc needed there.
 
-### Retroactive pass
-
-Existing pre-standard code is being brought up to this standard via dedicated, separately-tracked passes, one module at a time (`domain/` → `data/` → `app/`), each split into several small, thematically-grouped PRs sized for one sitting of review.
+History: code written before this standard was brought up to it by a one-off retroactive pass, one module at a time (`domain/` → `data/` → `app/`, issues #42–#50, all closed). New code follows the rules above from the start.
 
 ## Build
 

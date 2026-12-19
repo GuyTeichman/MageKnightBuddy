@@ -1,6 +1,6 @@
 # Run with GNU Make from Git Bash, or from any shell as long as
 # "C:\Program Files\Git\usr\bin" (the real sh.exe) is on PATH - see the
-# "Makefile / make" section in CLAUDE.md if `make` fails with a
+# full setup checklist in docs/design/dev-setup.md if `make` fails with a
 # "CreateProcess" or "missing separator" error on Windows.
 
 .DELETE_ON_ERROR:
@@ -17,10 +17,12 @@ SCREENSHOT_DIR := screenshots
 # Uses $(origin) instead of plain `?=` so each $(shell ...) probe below runs
 # exactly once instead of on every expansion of the variable.
 
-# JDK bundled with Android Studio (AGP needs 17+; the system JDK often isn't).
+# JDK bundled with Android Studio. The build needs JDK 17-23: AGP needs 17+, and
+# the Gradle 8.13 wrapper can't run on 24+ (a recent Studio's JBR 24/25 fails -
+# export a separate JDK 17 as JAVA_HOME then; see docs/design/dev-setup.md).
 # Checked in order: already-exported JAVA_HOME, then a few common Android
 # Studio install spots. If none match, JAVA_HOME is left empty and `./gradlew`
-# falls back to its own JDK resolution (works fine if the system JDK is 17+).
+# falls back to its own JDK resolution (works fine if the system JDK is 17-23).
 ifeq ($(origin JAVA_HOME),undefined)
 JAVA_HOME := $(shell \
 	for p in \
@@ -118,7 +120,7 @@ build: ## Assemble + install the debug APK on whatever device/emulator is connec
 clean: ## Remove build outputs
 	$(GRADLE) clean
 
-test: ## Run the unit test suite (domain + data modules)
+test: ## Run the unit test suite (domain + data + app modules)
 	$(GRADLE) test
 
 lint: ## Run Android Lint
