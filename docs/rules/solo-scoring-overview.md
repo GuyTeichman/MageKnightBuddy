@@ -32,6 +32,8 @@ The fixed six scoring categories used by virtually every scenario (source: p.15)
 | **Greatest Conqueror** | 2 Fame per Shield token on a keep, mage tower, or monastery |
 | **Greatest Beating** | −2 Fame per Wound card in deck (Wounds on Units don't count) |
 
+**"In deck" means all your Deed cards.** At the end of the game each player gathers **every** Deed card they own - hand, discard pile and Deed deck - and sorts them by type before scoring; "Spells in deck", "Artifacts in deck" and "Wounds in deck" count all of them (Walkthrough p.19). Artifacts on Units (Banners) also count for Greatest Loot; Wounds lying on Units do not count for Greatest Beating. Achievement Fame is added on the Fame track, but Level ups are ignored at this point (Walkthrough p.19).
+
 In **multiplayer**, whoever scores highest in a category also gets a **Title** bonus: +3 extra Fame ("Greatest X"), or +1 each if tied. **Greatest Beating** is the inverse — the player who lost the most Fame to Wounds loses an extra 3 Fame, or -1 each if tied. The rulebook (p.15) spells out the tie exception for two categories only: a Greatest Knowledge tie pays nothing if the tied players scored no Fame in that category, and a Greatest Beating tie costs nothing if the tied players have no Wounds; the other four categories just say "(1 if tied)". Titles require comparing against other players.
 
 #### New sites from the Apocalypse Dragon expansion

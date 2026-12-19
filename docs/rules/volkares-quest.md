@@ -233,6 +233,20 @@ Source: same PDF, p.16. These complete "A player attacked by Volkare", "Attack o
 - **No carry-over**: kills beyond the threshold do not carry over to later turns; to slow him down again the players must eliminate a new set of tokens.
 - **After a win** (p.17): if you want a score, every player may play one more turn — for some players this just means flipping their Round Order token face up.
 
+## Designer tips (p.17, "A Few Tips")
+
+Source: same PDF, p.17. Strategy advice, not rules, but several points state how the scenario is meant to work:
+
+- **Fixed strength.** Unlike Volkare's Return, Volkare's army never grows here: scared-off Units add no gray tokens (see "Volkare's turn").
+- **Predictable path.** He follows the scenario card's arrows and ignores the map, so his route to the portal takes about the same number of turns every game. Players cannot delay him by where they place new map tiles.
+- **Enough cards by design.** His deck should always hold enough cards for him to win. If he runs out before reaching the portal and making his final move, the book assumes the players made a mistake (this app's handling: "Frenzy (deck exhausted)" above).
+- **Cities are not the goal.** The cities are low level and only worth +5 each, but conquering them can still help with levels and strong Units.
+- **Pace.** He moves fast, more so at a tighter Race level. It can pay to play even good cards sideways, to finish the Round sooner and give him one turn fewer. In a cooperative game one player may choose to skip playing the rest of their hand and end the Round sooner, once everyone else is ready to take their last turn.
+- **Intended strategy.** Level up and gather strength while staying out of his way, then get back to him before he enters the portal. Timing matters more than army size. Good movement cards let you spend longer at the Core-tile sites; plan the way back in advance and leave some sites unconquered so you can level and recruit on the return trip.
+- **Keep strength for the fight.** Beating his army may take several turns, even at a low Combat level. If one big fight fails to kill all his tokens and your hand and deck are then empty, you lose.
+- **Once he is at the portal** you must keep attacking him so his Round Order token stays face down; if he gets a turn and reveals a green, white or blue card, the players lose.
+- **Attacking alone** is allowed, but a cooperative assault is strongly advised at least for the first encounter.
+
 ## Scenario card (p.16 picture)
 
 Source: the Volkare's Quest scenario card as pictured on p.16 (and, partly hidden, on p.3). **Unverified - check the physical component**: the card is about 300 px wide in the 150 dpi scan.

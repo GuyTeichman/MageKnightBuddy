@@ -31,6 +31,14 @@ Not relevant to the Dummy/Proxy Player flip procedure, which never draws hands (
 - **Coordinated Attack (Skill):** to decide whether an attack is "of a different value" and gets +1, compare its **original** value (before +1) with the original values of the attacks already played. The Skill's own Attack 1 counts, so e.g. a card played sideways for Attack 1 gets no +1. Example: against a High Dragon (Armor 9): Coordinated Attack (1) + a sideways card (1, no bonus) + Determination (2+1) + Improvisation (3+1) = 9.
 - **Combat Healer (Skill):** you still may not assign damage to the same Unit twice in one combat — but a Wound the Skill prevented doesn't count as an assignment. E.g. wound Utem Swordsmen for their Block 6, prevent that Wound with the Skill, and you may still assign damage to them later in the same combat.
 - **Commandeer Vessel (Skill):** a **coastline space** is a space on the **edge of the map** that extends from the coastline on the portal tile. Moving along revealed coastline spaces works like **Wings of Wind**: decide how many Move points to spend and which space you end in; you are not considered to have been in the spaces in between. Unlike Wings of Wind you may do it **several times** in one turn and explore in between, just like normal moving and exploring — so you'll usually move one coastline space at a time. The p.46 diagrams show four map shapes with their coastline spaces marked along the outer edge; they are not transcribed here. (In Against the Horsemen every map-edge space counts as coastline — `against-the-horsemen.md`.)
+  - **What the p.46 diagrams show (read from the pictures, Apocalypse Dragon rulebook p.46):** four example maps of
+    different shapes, each starting from the portal tile at the bottom left with the map growing away from it. Every
+    space marked "C" (coastline) lies on the map's **outer edge**: the marks start on the portal tile's own coastline
+    spaces and run outward along **both** long sides of the map, across revealed tiles and not-yet-revealed tile
+    positions alike. Spaces inside the map, including those on the borders between two tiles, are never marked. Along
+    the **far end** of the map (the edge opposite the portal) the marks stop: on at least one diagram the far-end
+    spaces carry no "C" except where the side edges reach them. **Unverified - check the physical component** for the
+    far-end reading (the diagrams are small); the side-edge reading is clear.
 - **Improve Fate & Change Fate:** the card you discard may **not** be a Wound.
 
 Coral's Skill list and card texts are **not** printed in the rulebook (only small pictures on p.5); they come from her Skill Description cards and her deck.
@@ -162,6 +170,29 @@ Section titles with their printed page numbers (PDF page = printed page).
 | Scenario: The Fractured Lands | 47 |
 | Credits | 47 |
 | **Quick Reference** | 48 |
+
+The printed table of contents gives p.44 for "Order of Choosing Tactic Cards (Competitive)", but the section actually
+starts on **p.45** (p.44 is all Mage Knight In A City). Citations in these docs use the actual page.
+
+## Setting and story (flavour, pp.2, 4–6)
+
+No rules content; kept so the expansion's background survives without the PDF.
+
+- **The Dragon (pp.2, 4):** in the Age of Mists, more than a thousand years before Tezla, the Apocalypse
+  Cult and the four-armed, mind-controlling Shyft stole an egg from the Draconum and hatched the
+  five-headed Apocalypse Dragon. Four heroes, later called the Dragonslayers, defeated it, but an egg
+  survived. Centuries later the egg fell back into the Cult's hands; the Four Horsemen now ride the land
+  performing a ritual to empower the reborn Dragon.
+- **Coral (p.5):** a Xandressan sailor and treasure hunter from the Atlantean Empire, daughter of Dagon
+  (who defected to the Apocalypse Cult) and younger sister of Pearl (lost fighting the Cult in the North
+  after "the breaking"). She joins the Council of the Void to fight the Cult.
+- **New tiles (p.5):** the Cult lives in harsh terrain, hiding in ziggurats and pyramids; an oasis can
+  offer respite.
+- **Possessed enemies (p.5):** creatures taken over by spirits, relics or spells, serving another power
+  that may grant them new abilities.
+- **Faction tokens / Quests / Campaign (p.6):** faction tokens are minor one-use magical items taken from
+  their guardians; quests are requests from locals in need; a campaign follows the Council of the Void
+  waking the Mage Knights from their pocket dimension for a day of action.
 
 ## Credits (p.47)
 
