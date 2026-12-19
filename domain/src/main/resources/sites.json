@@ -28,7 +28,7 @@
     "sections": [
       { "heading": "When Revealed", "body": "Place a green Orc enemy token face up on this space." },
       { "heading": "Effect", "body": "No one can enter a space that is occupied by an Orc enemy token. Orcs can be provoked into combat by a player who moves from one space adjacent to them to another space adjacent to them." },
-      { "heading": "Action", "body": "You can challenge Orcs from an adjacent space as your action." },
+      { "heading": "Action", "body": "You may challenge an Orc from an adjacent space as your action." },
       { "heading": "Reward", "body": "If you defeat the Orcs, discard their token and gain Reputation +1." }
     ],
     "art": "marauding_orcs.jpg"
@@ -41,7 +41,7 @@
     "sections": [
       { "heading": "When Revealed", "body": "Place a red Draconum enemy token face up on this space." },
       { "heading": "Effect", "body": "No one can enter a space that is occupied by a Draconum enemy token. Draconum can be provoked into combat by a player who moves from one space adjacent to it to another space adjacent to it." },
-      { "heading": "Action", "body": "You can challenge a Draconum from an adjacent space as your action." },
+      { "heading": "Action", "body": "You may challenge a Draconum from an adjacent space as your action." },
       { "heading": "Reward", "body": "If you defeat the Draconum, discard its token and gain Reputation +2." }
     ],
     "art": "draconum.jpg"
@@ -53,8 +53,8 @@
     "expansion": "BASE",
     "sections": [
       { "heading": "Recruiting", "body": "Units with the village icon can be recruited here." },
-      { "heading": "Healing", "body": "You can buy 1 point of Healing for 3 Influence here." },
-      { "heading": "Plundering", "body": "You can plunder a village during another player's turn. You can only plunder a village once between each of your turns. If you do, draw two cards and get Reputation -1." }
+      { "heading": "Healing", "body": "You may buy 1 point of Healing for 3 Influence here." },
+      { "heading": "Plundering", "body": "You may plunder a village during another player's turn. You can only plunder a village once between each of your turns. If you do, draw two cards and get Reputation -1." }
     ],
     "art": "village.jpg"
   },
@@ -65,9 +65,9 @@
     "expansion": "BASE",
     "sections": [
       { "heading": "Recruiting", "body": "Units with the monastery icon can be recruited here." },
-      { "heading": "Healing", "body": "You can buy 1 point of Healing for 2 Influence here." },
+      { "heading": "Healing", "body": "You may buy 1 point of Healing for 2 Influence here." },
       { "heading": "Training", "body": "When a monastery is revealed, put the top card of the Advanced Actions deck face up in the Units offer. Advanced Actions in the Units offer can be bought at any monastery for 6 Influence." },
-      { "heading": "Burning a Monastery", "body": "You can try to burn a monastery as your action for the turn. If you do, you get Reputation -3. Draw a random violet enemy token to fight. Your Units cannot be used in this combat. If you defeat the enemy, mark the space with a Shield token and get an Artifact as your reward. The monastery is now destroyed." }
+      { "heading": "Burning a Monastery", "body": "You may try to burn a monastery as your action for the turn. If you do, you get Reputation -3. Draw a random violet enemy token to fight. Your Units cannot be used in this combat. If you defeat the enemy, mark the space with a Shield token and get an Artifact as your reward. The monastery is now destroyed." }
     ],
     "art": "monastery.jpg"
   },
@@ -78,7 +78,7 @@
     "expansion": "BASE",
     "sections": [
       { "heading": "When Revealed", "body": "Place a violet enemy token face down on this space. The token is revealed during the Day if a player is adjacent to it." },
-      { "heading": "While Unconquered", "body": "Can be assaulted and you get Reputation -1. The defending enemy is fortified. If successfully assaulted, mark it with a Shield token and gain a Spell as your reward." },
+      { "heading": "While Unconquered", "body": "Can be assaulted by entering its space. Get Reputation -1. The defending enemy is fortified. If successfully assaulted, mark it with a Shield token and gain a Spell as your reward." },
       { "heading": "While Conquered", "body": "Any player can recruit Units and buy Spells here. Spells can be bought for 7 Influence plus a mana that is the same color as the Spell being bought." }
     ],
     "art": "mage_tower.jpg"
@@ -90,9 +90,9 @@
     "expansion": "BASE",
     "sections": [
       { "heading": "When Revealed", "body": "Place a grey enemy token face down on this space. This token is revealed during the Day if a player is adjacent to it." },
-      { "heading": "Unconquered Keep", "body": "Can be assaulted and you get Reputation -1. The defending enemies are fortified. If successfully assaulted, mark it with a Shield token. You now own that keep." },
-      { "heading": "Other Players' Keeps", "body": "Can be assaulted and you get Reputation -1. If the owner is not present, draw a random grey enemy token as the defenders. They are fortified. If successful, you get half Fame (rounded up) for defeating the defenders and you replace the owner's Shield token with one of your own." },
-      { "heading": "Your Keep", "body": "You can recruit Units with the keep icon here. If you end your turn on or adjacent to a keep you own, your Hand limit is 1 higher for each Keep you own." }
+      { "heading": "Unconquered Keep", "body": "Can be assaultedby entering its space. Get Reputation -1. The defending enemies are fortified. If successfully assaulted, mark it with a Shield token. You now own that keep." },
+      { "heading": "Other Players' Keeps", "body": "Can be assaulted by entering its space. Get Reputation -1. If the owner is not present, draw a random grey enemy token as the defenders. They are fortified. If successful, you get half Fame (rounded up) for defeating the defenders and you replace the owner's Shield token with one of your own." },
+      { "heading": "Your Keep", "body": "You may recruit Units with the keep icon here. If you end your turn on or adjacent to a keep you own, your Hand limit is 1 higher for each Keep you own." }
     ],
     "art": "keep.jpg"
   },
@@ -102,7 +102,7 @@
     "category": "ADVENTURE_SITE",
     "expansion": "BASE",
     "sections": [
-      { "heading": "While Unconquered", "body": "You may enter a monster den as your action for the turn. If you do, draw a brown enemy token to fight. If you fail to defeat it, leave the enemy token face up on the space. Next time a player chooses to enter the den, he fights this token." },
+      { "heading": "While Unconquered", "body": "You may enter a monster den as your action for the turn. If you do, draw a brown enemy token to fight. If you fail to defeat it, leave the enemy token face up on the space. Next time a player chooses to enter the den, they fight this token." },
       { "heading": "Reward", "body": "If you defeat the enemy, mark the space as conquered with your Shield token and get two random mana crystals as your reward. Roll a mana die two times to determine their color. If gold is rolled, you choose the color you gain; if black is rolled you get Fame +1 instead of a crystal." }
     ],
     "art": "monster_den.jpg"
@@ -124,8 +124,8 @@
     "category": "ADVENTURE_SITE",
     "expansion": "BASE",
     "sections": [
-      { "heading": "While Unconquered", "body": "You can enter a dungeon as your action for the turn. If you do, reveal a brown enemy token and fight it. Night rules apply for this combat and Units cannot be used. If you defeat the enemy, mark the space with a Shield token and roll a mana die to determine your reward. For gold or black, gain a Spell; otherwise, gain an Artifact." },
-      { "heading": "While Conquered", "body": "You can enter a conquered dungeon to fight a random brown enemy token with the same limitations (Night and no Units). If you defeat it, you get no reward (other than the Fame) and you do not mark the space with a Shield token." }
+      { "heading": "While Unconquered", "body": "You may enter a dungeon as your action for the turn. If you do, reveal a brown enemy token and fight it. Night rules apply for this combat and Units cannot be used. If you defeat the enemy, mark the space with a Shield token and roll a mana die to determine your reward. For gold or black, gain a Spell; otherwise, gain an Artifact." },
+      { "heading": "While Conquered", "body": "You may enter a conquered dungeon to fight a random brown enemy token with the same limitations (Night and no Units). If you defeat it, you get no reward (other than the Fame) and you do not mark the space with a Shield token." }
     ],
     "art": "dungeon.jpg"
   },
@@ -135,8 +135,8 @@
     "category": "ADVENTURE_SITE",
     "expansion": "BASE",
     "sections": [
-      { "heading": "While Unconquered", "body": "You can enter a tomb as your action for the turn. If you do, draw a red Draconum enemy token to fight. Night rules apply for this combat, and Units cannot be used. If you defeat the enemy, mark the tomb with a Shield token and gain one Spell and one Artifact as your reward. Otherwise, discard the enemy token." },
-      { "heading": "While Conquered", "body": "You can enter a conquered tomb to fight a random red enemy token with the same limitations (Night and no Units). If you defeat it, you get no reward (other than the Fame) and you do not mark the space with a Shield token." }
+      { "heading": "While Unconquered", "body": "You may enter a tomb as your action for the turn. If you do, draw a red Draconum enemy token to fight. Night rules apply for this combat, and Units cannot be used. If you defeat the enemy, mark the tomb with a Shield token and gain one Spell and one Artifact as your reward. Otherwise, discard the enemy token." },
+      { "heading": "While Conquered", "body": "You may enter a conquered tomb to fight a random red enemy token with the same limitations (Night and no Units). If you defeat it, you get no reward (other than the Fame) and you do not mark the space with a Shield token." }
     ],
     "art": "tomb.jpg"
   },
@@ -147,8 +147,8 @@
     "expansion": "BASE",
     "sections": [
       { "heading": "When Revealed", "body": "Place a yellow token here face up if it is Day, face down if it is Night. A face down token is revealed at the start of the next Day Round, or if someone enters the space." },
-      { "heading": "While Unconquered", "body": "You can enter the ancient ruins as your action for the turn. There will either be an altar there, or enemies to fight." },
-      { "heading": "Altar", "body": "You can pay 3 mana of the color shown on the yellow token as tribute to the altar. If you do, mark the space with a Shield token and gain 7 Fame as your reward." },
+      { "heading": "While Unconquered", "body": "You may enter the ancient ruins as your action for the turn. There will either be an altar there, or enemies to fight." },
+      { "heading": "Altar", "body": "You may pay 3 mana of the color shown on the yellow token as tribute to the altar. If you do, mark the space with a Shield token and gain 7 Fame as your reward." },
       { "heading": "Enemies", "body": "Draw the enemies depicted on the yellow token and fight them. Any undefeated enemies remain on the space and can be fought later. If you defeat the last enemy here, mark the space with a Shield token and get the reward depicted on the yellow token." }
     ],
     "art": "ancient_ruins.jpg"
@@ -181,7 +181,7 @@
     "category": "SETTLEMENT",
     "expansion": "LOST_LEGION",
     "sections": [
-      { "heading": "Recruiting", "body": "You can interact to recruit Units here. For purposes of recruiting, you may consider this to be any of the depicted sites. Units that require more advanced sites for recruitment have their cost increased. For Units that can be recruited on multiple sites, choose the cheapest option." }
+      { "heading": "Recruiting", "body": "You may interact to recruit Units here. For purposes of recruiting, you may consider this to be any of the depicted sites. Units that require more advanced sites for recruitment have their cost increased. For Units that can be recruited on multiple sites, choose the cheapest option." }
     ],
     "art": "refugee_camp.jpg"
   },
