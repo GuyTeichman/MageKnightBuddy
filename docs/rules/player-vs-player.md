@@ -5,7 +5,7 @@ Sources:
 - `Mage-Knight-Board-Game-Ultimate-Edition-Walkthrough.pdf` (abbreviated **Walkthrough**): p.2 and p.8 (leave PvP out of the first game), p.19 ("Player vs. Player Combat" overview, tactical notes, the two main differences from enemy combat), p.20.
 - `Mage-Knight-Board-Game-Quick-Reference-Sheet.pdf` (abbreviated **QRS**) p.2 (Unit resistances in PvP).
 
-PvP combat is not something the app models; this doc exists so the rule is not lost when the PDFs leave the repo. Scenario docs and variants decide whether PvP is allowed at all (see "Where PvP is switched off" below).
+PvP combat is not something the app models; this doc exists so the rule is recorded now that the PDFs are no longer in the repo. Scenario docs and variants decide whether PvP is allowed at all (see "Where PvP is switched off" below).
 
 Vocabulary used throughout (Rule Book p.12, 2 and "Ranged and Siege Attacks" 1):
 - **Aggressor** - the player who started the fight. **Defender** - the player who was attacked. These labels stay fixed for the whole combat.
