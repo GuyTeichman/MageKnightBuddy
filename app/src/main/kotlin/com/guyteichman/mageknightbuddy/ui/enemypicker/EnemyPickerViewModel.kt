@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Backs the Enemy Picker screen: restores the autosaved [EnemyPickerSession] on creation and
- * mutates it via [draw]/[flag]/[reset]/[applyConfig], autosaving after each change.
+ * mutates it via [draw]/[setDefeated]/[setDiscarded]/[summon]/[drawRuinEnemies]/[reset]/[applyConfig], autosaving after each change.
  *
  * Unlike the Dummy Player tab's modes (which reuse [com.guyteichman.mageknightbuddy.ui.dummyplayer.AutosaveSessionViewModel]),
  * the Enemy Picker has *no setup screen* - there is nothing to choose before playing - so when

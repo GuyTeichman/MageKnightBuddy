@@ -2,7 +2,7 @@
 
 Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf` — p.6 (Campaign, Just Fame), pp.20–21 (Starting at a Higher Level, AD version and campaign version), p.42 (Solo Conquest Challenge "Variants"), pp.43–45 ("Variant Rules").
 
-Optional rules the Apocalypse Dragon expansion adds on top of any scenario. None of them is implemented in the app; this doc exists so the rulebook PDF is not needed to know what they say. One variant from p.43 is documented elsewhere:
+Optional rules the Apocalypse Dragon expansion adds on top of any scenario. Apart from Greatest Quester (below), the app implements none of them; this doc exists so the rulebook PDF is not needed to know what they say. One variant from p.43 is documented elsewhere, and the Score Calculator scores it:
 
 - **Greatest Quester** (p.43) — the seventh Achievements Scoring category for Quest cards. See `solo-scoring-overview.md` ("Greatest Quester").
 

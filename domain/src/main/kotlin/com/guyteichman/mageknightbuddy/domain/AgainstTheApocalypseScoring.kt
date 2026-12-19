@@ -8,8 +8,8 @@ private const val MIN_DESTROYED_SITE_TOKENS_FOR_VICTORY = 2
 // (tracked as two separate tallies below, since the win condition needs both, not just a sum).
 private const val MIN_FLOORS_CONQUERED_PER_STRUCTURE = 1
 
-// Ziggurat and Pyramid adventure sites always have exactly 3 floors (base game adventure site
-// rules), so a tally above this can never legitimately occur.
+// Ziggurat and Pyramid adventure sites always have exactly 3 floors (Apocalypse Dragon rulebook
+// p.8), so a tally above this can never legitimately occur.
 private const val TOTAL_FLOORS_PER_STRUCTURE = 3
 
 /**

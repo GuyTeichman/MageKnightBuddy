@@ -38,7 +38,7 @@ When all cities are conquered, the player has one last turn (the Dummy Player do
 ## Scoring
 
 1. **Base**: your Fame total.
-2. **Standard Achievements Scoring** (see `solo-scoring-overview.md`) — summed directly, **no Titles awarded** (solo play, nothing to compare against).
+2. **Standard Achievements Scoring** (see `solo-scoring-overview.md`) — summed directly, **no Titles awarded** (solo play, nothing to compare against). The app also adds **Greatest Quester** (1 Fame per quest point; see `solo-scoring-overview.md`).
 3. **Scenario-specific bonuses**:
    - +10 points for each city conquered.
    - +15 points bonus if you conquered *all* cities.

@@ -19,3 +19,9 @@ captures/
 # Python (dev tooling under tools/)
 __pycache__/
 *.pyc
+
+# Release artifacts and signing keys (never commit these)
+*.apk
+*.aab
+*.jks
+*.keystore
