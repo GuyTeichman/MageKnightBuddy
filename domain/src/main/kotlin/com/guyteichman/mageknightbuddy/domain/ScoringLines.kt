@@ -50,6 +50,15 @@ fun unusedFactionTokensLine(unusedFactionTokens: Int): ScoreLineItem =
     ScoreLineItem("Unused Faction Tokens", unusedFactionTokens * UNUSED_FACTION_TOKEN_FAME)
 
 /**
+ * The "Greatest Quester" line: 1 Fame per quest point (the Apocalypse Dragon's optional Greatest
+ * Quester variant, rulebook p.43; no Title in solo play). Quest cards can be added to any scenario
+ * (rulebook p.12), so every scenario with a Fame-based score carries this line right after the six
+ * Standard Achievements - 0 when the game had no Quest cards (issue #420).
+ */
+fun greatestQuesterLine(questPoints: Int): ScoreLineItem =
+    ScoreLineItem("Greatest Quester", questPoints)
+
+/**
  * The trailing "Rounds Finished Early / Dummy Player's Deck / End of Round" trio that closes
  * most Dummy-Player-driven scenarios' score breakdown (see docs/rules/dummy-player.md for what
  * these three inputs mean: Rounds finished early, cards left in the Dummy Player's deck, and
