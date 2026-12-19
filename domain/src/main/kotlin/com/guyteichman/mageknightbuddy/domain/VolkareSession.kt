@@ -106,7 +106,7 @@ data class VolkareSession private constructor(
 
         if (deckOrder.isEmpty()) {
             return when (scenario) {
-                Scenario.VolkaresReturn -> copy(log = log + VolkareEvent.Frenzy(round))
+                Scenario.VolkaresReturn -> copy(log = log + VolkareEvent.Frenzy(round, cityRevealed))
                 Scenario.VolkaresQuest -> copy(lost = true, log = log + VolkareEvent.QuestLost(round))
                 else -> throw IllegalStateException("VolkareSession only supports Volkare's Return/Quest, got $scenario")
             }

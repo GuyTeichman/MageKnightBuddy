@@ -78,7 +78,7 @@ class LogTurnNumbersTest {
             VolkareEvent.RoundStarted(round = 1),
             VolkareEvent.CardRevealed(round = 1, card = VolkareCard.BasicAction(CardColor.GREEN), cityRevealed = false),
             // Volkare's Return keeps taking turns on an empty deck (Frenzy) - each is a played turn.
-            VolkareEvent.Frenzy(round = 1),
+            VolkareEvent.Frenzy(round = 1, cityRevealed = false),
             VolkareEvent.RoundEnded(round = 1),
             VolkareEvent.CardRevealed(round = 2, card = VolkareCard.BasicAction(CardColor.BLUE), cityRevealed = false),
         )

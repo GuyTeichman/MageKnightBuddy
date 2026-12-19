@@ -78,7 +78,12 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
                 VolkareDescriptionSpan.Words(" Green - "),
-                VolkareDescriptionSpan.Words("Volkare moves one space in this direction and rerolls a matching Source die (gold, if none)."),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GREEN),
+                VolkareDescriptionSpan.Words("\u00A0Green/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("; move 1 this way."),
             ),
             text.description,
         )
@@ -97,14 +102,19 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
                 VolkareDescriptionSpan.Words(" Blue - "),
-                VolkareDescriptionSpan.Words("Volkare moves twice in this direction (one Source die reroll)."),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.BLUE),
+                VolkareDescriptionSpan.Words("\u00A0Blue/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("; move 2 this way."),
             ),
             text.description,
         )
     }
 
     @Test
-    fun `red Basic Action in Volkares Return, city not revealed, attacks the nearest Mage Knight only`() {
+    fun `red Basic Action in Volkares Return, city not revealed, attacks the nearest Mage Knight and still rerolls a Source die`() {
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.BasicAction(CardColor.RED), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresReturn, turnInRound = 1)
@@ -114,14 +124,20 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
                 VolkareDescriptionSpan.Words(" Red - "),
-                VolkareDescriptionSpan.Words("no move; attack top-Fame adjacent Knight."),
+                VolkareDescriptionSpan.Words("no move; attack top-Fame adjacent Knight; "),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.RED),
+                VolkareDescriptionSpan.Words("\u00A0Red/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("."),
             ),
             text.description,
         )
     }
 
     @Test
-    fun `red Competitive Spell in Volkares Return, city not revealed, gets the two-spaces-away nuance`() {
+    fun `red Competitive Spell in Volkares Return, city not revealed, gets the two-spaces-away nuance and one Source die reroll`() {
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.CompetitiveSpell(CardColor.RED), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresReturn, turnInRound = 1)
@@ -131,14 +147,20 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
                 VolkareDescriptionSpan.Words(" Red - "),
-                VolkareDescriptionSpan.Words("no move; attack top-Fame Knight adjacent, else 2 away, then return."),
+                VolkareDescriptionSpan.Words("no move; attack top-Fame Knight adjacent, else 2 away, then return; "),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.RED),
+                VolkareDescriptionSpan.Words("\u00A0Red/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("."),
             ),
             text.description,
         )
     }
 
     @Test
-    fun `red Basic Action in Volkares Quest attacks adjacent Mage Knights only`() {
+    fun `red Basic Action in Volkares Quest attacks adjacent Mage Knights and still rerolls a Source die`() {
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.BasicAction(CardColor.RED), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresQuest, turnInRound = 1)
@@ -148,7 +170,13 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
                 VolkareDescriptionSpan.Words(" Red - "),
-                VolkareDescriptionSpan.Words("no move; attack top-Fame adjacent Knight."),
+                VolkareDescriptionSpan.Words("no move; attack top-Fame adjacent Knight; "),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.RED),
+                VolkareDescriptionSpan.Words("\u00A0Red/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("."),
             ),
             text.description,
         )
@@ -167,14 +195,20 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
                 VolkareDescriptionSpan.Words(" Red - "),
-                VolkareDescriptionSpan.Words("no move; attack top-Fame Knight adjacent, else 2 away, then return."),
+                VolkareDescriptionSpan.Words("no move; attack top-Fame Knight adjacent, else 2 away, then return; "),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.RED),
+                VolkareDescriptionSpan.Words("\u00A0Red/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("."),
             ),
             text.description,
         )
     }
 
     @Test
-    fun `non-red Basic Action in Volkares Quest moves one space in the card direction`() {
+    fun `non-red Basic Action in Volkares Quest rerolls the card-color die and moves one space in the card direction`() {
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.BasicAction(CardColor.WHITE), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresQuest, turnInRound = 1)
@@ -184,14 +218,19 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
                 VolkareDescriptionSpan.Words(" White - "),
-                VolkareDescriptionSpan.Words("move 1 this way."),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.WHITE),
+                VolkareDescriptionSpan.Words("\u00A0White/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("; move 1 this way."),
             ),
             text.description,
         )
     }
 
     @Test
-    fun `non-red Competitive Spell in Volkares Quest moves twice and rerolls one die`() {
+    fun `non-red Competitive Spell in Volkares Quest rerolls one die and moves twice`() {
         val event = VolkareEvent.CardRevealed(round = 1, card = VolkareCard.CompetitiveSpell(CardColor.GREEN), cityRevealed = false)
 
         val text = event.describe(Scenario.VolkaresQuest, turnInRound = 1)
@@ -201,7 +240,12 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
                 VolkareDescriptionSpan.Words(" Green - "),
-                VolkareDescriptionSpan.Words("move 2 this way, reroll 1 die."),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GREEN),
+                VolkareDescriptionSpan.Words("\u00A0Green/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("; move 2 this way."),
             ),
             text.description,
         )
@@ -218,10 +262,12 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
                 VolkareDescriptionSpan.Words(" Blue - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare advances one space toward the city and rerolls a matching Source die. " +
-                        "If this brings him into the city, resolve the Battle for the City.",
-                ),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.BLUE),
+                VolkareDescriptionSpan.Words("\u00A0Blue/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("; move 1 toward the city. Next to it: Battle for the City."),
             ),
             text.description,
         )
@@ -238,10 +284,12 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.RED),
                 VolkareDescriptionSpan.Words(" Red - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare advances one space toward the city and rerolls a matching Source die. " +
-                        "If this brings him into the city, resolve the Battle for the City.",
-                ),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.RED),
+                VolkareDescriptionSpan.Words("\u00A0Red/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("; move 1 toward the city. Next to it: Battle for the City."),
             ),
             text.description,
         )
@@ -258,10 +306,12 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.WHITE),
                 VolkareDescriptionSpan.Words(" White - "),
-                VolkareDescriptionSpan.Words(
-                    "Volkare advances twice toward the city (one Source die reroll). " +
-                        "If this brings him into the city, resolve the Battle for the City.",
-                ),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.WHITE),
+                VolkareDescriptionSpan.Words("\u00A0White/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("; move 2 toward the city. Next to it: Battle for the City."),
             ),
             text.description,
         )
@@ -281,25 +331,42 @@ class VolkareEventDescribeTest {
                 VolkareDescriptionSpan.Words("Revealed "),
                 VolkareDescriptionSpan.ColorDot(CardColor.GREEN),
                 VolkareDescriptionSpan.Words(" Green - "),
-                VolkareDescriptionSpan.Words("move 1 this way."),
+                VolkareDescriptionSpan.Words("reroll "),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GREEN),
+                VolkareDescriptionSpan.Words("\u00A0Green/"),
+                VolkareDescriptionSpan.ManaDot(ManaColor.GOLD),
+                VolkareDescriptionSpan.Words("\u00A0Gold die"),
+                VolkareDescriptionSpan.Words("; move 1 this way."),
             ),
             text.description,
         )
     }
 
     @Test
-    fun `Frenzy describes a double move-attack as blue, with no Source die reroll`() {
+    fun `Frenzy before City Revealed moves twice as a blue Spell, with no Source die reroll`() {
         // Frenzy is a turn-start (VolkareSession.turnInRound counts it), so its meta names the turn.
-        val text = VolkareEvent.Frenzy(round = 4).describe(Scenario.VolkaresReturn, turnInRound = 2)
+        val text = VolkareEvent.Frenzy(round = 4, cityRevealed = false).describe(Scenario.VolkaresReturn, turnInRound = 2)
 
         assertEquals("⚡", text.icon)
         assertEquals("Round 4 · Turn 2", text.meta)
         assertEquals(
             listOf(
-                VolkareDescriptionSpan.Words(
-                    "Volkare's deck is empty. He moves/attacks twice as if a blue Spell were revealed, with no Source die reroll.",
-                ),
+                VolkareDescriptionSpan.Words("Deck empty: move 2 as "),
+                VolkareDescriptionSpan.ColorDot(CardColor.BLUE),
+                VolkareDescriptionSpan.Words(" Blue Spell; no reroll."),
             ),
+            text.description,
+        )
+    }
+
+    @Test
+    fun `Frenzy once City Revealed moves twice toward the city, with no Source die reroll`() {
+        // A Spell after City Revealed heads for the city whatever its color, so "as Blue" no longer
+        // matters - docs/rules/volkares-return.md's "Frenzy" and "Race for the City".
+        val text = VolkareEvent.Frenzy(round = 4, cityRevealed = true).describe(Scenario.VolkaresReturn, turnInRound = 2)
+
+        assertEquals(
+            listOf(VolkareDescriptionSpan.Words("Deck empty: move 2 toward the city; no reroll. Next to it: Battle for the City.")),
             text.description,
         )
     }
