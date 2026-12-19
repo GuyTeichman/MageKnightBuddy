@@ -45,6 +45,22 @@ data class SettingsUiState(
     val resetPrompt: Boolean = false,
 )
 
+// "game" vs "games" so the snackbars read naturally for a count of 1.
+private fun games(count: Int) = if (count == 1) "game" else "games"
+
+/**
+ * The snackbar text after a successful backup of [backedUp] games. When [leftOut] games could not
+ * be read by this build (e.g. saved by a newer one) and so are missing from the file, one sentence
+ * says so (issue #422): a later restore replaces the whole history, so the user should know the
+ * backup is incomplete. With nothing left out the text is the plain count, as before.
+ */
+internal fun backupDoneMessage(backedUp: Int, leftOut: Int): String {
+    val done = "Backed up $backedUp ${games(backedUp)}"
+    if (leftOut <= 0) return done
+    val verb = if (leftOut == 1) "was" else "were"
+    return "$done. $leftOut ${games(leftOut)} this version can't read $verb left out."
+}
+
 /**
  * Drives the Settings screen's Backup & Restore actions (issue #121, ADR-0009). An
  * [AndroidViewModel] because reading/writing the user-chosen backup file needs the app's
@@ -81,18 +97,22 @@ class SettingsViewModel(
         viewModelScope.launch {
             // Reading + JSON-encoding the history is CPU work (a decode+encode per record), so run it
             // off the main thread on Dispatchers.Default; the file write below is IO-bound instead.
-            val (count, json) = withContext(Dispatchers.Default) {
-                val sessions = repository.exportAll()
+            val (successMessage, json) = withContext(Dispatchers.Default) {
+                // exportForBackup also counts the rows this build can't read, which a backup has to
+                // leave out (issue #422).
+                val export = repository.exportForBackup()
                 // Favorites ride along in the same backup file (issue #236); the count message stays
                 // session-based (favorites are secondary, and empty for most users).
                 val favoriteSiteIds = favoritesRepository.exportAll()
-                sessions.size to BackupCodec.encode(sessions, favoriteSiteIds, Instant.now())
+                // "a to b" builds a Pair, which the "val (x, y) =" above splits back into two values.
+                backupDoneMessage(backedUp = export.sessions.size, leftOut = export.unreadableCount) to
+                    BackupCodec.encode(export.sessions, favoriteSiteIds, Instant.now())
             }
             val wrote = withContext(Dispatchers.IO) { writeText(uri, json) }
             _uiState.update {
                 it.copy(
                     message = SettingsMessage(
-                        if (wrote) "Backed up $count ${games(count)}"
+                        if (wrote) successMessage
                         else "Backup failed - couldn't write that file",
                     ),
                 )
@@ -222,9 +242,6 @@ class SettingsViewModel(
     } catch (e: SecurityException) {
         null
     }
-
-    // "game" vs "games" so the snackbars read naturally for a count of 1.
-    private fun games(count: Int) = if (count == 1) "game" else "games"
 
     companion object {
         /**
