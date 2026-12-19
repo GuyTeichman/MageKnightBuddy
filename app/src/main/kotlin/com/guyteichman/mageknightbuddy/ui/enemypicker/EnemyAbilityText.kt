@@ -23,7 +23,7 @@ internal fun AttackElement.displayName(): String = when (this) {
 
 /** Title + one-line rules description for a whole-token [DefensiveAbility]. */
 internal fun DefensiveAbility.describe(): Pair<String, String> = when (this) {
-    DefensiveAbility.FORTIFIED -> "Fortified" to "Only Siege Attacks can be used against it in the Ranged and Siege Attacks phase (no attacks at all if it also defends a fortified site)."
+    DefensiveAbility.FORTIFIED -> "Fortified" to "Only Siege Attacks can be used against it in the Ranged and Siege Attacks phase. If this enemy has site fortification as well, it cannot be attacked at all during the Ranged and Siege phase."
     DefensiveAbility.ELUSIVE -> "Elusive" to "Increased Armor value. The lower value is used only in the Attack phase, and only if all its attacks are successfully Blocked. Any Armor modifications apply to both values."
     DefensiveAbility.ARCANE_IMMUNITY -> "Arcane Immunity" to "Not affected by any non-Attack/Block effects. Effects that directly affect its attacks still apply."
     DefensiveAbility.UNFORTIFIED -> "Unfortified" to "All site fortifications are ignored for this enemy."
@@ -33,10 +33,10 @@ internal fun DefensiveAbility.describe(): Pair<String, String> = when (this) {
 internal fun OffensiveAbility.describe(): Pair<String, String> = when (this) {
     OffensiveAbility.SWIFT -> "Swift" to "Needs twice as much Block as its Attack value to block."
     OffensiveAbility.BRUTAL -> "Brutal" to "If unblocked, deals twice its Attack value in damage."
-    OffensiveAbility.POISON -> "Poison" to "A wounded Unit gets two Wounds and must be healed twice; a Hero also puts one Wound into the discard pile for each Wound taken into hand."
-    OffensiveAbility.PARALYZE -> "Paralyze" to "A wounded Unit is destroyed; a wounded Hero discards non-Wound cards."
-    OffensiveAbility.CUMBERSOME -> "Cumbersome" to "In the Block phase, you may spend Move points; each one reduces the attack by 1 for the rest of the turn. An attack reduced to 0 is successfully blocked."
-    OffensiveAbility.ASSASSINATION -> "Assassination" to "Unblocked damage must all be assigned to the Hero, never Units."
+    OffensiveAbility.POISON -> "Poison" to "A Unit wounded by this attack is assigned two Wounds and must be healed twice. A Hero wounded by this attack adds one Wound to their discard pile for each Wound added to hand."
+    OffensiveAbility.PARALYZE -> "Paralyze" to "A Unit wounded by this attack is destroyed. A Hero wounded by this attack discards all non-Wound cards from their hand."
+    OffensiveAbility.CUMBERSOME -> "Cumbersome" to "In the Block phase, you may spend Move points to reduce this attack: each one reduces the attack by 1 for the rest of the turn. An attack reduced to 0 is successfully blocked."
+    OffensiveAbility.ASSASSINATION -> "Assassination" to "Unblocked damage must all be assigned to the Hero, not to Units."
     OffensiveAbility.VAMPIRIC -> "Vampiric" to "+1 Armor for the rest of the combat for each Unit its attacks wound and each Wound its attacks add to a player's hand."
 }
 
@@ -53,7 +53,7 @@ internal fun AttackElement.resistanceDescription(): Pair<String, String> = displ
     AttackElement.ICE -> "All Ice Attacks are inefficient (halved). Ignores any non-Attack effects of blue cards or Unit abilities powered by blue mana."
     // No catalogue token prints a Cold Fire resistance (Cold Fire is resisted only via Fire + Ice,
     // handled in abilityLines()), but `when` must cover every enum entry.
-    AttackElement.COLD_FIRE -> "All Cold Fire Attacks are inefficient (halved)."
+    AttackElement.COLD_FIRE -> "All Cold Fire Attacks are inefficient (halved). Ignores any non-Attack effects of blue/red cards or Unit abilities powered by blue/red mana."
 }
 
 /**
