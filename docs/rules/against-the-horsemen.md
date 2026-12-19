@@ -1,6 +1,6 @@
 # Against the Horsemen
 
-Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 28–30.
+Source: `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, pages 28–31.
 
 A scenario built around the Four Horsemen enemy tokens converging on a central magical glade. Not a v1 target (v1 is Solo Conquest only) — captured here as reference for when this scenario gets implemented.
 

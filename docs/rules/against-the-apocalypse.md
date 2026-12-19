@@ -19,7 +19,7 @@ Place the Against the Apocalypse scenario card nearby. Roll a mana die and place
 ### Special rules
 
 - Whenever a new Map tile is revealed, check the neutral Shield token's row on the scenario card:
-  - If it's in a row matching a site type present on the new tile, that site is destroyed (place a Destroyed Site token on it). Restoring a destroyed monastery does not add an Advanced Action to the Unit offer.
+  - If it's in a row matching a site type present on the new tile, that site is destroyed (place a Destroyed Site token on it). A destroyed monastery does not get an Advanced Action added to the Unit offer — i.e. it is skipped by the usual new-Round step that adds one Advanced Action per non-burned monastery (Ultimate Edition Rule Book p.4) (Apocalypse Dragon rulebook p.26).
   - If it's in the Rampaging Enemies row and a rampaging enemy is on the new tile, that enemy (the leftmost, if several) becomes an **Apocalypse possessed enemy** — reveal a possessed-enemy token underneath its normal token.
   - Either way, move the neutral Shield token down one row (wrapping to the top row after the bottom).
   - If the indicated site/enemy type isn't actually present, keep re-checking at the new row until a match is found — every newly revealed tile ends up with exactly one destroyed site or one possessed rampaging enemy, except tiles revealed after the Map Tile deck has run out (filler tiles are exempt).

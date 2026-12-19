@@ -1,8 +1,8 @@
 # Solo Scoring — General Overview
 
 Sources:
-- `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf`, "Cooperative and Solo Scenarios" (p.14) and "Standard Achievements Scoring" (p.15).
-- `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, "Ziggurat / Pyramid" (p.9), "Faction Tokens" (p.6) and the "Greatest Quester" variant rule (p.43).
+- `Mage-Knight-Board-Game-Ultimate-Edition-Rule-Book-September-2018.pdf`, "Cooperative and Solo Scenarios" (p.15) and "Standard Achievements Scoring" (p.15).
+- `Mage-Knight-The-Apocalypse-Dragon---Rulebook-WEB.pdf`, "Ziggurat / Pyramid" (p.8), "Faction Tokens" (p.6) and the "Greatest Quester" variant rule (p.43).
 - `Mage-Knight-Board-Game-Ultimate-Edition-Expansion-Rule-Books-September-2018.pdf`, "Maze/Labyrinth" (p.5, The Lost Legion) and "Faction Tokens" (p.21, Shades of Tezla).
 
 ## The Dummy Player
@@ -32,11 +32,11 @@ The fixed six scoring categories used by virtually every scenario (source: p.15)
 | **Greatest Conqueror** | 2 Fame per Shield token on a keep, mage tower, or monastery |
 | **Greatest Beating** | −2 Fame per Wound card in deck (Wounds on Units don't count) |
 
-In **multiplayer**, whoever scores highest in a category also gets a **Title** bonus (usually +3 Fame, "Greatest X"; +1/-1 if tied). Titles require comparing against other players.
+In **multiplayer**, whoever scores highest in a category also gets a **Title** bonus: +3 extra Fame ("Greatest X"), or +1 each if tied. **Greatest Beating** is the inverse — the player who lost the most Fame to Wounds loses an extra 3 Fame, or -1 each if tied. The rulebook (p.15) spells out the tie exception for two categories only: a Greatest Knowledge tie pays nothing if the tied players scored no Fame in that category, and a Greatest Beating tie costs nothing if the tied players have no Wounds; the other four categories just say "(1 if tied)". Titles require comparing against other players.
 
 #### New sites from the Apocalypse Dragon expansion
 
-The Apocalypse Dragon expansion adds two new **adventure sites**: **Ziggurat** and **Pyramid**. Per the rulebook (p.9), a Shield token on a ziggurat/pyramid floor provides 2 Fame "towards the Greatest Adventurer title" during final scoring — the same formula as any other adventure site, just a new site type that counts towards it.
+The Apocalypse Dragon expansion adds two new **adventure sites**: **Ziggurat** and **Pyramid**. Per the rulebook (p.8), a Shield token on a ziggurat/pyramid floor provides 2 Fame "towards the Greatest Adventurer title" during final scoring — the same formula as any other adventure site, just a new site type that counts towards it.
 
 Note this is **Greatest Adventurer**, not Greatest Conqueror: ziggurats/pyramids are adventure sites you can optionally enter (like a dungeon or tomb), not fortified sites you conquer. The expansion does not add any new site types to Greatest Conqueror's keep/mage tower/monastery list.
 
