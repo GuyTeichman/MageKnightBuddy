@@ -84,4 +84,4 @@ Copyright (C) 2026 Guy Teichman
 
 This project is licensed under the GNU Affero General Public License v3.0. See [LICENSE](./LICENSE) for the full text.
 
-The Mage Knight rulebook and walkthrough PDFs included in this repository are the property of their respective publisher, are included for reference only, and are **not** covered by the project's license.
+The Mage Knight artwork and rules text reproduced in the app are the property of their respective owners (see Credits above) and are **not** covered by the project's license.
