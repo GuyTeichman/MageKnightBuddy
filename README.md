@@ -77,3 +77,11 @@ setup; see [docs/design/dev-setup.md](docs/design/dev-setup.md) for the full che
 - [CLAUDE.md](CLAUDE.md): working instructions for AI coding agents on this repo.
 
 Bugs and ideas go to [GitHub Issues](https://github.com/GuyTeichman/MageKnightBuddy/issues).
+
+## License
+
+Copyright (C) 2026 Guy Teichman
+
+This project is licensed under the GNU Affero General Public License v3.0. See [LICENSE](./LICENSE) for the full text.
+
+The Mage Knight artwork and rules text reproduced in the app are the property of their respective owners (see Credits above) and are **not** covered by the project's license.
